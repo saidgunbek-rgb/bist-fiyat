@@ -442,17 +442,18 @@ def haftalik(sr):
         else:
             out_.append(p); son_h = h
     return out_
-FS, en_eski = {}, None
+FS, GS, en_eski = {}, {}, None   # GS: son ~70 is gunu gunluk fiyatlar (karsilastirma grafigi: 1G/1H/1A/3A)
 for r in sonuc:
     sr = r.pop("_seri", None) or []
     if len(sr) >= 3:
         FS[r["k"]] = haftalik(sr)
+        GS[r["k"]] = [[str(t), float("%.6g" % v)] for t, v in sorted(sr)[-70:]]
         en_eski = min(en_eski or sr[0][0], sr[0][0])
 # Grafikteki BIST100, tablodaki BIST100 getirileriyle ayni kaynaktan (borsapy, yoksa Yahoo) cizilir
 bist_uzun = sorted(KS.get("borsapy") or KS.get("yahoo") or [])
 if en_eski:
     bist_uzun = [p for p in sorted(bist_uzun) if p[0] >= en_eski - datetime.timedelta(days=10)]
-json.dump({"guncel": veri["updatedAt"], "bist": haftalik(bist_uzun), "fon": FS},
+json.dump({"guncel": veri["updatedAt"], "bist": haftalik(bist_uzun), "fon": FS, "gun": GS},
           open("fon-seri.json", "w"), separators=(",", ":"), ensure_ascii=False)
 not_("Grafik verisi: %d fon, BIST100 %d gun" % (len(FS), len(bist_uzun)))
 json.dump(veri, open("fonlar.json", "w"), indent=1, ensure_ascii=False, default=str)
