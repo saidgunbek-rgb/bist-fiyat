@@ -111,6 +111,38 @@ def getiri_araligi(seri, ay):
                 out.append((son / v - 1) * 100)
     return (min(out), max(out)) if out else None
 
+def getiri_araligi_gun(seri, gun):
+    # TEFAS 6 aylik getiriyi 180 gunluk pencereyle hesaplar (takvim 6 ayi ~184 gun). Ayni +-4 gun tolerans.
+    if len(seri) < 30:
+        return None
+    out = []
+    for son_t, son in seri[-2:]:
+        h = son_t - datetime.timedelta(days=gun)
+        for t, v in seri:
+            if abs((t - h).days) <= 4 and v:
+                out.append((son / v - 1) * 100)
+    return (min(out), max(out)) if out else None
+
+def donem_getiri_gun(seri, gun):
+    if len(seri) < 2:
+        return None
+    son_t, son = seri[-1]
+    hedef = son_t - datetime.timedelta(days=gun)
+    onceki = [v for t, v in seri if t <= hedef]
+    if not onceki or not onceki[-1]:
+        return None
+    return round((son / onceki[-1] - 1) * 100, 2)
+
+def uyan_gun(seri, a):
+    # Tani: TEFAS'in bildirdigi 6 aylik getiriyi veren geri bakis suresi (gun) - kontrol dosyasina yazilir
+    son_t, son = seri[-1]
+    en = None
+    for g in range(160, 200):
+        v = donem_getiri_gun(seri, g)
+        if v is not None and (en is None or abs(v - a) < en[1]):
+            en = (g, abs(v - a))
+    return en[0] if en and en[1] <= 0.5 else None
+
 DON = {"a1": 1, "a3": 3, "a6": 6, "y1": 12}          # liste ve istikrar icin ana donemler (teyit zorunlu)
 UZUN = {"y3": 36, "y5": 60}                          # uzun donem: teyit edilirse gosterilir, edilemezse bos kalir
 TUMD = dict(DON, **UZUN)
@@ -247,13 +279,22 @@ def fon_isle(kod):
     for k, g in TUMD.items():
         a, ar = rap.get(k), getiri_araligi(seri, g)
         if a is not None and ar is not None:
-            if ar[0] - 0.5 <= a <= ar[1] + 0.5:
+            ar2 = getiri_araligi_gun(seri, 180) if k == "a6" else None
+            if k == "a6" and not (ar[0] - 0.5 <= a <= ar[1] + 0.5) and ar2 and ar2[0] - 0.5 <= a <= ar2[1] + 0.5:
+                # TEFAS 6 aylik getiriyi 180 gunluk pencereyle veriyor: ayni pencereyle hesaplanan deger TEFAS rakamiyla tutuyor => teyitli
+                teyit.append(k)
+                son[k] = donem_getiri_gun(seri, 180) if donem_getiri_gun(seri, 180) is not None else round(a, 2)
+                out["a6_yontem"] = "180 gün"
+                out["a6_uyan_gun"] = uyan_gun(seri, a)
+            elif ar[0] - 0.5 <= a <= ar[1] + 0.5:
                 teyit.append(k)
                 # TEFAS rakamiyla tutarli oldugu teyit edildi; gosterilen deger fiyat gecmisinden ayni yontemle hesaplanir
                 # (grafigin uclari ile tablo birebir ayni olsun diye)
                 son[k] = hes[k] if hes.get(k) is not None else round(a, 2)
             elif k in DON:
                 celiski.append([k, a, round(ar[0], 2), round(ar[1], 2)])
+                if k == "a6":
+                    out["a6_uyan_gun"] = uyan_gun(seri, a)
             else:
                 out.setdefault("uzun_tutmayan", []).append([k, a, round(ar[0], 2), round(ar[1], 2)])  # sadece o donem gosterilmez
         elif hes.get(k) is not None and a is None:
@@ -276,16 +317,6 @@ def fon_isle(kod):
     if out["rk"] and son.get("y1") is not None and out["rk"]["vol"] > 0:
         out["rk"]["gr"] = round(son["y1"] / out["rk"]["vol"], 2)   # getiri / oynaklik
     out["_seri"] = seri
-    # Tek istisna: sadece 6 aylik getiri TEFAS'in bildirdigiyle tutmuyor (fark en fazla 2 puan), 1 ay / 3 ay / 1 yil teyitli ve
-    # 6 aylik getiri fiyat gecmisinden hesaplanabiliyorsa fon listeden atilmaz; 6 aylik deger "teyitsiz" olarak isaretlenir.
-    if celiski and all(c[0] == "a6" for c in celiski) and all(k in teyit for k in ("a1", "a3", "y1")) and hes.get("a6") is not None:
-        c6 = celiski[0]
-        fark = min(abs(c6[1] - c6[2]), abs(c6[1] - c6[3]))
-        if fark <= 2.0:
-            son["a6"] = hes["a6"]
-            out["teyitsiz"] = ["a6"]
-            out["teyitsiz_ayrinti"] = {"a6_tefas": c6[1], "a6_fiyat_gecmisi_aralik": [c6[2], c6[3]]}
-            celiski = []
     out.update(g=son, teyit=teyit, celiski=celiski, gun=len(seri),
                son_tarih=str(seri[-1][0]) if seri else None)
     if celiski or not [k for k in teyit if k in DON]:
@@ -362,7 +393,7 @@ for k in kodlar:
             he[r["k"]] = str(r["atla"])[:200]
     if r.get("atla"):
         atlanan.setdefault(r["atla"].split(":")[0], []).append(
-            [r["k"], r.get("celiski") or r.get("detay")] if (r.get("celiski") or r.get("detay")) else r["k"])
+            [r["k"], r.get("celiski") or r.get("detay"), "uyan_gun=%s" % r.get("a6_uyan_gun")] if (r.get("celiski") or r.get("detay")) else r["k"])
     else:
         sonuc.append(r)
 # Istikrar: kac donemde BIST100'u gecti
