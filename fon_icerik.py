@@ -8,7 +8,8 @@ import json, io, re, time, datetime, traceback
 from borsapy._providers.kap_holdings import get_kap_holdings_provider
 
 BASLA = time.time()
-SURE = 38 * 60
+SURE = 34 * 60
+FON_SURE = 150          # tek fona en fazla ~2,5 dk (takilan fon tum isi durdurmasin)
 P = get_kap_holdings_provider()
 C = P._client
 SIMDI = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
@@ -242,7 +243,7 @@ def dosyalar(idx):
     return list(dict.fromkeys(re.findall(r"file/download/([a-f0-9]{32})", t)))
 
 def indir(fid):
-    b = C.get("%s/%s" % (P.FILE_DOWNLOAD_URL, fid), timeout=90).content
+    b = C.get("%s/%s" % (P.FILE_DOWNLOAD_URL, fid), timeout=60).content
     for imza in (b"%PDF-", b"PK\x03\x04", b"\xd0\xcf\x11\xe0"):
         i = b.find(imza)
         if i != -1:
@@ -264,11 +265,14 @@ def fon_isle(k, ad):
     if not ds:
         o["durum"] = "KAP'ta portfoy dagilim raporu yok"; return None, o
     sorun = []
-    for d in ds[:3]:                                   # en yeni rapor; dogrulanamazsa bir onceki
+    t_bas = time.time()
+    for d in ds[:2]:                                   # en yeni rapor; dogrulanamazsa bir onceki
         donem = "%s-%02d" % (d.get("year"), int(d.get("period") or 0))
         if ESKI.get(k, {}).get("donem", "") > donem:
             break
-        for f in dosyalar(d["disclosure_index"])[:4]:
+        for f in dosyalar(d["disclosure_index"])[:3]:
+            if time.time() - t_bas > FON_SURE:
+                o["durum"] = "fon suresi doldu (sonraki gece)"; o["sorun"] = sorun[:6]; return None, o
             b = indir(f)
             if not b:
                 sorun.append([donem, "dosya inmedi"]); continue
@@ -283,6 +287,18 @@ def fon_isle(k, ad):
     return None, o
 
 # ---------------------------------------------------------------- ana akis
+def kaydet():
+    """Her fondan sonra yazilir: is zaman asimina ugrasa bile o ana kadar okunanlar kaybolmaz."""
+    oz = {}
+    for v in KONTROL["fonlar"].values():
+        oz[v["durum"]] = oz.get(v["durum"], 0) + 1
+    KONTROL["ozet"] = oz
+    KONTROL["kapsam"] = "%d / %d fon" % (len([k for k, _, _ in fonlar if k in SONUC]), len(fonlar))
+    json.dump({"guncel": SIMDI.strftime("%Y-%m-%d %H:%M"), "kaynak": "KAP Portföy Dağılım Raporu", "fonlar": SONUC},
+              open("fon-icerik.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(IDS, open("kap-fon-id.json", "w", encoding="utf-8"), indent=0, ensure_ascii=False, sort_keys=True)
+    json.dump(KONTROL, open("fon-icerik-kontrol.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
+
 fonlar = []
 for dosya, tr in (("fonlar.json", "hisse"), ("yabanci.json", "tema")):
     for r in oku_json(dosya, {}).get("fonlar", []):
@@ -304,8 +320,10 @@ for k, ad, tr in sira:
         o = {"durum": "hata", "hata": repr(e)[:200]}
     o["sn"] = round(time.time() - t0, 1)
     KONTROL["fonlar"][k] = o
+    kaydet()
     time.sleep(1)
 
+kaydet()
 oz = {}
 for v in KONTROL["fonlar"].values():
     oz[v["durum"]] = oz.get(v["durum"], 0) + 1
