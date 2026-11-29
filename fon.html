@@ -12,6 +12,7 @@ h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f09
 .flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .flt button{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:20px;background:var(--card2);color:var(--mut);border:1px solid transparent}
 .flt button.on{background:rgba(139,124,246,.2);color:var(--p);border-color:var(--p);font-weight:700}
+.ici{background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 10px}.icb{font-weight:700;font-size:14px;color:var(--tx)}.ics{font-size:12px;color:var(--mut);margin-top:2px}.ics2{font-size:11px;color:var(--mut);opacity:.8;margin-top:2px;line-height:1.45}.icr{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--ln)}.icr:first-of-type{margin-top:8px}.icn{width:16px;font-size:11px;color:var(--mut);text-align:right}.ick{flex:1;min-width:0;display:flex;flex-direction:column}.ick b{font-size:13px;color:var(--tx)}.ick .ica{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ick small{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ick .icy{color:#b8a9ff}.icc{width:26%;height:8px;background:var(--card2);border-radius:5px;overflow:hidden}.icc i{display:block;height:100%;background:#6d5ee0;border-radius:5px}.icw{width:56px;text-align:right;font-weight:700;font-size:13px;color:var(--tx)}.ict{display:flex;justify-content:space-between;border-top:1px solid var(--ln);padding:8px 0 4px;font-size:12.5px;color:var(--tx)}.ict b{color:var(--g)}
 .bx{background:var(--card);border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:12.5px;color:var(--mut);line-height:1.5}
 .bx b{color:var(--tx)}
 .it{background:var(--card);border-radius:14px;padding:11px 12px;margin-bottom:9px}
@@ -268,15 +269,25 @@ function kademeFon(fv){var N=fv.length,c=fv[N-1],i,j,hi,lo;if(N<70)return'';
   h+='<div class="fan">Kaç parça ve ne kadar alacağın sende. '+(aktif?'Dibin altına inerse planı gözden geçir. ':'')+'Bu tahmin değil, fonun kendi geçmişinin özeti; örnekler aynı dönemlere yığılmış olabilir. Karar senin.</div>';
   if(aktif)return'<div class="fak k4"><div class="fat">🪜 Kademeli toplama <small>fiyat 52 haftanın en alt bölgesinde</small></div>'+h+'</div>';
   return'<details class="fak k4 kdb"><summary class="fat" style="cursor:pointer;margin-bottom:0">🪜 Kademeli toplama <small>bilgi: şu an dibe yakın değil, dibe inince kendiliğinden açılır</small></summary><div style="margin-top:6px">'+h+'</div></details>';}
+var ICR=null,ICRY=false;
+function icerikYukle(cb){if(ICR){cb&&cb();return;}if(ICRY)return;ICRY=true;fetch("fon-icerik.json?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){ICR=(d&&d.fonlar)||{};cb&&cb();}).catch(function(){ICR={};});}
+function icerikHtml(k){var x=ICR&&ICR[k];if(!x||!x.poz||!x.poz.length)return"";
+  var AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],p=String(x.donem||"").split("-"),dn=p.length===2?AY[(+p[1]||1)-1]+" "+p[0]+" sonu":"";
+  function yz(v){return"%"+(+v).toFixed(2).replace(".",",");}
+  var mx=Math.max.apply(null,x.poz.map(function(q){return q.w;}))||1,h='<div class="ici"><div class="icb">📦 Portföy içeriği</div><div class="ics">En büyük '+x.poz.length+' pozisyon · '+esc(dn)+' itibarıyla</div><div class="ics2">KAP portföy dağılım raporu'+(x.yayin?", "+esc(x.yayin):"")+'</div>';
+  x.poz.forEach(function(q,i){var kd=q.k||"",ad=q.ad||q.isin;h+='<div class="icr"><span class="icn">'+(i+1)+'</span><span class="ick">'+(kd?'<b>'+esc(kd)+'</b><small>'+esc(ad)+'</small>':'<b class="ica">'+esc(ad)+'</b>')+(q.yab?'<small class="icy">yabancı'+(q.t==="fon"?" fon/ETF":" hisse")+'</small>':q.t==="fon"?'<small class="icy">fon</small>':'')+'</span><span class="icc"><i style="width:'+Math.max(4,Math.round(q.w/mx*100))+'%"></i></span><span class="icw">'+yz(q.w)+'</span></div>';});
+  h+='<div class="ict"><span>İlk '+x.poz.length+' toplamı</span><b>'+yz(x.ilk10)+'</b></div><div class="ics2">Kalan pozisyonlar, tahvil/repo ve nakit: '+yz(Math.max(0,100-x.ilk10))+'. Rapor aylıktır; oranlar rapor tarihine aittir, bugünkü dağılım farklı olabilir. Bilgi amaçlıdır, al/sat önerisi değildir.</div></div>';
+  return h;}
 function pencere(k){var f=D.fonlar.filter(function(x){return x.k===k;})[0];if(!f)return;
   var o=document.getElementById("pop");if(!o){o=document.createElement("div");o.id="pop";document.body.appendChild(o);}
-  o.innerHTML='<div class="pk"><button class="px" aria-label="Kapat">✕</button>'+grafikFon(f)+kart(f,0,D.bist||{},true).replace(/<span class="pn">[^]*?<\/span><\/div>/,'<span class="pn">'+(f.her_yonu?'⭐ ':'')+(f.puan!=null?f.puan+'/100':'')+'</span></div>')+(SERI?analizHtml(f,D.bist||{}):'')+'<button class="pkap">Kapat</button></div>';
+  o.innerHTML='<div class="pk"><button class="px" aria-label="Kapat">✕</button>'+grafikFon(f)+kart(f,0,D.bist||{},true).replace(/<span class="pn">[^]*?<\/span><\/div>/,'<span class="pn">'+(f.her_yonu?'⭐ ':'')+(f.puan!=null?f.puan+'/100':'')+'</span></div>')+(SERI?analizHtml(f,D.bist||{}):'')+icerikHtml(k)+'<button class="pkap">Kapat</button></div>';
   o.className="on";document.body.style.overflow="hidden";
   function kapat(){o.className="";document.body.style.overflow="";try{if(window.parent!==window)parent.postMessage({fonKapat:1},location.origin);}catch(e){}}
   o.onclick=function(e){if(e.target===o)kapat();};
   o.querySelector(".px").onclick=kapat;o.querySelector(".pkap").onclick=kapat;
   gsBagla(f);
-  if(!SERI)seriYukle(function(){if(o.className==="on")pencere(k);});}
+  if(!SERI)seriYukle(function(){if(o.className==="on")pencere(k);});
+  if(!ICR)icerikYukle(function(){if(o.className==="on"&&icerikHtml(k))pencere(k);});}
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.getElementById("pop");if(o){o.className="";document.body.style.overflow="";}}});
 function favHtml(B){var F=D.fonlar,h='',EN=D.enf;
   h+='<div class="bx">Bu bölüm her akşamki taramadan sonra kendiliğinden yenilenir. Bir fona dokununca bilgileri küçük bir pencerede açılır. <b>Puan</b> (0–100): fonun 1 ay, 3 ay, 6 ay, 1 yıl, 3 yıl getirisi, getiri/risk ve en büyük düşüşte diğer banka fonları arasındaki sırasının ortalamasıdır.</div>';

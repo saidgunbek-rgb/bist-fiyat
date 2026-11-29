@@ -1,0 +1,318 @@
+# Fon portfoy icerigi (en buyuk pozisyonlar) - kaynak: KAP "Portfoy Dagilim Raporu" (fonun kendi aylik raporu)
+# fon-icerik.yml tarafindan her gece calistirilir. Yapay zeka KULLANILMAZ; tablo dogrudan okunur ve iki sekilde dogrulanir:
+#   1) Raporun ilk sayfasindaki fon adi bizim fonun adiyla eslesmeli (yanlis fonun raporu alinamaz)
+#   2) Her satirda "Toplam Deger (TL)" ile "%" orani ayni orantiyi vermeli (yanlis sutun okunamaz)
+# Dogrulanamayan rapor kullanilmaz; fonun bir onceki dogrulanmis raporu (kendi tarihiyle) kalir.
+# Fon kimlikleri (KAP objId) degismez: bir kez bulunca kap-fon-id.json'a yazilir, TEFAS'a bir daha sorulmaz.
+import json, io, re, time, datetime, traceback
+from borsapy._providers.kap_holdings import get_kap_holdings_provider
+
+BASLA = time.time()
+SURE = 38 * 60
+P = get_kap_holdings_provider()
+C = P._client
+SIMDI = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
+
+def oku_json(ad, vars_):
+    try:
+        return json.load(open(ad, encoding="utf-8"))
+    except Exception:
+        return vars_
+
+IDS = oku_json("kap-fon-id.json", {})
+ESKI = oku_json("fon-icerik.json", {}).get("fonlar", {})
+KONTROL = {"zaman": SIMDI.strftime("%Y-%m-%d %H:%M"), "fonlar": {}}
+
+# ---------------------------------------------------------------- yardimcilar
+TRM = str.maketrans("İIıŞşĞğÜüÖöÇçÂâÎî", "IIISSGGUUOOCCAAII")
+def sade(s):
+    return re.sub(r"\s+", " ", str(s or "").translate(TRM).upper()).strip()
+
+ISIN = re.compile(r"\b([A-Z]{2}[A-Z0-9]{9}[0-9])\b")
+BOS = {"PORTFOY", "YONETIMI", "FONU", "FON", "HISSE", "SENEDI", "YOGUN", "SEMSIYE", "DEGISKEN", "SEPETI", "YABANCI", "SERBEST"}
+
+def ad_esles(fon_ad, metin):
+    m = sade(metin)[:6000]
+    tk = [t for t in re.findall(r"[A-Z0-9]{3,}", sade(fon_ad)) if t not in BOS]
+    if not tk:
+        return sade(fon_ad)[:40] in m
+    var = sum(1 for t in tk if t in m)
+    return var / len(tk) >= 0.75
+
+def bicim(metin):
+    tr = len(re.findall(r"\d{1,3}(?:\.\d{3})+,\d+", metin))
+    en = len(re.findall(r"\d{1,3}(?:,\d{3})+\.\d+", metin))
+    return "tr" if tr > en else "en"
+
+def sayi(t, bc):
+    if isinstance(t, (int, float)):
+        return float(t)
+    t = str(t).replace("%", "").replace("TL", "").strip()
+    if not re.fullmatch(r"-?\d[\d.,]*", t):
+        return None
+    if bc == "tr":
+        t = t.replace(".", "").replace(",", ".")
+    else:
+        t = t.replace(",", "")
+    try:
+        return float(t)
+    except Exception:
+        return None
+
+def kod_turet(isin, once):
+    for t in once:
+        m = re.fullmatch(r"([A-Z0-9]{3,6})\.E", str(t))
+        if m:
+            return m.group(1)
+    if isin.startswith("TRA") and isin[8:10] == "91":
+        return isin[3:8].rstrip("W")
+    return ""
+
+def tur(isin, ad):
+    a = sade(ad)
+    if isin.startswith("TRA") and isin[8:10] == "91":
+        return "hisse"
+    if isin[:3] in ("TRT", "TRS", "TRF", "TRD", "TRB", "TRQ", "TRR"):
+        return "borclanma"
+    if re.search(r"\bETF\b|UCITS|\bFON\b|FUND|TRUST|SHARES", a):
+        return "fon"
+    return "hisse" if not isin.startswith("TR") else "diger"
+
+# ---------------------------------------------------------------- rapor -> satirlar
+def pdf_satirlar(b):
+    """Sadece III. bolum (Fon Portfoy Degeri Tablosu). IV. bolume gelince durur (alim-satim defteri okunmaz)."""
+    from pypdf import PdfReader
+    r = PdfReader(io.BytesIO(b))
+    tum, basladi, ilk = [], False, ""
+    for i, pg in enumerate(r.pages):
+        t = pg.extract_text() or ""
+        if i < 2:
+            ilk += t + "\n"
+        for s in t.split("\n"):
+            ss = sade(s)
+            if not basladi and re.search(r"PORTFOY DEGERI TABLOSU", ss) and "TOPLAM DEGERI" not in ss:
+                basladi = True; tum = []; continue
+            if basladi and (re.search(r"TOPLAM DEGERI TABLOSU", ss) or re.search(r"^\s*IV\s*[-.]", ss)):
+                return tum, ilk, True
+            tum.append(s)
+        if i > 400:
+            break
+    return tum, ilk, basladi
+
+def excel_satirlar(b):
+    satir, ilk = [], ""
+    if b[:2] == b"PK":
+        import openpyxl
+        wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True)
+        for ws in wb.worksheets:
+            for row in ws.iter_rows(values_only=True):
+                satir.append([c for c in row if c not in (None, "")])
+    else:
+        import xlrd
+        wb = xlrd.open_workbook(file_contents=b)
+        for sh in wb.sheets():
+            for i in range(sh.nrows):
+                satir.append([c for c in sh.row_values(i) if c not in (None, "")])
+    ilk = " ".join(" ".join(map(str, r)) for r in satir[:40])
+    # III. bolum sinirlari
+    bas, son = 0, len(satir)
+    for i, r in enumerate(satir):
+        ss = sade(" ".join(map(str, r)))
+        if "PORTFOY DEGERI TABLOSU" in ss and "TOPLAM DEGERI" not in ss and bas == 0:
+            bas = i + 1
+        elif bas and "TOPLAM DEGERI TABLOSU" in ss:
+            son = i; break
+    return satir[bas:son], ilk
+
+def kayitlar(satirlar, bc):
+    """Her ISIN'li satir: (isin, once_tokenlar, sayilar). Metin satirlarinda alt satira kayan devami birlestirilir."""
+    out = []
+    i = 0
+    while i < len(satirlar):
+        r = satirlar[i]
+        tok = r.split() if isinstance(r, str) else [str(x) if not isinstance(x, (int, float)) else x for x in r]
+        isin = next((t for t in tok if isinstance(t, str) and ISIN.fullmatch(t)), None)
+        if not isin:
+            i += 1; continue
+        k = tok.index(isin)
+        once, sonra = tok[:k], list(tok[k + 1:])
+        j = i
+        # metin PDF: sayilar alt satira kaymis olabilir (en fazla 2 satir, yeni ISIN gelene kadar)
+        while isinstance(r, str) and j + 1 < len(satirlar) and j - i < 2:
+            nx = satirlar[j + 1]
+            if ISIN.search(nx) or not re.search(r"\d", nx):
+                break
+            if sum(1 for t in nx.split() if sayi(t, bc) is not None) < 2:
+                break
+            j += 1; sonra += nx.split()
+        sy = [x for x in (sayi(t, bc) for t in sonra) if x is not None]
+        out.append((isin, once, sy))
+        i = j + 1
+    return out
+
+def sutun_bul(kay):
+    """Deger (TL) ve yuzde sutununu raporun kendi tutarliligindan bulur: deger/yuzde orani tum satirlarda ayni olmali."""
+    en_iyi = None
+    for p in (-1, -2, -3):
+        for v in (-2, -3, -4, -5):
+            if v >= p:
+                continue
+            rows = [(s[v], s[p]) for _, _, s in kay if len(s) >= -v and s[v] > 0 and s[p] >= 0]
+            if len(rows) < max(3, 0.8 * len(kay)):
+                continue
+            tp, tv = sum(r[1] for r in rows), sum(r[0] for r in rows)
+            if not (5 <= tp <= 100.6) or tv <= 0:
+                continue
+            S = tv / tp
+            iyi = sum(1 for val, pc in rows if abs(val / S - pc) <= 0.011 + 0.01 * pc)
+            if iyi / len(rows) < 0.92:
+                continue
+            aday = (tp, v, p, S, iyi / len(rows))
+            if en_iyi is None or tp < en_iyi[0]:      # Grup % yerine Toplam % (her zaman daha kucuk)
+                en_iyi = aday
+    return en_iyi
+
+def rapor_coz(b, fon_ad):
+    if b[:4] == b"%PDF":
+        satir, ilk, bolum = pdf_satirlar(b)
+        kaynak = "pdf"
+    elif b[:2] == b"PK" or b[:4] == b"\xd0\xcf\x11\xe0":
+        satir, ilk = excel_satirlar(b)
+        kaynak = "excel"
+    else:
+        return None, "bilinmeyen dosya bicimi"
+    if not ad_esles(fon_ad, ilk):
+        return None, "rapordaki fon adi eslesmedi"
+    metin = "\n".join(x if isinstance(x, str) else " ".join(map(str, x)) for x in satir)
+    bc = bicim(metin)
+    kay = kayitlar(satir, bc)
+    if len(kay) < 3:
+        return None, "portfoy tablosunda yeterli satir yok (%d)" % len(kay)
+    s = sutun_bul(kay)
+    if not s:
+        return None, "deger/yuzde sutunlari tutarli bulunamadi", [ (a, o[-4:] if o else [], y[-6:]) for a, o, y in kay[:6]]
+    tp, v, p, S, oran = s
+    agg = {}
+    for isin, once, sy in kay:
+        if len(sy) < -v or len(sy) < -p:
+            continue
+        d = agg.setdefault(isin, {"isin": isin, "k": kod_turet(isin, once), "ad": "", "w": 0.0, "tl": 0.0})
+        if not d["ad"]:
+            ad = " ".join(str(t) for t in once if isinstance(t, str) and re.search(r"[A-Za-zÇĞİÖŞÜçğıöşü]{2,}", t) and not re.fullmatch(r"[A-Z0-9]{3,6}\.E", t))
+            d["ad"] = re.sub(r"\s+", " ", ad).strip()[:48]
+        d["w"] += sy[p]; d["tl"] += sy[v]
+    L = []
+    for d in agg.values():
+        d["t"] = tur(d["isin"], d["ad"])
+        if d["t"] == "borclanma":
+            continue
+        d["w"] = round(d["w"], 2); d["tl"] = round(d["tl"])
+        d["yab"] = not d["isin"].startswith("TR")
+        L.append(d)
+    L.sort(key=lambda x: -x["w"])
+    if not L:
+        return None, "hisse/fon pozisyonu yok"
+    return {"poz": L[:10], "ilk10": round(sum(x["w"] for x in L[:10]), 2), "toplam_menkul": round(tp, 2),
+            "satir": len(kay), "tutarlilik": round(oran, 3), "bicim": kaynak}, None
+
+# ---------------------------------------------------------------- KAP
+def fon_id(k):
+    if k in IDS:
+        return IDS[k], "kayit"
+    for dene in range(3):
+        try:
+            P._fund_id_cache.pop(k, None)
+            x = P.get_fund_id(k)
+            if x:
+                return x, "tefas"
+        except Exception:
+            pass
+        time.sleep(5 + 6 * dene)
+    for u in ("https://www.kap.org.tr/tr/fon-bilgileri/genel/%s" % k.lower(), "https://www.kap.org.tr/tr/fon-bilgileri/ozet/%s" % k.lower()):
+        try:
+            m = re.search(r'objId[\\"\':]+([A-F0-9]{32})', C.get(u, timeout=30).text)
+            if m:
+                return m.group(1), "kap-sayfa"
+        except Exception:
+            pass
+    return None, None
+
+def dosyalar(idx):
+    t = C.get("%s/%s" % (P.DISCLOSURE_PAGE_URL, idx), timeout=30).text
+    return list(dict.fromkeys(re.findall(r"file/download/([a-f0-9]{32})", t)))
+
+def indir(fid):
+    b = C.get("%s/%s" % (P.FILE_DOWNLOAD_URL, fid), timeout=90).content
+    for imza in (b"%PDF-", b"PK\x03\x04", b"\xd0\xcf\x11\xe0"):
+        i = b.find(imza)
+        if i != -1:
+            return b[i:]
+    return None
+
+def gecen_ay():
+    d = SIMDI.date().replace(day=1) - datetime.timedelta(days=1)
+    return "%d-%02d" % (d.year, d.month)
+
+def fon_isle(k, ad):
+    o = {}
+    fid, kaynak = fon_id(k)
+    o["id_kaynak"] = kaynak
+    if not fid:
+        o["durum"] = "KAP fon kimligi bulunamadi"; return None, o
+    P._fund_id_cache[k] = fid
+    ds = P.get_disclosures(k, days=400)
+    if not ds:
+        o["durum"] = "KAP'ta portfoy dagilim raporu yok"; return None, o
+    sorun = []
+    for d in ds[:3]:                                   # en yeni rapor; dogrulanamazsa bir onceki
+        donem = "%s-%02d" % (d.get("year"), int(d.get("period") or 0))
+        if ESKI.get(k, {}).get("donem", "") > donem:
+            break
+        for f in dosyalar(d["disclosure_index"])[:4]:
+            b = indir(f)
+            if not b:
+                sorun.append([donem, "dosya inmedi"]); continue
+            r = rapor_coz(b, ad)
+            if r[0]:
+                IDS[k] = fid
+                res = dict(r[0], donem=donem, yayin=(d.get("publish_date") or "")[:10], bildirim=d.get("disclosure_index"))
+                o["durum"] = "ok"; o["donem"] = donem
+                return res, o
+            sorun.append([donem] + list(r[1:]))
+    o["durum"] = "dogrulanamadi"; o["sorun"] = sorun[:6]
+    return None, o
+
+# ---------------------------------------------------------------- ana akis
+fonlar = []
+for dosya, tr in (("fonlar.json", "hisse"), ("yabanci.json", "tema")):
+    for r in oku_json(dosya, {}).get("fonlar", []):
+        fonlar.append((r["k"], r.get("ad") or "", tr))
+GA = gecen_ay()
+sira = sorted(fonlar, key=lambda x: (x[0] in ESKI, ESKI.get(x[0], {}).get("donem", "")))
+SONUC = dict(ESKI)
+for k, ad, tr in sira:
+    if ESKI.get(k, {}).get("donem") == GA:
+        KONTROL["fonlar"][k] = {"durum": "guncel"}; continue
+    if time.time() - BASLA > SURE:
+        KONTROL["durdu"] = "sure doldu (kalanlar sonraki gece)"; break
+    t0 = time.time()
+    try:
+        res, o = fon_isle(k, ad)
+        if res:
+            SONUC[k] = res
+    except Exception as e:
+        o = {"durum": "hata", "hata": repr(e)[:200]}
+    o["sn"] = round(time.time() - t0, 1)
+    KONTROL["fonlar"][k] = o
+    time.sleep(1)
+
+oz = {}
+for v in KONTROL["fonlar"].values():
+    oz[v["durum"]] = oz.get(v["durum"], 0) + 1
+KONTROL["ozet"] = oz
+KONTROL["kapsam"] = "%d / %d fon" % (len([k for k, _, _ in fonlar if k in SONUC]), len(fonlar))
+json.dump({"guncel": SIMDI.strftime("%Y-%m-%d %H:%M"), "kaynak": "KAP Portföy Dağılım Raporu", "fonlar": SONUC},
+          open("fon-icerik.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump(IDS, open("kap-fon-id.json", "w", encoding="utf-8"), indent=0, ensure_ascii=False, sort_keys=True)
+json.dump(KONTROL, open("fon-icerik-kontrol.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
+print(KONTROL["ozet"], KONTROL["kapsam"])
