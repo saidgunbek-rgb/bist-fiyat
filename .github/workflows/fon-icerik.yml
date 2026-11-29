@@ -1,0 +1,46 @@
+# Fon portfoy icerigi (KAP Portfoy Dagilim Raporu). Her gece calisir; sadece raporu eksik/eski fonlara bakar.
+# Raporlar aylik yayimlanir (ay sonundan ~1 hafta sonra); yeni rapor gelince kendiliginden guncellenir.
+name: Fon portfoy icerigi
+
+on:
+  schedule:
+    - cron: "43 1 * * *"    # her gece 04:43 (Turkiye saati)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fon-icerik
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerekli paketler
+        run: pip install borsapy pypdf openpyxl xlrd 2>&1 | tail -1
+
+      - name: KAP raporlarini oku
+        run: python3 fon_icerik.py
+
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          for f in fon-icerik.json kap-fon-id.json fon-icerik-kontrol.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Fon portfoy icerigi"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
+          exit 1
+
+      - name: Zamanlamayi canli tut
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable fon-icerik.yml --repo "$GITHUB_REPOSITORY"
