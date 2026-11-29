@@ -1,78 +1,181 @@
 {
- "zaman": "2026-11-29 15:51:03.251147",
- "surum": "0.11.0",
- "get_holdings": " for specific period\n            >>> fund.get_holdings(api_key=\"sk-or-v1-...\", period=\"2025-12\")\n\n            >>> # Filter by type\n            >>> holdings = fund.get_holdings(api_key=\"sk-or-v1-...\")\n            >>> holdings[holdings['type'] == 'stock']\n        \"\"\"\n        from borsapy._providers.kap_holdings import get_kap_holdings_provider\n\n        provider = get_kap_holdings_provider()\n        return provider.get_holdings_df(self._fund_code, api_key, period=period)\n",
- "dosyalar": [
-  {
-   "dosya": "_providers/kap_holdings.py",
-   "boyut": 18218,
-   "satirlar": [
-    "\"\"\"KAP Holdings provider for fund portfolio holdings from disclosure PDFs.",
-    "from KAP \"Portföy Dağılım Raporu\" (Portfolio Distribution Report) disclosures.",
-    "# Portfolio Distribution Report disclosure type ID",
-    "    Provider for extracting fund portfolio holdings from KAP disclosures.",
-    "    DISCLOSURE_FILTER_URL = \"https://kap.org.tr/tr/api/disclosure/filter/FILTERYFBF\"",
-    "    FILE_DOWNLOAD_URL = \"https://kap.org.tr/tr/api/file/download\"",
-    "    def get_disclosures(",
-    "        Get portfolio distribution report disclosures for a fund.",
-    "            List of disclosures with disclosure_id, disclosure_index, publish_date, etc.",
-    "            disclosures = []",
-    "                basic = item.get(\"disclosureBasic\", {})",
-    "                disclosures.append({",
-    "                    \"disclosure_id\": basic.get(\"disclosureId\"),",
-    "                    \"disclosure_index\": basic.get(\"disclosureIndex\"),",
-    "            return disclosures",
-    "            raise APIError(f\"Failed to fetch disclosures for {fund_code}: {e}\") from e",
-    "    def get_latest_disclosure(self, fund_code: str) -> dict[str, Any] | None:",
-    "        \"\"\"Get the most recent portfolio distribution report disclosure.\"\"\"",
-    "        disclosures = self.get_disclosures(fund_code, days=365)",
-    "        if disclosures:",
-    "            return disclosures[0]  # Most recent first",
-    "    def _get_file_id(self, disclosure_index: int) -> str | None:",
-    "        Extract file ID from disclosure page HTML.",
-    "            disclosure_index: KAP disclosure index number",
-    "        url = f\"{self.DISCLOSURE_PAGE_URL}/{disclosure_index}\"",
-    "            base_url=\"https://openrouter.ai/api/v1\",",
-    "        # Get disclosures",
-    "        disclosures = self.get_disclosures(fund_code)",
-    "        if not disclosures:",
-    "        # Find matching disclosure",
-    "        disclosure = None",
-    "                for d in disclosures:",
-    "                        disclosure = d",
-    "        if disclosure is None:",
-    "            disclosure = disclosures[0]  # Most recent",
-    "        # Get file ID from disclosure page",
-    "        disclosure_index = disclosure.get(\"disclosure_index\")",
-    "        if not disclosure_index:",
-    "        file_id = self._get_file_id(disclosure_index)",
-    "                f\"Could not find PDF attachment for disclosure {disclosure_index}\""
-   ]
+ "zaman": "2026-11-29 15:54:51.803243",
+ "fonlar": {
+  "YIT": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: YIT')",
+   "sn": 3.8
   },
-  {
-   "dosya": "cli/commands/fund.py",
-   "boyut": 13654,
-   "satirlar": []
+  "AFT": {
+   "rapor_adedi": 12,
+   "son_raporlar": [
+    [
+     2026,
+     10,
+     "04.11.2026 17:12:15",
+     1692455
+    ],
+    [
+     2026,
+     9,
+     "06.10.2026 10:54:39",
+     1672793
+    ],
+    [
+     2026,
+     8,
+     "02.09.2026 17:53:14",
+     1657446
+    ]
+   ],
+   "dosya_id": "4028328da17e515f01a1a60f47a3275d",
+   "pdf_boyut": 84121,
+   "okuma": {
+    "sayfa": 6,
+    "tablo_satiri": 0,
+    "benzersiz": 0,
+    "toplam_pct": 0,
+    "ilk10": [],
+    "ham_satirlar": []
+   },
+   "sn": 3.2
   },
-  {
-   "dosya": "fund.py",
-   "boyut": 27635,
-   "satirlar": [
-    "        \"Portföy Dağılım Raporu\" (Portfolio Distribution Report) disclosures."
-   ]
+  "IJC": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: IJC')",
+   "sn": 0.5
+  },
+  "YHK": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: YHK')",
+   "sn": 0.6
+  },
+  "YHZ": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: YHZ')",
+   "sn": 0.6
+  },
+  "AKU": {
+   "rapor_adedi": 12,
+   "son_raporlar": [
+    [
+     2026,
+     10,
+     "04.11.2026 17:08:20",
+     1692417
+    ],
+    [
+     2026,
+     9,
+     "05.10.2026 16:03:41",
+     1672260
+    ],
+    [
+     2026,
+     8,
+     "02.09.2026 17:56:39",
+     1657454
+    ]
+   ],
+   "dosya_id": "4028328ca17e4f5e01a1a6d7bb4b563b",
+   "pdf_boyut": 367835,
+   "okuma": {
+    "sayfa": 131,
+    "tablo_satiri": 0,
+    "benzersiz": 0,
+    "toplam_pct": 0,
+    "ilk10": [],
+    "ham_satirlar": []
+   },
+   "sn": 17.5
+  },
+  "GKG": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: GKG')",
+   "sn": 2.3
+  },
+  "GTH": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: GTH')",
+   "sn": 0.6
+  },
+  "GKV": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: GKV')",
+   "sn": 0.5
+  },
+  "AES": {
+   "rapor_adedi": 12,
+   "son_raporlar": [
+    [
+     2026,
+     10,
+     "04.11.2026 17:12:15",
+     1692451
+    ],
+    [
+     2026,
+     9,
+     "06.10.2026 10:54:39",
+     1672789
+    ],
+    [
+     2026,
+     8,
+     "02.09.2026 17:53:14",
+     1657443
+    ]
+   ],
+   "dosya_id": "4028328da17e515f01a1a60f43b92735",
+   "pdf_boyut": 79264,
+   "okuma": {
+    "sayfa": 5,
+    "tablo_satiri": 0,
+    "benzersiz": 0,
+    "toplam_pct": 0,
+    "ilk10": [],
+    "ham_satirlar": []
+   },
+   "sn": 2.8
+  },
+  "SGT": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: SGT')",
+   "sn": 0.6
+  },
+  "CPT": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: CPT')",
+   "sn": 0.6
+  },
+  "ECA": {
+   "rapor_adedi": 12,
+   "son_raporlar": [
+    [
+     2026,
+     10,
+     "03.11.2026 16:00:58",
+     1691629
+    ],
+    [
+     2026,
+     9,
+     "05.10.2026 16:36:49",
+     1672354
+    ],
+    [
+     2026,
+     8,
+     "08.09.2026 16:15:26",
+     1660173
+    ]
+   ],
+   "dosya_id": "4028328da17e515f01a1a161f93a7187",
+   "pdf_boyut": 4904203,
+   "okuma": {
+    "sayfa": 58,
+    "tablo_satiri": 0,
+    "benzersiz": 0,
+    "toplam_pct": 0,
+    "ilk10": [],
+    "ham_satirlar": []
+   },
+   "sn": 16.8
+  },
+  "GZG": {
+   "hata": "DataNotAvailableError('Fund not found in KAP: GZG')",
+   "sn": 2.7
   }
- ],
- "fonksiyonlar": {
-  "fund.py::withholding_tax_rate": "    def withholding_tax_rate(\n        self,\n        purchase_date: datetime | str | None = None,\n        holding_days: int | None = None,\n    ) -> float | None:\n        \"\"\"\n        Get the withholding tax (stopaj) rate for this fund.\n\n        Args:\n            purchase_date: Date of fund purchase. Accepts datetime, date, or\n                          \"YYYY-MM-DD\" string. Defaults to today.\n            holding_days: Number of days held. Relevant for GSYF/GYF funds\n                         where >730 days qualifies for 0% rate.\n\n        Returns:\n            Tax rate as a decimal (e.g., 0.15 for 15%), or None if the\n            fund category cannot be determined.\n\n        Examples:\n            >>> fund = bp.Fund(\"AAK\")\n            >>> fund.withholding_tax_rate(\"2025-06-01\")\n            0.15\n            >>> fund.withholding_tax_rate(\"2025-08-01\")\n            0.175\n        \"\"\"\n        from datetime import date\n\n        from borsapy.tax import get_withholding_tax_rate\n\n        cat = self.tax_category\n        if cat is None:\n            return None\n        if purchase_date is None:\n            purchase_date = date.today()\n        elif isinstance(purchase_date, datetime):\n            purchase_date = purchase_date.date()\n        return get_withholding_tax_rate(cat, purchase_date, holding_days)\n\n    @property",
-  "fund.py::get_holdings": "    def get_holdings(\n        self,\n        api_key: str,\n        period: str | None = None,\n    ) -> pd.DataFrame:\n        \"\"\"\n        Get detailed portfolio holdings (individual securities).\n\n        Returns the specific stocks, ETFs, and funds held by this fund,\n        with their weights and ISIN codes. Data is sourced from KAP\n        \"Portföy Dağılım Raporu\" (Portfolio Distribution Report) disclosures.\n\n        Uses OpenRouter LLM for PDF parsing.\n\n        Args:\n            api_key: OpenRouter API key for LLM parsing.\n                    Get your free API key at: https://openrouter.ai/\n            period: Optional period in format \"YYYY-MM\" (e.g., \"2025-12\").\n                   If None, returns the most recent holdings.\n\n        Returns:\n            DataFrame with columns:\n            - symbol: Security symbol (e.g., \"GOOGL\", \"THYAO\")\n            - isin: ISIN code\n            - name: Full security name\n            - weight: Portfolio weight (%)\n            - type: Holding type ('stock', 'etf', 'fund', 'viop', etc.)\n            - country: Country ('TR', 'US', or None)\n            - value: Market value in TRY\n\n        Raises:\n            DataNotAvailableError: If holdings data not available.\n            APIError: If LLM parsing fails.\n            ImportError: If required packages are not installed.\n\n        Examples:\n            >>> fund = bp.Fund(\"YAY\")\n            >>> fund.get_holdings(api_key=\"sk-or-v1-...\")\n               symbol              isin                              name  weight   type country         value\n            0   GOOGL  US02079K3059             ALPHABET INC CL A    6.76  stock      US  82478088.0\n            1    AVGO  US11135F1012             BROADCOM INC          5.11  stock      US  62345678.0\n            ...\n\n            >>> # Get holdings for specific period\n            >>> fund.get_holdings(api_key=\"sk-or-v1-...\", period=\"2025-12\")\n\n            >>> # Filter by type\n            >>> holdings = fund.get_holdings(api_key=\"sk-or-v1-...\")\n            >>> holdings[holdings['type'] == 'stock']\n        \"\"\"\n        from borsapy._providers.kap_holdings import get_kap_holdings_provider\n\n        provider = get_kap_holdings_provider()\n        return provider.get_holdings_df(self._fund_code, api_key, period=period)\n",
-  "portfolio.py::holdings": "    def holdings(self) -> pd.DataFrame:\n        \"\"\"\n        Get all holdings as a DataFrame.\n\n        Returns:\n            DataFrame with columns:\n            - symbol: Asset symbol\n            - shares: Number of shares\n            - cost: Cost per share\n            - current_price: Current price\n            - value: Current value (shares * price)\n            - weight: Portfolio weight (%)\n            - pnl: Profit/loss (TL)\n            - pnl_pct: Profit/loss (%)\n            - asset_type: Asset type\n            - purchase_date: Date when asset was purchased\n            - holding_days: Number of days since purchase\n        \"\"\"\n        if not self._holdings:\n            return pd.DataFrame(\n                columns=[\n                    \"symbol\", \"shares\", \"cost\", \"current_price\",\n                    \"value\", \"weight\", \"pnl\", \"pnl_pct\", \"asset_type\",\n                    \"purchase_date\", \"holding_days\"\n                ]\n            )\n\n        rows = []\n        total_value = self.value\n        today = date.today()\n\n        for symbol, holding in self._holdings.items():\n            asset = self._get_or_create_asset(symbol, holding.asset_type)\n            current_price = self._get_current_price(asset)\n            value = holding.shares * current_price\n            cost_basis = (holding.shares * holding.cost_per_share) if holding.cost_per_share else 0\n            pnl = value - cost_basis if cost_basis else 0\n            pnl_pct = (pnl / cost_basis * 100) if cost_basis else 0\n            weight = (value / total_value * 100) if total_value else 0\n\n            # Calculate holding days\n            holding_days = None\n            if holding.purchase_date:\n                holding_days = (today - holding.purchase_date).days\n\n            rows.append({\n                \"symbol\": symbol,\n                \"shares\": holding.shares,\n                \"cost\": holding.cost_per_share,\n                \"current_price\": current_price,\n                \"value\": value,\n                \"weight\": round(weight, 2),\n                \"pnl\": round(pnl, 2),\n                \"pnl_pct\": round(pnl_pct, 2),\n                \"asset_type\": holding.asset_type,\n                \"purchase_date\": holding.purchase_date,\n                \"holding_days\": holding_days,\n            })\n\n        return pd.DataFrame(rows)\n\n    @property",
-  "_providers/kap_holdings.py::get_disclosures": "    def get_disclosures(\n        self,\n        fund_code: str,\n        days: int = 365,\n    ) -> list[dict[str, Any]]:\n        \"\"\"\n        Get portfolio distribution report disclosures for a fund.\n\n        Args:\n            fund_code: TEFAS fund code (e.g., \"YAY\")\n            days: Number of days to look back (default: 365)\n\n        Returns:\n            List of disclosures with disclosure_id, disclosure_index, publish_date, etc.\n        \"\"\"\n        fund_id = self.get_fund_id(fund_code)\n        if not fund_id:\n            raise DataNotAvailableError(f\"Fund not found in KAP: {fund_code}\")\n\n        url = f\"{self.DISCLOSURE_FILTER_URL}/{fund_id}/{PORTFOLIO_REPORT_DISCLOSURE_TYPE}/{days}\"\n\n        try:\n            response = self._client.get(url, timeout=30)\n            response.raise_for_status()\n            data = response.json()\n\n            disclosures = []\n            for item in data:\n                basic = item.get(\"disclosureBasic\", {})\n                disclosures.append({\n                    \"disclosure_id\": basic.get(\"disclosureId\"),\n                    \"disclosure_index\": basic.get(\"disclosureIndex\"),\n                    \"publish_date\": basic.get(\"publishDate\"),\n                    \"title\": basic.get(\"title\"),\n                    \"summary\": basic.get(\"summary\"),\n                    \"year\": basic.get(\"year\"),\n                    \"period\": basic.get(\"donem\"),  # Month number\n                    \"attachment_count\": basic.get(\"attachmentCount\", 0),\n                })\n\n            return disclosures\n\n        except Exception as e:\n            raise APIError(f\"Failed to fetch disclosures for {fund_code}: {e}\") from e\n",
-  "_providers/kap_holdings.py::get_latest_disclosure": "    def get_latest_disclosure(self, fund_code: str) -> dict[str, Any] | None:\n        \"\"\"Get the most recent portfolio distribution report disclosure.\"\"\"\n        disclosures = self.get_disclosures(fund_code, days=365)\n        if disclosures:\n            return disclosures[0]  # Most recent first\n        return None\n",
-  "_providers/kap_holdings.py::_parse_holdings_with_llm": "    def _parse_holdings_with_llm(self, pdf_data: bytes, api_key: str) -> list[Holding]:\n        \"\"\"\n        Parse holdings from PDF using OpenRouter LLM.\n\n        Args:\n            pdf_data: Raw PDF bytes\n            api_key: OpenRouter API key\n\n        Returns:\n            List of Holding objects.\n        \"\"\"\n        try:\n            import pymupdf\n            import pymupdf4llm\n        except ImportError:\n            raise ImportError(\n                \"pymupdf4llm is required for PDF parsing. \"\n                \"Install with: pip install pymupdf4llm\"\n            ) from None\n\n        try:\n            from openai import OpenAI\n        except ImportError:\n            raise ImportError(\n                \"openai package is required for OpenRouter API. \"\n                \"Install with: pip install openai\"\n            ) from None\n\n        # Convert PDF to markdown using pymupdf4llm (better table handling)\n        doc = pymupdf.open(stream=pdf_data, filetype=\"pdf\")\n        md_text = pymupdf4llm.to_markdown(doc)\n\n        # Truncate if too long (balance between completeness and speed)\n        MAX_CHARS = 80000  # noqa: N806  ~20K tokens - enough for most fund portfolios\n        if len(md_text) > MAX_CHARS:\n            md_text = md_text[:MAX_CHARS]\n\n        # Prepare OpenRouter client\n        client = OpenAI(\n            base_url=\"https://openrouter.ai/api/v1\",\n            api_key=api_key,\n        )\n\n        # Simplified prompt focusing on key columns\n        prompt = '''Extract stock holdings from this Turkish investment fund portfolio report.\n\nFor each stock row, extract:\n- symbol: BIST stock ticker (4-5 letters like \"ASELS\", \"THYAO\", \"GARAN\") - NOT the ISIN code!\n- name: Company name\n- weight: Portfolio weight percentage from \"Toplam%\" or \"Fon Toplam Değerine Oranı %\" column (e.g. 5.25)\n- type: \"stock\"\n- market_value: Value in TL (number)\n\nIMPORTANT:\n- symbol must be BIST ticker (ASELS, THYAO), NOT ISIN (TRAASELS...)\n- weight is percentage (usually between 0.01 and 10)\n- Turkish number format: \"5,25\" means 5.25\n\nReturn JSON array only:\n[{\"symbol\": \"ASELS\", \"name\": \"ASELSAN\", \"weight\": 5.25, \"type\": \"stock\", \"market_value\": 228500000}]\n\nDATA:\n'''\n\n        try:\n            completion = client.chat.completions.create(\n                model=OPENROUTER_MODEL,\n                messages=[{\"role\": \"user\", \"content\": prompt + md_text}],\n            )\n\n            response_text = completion.choices[0].message.content\n\n            # Extract JSON from response (handle markdown code blocks)\n            json_text = response_text\n            if \"```json\" in response_text:\n                json_text = response_text.split(\"```json\")[1].split(\"```\")[0]\n            elif \"```\" in response_text:\n                json_text = response_text.split(\"```\")[1].split(\"```\")[0]\n\n            # Try to find JSON array in response\n            json_text = json_text.strip()\n\n            # Find the start of JSON array\n            start_idx = json_text.find(\"[\")\n            if start_idx == -1:\n                raise APIError(\"No JSON array found in LLM response\")\n\n            # Find matching end bracket\n            bracket_count = 0\n            end_idx = -1\n            for i, char in enumerate(json_text[start_idx:], start_idx):\n                if char == \"[\":\n                    bracket_count += 1\n                elif char == \"]\":\n                    bracket_count -= 1\n                    if bracket_count == 0:\n                        end_idx = i + 1\n                        break\n\n            if end_idx == -1:\n                # Try to find any closing bracket\n                end_idx = json_text.rfind(\"]\") + 1\n\n            if end_idx <= start_idx:\n                raise APIError(\"Could not find valid JSON array bounds\")\n\n            json_text = json_text[start_idx:end_idx]\n\n            # Parse JSON\n            data = json.loads(json_text)\n\n            # Convert to Holding objects\n            holdings = []\n            for item in data:\n                if not item or not isinstance(item, dict):\n                    continue\n\n                # Clean symbol (remove .E suffix if present)\n                raw_symbol = item.get(\"symbol\")\n                if not raw_symbol:\n                    continue\n                symbol = str(raw_symbol).replace(\".E\", \"\")\n\n                # Parse weight (handle string or number)\n                weight = item.get(\"weight\")\n                if weight is None:\n                    weight = 0.0\n                elif isinstance(weight, str):\n       ",
-  "_providers/kap_holdings.py::_deduplicate_holdings": "    def _deduplicate_holdings(self, holdings: list[Holding]) -> list[Holding]:\n        \"\"\"Remove duplicate holdings based on ISIN or symbol.\"\"\"\n        seen = set()\n        unique = []\n\n        for h in holdings:\n            # Use ISIN as primary key, fall back to symbol\n            key = h.isin if h.isin else h.symbol\n            if key not in seen:\n                seen.add(key)\n                unique.append(h)\n\n        return unique\n",
-  "_providers/kap_holdings.py::get_holdings": "    def get_holdings(\n        self,\n        fund_code: str,\n        api_key: str,\n        period: str | None = None,\n    ) -> list[Holding]:\n        \"\"\"\n        Get detailed portfolio holdings for a fund.\n\n        Args:\n            fund_code: TEFAS fund code (e.g., \"YAY\", \"AAK\")\n            api_key: OpenRouter API key for LLM parsing\n            period: Optional period in format \"YYYY-MM\" (e.g., \"2025-12\")\n                   If None, returns the most recent holdings.\n\n        Returns:\n            List of Holding objects with symbol, weight, type, etc.\n\n        Raises:\n            DataNotAvailableError: If fund or holdings not found.\n            APIError: If API request fails.\n\n        Example:\n            >>> provider = KAPHoldingsProvider()\n            >>> holdings = provider.get_holdings(\"YAY\", api_key=\"sk-or-v1-...\")\n            >>> for h in holdings:\n            ...     print(f\"{h.symbol}: {h.weight:.2f}% ({h.holding_type})\")\n            GOOGL: 6.76% (stock)\n            AVGO: 5.11% (stock)\n            ...\n        \"\"\"\n        fund_code = fund_code.upper()\n        cache_key = f\"{fund_code}:{period or 'latest'}\"\n        current_time = time.time()\n\n        # Check cache\n        if cache_key in self._holdings_cache:\n            cache_time = self._holdings_cache_time.get(cache_key, 0)\n            if (current_time - cache_time) < CACHE_DURATION:\n                return self._holdings_cache[cache_key][0]\n\n        # Get disclosures\n        disclosures = self.get_disclosures(fund_code)\n        if not disclosures:\n            raise DataNotAvailableError(\n                f\"No portfolio distribution reports found for {fund_code}\"\n            )\n\n        # Find matching disclosure\n        disclosure = None\n        if period:\n            # Parse period (YYYY-MM)\n            match = re.match(r'(\\d{4})-(\\d{2})', period)\n            if match:\n                year = int(match.group(1))\n                month = int(match.group(2))\n                for d in disclosures:\n                    if d.get(\"year\") == year and d.get(\"period\") == month:\n                        disclosure = d\n                        break\n\n        if disclosure is None:\n            disclosure = disclosures[0]  # Most recent\n\n        # Get file ID from disclosure page\n        disclosure_index = disclosure.get(\"disclosure_index\")\n        if not disclosure_index:\n            raise DataNotAvailableError(\"Disclosure has no index\")\n\n        file_id = self._get_file_id(disclosure_index)\n        if not file_id:\n            raise DataNotAvailableError(\n                f\"Could not find PDF attachment for disclosure {disclosure_index}\"\n            )\n\n        # Download and parse PDF\n        pdf_data = self._download_pdf(file_id)\n        if not pdf_data:\n            raise DataNotAvailableError(\n                f\"Failed to download PDF for file {file_id}\"\n            )\n\n        # Parse with LLM\n        holdings = self._parse_holdings_with_llm(pdf_data, api_key)\n\n        # Get report date from disclosure\n        report_date = None\n        if disclosure.get(\"year\") and disclosure.get(\"period\"):\n            try:\n                report_date = datetime(\n                    disclosure[\"year\"],\n                    disclosure[\"period\"],\n                    1\n                )\n            except ValueError:\n                pass\n\n        # Cache result\n        self._holdings_cache[cache_key] = (holdings, report_date)\n        self._holdings_cache_time[cache_key] = current_time\n\n        return holdings\n",
-  "_providers/kap_holdings.py::get_holdings_df": "    def get_holdings_df(\n        self,\n        fund_code: str,\n        api_key: str,\n        period: str | None = None,\n    ) -> pd.DataFrame:\n        \"\"\"\n        Get holdings as a pandas DataFrame.\n\n        Args:\n            fund_code: TEFAS fund code\n            api_key: OpenRouter API key for LLM parsing\n            period: Optional period in format \"YYYY-MM\"\n\n        Returns:\n            DataFrame with columns: symbol, isin, name, weight, type, country, value\n        \"\"\"\n        holdings = self.get_holdings(fund_code, api_key, period)\n\n        if not holdings:\n            return pd.DataFrame(columns=[\n                'symbol', 'isin', 'name', 'weight', 'type', 'country', 'value'\n            ])\n\n        records = []\n        for h in holdings:\n            records.append({\n                'symbol': h.symbol,\n                'isin': h.isin,\n                'name': h.name,\n                'weight': h.weight,\n                'type': h.holding_type,\n                'country': h.country,\n                'value': h.market_value,\n            })\n\n        df = pd.DataFrame(records)\n        df = df.sort_values('weight', ascending=False).reset_index(drop=True)\n        return df\n\n\n# Singleton\n_provider: KAPHoldingsProvider | None = None\n\n\ndef get_kap_holdings_provider() -> KAPHoldingsProvider:\n    \"\"\"Get singleton provider instance.\"\"\"\n    global _provider\n    if _provider is None:\n        _provider = KAPHoldingsProvider()\n    return _provider\n",
-  "_providers/kap.py::get_disclosures": "    def get_disclosures(self, symbol: str, limit: int = 20) -> pd.DataFrame:\n        \"\"\"\n        Get KAP disclosures (bildirimler) for a stock.\n\n        Args:\n            symbol: Stock symbol (e.g., \"THYAO\").\n            limit: Maximum number of disclosures to return (default: 20).\n\n        Returns:\n            DataFrame with columns: Date, Title, URL.\n        \"\"\"\n        symbol = symbol.upper().replace(\".IS\", \"\").replace(\".E\", \"\")\n\n        # Get KAP member OID for the symbol\n        member_oid = self.get_member_oid(symbol)\n        if not member_oid:\n            return pd.DataFrame(columns=[\"Date\", \"Title\", \"URL\"])\n\n        # Fetch disclosures from KAP\n        disc_url = f\"{self.DISCLOSURE_URL}?member={member_oid}\"\n\n        try:\n            response = self._client.get(disc_url, timeout=15)\n            response.raise_for_status()\n\n            # Parse disclosures from Next.js embedded data\n            # Format: publishDate\\\\\":\\\\\"29.12.2025 19:21:18\\\\\",\\\\\"disclosureIndex\\\\\":1530826...\n            pattern = (\n                r'publishDate\\\\\":\\\\\"([^\\\\\"]+)\\\\\".*?'\n                r'disclosureIndex\\\\\":(\\d+).*?'\n                r'title\\\\\":\\\\\"([^\\\\\"]+)\\\\\"'\n            )\n            matches = re.findall(pattern, response.text, re.DOTALL)\n\n            records = []\n            for date, idx, title in matches[:limit]:\n                url = f\"https://www.kap.org.tr/tr/Bildirim/{idx}\"\n                records.append({\n                    \"Date\": date,\n                    \"Title\": title,\n                    \"URL\": url,\n                })\n\n            return pd.DataFrame(records)\n\n        except Exception as e:\n            raise APIError(f\"Failed to fetch disclosures for {symbol}: {e}\") from e\n",
-  "_providers/kap.py::get_disclosure_content": "    def get_disclosure_content(self, disclosure_id: int | str) -> str | None:\n        \"\"\"\n        Get disclosure HTML content by ID.\n\n        Args:\n            disclosure_id: KAP disclosure ID (e.g., 1530826).\n\n        Returns:\n            Raw HTML body content or None if failed.\n        \"\"\"\n        url = f\"https://www.kap.org.tr/tr/Bildirim/{disclosure_id}\"\n\n        try:\n            response = self._client.get(url, timeout=15)\n            response.raise_for_status()\n            return response.text\n        except Exception:\n            return None\n\n\n# Singleton\n_provider: KAPProvider | None = None\n\n\ndef get_kap_provider() -> KAPProvider:\n    \"\"\"Get singleton provider instance.\"\"\"\n    global _provider\n    if _provider is None:\n        _provider = KAPProvider()\n    return _provider\n"
  }
 }
