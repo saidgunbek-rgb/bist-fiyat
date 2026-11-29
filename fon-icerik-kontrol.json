@@ -1,14 +1,93 @@
 {
- "zaman": "2026-11-29 21:19",
+ "zaman": "2026-11-29 21:32",
  "fonlar": {
   "YHK": {
-   "id_kaynak": "kap-liste",
-   "durum": "ok",
-   "donem": "2026-09",
-   "sn": 6.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREALBK00011",
+       [
+        "ALBRK"
+       ],
+       [
+        3250000.0,
+        25480000.0,
+        2.65
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ"
+       ],
+       [
+        200000.0,
+        10100000.0,
+        1.05,
+        1.0,
+        9.0
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS"
+       ],
+       [
+        260000.0,
+        90220000.0,
+        9.4
+       ]
+      ],
+      [
+       "TREAVRK00024",
+       [
+        "AVPGY"
+       ],
+       [
+        375000.0,
+        17062500.0,
+        1.78
+       ]
+      ],
+      [
+       "TREBIMM00018",
+       [
+        "BIMAS"
+       ],
+       [
+        260000.0,
+        90350000.0,
+        9.41
+       ]
+      ],
+      [
+       "TRACIMSA91F9",
+       [
+        "CIMSA"
+       ],
+       [
+        350000.0,
+        13636000.0,
+        1.42
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.75)"
+    ]
+   ],
+   "sn": 3.7
   },
   "YHZ": {
-   "id_kaynak": "kap-liste",
+   "id_kaynak": "kayit",
    "durum": "dogrulanamadi",
    "sorun": [
     [
@@ -158,34 +237,43 @@
      ]
     ]
    ],
-   "sn": 1.9
+   "sn": 1.8
   },
   "AKU": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %42.2, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %47.3, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 2.3
+  },
+  "GKG": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 1.6
+  },
+  "GTH": {
    "id_kaynak": "kayit",
    "durum": "ok",
    "donem": "2026-10",
    "sn": 1.1
   },
-  "GKG": {
-   "id_kaynak": "kap-liste",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 1.2
-  },
-  "GTH": {
-   "id_kaynak": "kap-liste",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 1.2
-  },
   "GKV": {
-   "id_kaynak": "kap-liste",
+   "id_kaynak": "kayit",
    "durum": "ok",
    "donem": "2026-10",
-   "sn": 1.5
+   "sn": 1.4
   },
   "KH1": {
-   "id_kaynak": "kap-liste",
+   "id_kaynak": "kayit",
    "durum": "dogrulanamadi",
    "sorun": [
     [
@@ -375,16 +463,80 @@
      ]
     ]
    ],
-   "sn": 1.6
+   "sn": 1.7
   },
   "DLD": {
-   "id_kaynak": "kap-liste",
-   "durum": "ok",
-   "donem": "2026-09",
-   "sn": 1.9
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAEFES91A9",
+       [],
+       []
+      ],
+      [
+       "TRAAKBNK91N6",
+       [
+        "AKBNK",
+        "TL",
+        "AKBANK"
+       ],
+       [
+        80100511.0,
+        60.9,
+        3045000.0,
+        6.41,
+        6.14,
+        6.04
+       ]
+      ],
+      [
+       "TRAALARK91Q0",
+       [
+        "HOLDİNG"
+       ],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREBIMM00018",
+       [],
+       []
+      ],
+      [
+       "TRABRSAN91G8",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK EKGYO EMLAK KONUT 26/10/26 16,910 845.500,00 50.000,00 GAYRIMENKUL YATIRIM ORTAKLIGI A.S. TOASO TOFAS TURK 26/10/26 217,900 87.160,00 400,00 OTOMOBIL FABRIKA"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %9.2, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK QUICK QUICK FINANSMAN 04/09/26 60,100 430.376,10 7.161,00 A.S. QUICK QUICK FINANSMAN 04/09/26 59,800 478.400,00 8.000,00 A.S. QUICK QUICK FINANSMAN 04/09/26 "
+    ]
+   ],
+   "sn": 2.4
   },
   "GTM": {
-   "id_kaynak": "kap-liste",
+   "id_kaynak": "kayit",
    "durum": "dogrulanamadi",
    "sorun": [
     [
@@ -604,10 +756,10 @@
      ]
     ]
    ],
-   "sn": 3.0
+   "sn": 3.7
   },
   "DPT": {
-   "id_kaynak": "kap-liste",
+   "id_kaynak": "kayit",
    "durum": "dogrulanamadi",
    "sorun": [
     [
@@ -837,19 +989,37 @@
      "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK AEFES ANADOLU EFES 02/09/26 18,000 396.000,00 22.000,00 BIRACILIK VE MALT SANAYII A.S. AKBNK AKBANK T.A.S. 02/09/26 71,150 2.505.191,50 35.210,00 AKSA AKSA A"
     ]
    ],
-   "sn": 5.0
+   "sn": 5.6
   },
   "GIE": {
-   "id_kaynak": "kap-liste",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 3.1
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.68)"
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.86)"
+    ]
+   ],
+   "sn": 4.7
   },
   "AK3": {
    "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 1.7
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %61.9, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %54.1, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 4.5
   },
   "YEF": {
    "id_kaynak": "kayit",
@@ -1002,10 +1172,10 @@
      ]
     ]
    ],
-   "sn": 4.0
+   "sn": 5.4
   },
   "ZHH": {
-   "id_kaynak": "kap-liste",
+   "id_kaynak": "kayit",
    "durum": "dogrulanamadi",
    "sorun": [
     [
@@ -1055,10 +1225,10 @@
      "hisse/fon pozisyonu yok"
     ]
    ],
-   "sn": 2.5
+   "sn": 2.8
   },
   "YLE": {
-   "id_kaynak": "kap-liste",
+   "id_kaynak": "kayit",
    "durum": "dogrulanamadi",
    "sorun": [
     [
@@ -1210,7 +1380,7 @@
      ]
     ]
    ],
-   "sn": 1.6
+   "sn": 1.8
   },
   "ALC": {
    "id_kaynak": "kayit",
@@ -1421,34 +1591,279 @@
      ]
     ]
    ],
-   "sn": 2.6
+   "sn": 2.7
   },
   "DXP": {
-   "id_kaynak": "kap-liste",
-   "durum": "ok",
-   "donem": "2026-09",
-   "sn": 3.3
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAANHYT91O3",
+       [],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREASTR00013",
+       [
+        "ASTOR",
+        "TL",
+        "Astor",
+        "Enerji"
+       ],
+       [
+        80100511.0,
+        158.9,
+        635600.0,
+        1.89,
+        1.77,
+        1.82
+       ]
+      ],
+      [
+       "TRAAYGAZ91E0",
+       [
+        "AYGAZ",
+        "TL",
+        "AYGAZ",
+        "A.Ş."
+       ],
+       [
+        80100511.0,
+        639.5,
+        1758625.0,
+        5.24,
+        4.9,
+        5.04
+       ]
+      ],
+      [
+       "TRABRSAN91G8",
+       [],
+       []
+      ],
+      [
+       "TRECGDC00010",
+       [
+        "SANAYİ",
+        "VE"
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK YKBNK YAPI VE KREDI 01/10/26 35,180 1.055.400,00 30.000,00 BANKASI A.S. ASTOR ASTOR ENERJI A.S 02/10/26 220,900 233.049,50 1.055,00 ASTOR ASTOR ENERJI A.S 02"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %4.5, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK SASA SASA POLYESTER 10/09/26 2,870 143.500,00 50.000,00 SANAYI A.S. SASA SASA POLYESTER 10/09/26 2,880 144.000,00 50.000,00 SANAYI A.S. SASA SASA POLYESTER 1"
+    ]
+   ],
+   "sn": 3.2
   },
   "GAE": {
    "id_kaynak": "kayit",
    "durum": "ok",
    "donem": "2026-10",
-   "sn": 2.1
+   "sn": 2.4
   },
   "TIE": {
    "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-09",
-   "sn": 32.0
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAEFES91A9",
+       [
+        "AEFES",
+        "TL"
+       ],
+       [
+        18.821696,
+        15.43,
+        16594579.25,
+        1.12,
+        1.08,
+        1.09
+       ]
+      ],
+      [
+       "TRAAEFES91A9",
+       [
+        "AEFES",
+        "TL"
+       ],
+       [
+        18.821696,
+        15.43,
+        -131587.04,
+        -0.01,
+        -0.01,
+        -0.01
+       ]
+      ],
+      [
+       "TRAAKBNK91N6",
+       [
+        "AKBNK",
+        "TL",
+        "AKBANK",
+        "T.A.Ş."
+       ],
+       [
+        66.358306,
+        60.9,
+        93385646.69,
+        6.3,
+        6.05,
+        6.12
+       ]
+      ],
+      [
+       "TRAAKBNK91N6",
+       [
+        "AKBNK",
+        "TL",
+        "AKBANK",
+        "T.A.Ş."
+       ],
+       [
+        66.358306,
+        60.9,
+        -748217.4,
+        -0.05,
+        -0.05,
+        -0.05
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        261.719995,
+        347.0,
+        233111824.0,
+        15.73,
+        15.16,
+        15.28
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        269.171714,
+        347.0,
+        23943000.0,
+        1.61,
+        1.55,
+        1.57
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.89)"
+    ]
+   ],
+   "sn": 35.5
   },
   "DKH": {
-   "id_kaynak": "kap-liste",
-   "durum": "ok",
-   "donem": "2026-09",
-   "sn": 3.4
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAKCNS91F3",
+       [
+        "SANAYİ",
+        "VE"
+       ],
+       []
+      ],
+      [
+       "TREALBK00011",
+       [
+        "KATILIM"
+       ],
+       []
+      ],
+      [
+       "TREARAS00039",
+       [
+        "ENERJİ"
+       ],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREAVRK00024",
+       [
+        "KUL"
+       ],
+       []
+      ],
+      [
+       "TREBSGZ00037",
+       [
+        "DOĞALGAZ"
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK MPARK MLP SAGLIK 01/10/26 425,000 780.725,00 1.837,00 HIZMETLERI A.S. MPARK MLP SAGLIK 01/10/26 425,250 281.940,75 663,00 HIZMETLERI A.S. MPARK MLP SAGLIK 01"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %5.5, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK EKGYO EMLAK KONUT 04/09/26 19,500 141.628,50 7.263,00 GAYRIMENKUL YATIRIM ORTAKLIGI A.S. GLRMK GULERMAK AGIR 04/09/26 158,200 105.519,40 667,00 SANAYI INSAAT"
+    ]
+   ],
+   "sn": 4.7
   },
   "FUA": {
-   "id_kaynak": "kap-liste",
+   "id_kaynak": "kayit",
    "durum": "dogrulanamadi",
    "sorun": [
     [
@@ -1653,7 +2068,7 @@
    "id_kaynak": "kayit",
    "durum": "ok",
    "donem": "2026-10",
-   "sn": 1.1
+   "sn": 1.5
   },
   "ZPE": {
    "id_kaynak": "kayit",
@@ -1699,10 +2114,9 @@
    "sn": 2.0
   },
   "GZR": {
-   "id_kaynak": "kap-liste",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 5.6
+   "durum": "hata",
+   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "sn": 92.6
   },
   "TZD": {
    "id_kaynak": "kayit",
@@ -1731,7 +2145,7 @@
      "hisse/fon pozisyonu yok"
     ]
    ],
-   "sn": 1.8
+   "sn": 90.4
   },
   "YDI": {
    "id_kaynak": "kayit",
@@ -1886,620 +2300,7009 @@
      ]
     ]
    ],
-   "sn": 1.4
+   "sn": 1.8
   },
   "GHS": {
    "id_kaynak": "kayit",
    "durum": "ok",
    "donem": "2026-09",
-   "sn": 2.2
+   "sn": 3.2
   },
   "IHT": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.8
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %10.8, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %13.5, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 1.5
   },
   "IML": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.4
-  },
-  "TIL": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 2.1
-  },
-  "BIG": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "hisse/fon pozisyonu yok"
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAYAZIC91Q6",
+       [],
+       []
+      ],
+      [
+       "TRAAKCNS91F3",
+       [
+        "SANAYİ",
+        "VE"
+       ],
+       []
+      ],
+      [
+       "TRAALCTL91H9",
+       [],
+       []
+      ],
+      [
+       "TRAANHYT91O3",
+       [],
+       []
+      ],
+      [
+       "TRAARCLK91H5",
+       [
+        "ARCLK",
+        "TL",
+        "ARÇELİK"
+       ],
+       [
+        80100511.0,
+        80.7,
+        31389636.9,
+        4.18,
+        3.95,
+        3.97
+       ]
+      ],
+      [
+       "TREAYDM00024",
+       [
+        "BİLİR"
+       ],
+       []
+      ]
+     ]
+    ]
+   ],
    "sn": 1.8
   },
+  "TIL": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAKCNS91F3",
+       [
+        "SANAYİ",
+        "VE"
+       ],
+       []
+      ],
+      [
+       "TREALBK00011",
+       [
+        "KATILIM"
+       ],
+       []
+      ],
+      [
+       "TREARAS00039",
+       [
+        "ENERJİ"
+       ],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREAVRK00024",
+       [
+        "KUL"
+       ],
+       []
+      ],
+      [
+       "TREBSGZ00037",
+       [
+        "DOĞALGAZ"
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREAGVR00014",
+       [
+        "AVRASYA"
+       ],
+       []
+      ],
+      [
+       "TREALBK00011",
+       [
+        "KATILIM"
+       ],
+       []
+      ],
+      [
+       "TREARAS00039",
+       [
+        "ENERJİ"
+       ],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREAVRK00024",
+       [
+        "KUL"
+       ],
+       []
+      ],
+      [
+       "TREBSGZ00037",
+       [
+        "DAĞITIM"
+       ],
+       []
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.7
+  },
+  "BIG": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAEFES91A9",
+       [
+        "AEFES"
+       ],
+       [
+        600200.0,
+        9261086.0,
+        2.51
+       ]
+      ],
+      [
+       "TRAYAZIC91Q6",
+       [
+        "AGHOL"
+       ],
+       [
+        381204.0,
+        9537724.08,
+        2.58
+       ]
+      ],
+      [
+       "TRAAKBNK91N6",
+       [
+        "AKBNK"
+       ],
+       [
+        200000.0,
+        12180000.0,
+        3.3
+       ]
+      ],
+      [
+       "TRAAKGRT91O5",
+       [
+        "AKGRT"
+       ],
+       [
+        300000.0,
+        1371000.0,
+        0.37
+       ]
+      ],
+      [
+       "TRAALARK91Q0",
+       [
+        "ALARK"
+       ],
+       [
+        370000.0,
+        33966000.0,
+        9.2,
+        1.0,
+        4.0
+       ]
+      ],
+      [
+       "TRAANHYT91O3",
+       [
+        "ANHYT"
+       ],
+       [
+        185753.0,
+        16336976.35,
+        4.43
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAEFES91A9",
+       [
+        "AEFES"
+       ],
+       [
+        600200.0,
+        10611536.0,
+        2.64
+       ]
+      ],
+      [
+       "TRAYAZIC91Q6",
+       [
+        "AGHOL"
+       ],
+       [
+        381204.0,
+        12000301.92,
+        2.99
+       ]
+      ],
+      [
+       "TRAAKBNK91N6",
+       [
+        "AKBNK"
+       ],
+       [
+        200000.0,
+        13400000.0,
+        3.33
+       ]
+      ],
+      [
+       "TRAAKGRT91O5",
+       [
+        "AKGRT"
+       ],
+       [
+        300000.0,
+        1533000.0,
+        0.38,
+        1.0,
+        7.0
+       ]
+      ],
+      [
+       "TRAALARK91Q0",
+       [
+        "ALARK"
+       ],
+       [
+        375000.0,
+        36993750.0,
+        9.2
+       ]
+      ],
+      [
+       "TRAANHYT91O3",
+       [
+        "ANHYT"
+       ],
+       [
+        70753.0,
+        6905492.8,
+        1.72
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.7
+  },
   "BUY": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.9
-  },
-  "SSS": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 2.0
-  },
-  "DZE": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 2.0
-  },
-  "VAY": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %65.8, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %64.4, en az %75 bekleniyor"
+    ]
+   ],
    "sn": 2.5
   },
+  "SSS": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAYAZIC91Q6",
+       [
+        "AGHOL"
+       ],
+       [
+        685200.0,
+        17143704.0,
+        10.3
+       ]
+      ],
+      [
+       "TRAAKSAW91E1",
+       [
+        "AKSA"
+       ],
+       [
+        1160000.0,
+        11588400.0,
+        6.96,
+        1.0,
+        4.0
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY"
+       ],
+       [
+        210000.0,
+        2114699.95,
+        1.27
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS"
+       ],
+       [
+        87731.0,
+        30442657.0,
+        18.29
+       ]
+      ],
+      [
+       "TRAASUZU91H4",
+       [
+        "ASUZU"
+       ],
+       [
+        50000.0,
+        1785000.0,
+        1.07
+       ]
+      ],
+      [
+       "TREKMBH00014",
+       [
+        "BERA"
+       ],
+       [
+        492963.0,
+        4520470.71,
+        2.72
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAYAZIC91Q6",
+       [
+        "AGHOL"
+       ],
+       [
+        780000.0,
+        24554400.0,
+        13.08
+       ]
+      ],
+      [
+       "TRAAKSAW91E1",
+       [
+        "AKSA"
+       ],
+       [
+        1160000.0,
+        11890000.0,
+        6.33,
+        1.0,
+        5.0
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY"
+       ],
+       [
+        234250.0,
+        3007769.94,
+        1.6
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS"
+       ],
+       [
+        97001.0,
+        32640836.5,
+        17.39
+       ]
+      ],
+      [
+       "TRAASUZU91H4",
+       [
+        "ASUZU"
+       ],
+       [
+        50000.0,
+        2082000.0,
+        1.11
+       ]
+      ],
+      [
+       "TREKMBH00014",
+       [
+        "BERA"
+       ],
+       [
+        571263.0,
+        6598087.65,
+        3.52
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.7
+  },
+  "DZE": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (0)",
+     {
+      "bolum": false,
+      "ornek": [
+       "DZE-DENIZ PORTFÖY BIST 100 HISSE SENEDI FON",
+       "Ekim-2026",
+       "I-FONU TANITICI BİLGİLER",
+       "A-)Fonun Adı : DZE-DENIZ PORTFÖY BIST 100 HISSE SENEDI FON",
+       "B-)Kurucunun Ünvanı : DENİZ PORTFÖY YÖNETİMİ A.Ş.",
+       "C-)Yöneticinin Ünvanı : DENİZ PORTFÖY YÖNETİMİ A.Ş.",
+       "D-)Toplam Değer/Net Varlık Değeri : 155,931,249.77",
+       "E-) Katılma Payı Sayısı : 195,428,600.000"
+      ],
+      "ilk": "DZE-DENIZ PORTFOY BIST 100 HISSE SENEDI FON EKIM-2026 I-FONU TANITICI BILGILER A-)FONUN ADI : DZE-DENIZ PORTFOY BIST 100 HISSE SENEDI FON B-)KURUCUNUN UNVANI : DENIZ PORTFOY YONETIMI A.S. C-)YONETICININ UNVANI : DENIZ PORTFOY YONETIMI A.S. D-)TOPLAM DEGER/NET VARLIK DEGERI : 155,931,249.77 E-) KATIL"
+     }
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK ODINE ODINE SOLUTIONS 01/10/26 179,600 84.591,60 471,00 EUPWR EUROPOWER 01/10/26 49,120 516.742,40 10.520,00 ENERJI VE OTOMASYON TEKNOLOJILERI SANAYI TICARET"
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAEFES91A9",
+       [
+        "VE",
+        "MALT",
+        "SANAYİİ",
+        "A.Ş."
+       ],
+       [
+        8.010051112543938e+21,
+        17.68,
+        1602338.4,
+        0.99,
+        0.91,
+        0.93
+       ]
+      ],
+      [
+       "TRAYAZIC91Q6",
+       [
+        "ANADOLU",
+        "GRUBU",
+        "HOLDİNG",
+        "A.Ş."
+       ],
+       [
+        8.010051113531539e+21,
+        31.48,
+        787000.0,
+        0.49,
+        0.45,
+        0.46
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "AHGAZ",
+        "TL",
+        "AHLATCI",
+        "DOGALGAZ"
+       ],
+       [
+        8.010051113531513e+21,
+        43.3,
+        433000.0,
+        0.27,
+        0.25,
+        0.25
+       ]
+      ],
+      [
+       "TRAAKBNK91N6",
+       [
+        "AKBNK",
+        "TL",
+        "AKBANK",
+        "T.A.Ş."
+       ],
+       [
+        8.010051112543938e+21,
+        67.0,
+        7784730.0,
+        4.8,
+        4.44,
+        4.54
+       ]
+      ],
+      [
+       "TRAAKSAW91E1",
+       [
+        "AKRİLİK",
+        "KİMYA",
+        "SANAYİİ",
+        "A.Ş."
+       ],
+       [
+        8.010051112543938e+21,
+        10.25,
+        689517.5,
+        0.43,
+        0.39,
+        0.4
+       ]
+      ],
+      [
+       "TREAKSN00011",
+       [
+        "AKSA",
+        "ENERJİ",
+        "ÜRETİM",
+        "A.Ş."
+       ],
+       [
+        8.010051112544361e+21,
+        72.9,
+        940410.0,
+        0.58,
+        0.54,
+        0.55
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK DAPGM DAP GAYRIMENKUL 22/09/26 4,840 164.027,60 33.890,00 GELISTIRME A.S IZENR IZDEMIR ENERJI 22/09/26 4,210 888,31 211,00 ELEKTRIK URETIM A.S. IZENR IZDEMIR"
+    ]
+   ],
+   "sn": 8.0
+  },
+  "VAY": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %50.3, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %48.9, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 1.9
+  },
   "SAS": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.6
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %67.4, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %66.3, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 1.7
   },
   "DAH": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %15.5, en az %75 bekleniyor"
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK ASTOR ASTOR ENERJI A.S 02/10/26 220,800 1.288.368,00 5.835,00 ASTOR ASTOR ENERJI A.S 02/10/26 220,900 920.048,50 4.165,00 ASTOR ASTOR ENERJI A.S 02/10/26 220"
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.83)"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK YKBNK YAPI VE KREDI 04/09/26 35,940 5.031.600,00 140.000,00 BANKASI A.S. QUICK QUICK FINANSMAN 07/09/26 60,250 602.500,00 10.000,00 A.S. QUICK QUICK FINANSMA"
+    ]
+   ],
+   "sn": 5.8
   },
   "GNS": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.7
-  },
-  "ICZ": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.5
-  },
-  "TI2": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
-  },
-  "HIH": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 2.2
-  },
-  "ADP": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
-  },
-  "YAS": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
-  },
-  "YLY": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREKARY00028",
+       [
+        "YENİLENEBİLİR",
+        "ENERJİ",
+        "URETİM",
+        "AS"
+       ],
+       [
+        3.72,
+        0.0,
+        0.0,
+        0.0,
+        1.24,
+        0.34
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        46.06,
+        1289680.0,
+        2.02,
+        1.92
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        46.06,
+        1083285.14,
+        1.7,
+        1.62
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        46.06,
+        488328.12,
+        0.77,
+        0.73
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        46.06,
+        172909.24,
+        0.27,
+        0.26
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        46.06,
+        267470.42,
+        0.42,
+        0.4
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREKARY00028",
+       [
+        "YENİLENEBİLİR",
+        "ENERJİ",
+        "URETİM",
+        "AS"
+       ],
+       [
+        0.27,
+        0.0,
+        0.0,
+        0.0,
+        1.5,
+        0.41
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        43.3,
+        1212400.0,
+        1.72,
+        1.57
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        43.3,
+        1018372.7,
+        1.45,
+        1.32
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        43.3,
+        459066.6,
+        0.65,
+        0.59
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        43.3,
+        162548.2,
+        0.23,
+        0.21
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "ENERJİ",
+        "VE",
+        "YATIRIM",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        43.3,
+        251443.1,
+        0.36,
+        0.33
+       ]
+      ]
+     ]
+    ]
+   ],
    "sn": 2.7
   },
-  "BIO": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+  "ICZ": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL",
+        "ALCTL"
+       ],
+       [
+        80100511.0,
+        62.95,
+        3705111.1,
+        0.69,
+        0.6,
+        0.59
+       ]
+      ],
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL",
+        "ALCTL"
+       ],
+       [
+        80100511.0,
+        62.95,
+        -557611.1,
+        -0.1,
+        -0.09,
+        -0.09
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL",
+        "YTFYO"
+       ],
+       [
+        80100511.0,
+        10.07,
+        22154004.58,
+        4.13,
+        3.6,
+        3.52
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL",
+        "ARDYZ"
+       ],
+       [
+        80100511.0,
+        50.5,
+        37875022.93,
+        7.06,
+        6.16,
+        6.02
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "ARENA",
+        "TL",
+        "ARENA"
+       ],
+       [
+        80100511.0,
+        10.7,
+        5.35,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL",
+        "ASELS"
+       ],
+       [
+        80100511.0,
+        347.0,
+        124920000.0,
+        23.27,
+        20.3,
+        19.85
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL",
+        "ALCTL"
+       ],
+       [
+        80100511.0,
+        82.45,
+        6183750.0,
+        0.84,
+        0.73,
+        0.74
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL",
+        "YTFYO"
+       ],
+       [
+        80100511.0,
+        12.84,
+        14124005.84,
+        1.93,
+        1.67,
+        1.68
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL",
+        "ARDYZ"
+       ],
+       [
+        80100511.0,
+        56.2,
+        82052025.51,
+        11.2,
+        9.7,
+        9.77
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "ARENA",
+        "TL",
+        "ARENA"
+       ],
+       [
+        80100511.0,
+        14.8,
+        7.4,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL",
+        "ASELS"
+       ],
+       [
+        80100511.0,
+        336.5,
+        161520000.0,
+        22.05,
+        19.1,
+        19.23
+       ]
+      ],
+      [
+       "TREATTP00023",
+       [
+        "ATATP",
+        "TL",
+        "ATATP"
+       ],
+       [
+        80100511.0,
+        220.0,
+        24199890.0,
+        3.3,
+        2.86,
+        2.88
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 4.2
+  },
+  "TI2": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %12.1, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %13.2, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 2.6
+  },
+  "HIH": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 1.1
+  },
+  "ADP": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %53.5, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %48.6, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 1.8
+  },
+  "YAS": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.75)"
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.75)"
+    ]
+   ],
    "sn": 1.7
   },
+  "YLY": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAFYON91F6",
+       [
+        "AFYON"
+       ],
+       [
+        80000.0,
+        847200.0,
+        2.87
+       ]
+      ],
+      [
+       "TREAVRK00024",
+       [
+        "AVPGY"
+       ],
+       [
+        29000.0,
+        1319500.0,
+        4.47
+       ]
+      ],
+      [
+       "TREBIMM00018",
+       [
+        "BIMAS"
+       ],
+       [
+        7000.0,
+        2432500.0,
+        8.24
+       ]
+      ],
+      [
+       "TREBOBT00014",
+       [
+        "BOBET"
+       ],
+       [
+        60000.0,
+        809400.0,
+        2.74,
+        1.0,
+        4.0
+       ]
+      ],
+      [
+       "TREDOTO00013",
+       [
+        "DOAS"
+       ],
+       [
+        9000.0,
+        1342800.0,
+        4.55
+       ]
+      ],
+      [
+       "TRAEGPRO91E8",
+       [
+        "EGPRO"
+       ],
+       [
+        10000.0,
+        265000.0,
+        0.9
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAFYON91F6",
+       [
+        "AFYON"
+       ],
+       [
+        80000.0,
+        854400.0,
+        2.67
+       ]
+      ],
+      [
+       "TREAVRK00024",
+       [
+        "AVPGY"
+       ],
+       [
+        29000.0,
+        1397220.0,
+        4.37
+       ]
+      ],
+      [
+       "TREBIMM00018",
+       [
+        "BIMAS"
+       ],
+       [
+        7000.0,
+        2929500.0,
+        9.16,
+        1.0,
+        4.0
+       ]
+      ],
+      [
+       "TREBOBT00014",
+       [
+        "BOBET"
+       ],
+       [
+        60000.0,
+        945600.0,
+        2.96
+       ]
+      ],
+      [
+       "TREDOTO00013",
+       [
+        "DOAS"
+       ],
+       [
+        9000.0,
+        1297800.0,
+        4.06
+       ]
+      ],
+      [
+       "TRAEGPRO91E8",
+       [
+        "EGPRO"
+       ],
+       [
+        10000.0,
+        336600.0,
+        1.05
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.4
+  },
+  "BIO": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %7.4, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %7.7, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 2.3
+  },
   "TTE": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.8
   },
   "KPH": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %13.3, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %13.8, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 1.8
   },
   "TAU": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.9
   },
   "BDY": {
    "durum": "hata",
    "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.4
+   "sn": 87.6
   },
   "DTL": {
    "durum": "hata",
    "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.8
+   "sn": 87.7
   },
   "ZJV": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.6
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT180237T13",
+       [],
+       [
+        8.63,
+        0.0,
+        26.0,
+        75.0,
+        0.0,
+        38.63
+       ]
+      ],
+      [
+       "TRT230233T10",
+       [],
+       [
+        26.0,
+        0.0,
+        0.0,
+        32.0,
+        3.0,
+        9.0
+       ]
+      ],
+      [
+       "TRT230233T10",
+       [],
+       [
+        0.0,
+        21.0,
+        6465970.0,
+        646597.0,
+        99.95,
+        12.08
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT230233T10",
+       [
+        "01.10.2026"
+       ],
+       [
+        270216.0,
+        270215.63,
+        0.045528,
+        595.658
+       ]
+      ],
+      [
+       "TRT230233T10",
+       [
+        "01.10.2026"
+       ],
+       [
+        20016.0,
+        20015.97,
+        0.003372,
+        595.593
+       ]
+      ],
+      [
+       "TRT210235T10",
+       [
+        "01.10.2026"
+       ],
+       [
+        74074852.0,
+        74074851.51,
+        12.480827,
+        577.204
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 3.3
   },
   "ZJL": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 2.0
-  },
-  "YHB": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.7
-  },
-  "ZLH": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.5
-  },
-  "GRT": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.7
-  },
-  "KVT": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.7
-  },
-  "NST": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
-  },
-  "GID": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.8
-  },
-  "GOH": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.2
-  },
-  "DHJ": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.8
-  },
-  "IDH": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
-  },
-  "TI3": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
-  },
-  "BGR": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
-  },
-  "PSH": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 2.3
-  },
-  "VHK": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (2)",
+     {
+      "bolum": true,
+      "ornek": [
+       "A.PAY Isin Kodu İhraçcı Vade Nominal Faiz Nominal Birim Satın İç Borsa Repo Günlük Toplam Grup (%) Toplam",
+       "Faiz Ödeme Değer Alış Alış İskont Sözle Teminat Birim Değer / (%)",
+       "Oranı Sayısı Fiyatı Tarihi o şme Tutarı Değer Net",
+       "Oranı No Varlık",
+       "Değeri",
+       "AGESA.E AGESA HAYAT 40.000,00 239,23500 199,5000 7.980.00 3,03 2,91",
+       "VE EMEKLILIK 0 0 00 0,00",
+       "A.S"
+      ],
+      "ilk": "ZJL-BIST100 DISI SRK EKIM-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZJL-ZIRAAT PORTFOY BIST 100 DISI SIRKETLER HISSE SENEDI FONU HSYF B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 1.000.000.000,000 E - FO"
+     }
+    ],
+    [
+     "2026-09",
+     "portfoy tablosunda yeterli satir yok (2)",
+     {
+      "bolum": true,
+      "ornek": [
+       "A - HİSSE SENETLERİ İhraçcı Nominal Rayiç Değer Oran (%) Birim Alış Fiyatı",
+       "1. Banka İştirak ve Hissedarları",
+       "2. Diğer Ortaklıklar",
+       "1 AGESA.E AGESA HAYAT VE EMEKL 40.000,000 9.132.000,00 2,790329 239,235",
+       "2 AKSGY.E AKİŞ GMYO 1.750.000,000 16.537.500,00 5,053117 6,287",
+       "3 ALGYO.E ALARKO GMYO 2.000.000,000 5.800.000,00 1,772219 3,011",
+       "4 DESA.E DESA DERİ 1.185.082,000 10.168.003,56 3,106885 9,707",
+       "5 DEVA.E DEVA HOLDİNG 145.868,000 13.142.706,80 4,015821 74,407"
+      ],
+      "ilk": "ZJL-BIST100 DISI SRK EYLUL-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZJL-ZIRAAT PORTFOY BIST 100 DISI SIRKETLER HISSE SENEDI FONU HSYF B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 1.000.000.000,000 E - F"
+     }
+    ]
+   ],
    "sn": 2.2
   },
+  "YHB": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAFYON91F6",
+       [
+        "AFYON"
+       ],
+       [
+        650000.0,
+        6883500.0,
+        4.22
+       ]
+      ],
+      [
+       "TRECUHE00018",
+       [
+        "AGESA"
+       ],
+       [
+        38000.0,
+        7581000.0,
+        4.65
+       ]
+      ],
+      [
+       "TREAIGY00017",
+       [
+        "AKSGY"
+       ],
+       [
+        850000.0,
+        7420500.0,
+        4.55
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ"
+       ],
+       [
+        130000.0,
+        6565000.0,
+        4.03,
+        1.0,
+        6.0
+       ]
+      ],
+      [
+       "TREAVRK00024",
+       [
+        "AVPGY"
+       ],
+       [
+        160000.0,
+        7280000.0,
+        4.47
+       ]
+      ],
+      [
+       "TREAYDM00024",
+       [
+        "AYDEM"
+       ],
+       [
+        100000.0,
+        2064000.0,
+        1.27
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAFYON91F6",
+       [
+        "AFYON"
+       ],
+       [
+        650000.0,
+        6942000.0,
+        3.42
+       ]
+      ],
+      [
+       "TRECUHE00018",
+       [
+        "AGESA"
+       ],
+       [
+        40000.0,
+        9132000.0,
+        4.5
+       ]
+      ],
+      [
+       "TRAYAZIC91Q6",
+       [
+        "AGHOL"
+       ],
+       [
+        280000.0,
+        8814400.0,
+        4.34,
+        1.0,
+        13.0
+       ]
+      ],
+      [
+       "TREAIGY00017",
+       [
+        "AKSGY"
+       ],
+       [
+        1000000.0,
+        9450000.0,
+        4.65
+       ]
+      ],
+      [
+       "TREAVRK00024",
+       [
+        "AVPGY"
+       ],
+       [
+        200000.0,
+        9636000.0,
+        4.75
+       ]
+      ],
+      [
+       "TREAYDM00024",
+       [
+        "AYDEM"
+       ],
+       [
+        100000.0,
+        2350000.0,
+        1.16
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 2.6
+  },
+  "ZLH": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (2)",
+     {
+      "bolum": true,
+      "ornek": [
+       "A.PAY Isin Kodu İhraçcı Vade Nominal Faiz Nominal Birim Satın İç Borsa Repo Günlük Toplam Grup (%) Toplam",
+       "Faiz Ödeme Değer Alış Alış İskont Sözle Teminat Birim Değer / (%)",
+       "Oranı Sayısı Fiyatı Tarihi o şme Tutarı Değer Net",
+       "Oranı No Varlık",
+       "Değeri",
+       "AGHOL.E AG ANADOLU 541.000,0 32,693000 25,02000 13.535.8 4,27 4,01",
+       "GRUBU A.Ş. 00 0 20,00",
+       "AKSA.E AKSA AKRİLİK 1.627.660 10,667000 9,990000 16.260.3 5,13 4,82"
+      ],
+      "ilk": "ZLH-BIST 100-30 SRKT EKIM-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZLH-ZIRAAT PORTFOY BIST 100-30 SIRKETLERI HISSE SENEDI FONU (HISSE SENEDI YOGUN FON) B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 1.000"
+     }
+    ],
+    [
+     "2026-09",
+     "portfoy tablosunda yeterli satir yok (2)",
+     {
+      "bolum": true,
+      "ornek": [
+       "A - HİSSE SENETLERİ İhraçcı Nominal Rayiç Değer Oran (%) Birim Alış Fiyatı",
+       "1. Banka İştirak ve Hissedarları",
+       "2. Diğer Ortaklıklar",
+       "1 AGHOL.E AG ANADOLU GRUBU A.Ş 541.000,000 17.030.680,00 4,305682 32,693",
+       "2 AKSA.E AKSA AKRİLİK KİMYA S 1.627.660,000 16.683.515,00 4,217913 10,667",
+       "3 AKSEN.E AKSA ENERJİ ÜRETİM A 231.000,000 16.839.900,00 4,257450 76,602",
+       "4 ALARK.E ALARKO HOLDİNG 200.000,000 19.730.000,00 4,988122 100,538",
+       "5 ANSGR.E ANADOLU SİGORTA 361.682,000 8.564.629,76 2,165303 25,953"
+      ],
+      "ilk": "ZLH-BIST 100-30 SRKT EYLUL-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZLH-ZIRAAT PORTFOY BIST 100-30 SIRKETLERI HISSE SENEDI FONU (HISSE SENEDI YOGUN FON) B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 1.00"
+     }
+    ]
+   ],
+   "sn": 1.7
+  },
+  "GRT": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 1.9
+  },
+  "KVT": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREAHLA00019",
+       [
+        "AHGAZ",
+        "TL",
+        "AHGAZ"
+       ],
+       [
+        80100511.0,
+        46.06,
+        6678700.0,
+        11.98,
+        10.08,
+        10.07
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "AHGAZ",
+        "TL",
+        "AHGAZ"
+       ],
+       [
+        80100511.0,
+        46.06,
+        -230300.0,
+        -0.41,
+        -0.35,
+        -0.35
+       ]
+      ],
+      [
+       "TREAKFY00015",
+       [
+        "AKFYE",
+        "TL",
+        "AKFEN"
+       ],
+       [
+        80100511.0,
+        3.27,
+        2779500.0,
+        4.98,
+        4.19,
+        4.19
+       ]
+      ],
+      [
+       "TREAKSN00011",
+       [],
+       []
+      ],
+      [
+       "TRAAKSUE91L2",
+       [
+        "AKSUE",
+        "TL",
+        "AKSUE"
+       ],
+       [
+        80100511.0,
+        10.0,
+        948000.0,
+        1.7,
+        1.43,
+        1.43
+       ]
+      ],
+      [
+       "TREARAS00039",
+       [
+        "ARASE",
+        "TL",
+        "ABANA"
+       ],
+       [
+        80100511.0,
+        70.0,
+        2576000.0,
+        4.62,
+        3.89,
+        3.88
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREAHLA00019",
+       [
+        "AHGAZ",
+        "TL",
+        "AHGAZ"
+       ],
+       [
+        80100511.0,
+        43.3,
+        7655440.0,
+        11.21,
+        10.74,
+        10.09
+       ]
+      ],
+      [
+       "TREAHLA00019",
+       [
+        "AHGAZ",
+        "TL",
+        "AHGAZ"
+       ],
+       [
+        80100511.0,
+        43.3,
+        -294440.0,
+        -0.43,
+        -0.41,
+        -0.39
+       ]
+      ],
+      [
+       "TREAKFY00015",
+       [
+        "AKFYE",
+        "TL",
+        "AKFEN"
+       ],
+       [
+        80100511.0,
+        3.47,
+        3851700.0,
+        5.64,
+        5.41,
+        5.08
+       ]
+      ],
+      [
+       "TREAKFY00015",
+       [
+        "AKFYE",
+        "TL",
+        "AKFEN"
+       ],
+       [
+        80100511.0,
+        3.47,
+        -381700.0,
+        -0.56,
+        -0.54,
+        -0.5
+       ]
+      ],
+      [
+       "TREAKSN00011",
+       [],
+       []
+      ],
+      [
+       "TRAAKSUE91L2",
+       [
+        "AKSUE",
+        "TL",
+        "AKSUE"
+       ],
+       [
+        80100511.0,
+        14.88,
+        1526688.0,
+        2.24,
+        2.14,
+        2.01
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 2.4
+  },
+  "NST": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %25.0, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.80)"
+    ]
+   ],
+   "sn": 1.7
+  },
+  "GID": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 1.0
+  },
+  "GOH": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-09",
+   "sn": 2.2
+  },
+  "DHJ": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREALTA00014",
+       [],
+       []
+      ],
+      [
+       "TREARDY00023",
+       [],
+       []
+      ],
+      [
+       "TRAARENA91U1",
+       [],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREATTP00023",
+       [
+        "KAYNAKLA"
+       ],
+       []
+      ],
+      [
+       "TREAZTK00021",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT210235T10",
+       [],
+       [
+        22000000.0,
+        3809250.0
+       ]
+      ],
+      [
+       "TRT040832T18",
+       [],
+       [
+        10000000.0,
+        2970915.0
+       ]
+      ],
+      [
+       "TRT040832T18",
+       [],
+       [
+        9000000.0,
+        2673820.0
+       ]
+      ],
+      [
+       "TRT090130T12",
+       [],
+       [
+        12000000.0,
+        11504290.0
+       ]
+      ],
+      [
+       "TRT210235T10",
+       [],
+       [
+        11000000.0,
+        1898980.0
+       ]
+      ],
+      [
+       "TRT090130T12",
+       [],
+       [
+        11000000.0,
+        10630430.0
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREALTA00014",
+       [],
+       []
+      ],
+      [
+       "TREARDY00023",
+       [],
+       []
+      ],
+      [
+       "TRAARENA91U1",
+       [],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREATTP00023",
+       [
+        "GÜÇ"
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK ASELS ASELSAN 14/09/26 376,500 1.882.500,00 5.000,00 ELEKTRONIK SANAYI VE TICARET A.S. PATEK PASIFIK DONANIM 14/09/26 25,600 730.496,00 28.535,00 VE YAZILIM "
+    ]
+   ],
+   "sn": 2.7
+  },
+  "IDH": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %21.3, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %25.2, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 2.2
+  },
+  "TI3": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-09",
+   "sn": 8.2
+  },
+  "BGR": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %70.3, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %72.2, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 2.2
+  },
+  "PSH": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREAIGY00017",
+       [
+        "AKSGY",
+        "TL",
+        "AKİŞ",
+        "GYO"
+       ],
+       [
+        80100511.0,
+        8.73,
+        492633.9,
+        3.87,
+        3.46,
+        3.48
+       ]
+      ],
+      [
+       "TREBIMM00018",
+       [],
+       []
+      ],
+      [
+       "TREBZMT00017",
+       [
+        "SATIŞ"
+       ],
+       []
+      ],
+      [
+       "TRECTLK00027",
+       [],
+       []
+      ],
+      [
+       "TREDCTT00025",
+       [
+        "DIŞ"
+       ],
+       []
+      ],
+      [
+       "TREDOTO00013",
+       [
+        "SERVİS",
+        "VE"
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK SANKO SANKO 07/10/26 22,380 111.340,50 4.975,00 PAZARLAMA ITHALAT IHRACAT A.S. SANKO SANKO 07/10/26 22,400 112.560,00 5.025,00 PAZARLAMA ITHALAT IHRACAT A.S."
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREAIGY00017",
+       [
+        "AKSGY",
+        "TL",
+        "AKİŞ",
+        "GYO"
+       ],
+       [
+        80100511.0,
+        9.45,
+        504913.5,
+        3.63,
+        3.39,
+        3.37
+       ]
+      ],
+      [
+       "TREBIMM00018",
+       [],
+       []
+      ],
+      [
+       "TREBIMM00018",
+       [],
+       []
+      ],
+      [
+       "TREBZMT00017",
+       [
+        "SATIŞ"
+       ],
+       []
+      ],
+      [
+       "TREDCTT00025",
+       [
+        "DIŞ"
+       ],
+       []
+      ],
+      [
+       "TREDOTO00013",
+       [
+        "SERVİS",
+        "VE"
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK SELEC SELCUK ECZA 04/09/26 362,750 94.677,75 261,00 DEPOSU TICARET VE SANAYI A.S. SELEC SELCUK ECZA 04/09/26 362,500 119.262,50 329,00 DEPOSU TICARET VE SANA"
+    ]
+   ],
+   "sn": 2.5
+  },
+  "VHK": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREALBK00011",
+       [
+        "KATILIM"
+       ],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREAYDM00024",
+       [
+        "BİLİR"
+       ],
+       []
+      ],
+      [
+       "TREBIMM00018",
+       [],
+       []
+      ],
+      [
+       "TRACIMSA91F9",
+       [
+        "SANAYİ",
+        "VE"
+       ],
+       []
+      ],
+      [
+       "TRAEGGUB91E8",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREALBK00011",
+       [
+        "KATILIM"
+       ],
+       []
+      ],
+      [
+       "TREALBK00011",
+       [
+        "KATILIM"
+       ],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREBIMM00018",
+       [],
+       []
+      ],
+      [
+       "TREBIMM00018",
+       [],
+       []
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.9
+  },
   "VPH": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAKBNK91N6",
+       [
+        "AKBNK",
+        "TL",
+        "AKBANK"
+       ],
+       [
+        80100511.0,
+        60.9,
+        852600.0,
+        4.58,
+        4.39,
+        4.49
+       ]
+      ],
+      [
+       "TRAALARK91Q0",
+       [
+        "HOLDİNG"
+       ],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREBIMM00018",
+       [],
+       []
+      ],
+      [
+       "TRECOLA00011",
+       [],
+       []
+      ],
+      [
+       "TRACIMSA91F9",
+       [
+        "SANAYİ",
+        "VE"
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAKBNK91N6",
+       [
+        "AKBNK",
+        "TL",
+        "AKBANK"
+       ],
+       [
+        80100511.0,
+        67.0,
+        938000.0,
+        4.84,
+        4.59,
+        4.71
+       ]
+      ],
+      [
+       "TRAALARK91Q0",
+       [
+        "HOLDİNG"
+       ],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREBIMM00018",
+       [],
+       []
+      ],
+      [
+       "TRECOLA00011",
+       [],
+       []
+      ],
+      [
+       "TRACIMSA91F9",
+       [
+        "SANAYİ",
+        "VE"
+       ],
+       []
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.7
   },
   "ZTV": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT070727T13",
+       [],
+       [
+        1.36,
+        0.0,
+        26.0,
+        0.0,
+        3600.0,
+        9.04
+       ]
+      ],
+      [
+       "TRT230233T10",
+       [],
+       [
+        10.0,
+        0.0,
+        26.0,
+        0.0,
+        0.0,
+        91.0
+       ]
+      ],
+      [
+       "TRT230233T10",
+       [],
+       [
+        0.0,
+        62.0,
+        7882417.0,
+        788241.0,
+        8.25,
+        1.52
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "portfoy tablosunda yeterli satir yok (2)",
+     {
+      "bolum": true,
+      "ornek": [
+       "A - HİSSE SENETLERİ İhraçcı Nominal Rayiç Değer Oran (%) Birim Alış Fiyatı",
+       "1. Banka İştirak ve Hissedarları",
+       "2. Diğer Ortaklıklar",
+       "1 HALKB.E T.HALK BANKASI AŞ 695.000,000 30.649.500,00 4,887026 35,413",
+       "2 HLGYO.E HALK GMYO 5.550.000,000 22.144.500,00 3,530914 4,440",
+       "3 KAYSE.E KAYSERİ ŞEKER FABRİK 2.728.710,000 8.158.842,90 1,300918 4,156",
+       "4 KRDMA.E KARDEMİR 407.473,000 16.282.621,08 2,596245 56,399",
+       "5 TCELL.E TURKCELL 618.100,000 59.399.410,00 9,471165 103,125"
+      ],
+      "ilk": "ZTV-VARLIK FONU HSYF EYLUL-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZTV-ZIRAAT PORTFOY TURKIYE VARLIK FONU ISTIRAKLERI HISSE SENEDI FONU (HISSE SENEDI YOGUN FON) B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTA"
+     }
+    ]
+   ],
    "sn": 1.7
   },
   "AES": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %64.1, en az %75 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %68.9, en az %75 bekleniyor"
+    ]
+   ],
+   "sn": 2.0
   },
   "SGT": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 2.3
-  },
-  "CPT": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.1
-  },
-  "YIT": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
-  },
-  "ECA": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
-  },
-  "GZG": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
    "sn": 1.2
   },
+  "CPT": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %59.4, en az %76 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %61.2, en az %76 bekleniyor"
+    ]
+   ],
+   "sn": 10.4
+  },
+  "YIT": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.63)"
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREEDTA00021",
+       [
+        "EDATA.E",
+        "E-DATA",
+        "TEKNOLOJİ",
+        "PAZARLAMA"
+       ],
+       [
+        0.0,
+        0.0,
+        5.4,
+        2160000.0,
+        0.49,
+        0.11
+       ]
+      ],
+      [
+       "TREFONT00010",
+       [
+        "FONET.E",
+        "FONET",
+        "BİLGİ",
+        "TEKNOLOJİLERİ"
+       ],
+       [
+        0.0,
+        0.0,
+        4.07,
+        7326000.0,
+        1.68,
+        0.36
+       ]
+      ],
+      [
+       "TREHTTB00036",
+       [
+        "HİTİT",
+        "BİLGİSAYAR",
+        "HİZMETLERİ",
+        "A."
+       ],
+       [
+        0.0,
+        0.0,
+        31.36,
+        720245.12,
+        0.17,
+        0.04
+       ]
+      ],
+      [
+       "TREMIAT00015",
+       [
+        "MIATK.E",
+        "MIA",
+        "TEKNOLOJI"
+       ],
+       [
+        0.0,
+        0.0,
+        21.34,
+        149380.0,
+        0.03,
+        0.01
+       ]
+      ],
+      [
+       "TREMIAT00015",
+       [
+        "MIATK.E",
+        "MIA",
+        "TEKNOLOJI"
+       ],
+       [
+        0.0,
+        0.0,
+        21.34,
+        187322.52,
+        0.04,
+        0.01
+       ]
+      ],
+      [
+       "TREMIAT00015",
+       [
+        "MIATK.E",
+        "MIA",
+        "TEKNOLOJI"
+       ],
+       [
+        0.0,
+        0.0,
+        21.34,
+        36576.76,
+        0.01,
+        0.0
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 2.2
+  },
+  "ECA": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "ECA-GLOBAL MD PORT. BGRGNCG DEGISKEN FON EKIM-2026 I-FONU TANITICI BGLGGLER A-)FONUN ADI : ECA-GLOBAL MD PORT. BGRGNCG DEGISKEN FON B-)KURUCUNUN UNVANI : GLOBAL MD PORTFOY YONETGMG A.G C-)YONETICININ UNVANI : GLOBAL MD PORTFOY YONETGMG A.G. D-)TOPLAM DEGER/NET VARLIK DEGERI : 222.800.610,37 E-) KATI"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "ECA-GLOBAL MD PORT. BGRGNCG DEGISKEN FON EYLUL-2026 I-FONU TANITICI BGLGGLER A-)FONUN ADI : ECA-GLOBAL MD PORT. BGRGNCG DEGISKEN FON B-)KURUCUNUN UNVANI : GLOBAL MD PORTFOY YONETGMG A.G C-)YONETICININ UNVANI : GLOBAL MD PORTFOY YONETIMI A.S. D-)TOPLAM DEGER/NET VARLIK DEGERI : 299.982.156,88 E-) KAT"
+    ]
+   ],
+   "sn": 14.3
+  },
+  "GZG": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 1.3
+  },
   "EBD": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.1
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "EBD-GLOBAL MD PORT. GKGNCG DEGISKEN FON EKIM-2026 I-FONU TANITICI BGLGGLER A-)FONUN ADI : EBD-GLOBAL MD PORT. GKGNCG DEGISKEN FON B-)KURUCUNUN UNVANI : GLOBAL MD PORTFOY YONETGMG A.G. C-)YONETICININ UNVANI : GLOBAL MD PORTFOY YONETGMG A.G. D-)TOPLAM DEGER/NET VARLIK DEGERI : 64.389.152,41 E-) KATILM"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "EBD-GLOBAL MD PORT. GKGNCG DEGISKEN FON EYLUL-2026 I-FONU TANITICI BGLGGLER A-)FONUN ADI : EBD-GLOBAL MD PORT. GKGNCG DEGISKEN FON B-)KURUCUNUN UNVANI : GLOBAL MD PORTFOY YONETGMG A.G. C-)YONETICININ UNVANI : GLOBAL MD PORTFOY YONETGMG A.G. D-)TOPLAM DEGER/NET VARLIK DEGERI : 71.226.932,39 E-) KATIL"
+    ]
+   ],
+   "sn": 3.1
   },
   "IJZ": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL"
+       ],
+       [
+        8.010051111442866e+21,
+        62.95,
+        1074619.45,
+        0.15,
+        0.14,
+        0.13
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "Altınay",
+        "Savunma",
+        "Teknolojileri",
+        "A.Ş."
+       ],
+       [
+        8.010051111442651e+21,
+        10.07,
+        4845706.54,
+        0.66,
+        0.62,
+        0.59
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        8.010051111442652e+21,
+        50.5,
+        8484122.21,
+        1.16,
+        1.09,
+        1.03
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "ARENA",
+        "TL"
+       ],
+       [
+        8.01005111144295e+21,
+        10.7,
+        729429.7,
+        0.1,
+        0.09,
+        0.09
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        8.010051111595813e+21,
+        347.0,
+        54922813.0,
+        7.52,
+        7.0,
+        6.65
+       ]
+      ],
+      [
+       "TREATTP00023",
+       [
+        "Elektrik",
+        "Güç",
+        "Kaynakları",
+        "Üretim"
+       ],
+       [
+        8.010051111442654e+21,
+        213.4,
+        5348444.2,
+        0.73,
+        0.68,
+        0.65
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL"
+       ],
+       [
+        119.246618,
+        82.45,
+        1407503.95,
+        0.18,
+        0.18,
+        0.17
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL"
+       ],
+       [
+        19.029482,
+        12.84,
+        6178636.74,
+        0.81,
+        0.79,
+        0.74
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        49.158427,
+        56.2,
+        9441736.0,
+        1.24,
+        1.2,
+        1.12
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "ARENA",
+        "TL"
+       ],
+       [
+        29.394291,
+        14.8,
+        1008930.8,
+        0.13,
+        0.13,
+        0.12
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        352.930711,
+        336.5,
+        53260883.5,
+        6.95,
+        6.79,
+        6.34
+       ]
+      ],
+      [
+       "TREATTP00023",
+       [
+        "Elektrik",
+        "Güç",
+        "Kaynakları",
+        "Üretim"
+       ],
+       [
+        169.15233,
+        220.0,
+        5513860.0,
+        0.72,
+        0.7,
+        0.66
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 8.0
   },
   "GBG": {
    "durum": "hata",
    "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
+   "sn": 88.0
   },
   "TGE": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.80)"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %38.7, en az %81 bekleniyor"
+    ]
+   ],
+   "sn": 89.6
   },
   "AFS": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.1
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %72.5, en az %78 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %74.4, en az %78 bekleniyor"
+    ]
+   ],
+   "sn": 1.7
   },
   "SSK": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 2.3
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.86)"
+    ],
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT180237T13",
+       [],
+       [
+        4000000.0,
+        692595.0
+       ]
+      ],
+      [
+       "TRT080530T19",
+       [],
+       [
+        4000000.0,
+        474155.0
+       ]
+      ],
+      [
+       "TRT090130T12",
+       [],
+       [
+        4000000.0,
+        3834765.0
+       ]
+      ],
+      [
+       "TRT120133T14",
+       [],
+       [
+        3000000.0,
+        1074640.0
+       ]
+      ],
+      [
+       "TRT180827T19",
+       [],
+       [
+        2000000.0,
+        1149395.0
+       ]
+      ],
+      [
+       "TRT280531T14",
+       [],
+       [
+        2000000.0,
+        267740.0
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %23.9, en az %61 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT021030T18",
+       [],
+       [
+        9000000.0,
+        8322035.0
+       ]
+      ],
+      [
+       "TRT280531T14",
+       [],
+       [
+        8000000.0,
+        1059110.0
+       ]
+      ],
+      [
+       "TRT181028T14",
+       [],
+       [
+        5000000.0,
+        2327100.0
+       ]
+      ],
+      [
+       "TRT080530T19",
+       [],
+       [
+        5000000.0,
+        603455.0
+       ]
+      ],
+      [
+       "TRT150927T11",
+       [],
+       [
+        5000000.0,
+        6112975.0
+       ]
+      ],
+      [
+       "TRT080530T19",
+       [],
+       [
+        7000000.0,
+        840950.0
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 2.7
   },
   "ARE": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.1
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (0)",
+     {
+      "bolum": false,
+      "ornek": [
+       "VII-PORTFÖYDEN SATIŞLAR",
+       "A) HİSSE SENETLERİ(SATIŞLAR)",
+       "NOMINAL",
+       "KIYMET İHRAÇÇI KURUM BANKA VADE IŞLEM TARIHI FIYAT İŞLEM DEĞERI",
+       "DEĞERI",
+       "HISSE YABANCI",
+       "CHKP US EQUITY CHECK POINT 02/10/26 129,550 19.432,50 150,00",
+       "SOFTWARE TECH."
+      ],
+      "ilk": "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI CHKP US EQUITY CHECK POINT 02/10/26 129,550 19.432,50 150,00 SOFTWARE TECH. LTD RELX US EQUITY RELX PLC 07/10/26 34,080 22.152,00 650,00 NICE US EQUITY NI"
+     }
+    ],
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %40.4, en az %77 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %35.7, en az %77 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "portfoy tablosunda yeterli satir yok (0)",
+     {
+      "bolum": false,
+      "ornek": [
+       "VII-PORTFÖYDEN SATIŞLAR",
+       "A) HİSSE SENETLERİ(SATIŞLAR)",
+       "NOMINAL",
+       "KIYMET İHRAÇÇI KURUM BANKA VADE IŞLEM TARIHI FIYAT İŞLEM DEĞERI",
+       "DEĞERI",
+       "HISSE YABANCI",
+       "DECK US EQUITY DECKERS 04/09/26 84,368 33.747,00 400,00",
+       "OUTDOOR CORP"
+      ],
+      "ilk": "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI DECK US EQUITY DECKERS 04/09/26 84,368 33.747,00 400,00 OUTDOOR CORP TSLA US EQUITY TESLA INC 16/09/26 361,150 18.057,50 50,00 SBUX US EQUITY STARBUCKS CO"
+     }
+    ]
+   ],
+   "sn": 2.4
   },
   "DVT": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %35.1, en az %68 bekleniyor"
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI TEM US TEMPUS AI INC-CL 08/10/26 68,452 205.355,00 3.000,00 A HPE US HEWLETT 13/10/26 67,804 271.214,82 4.000,00 PACKARD ENTERPRISE WYFI US WHITEFIBER INC"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %36.8, en az %68 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK MIATK MIA TEKNOLOJI 01/09/26 27,480 2.198.400,00 80.000,00 A.S. MIATK MIA TEKNOLOJI 01/09/26 27,520 2.752.000,00 100.000,00 A.S. MIATK MIA TEKNOLOJI 01/09/26"
+    ]
+   ],
+   "sn": 3.0
   },
   "BTE": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %16.9, en az %60 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %19.2, en az %60 bekleniyor"
+    ]
+   ],
+   "sn": 2.0
   },
   "GZL": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
-  },
-  "RPM": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
-  },
-  "BVV": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
-  },
-  "TEJ": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.2
-  },
-  "TFF": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 0.8
-  },
-  "YTV": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
-  },
-  "AFV": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 0.7
-  },
-  "IRT": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
-  },
-  "OJT": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.2
-  },
-  "IJC": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
    "sn": 1.1
   },
+  "RPM": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %64.6, en az %78 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %66.5, en az %78 bekleniyor"
+    ]
+   ],
+   "sn": 5.7
+  },
+  "BVV": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %22.5, en az %53 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %19.6, en az %53 bekleniyor"
+    ]
+   ],
+   "sn": 1.9
+  },
+  "TEJ": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREATTP00023",
+       [
+        "Kaynakları"
+       ],
+       []
+      ],
+      [
+       "US37954Y6326",
+       [
+        "ART",
+        "INTEL"
+       ],
+       []
+      ],
+      [
+       "US3160928087",
+       [
+        "MSCI",
+        "INFO"
+       ],
+       []
+      ],
+      [
+       "US4642875490",
+       [],
+       []
+      ],
+      [
+       "US4642877215",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREATTP00023",
+       [
+        "Kaynakları"
+       ],
+       []
+      ],
+      [
+       "US37954Y6326",
+       [
+        "ART",
+        "INTEL"
+       ],
+       []
+      ],
+      [
+       "US3160928087",
+       [
+        "MSCI",
+        "INFO"
+       ],
+       []
+      ],
+      [
+       "US4642875490",
+       [],
+       []
+      ],
+      [
+       "US4642877215",
+       [],
+       []
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.5
+  },
+  "TFF": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "TFF-TEB PRTFY AMERKN TKNLJI YBNCI BYF FN SPTI FONU EKIM-2026 I-FONU TANITICI BILGILER A-)FONUN ADI : TFF-TEB PRTFY AMERKN TKNLJI YBNCI BYF FN SPTI FONU B-)KURUCUNUN UNVANI : TEB PORTFOY YONETIMI A.S. C-)YONETICININ UNVANI : TEB PORTFOY YONETIMI A.S. D-)TOPLAM DEGER/NET VARLIK DEGERI : 1.270.630.233,"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "TFF-TEB PRTFY AMERKN TKNLJI YBNCI BYF FN SPTI FONU EYLUL-2026 I-FONU TANITICI BILGILER A-)FONUN ADI : TFF-TEB PRTFY AMERKN TKNLJI YBNCI BYF FN SPTI FONU B-)KURUCUNUN UNVANI : TEB PORTFOY YONETIMI A.S. C-)YONETICININ UNVANI : TEB PORTFOY YONETIMI A.S. D-)TOPLAM DEGER/NET VARLIK DEGERI : 1.378.311.086"
+    ]
+   ],
+   "sn": 1.5
+  },
+  "YTV": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.60)"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %1.8, en az %67 bekleniyor"
+    ]
+   ],
+   "sn": 1.7
+  },
+  "AFV": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 1.2
+  },
+  "IRT": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.89)"
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.89)"
+    ]
+   ],
+   "sn": 1.6
+  },
+  "OJT": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [],
+       []
+      ],
+      [
+       "TREALTA00014",
+       [],
+       []
+      ],
+      [
+       "TREARDY00023",
+       [],
+       []
+      ],
+      [
+       "TRAARENA91U1",
+       [],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREAZTK00021",
+       [
+        "AZTEK",
+        "TL",
+        "AZTEK"
+       ],
+       [
+        7.797619,
+        2.66,
+        5226208.4,
+        0.15,
+        0.14,
+        0.14
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [],
+       []
+      ],
+      [
+       "TREALTA00014",
+       [],
+       []
+      ],
+      [
+       "TREARDY00023",
+       [],
+       []
+      ],
+      [
+       "TRAARENA91U1",
+       [],
+       []
+      ],
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREAZTK00021",
+       [
+        "AZTEK",
+        "TL",
+        "AZTEK"
+       ],
+       [
+        7.797619,
+        3.11,
+        6110341.4,
+        0.16,
+        0.15,
+        0.15
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.7
+  },
+  "IJC": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL",
+        "TELETAŞ"
+       ],
+       [
+        8.010051112450389e+21,
+        62.95,
+        6574749.8,
+        0.19,
+        0.19,
+        0.19
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL"
+       ],
+       [
+        8.010051113024912e+21,
+        10.07,
+        24498577.69,
+        0.73,
+        0.71,
+        0.71
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        8.010051113634154e+21,
+        50.5,
+        48155891.0,
+        1.43,
+        1.39,
+        1.39
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "ARENA",
+        "TL"
+       ],
+       [
+        8.010051110776747e+21,
+        10.7,
+        4340241.0,
+        0.13,
+        0.13,
+        0.13
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        8.010051113555853e+21,
+        347.0,
+        289743959.0,
+        8.56,
+        8.42,
+        8.38
+       ]
+      ],
+      [
+       "TREATTP00023",
+       [
+        "ATATP",
+        "TL"
+       ],
+       [
+        8.010051113588897e+21,
+        213.4,
+        36535573.8,
+        1.08,
+        1.06,
+        1.06
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL"
+       ],
+       [
+        8.010051112450389e+21,
+        82.45,
+        8611407.8,
+        0.23,
+        0.22,
+        0.21
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL"
+       ],
+       [
+        8.010051113024912e+21,
+        12.84,
+        31237511.17,
+        0.83,
+        0.78,
+        0.77
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        8.010051113024863e+21,
+        56.2,
+        47971308.4,
+        1.28,
+        1.2,
+        1.18
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "ARENA",
+        "TL"
+       ],
+       [
+        8.010051110776747e+21,
+        14.8,
+        6003324.0,
+        0.16,
+        0.15,
+        0.15
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        8.010051113484442e+21,
+        336.5,
+        348949490.5,
+        9.35,
+        8.71,
+        8.61
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        8.010051113527596e+21,
+        336.5,
+        -40380000.0,
+        -1.08,
+        -1.01,
+        -1.0
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 6.7
+  },
   "HOY": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 0.8
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %49.3, en az %78 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %48.7, en az %78 bekleniyor"
+    ]
+   ],
+   "sn": 2.0
   },
   "GBV": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.0
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 1.2
   },
   "MET": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.2
-  },
-  "TMG": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 0.8
-  },
-  "YJK": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.2
-  },
-  "YZC": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
    "sn": 1.0
   },
+  "TMG": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %41.2, en az %76 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %41.2, en az %76 bekleniyor"
+    ]
+   ],
+   "sn": 2.7
+  },
+  "YJK": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 0.9
+  },
+  "YZC": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ"
+       ],
+       [
+        250000.0,
+        12625000.0,
+        2.12
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS"
+       ],
+       [
+        110000.0,
+        38170000.0,
+        6.4,
+        1.0,
+        4.0
+       ]
+      ],
+      [
+       "TREDSPC00017",
+       [
+        "DESPC"
+       ],
+       [
+        50000.0,
+        1045000.0,
+        0.18
+       ]
+      ],
+      [
+       "TREEDTA00021",
+       [
+        "EDATA"
+       ],
+       [
+        0.22,
+        0.58,
+        0.0
+       ]
+      ],
+      [
+       "TREFONT00010",
+       [
+        "FONET"
+       ],
+       [
+        400000.0,
+        1388000.0,
+        0.23
+       ]
+      ],
+      [
+       "TREINDX00019",
+       [
+        "INDES"
+       ],
+       [
+        1700000.14,
+        17323001.39,
+        2.91
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ"
+       ],
+       [
+        250000.0,
+        14050000.0,
+        2.18
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS"
+       ],
+       [
+        110000.0,
+        37015000.0,
+        5.75,
+        1.0,
+        5.0
+       ]
+      ],
+      [
+       "TREDSPC00017",
+       [
+        "DESPC"
+       ],
+       [
+        50000.0,
+        1457000.0,
+        0.23
+       ]
+      ],
+      [
+       "TREEDTA00021",
+       [
+        "EDATA"
+       ],
+       [
+        0.22,
+        1.19,
+        0.0
+       ]
+      ],
+      [
+       "TREFONT00010",
+       [
+        "FONET"
+       ],
+       [
+        400000.0,
+        1628000.0,
+        0.25
+       ]
+      ],
+      [
+       "TREINDX00019",
+       [
+        "INDES"
+       ],
+       [
+        1700000.14,
+        17714001.42,
+        2.75
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.7
+  },
   "AFA": {
-   "durum": "hata",
-   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 0.7
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "US0378331005",
+       [
+        "US",
+        "USD",
+        "APPLE",
+        "INC"
+       ],
+       [
+        234.417207,
+        345.66,
+        425396661.28,
+        9.32,
+        9.12,
+        8.98
+       ]
+      ],
+      [
+       "US0028241000",
+       [
+        "US",
+        "USD",
+        "ABT",
+        "US"
+       ],
+       [
+        132.609424,
+        106.15,
+        55694263.21,
+        1.22,
+        1.19,
+        1.18
+       ]
+      ],
+      [
+       "US0079031078",
+       [
+        "AMD",
+        "US",
+        "USD",
+        "ADVANCED"
+       ],
+       [
+        198.759919,
+        513.58,
+        104579421.13,
+        2.29,
+        2.24,
+        2.21
+       ]
+      ],
+      [
+       "US0231351067",
+       [
+        "AMZN",
+        "US",
+        "USD",
+        "AMAZON.C"
+       ],
+       [
+        218.063472,
+        235.22,
+        182890745.07,
+        4.01,
+        3.92,
+        3.86
+       ]
+      ],
+      [
+       "US03831W1080",
+       [
+        "APP",
+        "US",
+        "USD",
+        "APP"
+       ],
+       [
+        425.17105,
+        238.57,
+        5652381.09,
+        0.12,
+        0.12,
+        0.12
+       ]
+      ],
+      [
+       "US11135F1012",
+       [
+        "AVGO",
+        "US",
+        "USD",
+        "BROADCO"
+       ],
+       [
+        351.499781,
+        329.4,
+        90029261.91,
+        1.97,
+        1.93,
+        1.9
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "US0378331005",
+       [
+        "US",
+        "USD",
+        "APPLE",
+        "INC"
+       ],
+       [
+        234.417207,
+        335.9,
+        406372380.11,
+        7.71,
+        7.61,
+        7.53
+       ]
+      ],
+      [
+       "US00287Y1091",
+       [
+        "US",
+        "USD",
+        "ABBV",
+        "US"
+       ],
+       [
+        223.555325,
+        263.93,
+        71015043.26,
+        1.35,
+        1.33,
+        1.32
+       ]
+      ],
+      [
+       "US0028241000",
+       [
+        "US",
+        "USD",
+        "ABT",
+        "US"
+       ],
+       [
+        132.609424,
+        99.63,
+        51386592.74,
+        0.97,
+        0.96,
+        0.95
+       ]
+      ],
+      [
+       "US3635761097",
+       [
+        "US",
+        "USD",
+        "AJG",
+        "US"
+       ],
+       [
+        312.056875,
+        227.74,
+        56976135.29,
+        1.08,
+        1.07,
+        1.06
+       ]
+      ],
+      [
+       "US0079031078",
+       [
+        "AMD",
+        "US",
+        "USD",
+        "ADVANCED"
+       ],
+       [
+        198.759919,
+        606.87,
+        121479508.78,
+        2.3,
+        2.28,
+        2.25
+       ]
+      ],
+      [
+       "US0231351067",
+       [
+        "AMZN",
+        "US",
+        "USD",
+        "AMAZON.C"
+       ],
+       [
+        218.063472,
+        249.02,
+        190336000.66,
+        3.61,
+        3.56,
+        3.53
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.9
   },
   "DFC": {
    "durum": "hata",
    "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
-   "sn": 1.3
+   "sn": 89.7
   },
   "GUH": {
-   "id_kaynak": "kayit",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.3
+   "durum": "hata",
+   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "sn": 87.8
   },
   "ZTG": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT230233T10",
+       [],
+       [
+        0.0,
+        0.0,
+        26.0,
+        0.0,
+        0.0,
+        6.0
+       ]
+      ],
+      [
+       "TRT230233T10",
+       [],
+       [
+        3.26,
+        0.0,
+        26.0,
+        0.0,
+        0.0,
+        7.4
+       ]
+      ],
+      [
+       "TRT230233T10",
+       [],
+       [
+        10.0,
+        0.0,
+        26.0,
+        0.0,
+        0.0,
+        91.0
+       ]
+      ],
+      [
+       "TRT280531T14",
+       [],
+       [
+        26.0,
+        0.0,
+        0.0,
+        9.86,
+        2.0,
+        6.0
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "portfoy tablosunda yeterli satir yok (2)",
+     {
+      "bolum": true,
+      "ornek": [
+       "A - HİSSE SENETLERİ İhraçcı Nominal Rayiç Değer Oran (%) Birim Alış Fiyatı",
+       "1. Banka İştirak ve Hissedarları",
+       "2. Diğer Ortaklıklar",
+       "1 YYLGD.E Yayla Agro Gida Sana 40.000,000 280.000,00 0,776105 10,580",
+       "3. Yabancı Hisse Senetleri",
+       "1 AIGA LN USD UK-WisdomTree Commod 13.685,000 4.649.578,98 12,887714 276,895",
+       "2 AIGG LN USD UK-WisdomTree Commod 13.860,000 2.638.571,42 7,313599 149,959",
+       "3 AIGL LN USD UK-WisdomTree Commod 17.450,000 2.824.396,61 7,828669 155,314"
+      ],
+      "ilk": "ZTG-GIDA FON SEPETI EYLUL-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZTG-ZIRAAT PORTFOY TARIM VE GIDA FON SEPETI FONU B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 1.000.000.000,000 E - FON TOPLAM DEGERI :"
+     }
+    ]
+   ],
+   "sn": 33.9
   },
   "RUT": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 2.0
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %28.4, en az %55 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %35.5, en az %55 bekleniyor"
+    ]
+   ],
+   "sn": 2.4
   },
   "GMD": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.4
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "GMD - GLOBAL MD PORTFOY BGRGNCG FON SEPETG FONU EKIM-2026 I-FONU TANITICI BGLGGLER A-)FONUN ADI : GMD - GLOBAL MD PORTFOY BGRGNCG FON SEPETG FONU B-)KURUCUNUN UNVANI : GLOBAL MD PORTFOY YONETGMG A.G. C-)YONETICININ UNVANI : GLOBAL MD PORTFOY YONETGMG A.G. D-)TOPLAM DEGER/NET VARLIK DEGERI : 14.299.1"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "GMD - GLOBAL MD PORTFOY BGRGNCG FON SEPETG FONU EYLUL-2026 I-FONU TANITICI BGLGGLER A-)FONUN ADI : GMD - GLOBAL MD PORTFOY BGRGNCG FON SEPETG FONU B-)KURUCUNUN UNVANI : GLOBAL MD PORTFOY YONETGMG A.G. C-)YONETICININ UNVANI : GLOBAL MD PORTFOY YONETGMG A.G. D-)TOPLAM DEGER/NET VARLIK DEGERI : 14.871."
+    ]
+   ],
+   "sn": 10.6
   },
   "GPT": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %70.2, en az %79 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %75.4, en az %79 bekleniyor"
+    ]
+   ],
    "sn": 1.8
   },
   "RTG": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (0)",
+     {
+      "bolum": true,
+      "ornek": [
+       "DÖV NOMİ FAİZ BİRİM TOPLA",
+       "MENKUL İZ NAL ÖDEM NOMİNAL ALIŞ SATIN ALIM İSKO İÇ N TO TE R M E İ P N O A T S B Ö O Z R LE S Ş A M N D E Ö T N G Ü E Ş R İ GÜNLÜK TOPLAM M G Ö (F R T E D",
+       "KIYMET CİN İHRAÇCI KURUM VADE TARİHİ VKG ISIN KODU FAİZ E DEĞER FİYATI TARİHİ ORANI (%) TUTARI E NO TUTARI BR DEĞER DEĞER GRUP (%) TOPLAM (%))",
+       "A) HİSSE",
+       "TRYALTINAY SAVUNMA 0 ALTNY 0.00 0 400,670.00 16.99 9.10.2026 0.00 0.00 1 0.07 4,034,746.90 11.10% 2.19% 2.20",
+       "TEKNOLOJİLERİ A.Ş.",
+       "TRYARD GRUP BİLİŞİM 0 ARDYZ 0.00 0 37,778.00 34.34 5.10.2026 0.00 0.00 5 0.50 1,907,789.00 5.25% 1.03% 1.04",
+       "TEKNOLOJİLERİ A.Ş."
+      ],
+      "ilk": "RTG FON EKIM 2026 AYLIK PORTFOY DAGILIM RAPORU 1- FONU TANITICI BILGILER A. FONUN ADI : RTG-ATA PORTFOY ROBOTIK TEKNOLOJILERI DEGISKEN FONU B. KURUCUNUN : ATA PORTFOY YONETIMI A.S. C. YONETICI UNVANI : ATA PORTFOY YONETIMI A.S. D. FON TUTAR : 1,000,000,000.00 E. TOPLAM DEGER/NET VARLIK : 183,016,227"
+     }
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %65.2, en az %71 bekleniyor"
+    ]
+   ],
+   "sn": 2.7
   },
   "GBC": {
    "id_kaynak": "kayit",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.0
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %43.7, en az %74 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %41.0, en az %74 bekleniyor"
+    ]
+   ],
+   "sn": 1.6
   },
   "JET": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (1)",
+     {
+      "bolum": true,
+      "ornek": [
+       "DÖV NOMİ",
+       "İZ NAL FAİZ BİRİM İÇ TOPLA",
+       "MENKUL CİN VADE FAİZ ÖDEME NOMİNAL ALIŞ SATIN ALIM İS O K R O A N N T I O TE R M E İ P N O A T S B Ö O Z R LE S Ş A M N D E Ö T N G Ü E Ş R İ GÜNLÜK TOPLAM GRUP",
+       "KIYMET Sİ İHRAÇCI KURUM TARİHİ VKG ISIN KODU ORAN SAYISI DEĞER FİYATI TARİHİ (%) TUTARI E NO TUTARI BR DEĞER DEĞER (%) M (%))",
+       "A) HİSSE",
+       "TRY ALTINAY SAVUNMA 0 ALTNY 0.00 0 1,051,696.00 19.36 6.10.2026 0.00 0.00 10.07 10,590,578.72 14.19% 2.99% 3.02",
+       "TEKNOLOJİLERİ A.Ş.",
+       "TRY ASELSAN 0 ASELS 0.00 0 80,394.00 159.79 6.10.2026 0.00 0.00 3 47.00 27,896,718.00 37.37% 7.87% 7.94"
+      ],
+      "ilk": "JET FON EKIM 2026 AYLIK PORTFOY DAGILIM RAPORU 1- FONU TANITICI BILGILER A. FONUN ADI : JET- ATA PORTFOY HAVACILIK VE SAVUNMA TEKNOLOJILERI DEGISKEN FONU B. KURUCUNUN : ATA PORTFOY YONETIMI A.S. C. YONETICI UNVANI : ATA PORTFOY YONETIMI A.S. D. FON TUTAR : 1,000,000,000.00 E. TOPLAM DEGER/NET VARLIK"
+     }
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %64.4, en az %77 bekleniyor"
+    ]
+   ],
+   "sn": 2.5
   },
   "YLC": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (0)",
+     {
+      "bolum": true,
+      "ornek": [
+       "DÖV VADE NOMİ FAİZ BİRİM TOPLA",
+       "MENKUL İZ TARİH NAL ÖDEM NOMİNAL ALIŞ SATIN ALIM İÇ İSKONTO TE R M E İ P N O A T S B Ö O Z R L S EŞ A M N D E Ö T N G Ü E Ş R İ GÜNLÜK TOPLAM M G Ö (F R T E D",
+       "KIYMET CİN İHRAÇCI KURUM İ VKG ISIN KODU FAİZ E DEĞER FİYATI TARİHİ ORANI (%) TUTARI E NO TUTARI BR DEĞER DEĞER GRUP (%)TOPLAM (%))",
+       "A) HİSSE",
+       "TRY ANADOLU EFES 0 AEFES 0.00 0 47,800.00 24.79 24.08.2026 0.00 0.00 1 5 .43 737,554.00 4.33% 1.13% 1.15",
+       "BİRACILIK VE MALT",
+       "SANAYİİ A.Ş",
+       "TRY AKİŞ 0 AKSGY 0.00 0 379,930.00 9.47 24.08.2026 0.00 0.00 8 .73 3,316,788.90 19.48% 5.10% 5.16"
+      ],
+      "ilk": "YLC FON EKIM 2026 AYLIK PORTFOY DAGILIM RAPORU 1- FONU TANITICI BILGILER A. FONUN ADI : YLC-ATA PORTFOY TARIM VE GIDA DEGISKEN FONU B. KURUCUNUN : ATA PORTFOY YONETIMI A.S. C. YONETICI UNVANI : ATA PORTFOY YONETIMI A.S. D. FON TUTAR : 1,000,000,000.00 E. TOPLAM DEGER/NET VARLIK : 64,325,340.15 F. KA"
+     }
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %62.4, en az %80 bekleniyor"
+    ]
+   ],
+   "sn": 2.5
   },
   "MTV": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 0.9
   },
   "BCK": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.3
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %30.9, en az %69 bekleniyor"
+    ],
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT181028T14",
+       [],
+       [
+        16000000.0,
+        7155790.0
+       ]
+      ],
+      [
+       "TRT080530T19",
+       [],
+       [
+        15000000.0,
+        1778055.0
+       ]
+      ],
+      [
+       "TRT130733T17",
+       [],
+       [
+        14000000.0,
+        22892515.0
+       ]
+      ],
+      [
+       "TRT151227T16",
+       [],
+       [
+        13000000.0,
+        8457970.0
+       ]
+      ],
+      [
+       "TRT070933T13",
+       [],
+       [
+        15000000.0,
+        6777760.0
+       ]
+      ],
+      [
+       "TRT160431T19",
+       [],
+       [
+        14000000.0,
+        13090725.0
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %30.0, en az %69 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK ALTNY ALTINAY SAVUNMA 04/09/26 16,130 403.250,00 25.000,00 TEKNOLOJILERI A.S. INDES INDEKS 04/09/26 11,380 227.600,00 20.000,00 BILGISAYAR SISTEMLERI MUHENDI"
+    ]
+   ],
+   "sn": 2.8
   },
   "VCY": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL",
+        "ASELS"
+       ],
+       [
+        80100511.0,
+        347.0,
+        7170755.0,
+        5.91,
+        5.32,
+        5.21
+       ]
+      ],
+      [
+       "TREENSA00014",
+       [
+        "ENJSA",
+        "TL",
+        "ENERJISA"
+       ],
+       [
+        80100517.0,
+        105.5,
+        3047895.0,
+        2.51,
+        2.26,
+        2.22
+       ]
+      ],
+      [
+       "TRAOTOSN91H6",
+       [
+        "FROTO",
+        "TL",
+        "FROTO"
+       ],
+       [
+        80100517.0,
+        65.45,
+        2711593.5,
+        2.24,
+        2.01,
+        1.97
+       ]
+      ],
+      [
+       "TRAKCHOL91Q8",
+       [
+        "KCHOL",
+        "TL",
+        "KCHOL"
+       ],
+       [
+        80100511.0,
+        192.8,
+        4230032.0,
+        3.49,
+        3.14,
+        3.07
+       ]
+      ],
+      [
+       "TRAOTKAR91H3",
+       [
+        "OTKAR",
+        "TL",
+        "OTKAR"
+       ],
+       [
+        80100511.0,
+        300.0,
+        2988000.0,
+        2.46,
+        2.21,
+        2.17
+       ]
+      ],
+      [
+       "TRASAHOL91Q5",
+       [
+        "SAHOL",
+        "TL",
+        "SAHOL"
+       ],
+       [
+        80100511.0,
+        81.1,
+        2840933.0,
+        2.34,
+        2.11,
+        2.06
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL",
+        "ASELS"
+       ],
+       [
+        80100511.0,
+        190.6,
+        1963180.0,
+        1.39,
+        1.3,
+        1.29
+       ]
+      ],
+      [
+       "TREASTR00013",
+       [
+        "ENERJİ"
+       ],
+       []
+      ],
+      [
+       "TREENSA00014",
+       [
+        "ENJSA",
+        "TL",
+        "ENERJISA"
+       ],
+       [
+        80100517.0,
+        105.4,
+        3045006.0,
+        2.16,
+        2.02,
+        2.0
+       ]
+      ],
+      [
+       "TRAOTOSN91H6",
+       [
+        "FROTO",
+        "TL",
+        "FROTO"
+       ],
+       [
+        80100517.0,
+        73.55,
+        3047176.5,
+        2.16,
+        2.02,
+        2.01
+       ]
+      ],
+      [
+       "TRAKCHOL91Q8",
+       [
+        "KCHOL",
+        "TL",
+        "KCHOL"
+       ],
+       [
+        80100511.0,
+        208.4,
+        3023884.0,
+        2.14,
+        2.01,
+        1.99
+       ]
+      ],
+      [
+       "TRAOTKAR91H3",
+       [
+        "OTKAR",
+        "TL",
+        "OTKAR"
+       ],
+       [
+        80100511.0,
+        281.5,
+        2803740.0,
+        1.99,
+        1.86,
+        1.85
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.8
   },
   "TAR": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAEFES91A9",
+       [
+        "AEFES",
+        "TL",
+        "AEFES"
+       ],
+       [
+        80100511.0,
+        15.43,
+        5014595.7,
+        4.22,
+        4.18,
+        4.19
+       ]
+      ],
+      [
+       "TRABANVT92A9",
+       [
+        "BANVT",
+        "TL",
+        "BANVT"
+       ],
+       [
+        80100511.0,
+        108.8,
+        1009664.0,
+        0.85,
+        0.84,
+        0.84
+       ]
+      ],
+      [
+       "TREBIMM00018",
+       [
+        "BIMAS",
+        "TL",
+        "BIMAS"
+       ],
+       [
+        80100511.0,
+        347.5,
+        4903225.0,
+        4.12,
+        4.09,
+        4.1
+       ]
+      ],
+      [
+       "TRECOLA00011",
+       [
+        "CCOLA",
+        "TL",
+        "CCOLA"
+       ],
+       [
+        80100511.0,
+        413.5,
+        4763520.0,
+        4.01,
+        3.98,
+        3.98
+       ]
+      ],
+      [
+       "TREMGTI00012",
+       [
+        "TİCARET"
+       ],
+       []
+      ],
+      [
+       "TREOFSY00027",
+       [
+        "MENKUL"
+       ],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAEFES91A9",
+       [
+        "AEFES",
+        "TL",
+        "AEFES"
+       ],
+       [
+        80100511.0,
+        17.68,
+        5745823.2,
+        4.67,
+        4.56,
+        4.59
+       ]
+      ],
+      [
+       "TREALTK00013",
+       [
+        "ALKLC",
+        "TL",
+        "ALKLC"
+       ],
+       [
+        80100511.0,
+        163.6,
+        927612.0,
+        0.75,
+        0.74,
+        0.74
+       ]
+      ],
+      [
+       "TREARDG00020",
+       [
+        "ARMGD",
+        "TL",
+        "ARMDA"
+       ],
+       [
+        80100511.0,
+        135.121,
+        4137405.02,
+        3.37,
+        3.29,
+        3.31
+       ]
+      ],
+      [
+       "TREBIMM00018",
+       [
+        "BIMAS",
+        "TL",
+        "BIMAS"
+       ],
+       [
+        80100511.0,
+        418.5,
+        5905035.0,
+        4.8,
+        4.69,
+        4.72
+       ]
+      ],
+      [
+       "TRECOLA00011",
+       [
+        "CCOLA",
+        "TL",
+        "CCOLA"
+       ],
+       [
+        80100511.0,
+        504.5,
+        5811840.0,
+        4.73,
+        4.62,
+        4.65
+       ]
+      ],
+      [
+       "TREMGTI00012",
+       [
+        "TİCARET"
+       ],
+       []
+      ]
+     ]
+    ]
+   ],
+   "sn": 2.0
   },
   "HOA": {
    "id_kaynak": "kayit",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.5
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREFRTE00012",
+       [],
+       []
+      ],
+      [
+       "TREHTTB00036",
+       [
+        "R"
+       ],
+       []
+      ],
+      [
+       "TRALOGOW91U2",
+       [
+        "SANAYİ",
+        "VE"
+       ],
+       []
+      ],
+      [
+       "TRATCELL91M1",
+       [],
+       []
+      ],
+      [
+       "TRETTLK00013",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAASELS91H2",
+       [],
+       []
+      ],
+      [
+       "TREFRTE00012",
+       [],
+       []
+      ],
+      [
+       "TREHTTB00036",
+       [
+        "R"
+       ],
+       []
+      ],
+      [
+       "TRALOGOW91U2",
+       [
+        "SANAYİ",
+        "VE"
+       ],
+       []
+      ],
+      [
+       "TRATCELL91M1",
+       [],
+       []
+      ],
+      [
+       "TRATCELL91M1",
+       [],
+       []
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.9
   },
   "DYN": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "DYN-DENIZ PORT. ELEKT. VE OTON. ARAC TEKN.DEG.FON EKIM-2026 I-FONU TANITICI BILGILER A-)FONUN ADI : DYN-DENIZ PORT. ELEKT. VE OTON. ARAC TEKN.DEG.FON B-)KURUCUNUN UNVANI : DENIZ PORTFOY YONETIMI A.S. C-)YONETICININ UNVANI : DENIZ PORTFOY YONETIMI A.S. D-)TOPLAM DEGER/NET VARLIK DEGERI : 49.335.712,2"
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI COHR US COHERENT CORP 14/10/26 282,500 18.362,50 65,00 CBRS US CEREBRAS 20/10/26 117,855 8.249,85 70,00 SYSTEMS INC-A HISSE YABANCI TOPLAMI: 26612,35 135,"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "DYN-DENIZ PORT. ELEKT. VE OTON. ARAC TEKN.DEG.FON EYLUL-2026 I-FONU TANITICI BILGILER A-)FONUN ADI : DYN-DENIZ PORT. ELEKT. VE OTON. ARAC TEKN.DEG.FON B-)KURUCUNUN UNVANI : DENIZ PORTFOY YONETIMI A.S. C-)YONETICININ UNVANI : DENIZ PORTFOY YONETIMI A.S. D-)TOPLAM DEGER/NET VARLIK DEGERI : 54.208.034,"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK AGHOL AG ANADOLU 10/09/26 34,700 347.000,00 10.000,00 GRUBU HOLDING A.S. EKOS EKOS TEKNOLOJI 10/09/26 4,950 52.276,95 10.561,00 VE ELEKTRIK A.S. EKOS EKOS TE"
+    ]
+   ],
+   "sn": 2.7
   },
   "PIL": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.88)"
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.88)"
+    ]
+   ],
+   "sn": 6.8
   },
   "YAY": {
    "id_kaynak": "kayit",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.0
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "US0378331005",
+       [
+        "AAPL.O"
+       ],
+       [
+        13647.0,
+        235000055.65,
+        2.02
+       ]
+      ],
+      [
+       "US0326541051",
+       [
+        "ADI"
+       ],
+       [
+        19938.0,
+        418607605.24,
+        3.6
+       ]
+      ],
+      [
+       "US04626A1034",
+       [
+        "ALAB.O"
+       ],
+       [
+        29996.0,
+        396640018.43,
+        3.41,
+        1.0,
+        9.0
+       ]
+      ],
+      [
+       "US0079031078",
+       [
+        "AMD"
+       ],
+       [
+        15149.0,
+        387047156.32,
+        3.32
+       ]
+      ],
+      [
+       "US0231351067",
+       [
+        "AMZN"
+       ],
+       [
+        33496.0,
+        394313753.83,
+        3.39
+       ]
+      ],
+      [
+       "US03831W1080",
+       [
+        "APP.O"
+       ],
+       [
+        9425.0,
+        111553132.6,
+        0.96
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "US0378331005",
+       [
+        "AAPL.O"
+       ],
+       [
+        24247.0,
+        398638321.9,
+        2.9
+       ]
+      ],
+      [
+       "US0326541051",
+       [
+        "ADI"
+       ],
+       [
+        21812.0,
+        423197258.9,
+        3.08
+       ]
+      ],
+      [
+       "US04626A1034",
+       [
+        "ALAB.O"
+       ],
+       [
+        20542.0,
+        359818100.55,
+        2.62
+       ]
+      ],
+      [
+       "US02043Q1076",
+       [
+        "ALNY.O"
+       ],
+       [
+        9972.0,
+        123272844.69,
+        0.9
+       ]
+      ],
+      [
+       "US0079031078",
+       [
+        "AMD"
+       ],
+       [
+        17748.0,
+        526924674.29,
+        3.84
+       ]
+      ],
+      [
+       "US0231351067",
+       [
+        "AMZN"
+       ],
+       [
+        31626.0,
+        385468504.37,
+        2.81
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 2.7
   },
   "IVY": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.3
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (0)",
+     {
+      "bolum": false,
+      "ornek": [
+       "VII-PORTFÖYDEN SATIŞLAR",
+       "A) HİSSE SENETLERİ(SATIŞLAR)",
+       "NOMINAL",
+       "KIYMET İHRAÇÇI KURUM BANKA VADE IŞLEM TARIHI FIYAT İŞLEM DEĞERI",
+       "DEĞERI",
+       "HISSE TÜRK",
+       "NETGL NET GLOBAL 02/10/26 14,430 14,43 1,00",
+       "ENDÜSTRİYEL"
+      ],
+      "ilk": "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK NETGL NET GLOBAL 02/10/26 14,430 14,43 1,00 ENDUSTRIYEL YATIRIMLAR A.S. CME US EQUITY CME GROUP INC. 05/10/26 260,720 7.560,88 29,00 CMN CLASS A GOOG US EQUI"
+     }
+    ],
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %18.1, en az %54 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI AMD US EQUITY ADVANCED MICRO 09/09/26 508,500 74.749,50 147,00 DEVICES INC HIVE CN EQUITY HIVE DIGITAL 09/09/26 4,390 32.016,27 7.293,00 TECHNOLOGIES LT N"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %15.6, en az %54 bekleniyor"
+    ]
+   ],
+   "sn": 2.5
   },
   "GZH": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREBTAE00025",
+       [
+        "ENERJİ",
+        "VE",
+        "TEKNOLOJİ",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        44.0,
+        660000.0,
+        1.68,
+        0.25
+       ]
+      ],
+      [
+       "TREENSA00014",
+       [
+        "ENJSA.E",
+        "ENERJİSA",
+        "ENERJİ",
+        "AŞ"
+       ],
+       [
+        0.0,
+        0.0,
+        105.5,
+        10550000.0,
+        26.79,
+        4.04
+       ]
+      ],
+      [
+       "TREEUPW00019",
+       [
+        "SANAYI",
+        "TICARET",
+        "ANONIM",
+        "SIRKETI"
+       ],
+       [
+        0.0,
+        0.0,
+        39.44,
+        5916000.0,
+        15.02,
+        2.27
+       ]
+      ],
+      [
+       "TREGESN00029",
+       [
+        "TAAHHÜT",
+        "VE",
+        "TİCARET",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        31.12,
+        4668000.0,
+        11.85,
+        1.79
+       ]
+      ],
+      [
+       "TREGWIN00014",
+       [
+        "GALATA",
+        "WIND",
+        "ENERJİ",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        16.41,
+        545550.45,
+        1.39,
+        0.21
+       ]
+      ],
+      [
+       "TREGWIN00014",
+       [
+        "GALATA",
+        "WIND",
+        "ENERJİ",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        16.41,
+        1130025.42,
+        2.87,
+        0.43
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREENSA00014",
+       [
+        "ENJSA.E",
+        "ENERJİSA",
+        "ENERJİ",
+        "AŞ"
+       ],
+       [
+        0.0,
+        0.0,
+        105.4,
+        10540000.0,
+        23.32,
+        3.31
+       ]
+      ],
+      [
+       "TREBTAE00025",
+       [
+        "ENERJİ",
+        "VE",
+        "TEKNOLOJİ",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        55.25,
+        828750.0,
+        1.83,
+        0.26
+       ]
+      ],
+      [
+       "TREEUPW00019",
+       [
+        "EUROPOWER",
+        "ENERJI",
+        "VE",
+        "OTOMASYON"
+       ],
+       [
+        0.0,
+        0.0,
+        50.1,
+        7515000.0,
+        16.63,
+        2.36
+       ]
+      ],
+      [
+       "TREGESN00029",
+       [
+        "GİRİŞİM",
+        "ELEKTRİK",
+        "SANAYİ",
+        "TAAHHÜ"
+       ],
+       [
+        0.0,
+        0.0,
+        39.76,
+        5964000.0,
+        13.19,
+        1.87
+       ]
+      ],
+      [
+       "TREGWIN00014",
+       [
+        "GALATA",
+        "WIND",
+        "ENERJİ",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        19.76,
+        222102.4,
+        0.49,
+        0.07
+       ]
+      ],
+      [
+       "TREGWIN00014",
+       [
+        "GALATA",
+        "WIND",
+        "ENERJİ",
+        "A.Ş."
+       ],
+       [
+        0.0,
+        0.0,
+        19.76,
+        889200.0,
+        1.97,
+        0.28
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.9
   },
   "TMZ": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.1
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAEFES91A9",
+       [
+        "AEFES",
+        "TL"
+       ],
+       [
+        8.010051112385888e+21,
+        15.43,
+        1761180.2,
+        46.27,
+        4.23,
+        4.2
+       ]
+      ],
+      [
+       "TRECOLA00011",
+       [
+        "TL",
+        "COCA-COLA",
+        "İÇECEK",
+        "A.Ş."
+       ],
+       [
+        9.08,
+        142118.0,
+        3806372.0,
+        100.0,
+        9.14,
+        9.08
+       ]
+      ],
+      [
+       "TRT050630T11",
+       [],
+       [
+        0.41,
+        170000.0,
+        170419.18,
+        100.0,
+        0.41,
+        0.41
+       ]
+      ],
+      [
+       "GB00B15KYH63",
+       [
+        "EQUITY",
+        "USD",
+        "WT",
+        "AGRICULTURE"
+       ],
+       [
+        6.279091,
+        6.4813,
+        7045688.03,
+        18.72,
+        16.94,
+        16.81
+       ]
+      ],
+      [
+       "JE00BN7KB557",
+       [
+        "EQUITY",
+        "USD",
+        "WisdomTree",
+        "Coffee"
+       ],
+       [
+        36.760353,
+        64.7166,
+        821418.58,
+        2.18,
+        1.97,
+        1.96
+       ]
+      ],
+      [
+       "JE00BN7KB441",
+       [
+        "EQUITY",
+        "USD",
+        "WisdomTree",
+        "Corn"
+       ],
+       [
+        22.17018,
+        17.4395,
+        2752573.49,
+        7.31,
+        6.61,
+        6.57
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAAEFES91A9",
+       [
+        "AEFES",
+        "TL"
+       ],
+       [
+        8.010051112385888e+21,
+        17.68,
+        2017995.2,
+        48.22,
+        4.09,
+        4.03
+       ]
+      ],
+      [
+       "TRECOLA00011",
+       [
+        "TL",
+        "COCA-COLA",
+        "İÇECEK",
+        "A.Ş."
+       ],
+       [
+        8.36,
+        142118.0,
+        4184891.3,
+        100.0,
+        8.48,
+        8.36
+       ]
+      ],
+      [
+       "TRT160431T19",
+       [],
+       [
+        0.14,
+        70000.0,
+        70057.53,
+        100.0,
+        0.14,
+        0.14
+       ]
+      ],
+      [
+       "GB00B15KYH63",
+       [
+        "EQUITY",
+        "USD",
+        "WT",
+        "AGRICULTURE"
+       ],
+       [
+        6.279091,
+        6.9437,
+        9645710.43,
+        21.39,
+        19.54,
+        19.28
+       ]
+      ],
+      [
+       "GB00B15KYH63",
+       [
+        "EQUITY",
+        "USD",
+        "WT",
+        "AGRICULTURE"
+       ],
+       [
+        6.279091,
+        6.9437,
+        -611563.18,
+        -1.36,
+        -1.24,
+        -1.22
+       ]
+      ],
+      [
+       "GB00B15KYL00",
+       [
+        "EQUITY",
+        "USD",
+        "WISDOMTREE",
+        "GRAINS"
+       ],
+       [
+        3.734,
+        3.8907,
+        475932.8,
+        1.05,
+        0.96,
+        0.95
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 4.8
   },
   "NTI": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %23.8, en az %53 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %23.3, en az %53 bekleniyor"
+    ]
+   ],
+   "sn": 1.8
   },
   "DTZ": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.3
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL",
+        "YTFYO"
+       ],
+       [
+        80100511.0,
+        10.07,
+        7.52,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL",
+        "ASELS"
+       ],
+       [
+        80100511.0,
+        347.0,
+        23606410.0,
+        5.9,
+        5.04,
+        5.06
+       ]
+      ],
+      [
+       "TREEDTA00021",
+       [
+        "EDATA",
+        "TL",
+        "EDATA"
+       ],
+       [
+        80100517.0,
+        2.64,
+        1.75,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "TRAESCOM91U8",
+       [
+        "ESCOM",
+        "TL",
+        "ESCOM"
+       ],
+       [
+        80100517.0,
+        3.42,
+        2.8,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "TREFONT00010",
+       [
+        "FONET",
+        "TL",
+        "FONET"
+       ],
+       [
+        80100517.0,
+        73.0,
+        9837188.0,
+        2.46,
+        2.1,
+        2.11
+       ]
+      ],
+      [
+       "TREFRTE00012",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL",
+        "YTFYO"
+       ],
+       [
+        80100511.0,
+        12.84,
+        9.59,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL",
+        "ASELS"
+       ],
+       [
+        80100511.0,
+        336.5,
+        22892095.0,
+        5.14,
+        4.6,
+        4.5
+       ]
+      ],
+      [
+       "TREEDTA00021",
+       [
+        "EDATA",
+        "TL",
+        "EDATA"
+       ],
+       [
+        80100517.0,
+        5.4,
+        3.59,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "TRAESCOM91U8",
+       [
+        "ESCOM",
+        "TL",
+        "ESCOM"
+       ],
+       [
+        80100517.0,
+        4.18,
+        11.78,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "TREFONT00010",
+       [
+        "FONET",
+        "TL",
+        "FONET"
+       ],
+       [
+        80100517.0,
+        31.36,
+        17027981.85,
+        3.82,
+        3.42,
+        3.35
+       ]
+      ],
+      [
+       "TREHTTB00036",
+       [
+        "BILGISAYA"
+       ],
+       []
+      ]
+     ]
+    ]
+   ],
+   "sn": 2.8
   },
   "IEV": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL",
+        "TELETAŞ"
+       ],
+       [
+        8.01005111187146e+21,
+        62.95,
+        74155.1,
+        0.12,
+        0.12,
+        0.11
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL"
+       ],
+       [
+        8.01005111284594e+21,
+        10.07,
+        625618.89,
+        1.03,
+        0.98,
+        0.95
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        8.010051112580431e+21,
+        50.5,
+        554894.0,
+        0.91,
+        0.87,
+        0.84
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "ARENA",
+        "TL"
+       ],
+       [
+        8.010051111871266e+21,
+        10.7,
+        48652.9,
+        0.08,
+        0.08,
+        0.07
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        8.010051112845899e+21,
+        347.0,
+        6419500.0,
+        10.59,
+        10.03,
+        9.71
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        8.01005111397334e+21,
+        347.0,
+        -347000.0,
+        -0.57,
+        -0.54,
+        -0.52
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL"
+       ],
+       [
+        8.01005111187146e+21,
+        82.45,
+        97126.1,
+        0.14,
+        0.14,
+        0.13
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL"
+       ],
+       [
+        8.01005111284594e+21,
+        12.84,
+        797710.68,
+        1.17,
+        1.12,
+        1.03
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        8.010051112580431e+21,
+        56.2,
+        617525.6,
+        0.91,
+        0.87,
+        0.8
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "ARENA",
+        "TL"
+       ],
+       [
+        8.010051111871266e+21,
+        14.8,
+        67295.6,
+        0.1,
+        0.09,
+        0.09
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        8.01005111329892e+21,
+        336.5,
+        7066500.0,
+        10.37,
+        9.85,
+        9.1
+       ]
+      ],
+      [
+       "TREATTP00023",
+       [
+        "Elektrik",
+        "Güç",
+        "Kaynakları",
+        "Üretim"
+       ],
+       [
+        8.010051111871266e+21,
+        220.0,
+        355080.0,
+        0.52,
+        0.5,
+        0.46
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 7.5
   },
   "MTS": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.5
+   "durum": "hata",
+   "hata": "RemoteProtocolError('Server disconnected without sending a response.')",
+   "sn": 87.8
   },
   "ZFB": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 3.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL",
+        "YTFYO"
+       ],
+       [
+        80100511.0,
+        10.07,
+        14207108.27,
+        2.13,
+        1.78,
+        1.78
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL",
+        "ASELS"
+       ],
+       [
+        80100511.0,
+        347.0,
+        48985990.0,
+        7.36,
+        6.12,
+        6.13
+       ]
+      ],
+      [
+       "TREFONT00010",
+       [
+        "FONET",
+        "TL",
+        "FONET"
+       ],
+       [
+        80100517.0,
+        73.0,
+        9490438.0,
+        1.43,
+        1.19,
+        1.19
+       ]
+      ],
+      [
+       "TREFRTE00012",
+       [],
+       []
+      ],
+      [
+       "TREHTTB00036",
+       [
+        "BILGISAYA"
+       ],
+       []
+      ],
+      [
+       "TRALOGOW91U2",
+       [
+        "LOGO",
+        "TL",
+        "LOGO"
+       ],
+       [
+        80100511.0,
+        114.4,
+        15833646.4,
+        2.38,
+        1.98,
+        1.98
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL",
+        "YTFYO"
+       ],
+       [
+        80100511.0,
+        12.84,
+        18115121.17,
+        2.37,
+        2.03,
+        1.94
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL",
+        "ASELS"
+       ],
+       [
+        80100517.0,
+        31.36,
+        55.22,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "TREHTTB00036",
+       [
+        "BILGISAYA"
+       ],
+       []
+      ],
+      [
+       "TRALOGOW91U2",
+       [
+        "LOGO",
+        "TL",
+        "LOGO"
+       ],
+       [
+        80100511.0,
+        135.9,
+        18809375.4,
+        2.46,
+        2.11,
+        2.01
+       ]
+      ],
+      [
+       "TREMIAT00015",
+       [
+        "MIATK",
+        "TL",
+        "MIATK"
+       ],
+       [
+        80100511.0,
+        21.34,
+        13644582.6,
+        1.78,
+        1.53,
+        1.46
+       ]
+      ],
+      [
+       "TREMTRK00015",
+       [
+        "MTRKS",
+        "TL"
+       ],
+       [
+        80100511.0,
+        20.28,
+        9.43,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 89.3
   },
   "OLD": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "US00162Q4608",
+       [],
+       []
+      ],
+      [
+       "US00162Q4608",
+       [],
+       []
+      ],
+      [
+       "US33733B1008",
+       [
+        "WATER"
+       ],
+       []
+      ],
+      [
+       "US46137V1347",
+       [
+        "L",
+        "CLEAN"
+       ],
+       []
+      ],
+      [
+       "US46137V1347",
+       [
+        "L",
+        "CLEAN"
+       ],
+       []
+      ],
+      [
+       "US46137V1420",
+       [],
+       []
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "US00162Q4608",
+       [],
+       []
+      ],
+      [
+       "US33733B1008",
+       [
+        "WATER"
+       ],
+       []
+      ],
+      [
+       "US46137V1347",
+       [
+        "L",
+        "CLEAN"
+       ],
+       []
+      ],
+      [
+       "US46137V1420",
+       [],
+       []
+      ],
+      [
+       "US46138E6510",
+       [],
+       []
+      ],
+      [
+       "US33733E5006",
+       [
+        "NASDAQ"
+       ],
+       []
+      ]
+     ]
+    ]
+   ],
+   "sn": 1.4
   },
   "AOY": {
    "id_kaynak": "kayit",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.4
-  },
-  "GZZ": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "CA6665111002",
+       [
+        "CN",
+        "CAD",
+        "NPI",
+        "CN"
+       ],
+       [
+        22.698026,
+        21.64,
+        43029888.59,
+        5.46,
+        5.26,
+        5.25
+       ]
+      ],
+      [
+       "DK0060094928",
+       [
+        "ORSTED",
+        "DC",
+        "DKK",
+        "ORSTED"
+       ],
+       [
+        134.705348,
+        132.43,
+        67035602.91,
+        8.5,
+        8.2,
+        8.17
+       ]
+      ],
+      [
+       "DK0061539921",
+       [
+        "DC",
+        "DKK",
+        "VWS",
+        "DC"
+       ],
+       [
+        160.361087,
+        188.81,
+        160390601.85,
+        20.32,
+        19.61,
+        19.56
+       ]
+      ],
+      [
+       "PTEDP0AM0009",
+       [
+        "PL",
+        "EUR",
+        "EDP",
+        "PL"
+       ],
+       [
+        4.173421,
+        4.86,
+        40849028.1,
+        5.18,
+        5.0,
+        4.98
+       ]
+      ],
+      [
+       "ES0144580Y14",
+       [
+        "IBE",
+        "SM",
+        "EUR",
+        "IBERDROL"
+       ],
+       [
+        18.454837,
+        22.14,
+        15250105.25,
+        1.93,
+        1.87,
+        1.86
+       ]
+      ],
+      [
+       "DE000A0D6554",
+       [
+        "GY",
+        "EUR",
+        "NDX1",
+        "GY"
+       ],
+       [
+        28.181469,
+        37.46,
+        22060437.23,
+        2.8,
+        2.7,
+        2.69
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.88)"
+    ]
+   ],
    "sn": 1.7
   },
+  "GZZ": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 1.1
+  },
   "YJH": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.80)"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %7.3, en az %66 bekleniyor"
+    ]
+   ],
+   "sn": 1.7
   },
   "FLY": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %75.4, en az %78 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %71.0, en az %78 bekleniyor"
+    ]
+   ],
+   "sn": 1.7
   },
   "DHT": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.2
-  },
-  "MTD": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.4
-  },
-  "AFT": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 2.4
-  },
-  "URA": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.9
-  },
-  "ZMY": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.8
-  },
-  "EVM": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 1.6
-  },
-  "YTD": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 4.3
-  },
-  "DRT": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 3.8
-  },
-  "HTK": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 3.7
-  },
-  "RFM": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.89)"
+    ],
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT280531T14",
+       [],
+       [
+        1000000.0,
+        134540.0
+       ]
+      ],
+      [
+       "TRT120133T14",
+       [],
+       [
+        3000000.0,
+        1074640.0
+       ]
+      ],
+      [
+       "TRT181028T14",
+       [],
+       [
+        3000000.0,
+        1335425.0
+       ]
+      ],
+      [
+       "TRT280531T14",
+       [],
+       [
+        3000000.0,
+        401600.0
+       ]
+      ],
+      [
+       "TRT080530T19",
+       [],
+       [
+        4000000.0,
+        472010.0
+       ]
+      ],
+      [
+       "TRT210235T10",
+       [],
+       [
+        4000000.0,
+        688095.0
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %23.4, en az %65 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT070727T13",
+       [],
+       [
+        7000000.0,
+        549130.0
+       ]
+      ],
+      [
+       "TRT120929T12",
+       [],
+       [
+        7000000.0,
+        6955000.0
+       ]
+      ],
+      [
+       "TRT181028T14",
+       [],
+       [
+        5000000.0,
+        2327100.0
+       ]
+      ],
+      [
+       "TRT080530T19",
+       [],
+       [
+        5000000.0,
+        603455.0
+       ]
+      ],
+      [
+       "TRT131032T13",
+       [],
+       [
+        5000000.0,
+        10801895.0
+       ]
+      ],
+      [
+       "TRT080530T19",
+       [],
+       [
+        5000000.0,
+        600680.0
+       ]
+      ]
+     ]
+    ]
+   ],
    "sn": 3.3
   },
+  "MTD": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %9.6, en az %70 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %11.8, en az %70 bekleniyor"
+    ]
+   ],
+   "sn": 1.9
+  },
+  "AFT": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %69.6, en az %84 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %71.7, en az %84 bekleniyor"
+    ]
+   ],
+   "sn": 1.7
+  },
+  "URA": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %27.3, en az %68 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %59.5, en az %68 bekleniyor"
+    ]
+   ],
+   "sn": 2.6
+  },
+  "ZMY": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (2)",
+     {
+      "bolum": true,
+      "ornek": [
+       "A.PAY Isin Kodu İhraçcı Vade Nominal Faiz Nominal Birim Satın İç Borsa Repo Günlük Toplam Grup (%) Toplam",
+       "Faiz Ödeme Değer Alış Alış İskont Sözle Teminat Birim Değer / (%)",
+       "Oranı Sayısı Fiyatı Tarihi o şme Tutarı Değer Net",
+       "Oranı No Varlık",
+       "Değeri",
+       "ARDYZ.E ARD BILISIM 40.000,00 60,779000 50,50000 2.020.00 1,51 1,17",
+       "0 0 0,00",
+       "ASELS.E ASELSAN 16.823,00 324,64100 347,0000 5.837.58 4,37 3,39"
+      ],
+      "ilk": "ZMY-METAVERSE YENI EKIM-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZMY-ZIRAAT PORTFOY METAVERSE VE YENI TEKNOLOJILER DEGISKEN FON B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 3.000.000.000,000 E - FON TOP"
+     }
+    ],
+    [
+     "2026-09",
+     "portfoy tablosunda yeterli satir yok (2)",
+     {
+      "bolum": true,
+      "ornek": [
+       "A - HİSSE SENETLERİ İhraçcı Nominal Rayiç Değer Oran (%) Birim Alış Fiyatı",
+       "1. Banka İştirak ve Hissedarları",
+       "2. Diğer Ortaklıklar",
+       "1 ARDYZ.E ARD BILISIM 20.000,000 1.124.000,00 0,580622 56,276",
+       "2 ASELS.E ASELSAN 10.823,000 3.641.939,50 1,881308 314,740",
+       "3 DOFRB.E DOF ROBOTİK SANAYİ A 7.500,000 539.250,00 0,278559 130,100",
+       "4 EMPAE.E EMPA ELEKTRONİK SANA 25.000,000 1.044.000,00 0,539297 74,487",
+       "5 ESCOM.E ESCORT TEKNOLOJİ 981,426 4.102,36 0,002119 4,866"
+      ],
+      "ilk": "ZMY-METAVERSE YENI EYLUL-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZMY-ZIRAAT PORTFOY METAVERSE VE YENI TEKNOLOJILER DEGISKEN FON B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 3.000.000.000,000 E - FON TO"
+     }
+    ]
+   ],
+   "sn": 2.5
+  },
+  "EVM": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %6.5, en az %62 bekleniyor"
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI VLO US VALERO ENERGY 27/10/26 406,075 38.577,13 95,00 CORP HISSE YABANCI TOPLAMI: 38577,13 95,00 IX-PORTFOYE ALISLAR A) HISSE SENETLERI(ALISLAR) NOMINAL K"
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.75)"
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI EQT US EQT CORP 08/09/26 54,799 19.179,78 350,00 FNV US FRANCO-NEVADA 09/09/26 267,855 16.071,30 60,00 CORP SMERY US SIEMENS ENERGY 09/09/26 33,950 14.938"
+    ]
+   ],
+   "sn": 2.9
+  },
+  "YTD": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-09",
+   "sn": 2.1
+  },
+  "DRT": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %33.4, en az %101 bekleniyor"
+    ],
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     "IX-PORTFOYE ALISLAR G) TERS REPO NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI T.REPO TRT180237T13 HAZINE 02/10/26 01/10/26 3.000.000,00 519.445,00 TRT080530T19 HAZINE 05/10/26 02/10/26 2.000.000,00 237.080,00 TRT230233T10 HAZINE 06/10/26 05/10/26 2.000.000,00 345.47"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %30.9, en az %101 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRT210427T18",
+       [],
+       [
+        12000000.0,
+        3186410.0
+       ]
+      ],
+      [
+       "TRT060127T10",
+       [],
+       [
+        7000000.0,
+        8048115.0
+       ]
+      ],
+      [
+       "TRT280628T18",
+       [],
+       [
+        1000000.0,
+        89095.0
+       ]
+      ],
+      [
+       "TRT160431T19",
+       [],
+       [
+        1000000.0,
+        958150.0
+       ]
+      ],
+      [
+       "TRT030730T12",
+       [],
+       [
+        1000000.0,
+        963940.0
+       ]
+      ],
+      [
+       "TRT160431T19",
+       [],
+       [
+        3000000.0,
+        2835110.0,
+        25000000.0,
+        16080820.0
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 2.2
+  },
+  "HTK": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %10.2, en az %60 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %11.4, en az %60 bekleniyor"
+    ]
+   ],
+   "sn": 1.6
+  },
+  "RFM": {
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "satirlarin bir kismi tutarsiz (0.86)"
+    ],
+    [
+     "2026-09",
+     "satirlarin bir kismi tutarsiz (0.86)"
+    ]
+   ],
+   "sn": 13.6
+  },
   "SGK": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 4.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "rapordaki fon adi eslesmedi",
+     ""
+    ],
+    [
+     "2026-09",
+     "rapordaki fon adi eslesmedi",
+     ""
+    ]
+   ],
+   "sn": 9.3
   },
   "YZT": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 3.4
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "eksik okuma: hisse/fon toplami %68.5, en az %77 bekleniyor"
+    ],
+    [
+     "2026-09",
+     "eksik okuma: hisse/fon toplami %67.2, en az %77 bekleniyor"
+    ]
+   ],
+   "sn": 2.1
   },
   "ZIH": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 3.5
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "portfoy tablosunda yeterli satir yok (2)",
+     {
+      "bolum": true,
+      "ornek": [
+       "A.PAY Isin Kodu İhraçcı Vade Nominal Faiz Nominal Birim Satın İç Borsa Repo Günlük Toplam Grup (%) Toplam",
+       "Faiz Ödeme Değer Alış Alış İskont Sözle Teminat Birim Değer / (%)",
+       "Oranı Sayısı Fiyatı Tarihi o şme Tutarı Değer Net",
+       "Oranı No Varlık",
+       "Değeri",
+       "ALTNY.E ALTINAY 111.000,0 16,293000 10,07000 1.117.77 1,11 0,92",
+       "SAVUNMA 00 0 0,00",
+       "TEKNOLOJİLERİ"
+      ],
+      "ilk": "ZIH-HAVACILK SAVUNMA EKIM-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZIH-ZIRAAT PORTFOY HAVACILIK VE SAVUNMA TEKNOLOJILERI DEGISKEN FON B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 3.000.000.000,000 E - F"
+     }
+    ],
+    [
+     "2026-09",
+     "hisse/fon pozisyonu yok"
+    ]
+   ],
+   "sn": 2.1
   },
   "ZTS": {
-   "id_kaynak": "kap-liste",
-   "durum": "KAP'ta portfoy dagilim raporu yok",
-   "sn": 3.2
+   "id_kaynak": "kayit",
+   "durum": "dogrulanamadi",
+   "sorun": [
+    [
+     "2026-10",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL"
+       ],
+       [
+        8.010051113706202e+21,
+        62.95,
+        90522.1,
+        0.24,
+        0.2,
+        0.2
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL"
+       ],
+       [
+        8.010051113838528e+21,
+        10.07,
+        385016.38,
+        1.02,
+        0.86,
+        0.83
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        8.010051113838501e+21,
+        50.5,
+        673114.5,
+        1.78,
+        1.5,
+        1.46
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        8.01005111397849e+21,
+        50.5,
+        84537.0,
+        0.22,
+        0.19,
+        0.18
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "TL",
+        "SANAYİ",
+        "VE",
+        "TİCARET"
+       ],
+       [
+        8.010051113706201e+21,
+        10.7,
+        55415.3,
+        0.15,
+        0.12,
+        0.12
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        8.010051113883376e+21,
+        347.0,
+        2651427.0,
+        6.99,
+        5.91,
+        5.75
+       ]
+      ]
+     ]
+    ],
+    [
+     "2026-09",
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     [
+      [
+       "TRAALCTL91H9",
+       [
+        "ALCTL",
+        "TL"
+       ],
+       [
+        8.010051113485228e+21,
+        82.45,
+        29846.9,
+        0.27,
+        0.27,
+        0.18
+       ]
+      ],
+      [
+       "TREALTA00014",
+       [
+        "ALTNY",
+        "TL"
+       ],
+       [
+        8.010051113484905e+21,
+        12.84,
+        118770.0,
+        1.08,
+        1.08,
+        0.72
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        8.010051113484915e+21,
+        56.2,
+        181694.6,
+        1.66,
+        1.66,
+        1.1
+       ]
+      ],
+      [
+       "TREARDY00023",
+       [
+        "ARDYZ",
+        "TL"
+       ],
+       [
+        8.010051113532064e+21,
+        56.2,
+        85648.8,
+        0.78,
+        0.78,
+        0.52
+       ]
+      ],
+      [
+       "TRAARENA91U1",
+       [
+        "ARENA",
+        "TL"
+       ],
+       [
+        8.010051113485268e+21,
+        14.8,
+        18352.0,
+        0.17,
+        0.17,
+        0.11
+       ]
+      ],
+      [
+       "TRAASELS91H2",
+       [
+        "ASELS",
+        "TL"
+       ],
+       [
+        8.010051113484783e+21,
+        336.5,
+        988637.0,
+        9.02,
+        9.02,
+        5.96
+       ]
+      ]
+     ]
+    ]
+   ],
+   "sn": 6.6
   }
  },
- "tani": {
-  "liste_YF": {
-   "boyut": 5736374,
-   "bulunan": 4294
-  },
-  "liste_BYF": {
-   "boyut": 2252666,
-   "bulunan": 0
-  },
-  "liste_YYF": {
-   "boyut": 2211063,
-   "bulunan": 18
-  },
-  "rapor_hata": "APIError('API Error: Failed to fetch disclosures for GUH: Server disconnected without sending a response.')"
- },
+ "tani": {},
  "ozet": {
-  "ok": 15,
-  "dogrulanamadi": 12,
-  "hata": 73,
-  "KAP'ta portfoy dagilim raporu yok": 44
+  "dogrulanamadi": 114,
+  "ok": 23,
+  "hata": 7
  },
- "kapsam": "15 / 144 fon"
+ "kapsam": "23 / 144 fon",
+ "tekrar_sayisi": 34
 }
