@@ -206,6 +206,7 @@ jobs:
           BEN = {}
           BSER = {}
           SER = {}      # fon kodu -> haftalik fiyat serisi (fon penceresindeki grafik icin)
+          GSER = {}     # fon kodu -> son ~70 is gunu gunluk fiyat (karsilastirma grafigi: 1G/1H/1A/3A)
           try:
               usd_y = yahoo("USDTRY=X"); usd_e = ecb_kur()
               not_("USDTRY: yahoo %d gun, ecb %d gun" % (len(usd_y), len(usd_e)))
@@ -428,6 +429,7 @@ jobs:
                   if wk[-1][0] != seri[-1][0]:
                       wk.append(seri[-1])      # son nokta her zaman en guncel fiyat
                   SER[kod] = [[str(t), round(v, 6)] for t, v in wk]
+                  GSER[kod] = [[str(t), float("%.6g" % v)] for t, v in seri[-70:]]
               except Exception as e:
                   not_("%s haftalik seri HATA %r" % (kod, e))
               if not [k for k in teyit if k in DON]:
@@ -543,7 +545,7 @@ jobs:
                   wn.append(nd[-1])
               ndh = [[str(t), round(v, 4)] for t, v in wn]
               if tk:
-                  json.dump({"guncel": veri["updatedAt"], "bist": ndh, "fon": {k: SER[k] for k in tk}},
+                  json.dump({"guncel": veri["updatedAt"], "bist": ndh, "fon": {k: SER[k] for k in tk}, "gun": {k: GSER[k] for k in tk if k in GSER}},
                             open("yabanci-seri.json", "w"), separators=(",", ":"), ensure_ascii=False)
                   not_("Haftalik seri: %d fon, olcut %d hafta" % (len(tk), len(ndh)))
           except Exception as e:
