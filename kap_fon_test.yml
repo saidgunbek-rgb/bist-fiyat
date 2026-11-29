@@ -1,0 +1,31 @@
+name: KAP fon raporu denemesi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerekli paketler
+        run: pip install borsapy pypdf pdfplumber 2>&1 | tail -1
+
+      - name: Dene
+        run: python3 kap_fon_test.py
+
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          [ -f kap-fon-test.json ] && git add kap-fon-test.json
+          git diff --cached --quiet && exit 0
+          git commit -m "KAP fon raporu denemesi"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
+          exit 1
