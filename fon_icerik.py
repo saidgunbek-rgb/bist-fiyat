@@ -12,7 +12,7 @@ SURE = 34 * 60
 FON_SURE = 150          # tek fona en fazla ~2,5 dk (takilan fon tum isi durdurmasin)
 P = get_kap_holdings_provider()
 C = P._client
-SIMDI = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
+SIMDI = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=3)
 
 def oku_json(ad, vars_):
     try:
@@ -169,7 +169,8 @@ def sutun_bul(kay):
             if iyi / len(rows) < 0.92:
                 continue
             aday = (tp, v, p, S, iyi / len(rows))
-            if en_iyi is None or tp < en_iyi[0]:      # Grup % yerine Toplam % (her zaman daha kucuk)
+            if en_iyi is None or tp < en_iyi[0] - 0.01 or (abs(tp - en_iyi[0]) <= 0.01 and S > en_iyi[3]):
+                # yuzde: Grup % yerine Toplam % (her zaman daha kucuk); deger: TL sutunu (en buyuk)
                 en_iyi = aday
     return en_iyi
 
@@ -217,26 +218,78 @@ def rapor_coz(b, fon_ad):
             "satir": len(kay), "tutarlilik": round(oran, 3), "bicim": kaynak}, None
 
 # ---------------------------------------------------------------- KAP
-def fon_id(k):
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9"}
+SLUG = None
+TANI = KONTROL.setdefault("tani", {})
+
+def kap_get(u, tm=30):
+    return C.get(u, timeout=tm, headers=UA, follow_redirects=True)
+
+def slug_listesi():
+    """KAP'in kendi fon listesi sayfalarindan kod -> sayfa adresi (TEFAS'a sorulmaz)."""
+    global SLUG
+    if SLUG is not None:
+        return SLUG
+    SLUG = {}
+    for kat in ("YF", "BYF", "YYF"):
+        try:
+            t = kap_get("https://www.kap.org.tr/tr/YatirimFonlari/%s" % kat, 60).text
+            bul = re.findall(r"fon-bilgileri/(?:ozet|genel)/(([a-z0-9]{2,4})-[a-z0-9-]+)", t)
+            for tam, kod in bul:
+                SLUG.setdefault(kod.upper(), tam)
+            TANI["liste_" + kat] = {"boyut": len(t), "bulunan": len(bul)}
+        except Exception as e:
+            TANI["liste_" + kat] = repr(e)[:150]
+    return SLUG
+
+def slug_uret(k, ad):
+    a = sade(ad).lower()
+    a = re.sub(r"[^a-z0-9]+", "-", a).strip("-")
+    return "%s-%s" % (k.lower(), a)
+
+def objid_sayfa(yol):
+    for tur_ in ("genel", "ozet"):
+        try:
+            r = kap_get("https://www.kap.org.tr/tr/fon-bilgileri/%s/%s" % (tur_, yol))
+            m = re.search(r'objId[\\"\':]+([A-F0-9]{32})', r.text)
+            if m:
+                return m.group(1)
+        except Exception:
+            pass
+    return None
+
+def fon_id(k, ad):
     if k in IDS:
         return IDS[k], "kayit"
-    for dene in range(3):
-        try:
-            P._fund_id_cache.pop(k, None)
-            x = P.get_fund_id(k)
-            if x:
-                return x, "tefas"
-        except Exception:
-            pass
-        time.sleep(5 + 6 * dene)
-    for u in ("https://www.kap.org.tr/tr/fon-bilgileri/genel/%s" % k.lower(), "https://www.kap.org.tr/tr/fon-bilgileri/ozet/%s" % k.lower()):
-        try:
-            m = re.search(r'objId[\\"\':]+([A-F0-9]{32})', C.get(u, timeout=30).text)
-            if m:
-                return m.group(1), "kap-sayfa"
-        except Exception:
-            pass
+    yollar = []
+    s1 = slug_listesi().get(k)
+    if s1:
+        yollar.append(("kap-liste", s1))
+    yollar.append(("kap-ad", slug_uret(k, ad)))
+    for kaynak, yol in yollar:
+        x = objid_sayfa(yol)
+        if x:
+            return x, kaynak
+    try:                                              # son care: TEFAS (tek deneme, beklemesiz)
+        P._fund_id_cache.pop(k, None)
+        x = P.get_fund_id(k)
+        if x:
+            return x, "tefas"
+    except Exception:
+        pass
+    if "ornek_basarisiz" not in TANI:
+        TANI["ornek_basarisiz"] = {"kod": k, "denenen": yollar}
     return None, None
+
+def raporlar(k):
+    for gun in (365, 200):
+        try:
+            ds = P.get_disclosures(k, days=gun)
+            if ds:
+                return ds
+        except Exception as e:
+            TANI.setdefault("rapor_hata", repr(e)[:150])
+    return []
 
 def dosyalar(idx):
     t = C.get("%s/%s" % (P.DISCLOSURE_PAGE_URL, idx), timeout=30).text
@@ -256,12 +309,13 @@ def gecen_ay():
 
 def fon_isle(k, ad):
     o = {}
-    fid, kaynak = fon_id(k)
+    fid, kaynak = fon_id(k, ad)
     o["id_kaynak"] = kaynak
     if not fid:
         o["durum"] = "KAP fon kimligi bulunamadi"; return None, o
     P._fund_id_cache[k] = fid
-    ds = P.get_disclosures(k, days=400)
+    IDS[k] = fid                                       # kimlik degismez: hemen kaydedilir (sonraki gece TEFAS/KAP aramasi yok)
+    ds = raporlar(k)
     if not ds:
         o["durum"] = "KAP'ta portfoy dagilim raporu yok"; return None, o
     sorun = []
