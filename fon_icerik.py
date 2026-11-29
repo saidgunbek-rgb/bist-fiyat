@@ -25,20 +25,33 @@ ESKI = oku_json("fon-icerik.json", {}).get("fonlar", {})
 KONTROL = {"zaman": SIMDI.strftime("%Y-%m-%d %H:%M"), "fonlar": {}}
 
 # ---------------------------------------------------------------- yardimcilar
+import unicodedata, subprocess, sys
 TRM = str.maketrans("İIıŞşĞğÜüÖöÇçÂâÎî", "IIISSGGUUOOCCAAII")
 def sade(s):
-    return re.sub(r"\s+", " ", str(s or "").translate(TRM).upper()).strip()
+    s = str(s or "").translate(TRM)
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", s.upper()).strip()
+BAS_RE = re.compile(r"PORTF.{0,2}Y\s*DE.{0,2}ER.{0,2}\s*TABLOSU")
+SON_RE = re.compile(r"TOPLAM\s*DE.{0,2}ER.{0,2}\s*TABLOSU")
+try:
+    import pdfplumber
+except Exception:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pdfplumber"])
+    try:
+        import pdfplumber
+    except Exception:
+        pdfplumber = None
 
 ISIN = re.compile(r"\b([A-Z]{2}[A-Z0-9]{9}[0-9])\b")
 BOS = {"PORTFOY", "YONETIMI", "FONU", "FON", "HISSE", "SENEDI", "YOGUN", "SEMSIYE", "DEGISKEN", "SEPETI", "YABANCI", "SERBEST"}
 
 def ad_esles(fon_ad, metin):
-    m = sade(metin)[:6000]
-    tk = [t for t in re.findall(r"[A-Z0-9]{3,}", sade(fon_ad)) if t not in BOS]
+    m = re.sub(r"[^A-Z0-9]", "", sade(metin)[:12000])
+    tk = [t for t in re.findall(r"[A-Z0-9]{3,}", sade(fon_ad)) if t not in BOS and t not in ("TL", "USD", "EUR")]
     if not tk:
-        return sade(fon_ad)[:40] in m
-    var = sum(1 for t in tk if t in m)
-    return var / len(tk) >= 0.75
+        return True
+    var = sum(1 for t in tk if t[:6] in m)
+    return var / len(tk) >= 0.6
 
 def bicim(metin):
     tr = len(re.findall(r"\d{1,3}(?:\.\d{3})+,\d+", metin))
@@ -82,20 +95,29 @@ def tur(isin, ad):
 # ---------------------------------------------------------------- rapor -> satirlar
 def pdf_satirlar(b):
     """Sadece III. bolum (Fon Portfoy Degeri Tablosu). IV. bolume gelince durur (alim-satim defteri okunmaz)."""
-    from pypdf import PdfReader
-    r = PdfReader(io.BytesIO(b))
+    def sayfalar():
+        if pdfplumber is not None:
+            try:
+                with pdfplumber.open(io.BytesIO(b)) as pdf:
+                    for pg in pdf.pages:
+                        yield pg.extract_text() or ""
+                return
+            except Exception:
+                pass
+        from pypdf import PdfReader
+        for pg in PdfReader(io.BytesIO(b)).pages:
+            yield pg.extract_text() or ""
     tum, basladi, ilk = [], False, ""
-    for i, pg in enumerate(r.pages):
-        t = pg.extract_text() or ""
-        if i < 2:
+    for i, t in enumerate(sayfalar()):
+        if i < 3:
             ilk += t + "\n"
-        for s in t.split("\n"):
-            ss = sade(s)
-            if not basladi and re.search(r"PORTFOY DEGERI TABLOSU", ss) and "TOPLAM DEGERI" not in ss:
+        for s_ in t.split("\n"):
+            ss = sade(s_)
+            if not basladi and BAS_RE.search(ss) and not SON_RE.search(ss):
                 basladi = True; tum = []; continue
-            if basladi and (re.search(r"TOPLAM DEGERI TABLOSU", ss) or re.search(r"^\s*IV\s*[-.]", ss)):
+            if basladi and SON_RE.search(ss):
                 return tum, ilk, True
-            tum.append(s)
+            tum.append(s_)
         if i > 400:
             break
     return tum, ilk, basladi
@@ -119,9 +141,9 @@ def excel_satirlar(b):
     bas, son = 0, len(satir)
     for i, r in enumerate(satir):
         ss = sade(" ".join(map(str, r)))
-        if "PORTFOY DEGERI TABLOSU" in ss and "TOPLAM DEGERI" not in ss and bas == 0:
+        if BAS_RE.search(ss) and not SON_RE.search(ss) and bas == 0:
             bas = i + 1
-        elif bas and "TOPLAM DEGERI TABLOSU" in ss:
+        elif bas and SON_RE.search(ss):
             son = i; break
     return satir[bas:son], ilk
 
@@ -152,29 +174,33 @@ def kayitlar(satirlar, bc):
     return out
 
 def sutun_bul(kay):
-    """Deger (TL) ve yuzde sutununu raporun kendi tutarliligindan bulur: deger/yuzde orani tum satirlarda ayni olmali."""
+    """Deger (TL) ve yuzde sutununu raporun kendi tutarliligindan bulur: deger/yuzde orani satirlarda ayni olmali.
+    Doner: (yuzde_toplami, v, p, S, tutarli_oran, tutarli_satir_indeksleri)"""
     en_iyi = None
-    for p in (-1, -2, -3):
-        for v in (-2, -3, -4, -5):
+    for p in (-1, -2, -3, -4):
+        for v in (-2, -3, -4, -5, -6):
             if v >= p:
                 continue
-            rows = [(s[v], s[p]) for _, _, s in kay if len(s) >= -v and s[v] > 0 and s[p] >= 0]
-            if len(rows) < max(3, 0.8 * len(kay)):
+            rows = [(i, s[v], s[p]) for i, (_, _, s) in enumerate(kay) if len(s) >= -v and s[v] > 0 and s[p] > 0.005]
+            if len(rows) < 3:
                 continue
-            tp, tv = sum(r[1] for r in rows), sum(r[0] for r in rows)
-            if not (5 <= tp <= 100.6) or tv <= 0:
+            oranlar = sorted(val / pc for _, val, pc in rows)
+            S = oranlar[len(oranlar) // 2]
+            if S <= 0:
                 continue
-            S = tv / tp
-            iyi = sum(1 for val, pc in rows if abs(val / S - pc) <= 0.011 + 0.01 * pc)
-            if iyi / len(rows) < 0.92:
+            iyi = [i for i, val, pc in rows if abs(val / S - pc) <= 0.011 + 0.01 * pc]
+            if len(iyi) < 3 or len(iyi) / len(rows) < 0.6:
                 continue
-            aday = (tp, v, p, S, iyi / len(rows))
-            if en_iyi is None or tp < en_iyi[0] - 0.01 or (abs(tp - en_iyi[0]) <= 0.01 and S > en_iyi[3]):
-                # yuzde: Grup % yerine Toplam % (her zaman daha kucuk); deger: TL sutunu (en buyuk)
+            tp = sum(kay[i][2][p] for i in iyi)
+            if not (1 <= tp <= 100.6):
+                continue
+            aday = (tp, v, p, S, len(iyi) / len(rows), set(iyi))
+            if en_iyi is None or len(iyi) > len(en_iyi[5]) + 1 or (abs(len(iyi) - len(en_iyi[5])) <= 1 and (tp < en_iyi[0] - 0.01 or (abs(tp - en_iyi[0]) <= 0.01 and S > en_iyi[3]))):
                 en_iyi = aday
     return en_iyi
 
 def rapor_coz(b, fon_ad):
+    bolum = None
     if b[:4] == b"%PDF":
         satir, ilk, bolum = pdf_satirlar(b)
         kaynak = "pdf"
@@ -184,19 +210,19 @@ def rapor_coz(b, fon_ad):
     else:
         return None, "bilinmeyen dosya bicimi"
     if not ad_esles(fon_ad, ilk):
-        return None, "rapordaki fon adi eslesmedi"
+        return None, "rapordaki fon adi eslesmedi", sade(ilk)[:300]
     metin = "\n".join(x if isinstance(x, str) else " ".join(map(str, x)) for x in satir)
     bc = bicim(metin)
     kay = kayitlar(satir, bc)
     if len(kay) < 3:
-        return None, "portfoy tablosunda yeterli satir yok (%d)" % len(kay)
+        return None, "portfoy tablosunda yeterli satir yok (%d)" % len(kay), {"bolum": bolum if kaynak == "pdf" else None, "ornek": [str(x)[:160] for x in satir[:8]], "ilk": sade(ilk)[:300]}
     s = sutun_bul(kay)
     if not s:
         return None, "deger/yuzde sutunlari tutarli bulunamadi", [ (a, o[-4:] if o else [], y[-6:]) for a, o, y in kay[:6]]
-    tp, v, p, S, oran = s
+    tp, v, p, S, oran, iyi = s
     agg = {}
-    for isin, once, sy in kay:
-        if len(sy) < -v or len(sy) < -p:
+    for i, (isin, once, sy) in enumerate(kay):
+        if i not in iyi:
             continue
         d = agg.setdefault(isin, {"isin": isin, "k": kod_turet(isin, once), "ad": "", "w": 0.0, "tl": 0.0})
         if not d["ad"]:
@@ -251,7 +277,7 @@ def objid_sayfa(yol):
     for tur_ in ("genel", "ozet"):
         try:
             r = kap_get("https://www.kap.org.tr/tr/fon-bilgileri/%s/%s" % (tur_, yol))
-            m = re.search(r'objId[\\"\':]+([A-F0-9]{32})', r.text)
+            m = re.search(r'objId[\\"\':]+([A-Fa-f0-9]{32})', r.text)
             if m:
                 return m.group(1)
         except Exception:
