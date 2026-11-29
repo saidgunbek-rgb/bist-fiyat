@@ -1,181 +1,1053 @@
 {
- "zaman": "2026-11-29 15:54:51.803243",
+ "zaman": "2026-11-29 16:09:15.417379",
+ "tani": {
+  "get_fund_id": "    def get_fund_id(self, fund_code: str) -> str | None:\n        \"\"\"\n        Get KAP fund ID for a fund code.\n\n        Uses the KAP fund info page linked from TEFAS to extract the fund's objId.\n\n        Args:\n            fund_code: TEFAS fund code (e.g., \"YAY\", \"AAK\")\n\n        Returns:\n            KAP fund ID or None if not found.\n        \"\"\"\n        fund_code = fund_code.upper()\n\n        # Check cache\n        if fund_code in self._fund_id_cache:\n            return self._fund_id_cache[fund_code]\n\n        try:\n            # Get fund info from TEFAS which includes KAP link\n            from borsapy._providers.tefas import get_tefas_provider\n\n            tefas = get_tefas_provider()\n            info = tefas.get_fund_detail(fund_code)\n\n            kap_link = info.get(\"kap_link\")\n            if not kap_link:\n                return None\n\n            # Fetch KAP fund info page\n            response = self._client.get(kap_link, timeout=30)\n            response.raise_for_status()\n\n            # Extract objId from page data\n            # Pattern: objId\\\":\\\"33E5FED7E50300EAE0530A4A622B2AEA\\\" (escaped quotes in Next.js)\n            match = re.search(r'objId[\\\\\"\\':]+([A-F0-9]{32})', response.text)\n            if match:\n                fund_id = match.group(1)\n                self._fund_id_cache[fund_code] = fund_id\n                return fund_id\n\n            return None\n\n        except Exception:\n            return None\n",
+  "_load_fund_list": "yok: AttributeError(\"type object 'KAPHoldingsProvider' has no attribute '_load_fund_l",
+  "_fetch_fund_list": "yok: AttributeError(\"type object 'KAPHoldingsProvider' has no attribute '_fetch_fund_",
+  "_get_fund_list": "yok: AttributeError(\"type object 'KAPHoldingsProvider' has no attribute '_get_fund_li",
+  "_get_file_id": "    def _get_file_id(self, disclosure_index: int) -> str | None:\n        \"\"\"\n        Extract file ID from disclosure page HTML.\n\n        Args:\n            disclosure_index: KAP disclosure index number\n\n        Returns:\n            File ID (32 hex chars) or None if not found.\n        \"\"\"\n        url = f\"{self.DISCLOSURE_PAGE_URL}/{disclosure_index}\"\n\n        try:\n            response = self._client.get(url, timeout=30)\n            response.raise_for_status()\n\n            # Find file download link: file/download/{32-char-hex-id}\n            match = re.search(r'file/download/([a-f0-9]{32})', response.text)\n            if match:\n                return match.group(1)\n\n            return None\n\n        except Exception:\n            return None\n",
+  "_download_pdf": "    def _download_pdf(self, file_id: str) -> bytes | None:\n        \"\"\"\n        Download and extract PDF from Java-serialized wrapper.\n\n        KAP file downloads return data wrapped in Java serialization format.\n        The actual PDF starts at byte offset ~27 with the %PDF- marker.\n\n        Args:\n            file_id: KAP file ID (32 hex chars)\n\n        Returns:\n            Raw PDF bytes or None if failed.\n        \"\"\"\n        url = f\"{self.FILE_DOWNLOAD_URL}/{file_id}\"\n\n        try:\n            response = self._client.get(url, timeout=60)\n            response.raise_for_status()\n\n            data = response.content\n\n            # Find %PDF- marker and extract PDF\n            pdf_start = data.find(b\"%PDF-\")\n            if pdf_start != -1:\n                return data[pdf_start:]\n\n            return None\n\n        except Exception:\n            return None\n",
+  "sabit_DISCLOSURE_FILTER_URL": "https://kap.org.tr/tr/api/disclosure/filter/FILTERYFBF",
+  "sabit_DISCLOSURE_PAGE_URL": "https://kap.org.tr/tr/Bildirim",
+  "sabit_FILE_DOWNLOAD_URL": "https://kap.org.tr/tr/api/file/download",
+  "sabit_FUND_INFO_URL": "https://www.kap.org.tr/tr/fon-bilgileri/genel"
+ },
  "fonlar": {
-  "YIT": {
-   "hata": "DataNotAvailableError('Fund not found in KAP: YIT')",
-   "sn": 3.8
-  },
-  "AFT": {
-   "rapor_adedi": 12,
-   "son_raporlar": [
-    [
-     2026,
-     10,
-     "04.11.2026 17:12:15",
-     1692455
-    ],
-    [
-     2026,
-     9,
-     "06.10.2026 10:54:39",
-     1672793
-    ],
-    [
-     2026,
-     8,
-     "02.09.2026 17:53:14",
-     1657446
-    ]
-   ],
-   "dosya_id": "4028328da17e515f01a1a60f47a3275d",
-   "pdf_boyut": 84121,
-   "okuma": {
-    "sayfa": 6,
-    "tablo_satiri": 0,
-    "benzersiz": 0,
-    "toplam_pct": 0,
-    "ilk10": [],
-    "ham_satirlar": []
-   },
-   "sn": 3.2
-  },
-  "IJC": {
-   "hata": "DataNotAvailableError('Fund not found in KAP: IJC')",
-   "sn": 0.5
-  },
   "YHK": {
+   "durum": "hata",
    "hata": "DataNotAvailableError('Fund not found in KAP: YHK')",
-   "sn": 0.6
+   "sn": 3.4
   },
   "YHZ": {
+   "durum": "hata",
    "hata": "DataNotAvailableError('Fund not found in KAP: YHZ')",
-   "sn": 0.6
+   "sn": 0.5
   },
   "AKU": {
-   "rapor_adedi": 12,
-   "son_raporlar": [
-    [
-     2026,
-     10,
-     "04.11.2026 17:08:20",
-     1692417
-    ],
-    [
-     2026,
-     9,
-     "05.10.2026 16:03:41",
-     1672260
-    ],
-    [
-     2026,
-     8,
-     "02.09.2026 17:56:39",
-     1657454
-    ]
-   ],
-   "dosya_id": "4028328ca17e4f5e01a1a6d7bb4b563b",
-   "pdf_boyut": 367835,
-   "okuma": {
-    "sayfa": 131,
-    "tablo_satiri": 0,
-    "benzersiz": 0,
-    "toplam_pct": 0,
-    "ilk10": [],
-    "ham_satirlar": []
-   },
-   "sn": 17.5
+   "donem": "2026-10",
+   "yayin": "04.11.2026 17:08:20",
+   "satir": 8600,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 18.1
   },
   "GKG": {
+   "durum": "hata",
    "hata": "DataNotAvailableError('Fund not found in KAP: GKG')",
-   "sn": 2.3
+   "sn": 2.0
   },
   "GTH": {
+   "durum": "hata",
    "hata": "DataNotAvailableError('Fund not found in KAP: GTH')",
-   "sn": 0.6
+   "sn": 0.5
   },
   "GKV": {
+   "durum": "hata",
    "hata": "DataNotAvailableError('Fund not found in KAP: GKV')",
    "sn": 0.5
   },
-  "AES": {
-   "rapor_adedi": 12,
-   "son_raporlar": [
-    [
-     2026,
-     10,
-     "04.11.2026 17:12:15",
-     1692451
-    ],
-    [
-     2026,
-     9,
-     "06.10.2026 10:54:39",
-     1672789
-    ],
-    [
-     2026,
-     8,
-     "02.09.2026 17:53:14",
-     1657443
-    ]
+  "KH1": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: KH1')",
+   "sn": 0.6
+  },
+  "DLD": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DLD')",
+   "sn": 0.5
+  },
+  "GTM": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GTM')",
+   "sn": 0.5
+  },
+  "DPT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DPT')",
+   "sn": 0.5
+  },
+  "GIE": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GIE')",
+   "sn": 0.6
+  },
+  "AK3": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 17:08:20",
+   "satir": 15941,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 32.1
+  },
+  "YEF": {
+   "donem": "2026-10",
+   "yayin": "09.11.2026 11:37:14",
+   "satir": 303,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 4.3
+  },
+  "ZHH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZHH')",
+   "sn": 0.5
+  },
+  "YLE": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YLE')",
+   "sn": 0.5
+  },
+  "ALC": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 17:08:20",
+   "satir": 12993,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 23.2
+  },
+  "DXP": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DXP')",
+   "sn": 2.5
+  },
+  "GAE": {
+   "donem": "2026-10",
+   "yayin": "09.11.2026 19:07:15",
+   "satir": 879,
+   "benzersiz": 34,
+   "toplam": 99.84,
+   "ornek": [
+    "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 5,895.00 21.08 01.07.2026 0.00% 0 0.00 15.43 90,959.85 0.01% 0.01%",
+    "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 101.00 17.48 03.04.2026 0.00% 0 0.00 15.43 1,558.43",
+    "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 12,252.00 20.36 03.06.2026 0.00% 0 0.00 15.43 189,048.36 0.02% 0.02%",
+    "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 20,577.00 18.91 04.05.2026 0.00% 0 0.00 15.43 317,503.11 0.03% 0.03%"
    ],
-   "dosya_id": "4028328da17e515f01a1a60f43b92735",
-   "pdf_boyut": 79264,
-   "okuma": {
-    "sayfa": 5,
-    "tablo_satiri": 0,
-    "benzersiz": 0,
-    "toplam_pct": 0,
-    "ilk10": [],
-    "ham_satirlar": []
-   },
+   "durum": "ok",
+   "poz": [
+    {
+     "isin": "TRAASELS91H2",
+     "k": "ASELS",
+     "ad": "ASELSAN ELEKTRONİK SANAYİ VE TİCARET A.Ş.",
+     "w": 14.92,
+     "n": 28
+    },
+    {
+     "isin": "TRATUPRS91E8",
+     "k": "TUPRS",
+     "ad": "TÜPRAŞ-TÜRKİYE PETROL RAFİNERİLERİ A.Ş.",
+     "w": 11.79,
+     "n": 21
+    },
+    {
+     "isin": "TREBIMM00018",
+     "k": "BIMAS",
+     "ad": "BİM BİRLEŞİK MAĞAZALAR A.Ş.",
+     "w": 10.38,
+     "n": 36
+    },
+    {
+     "isin": "TRATHYAO91M5",
+     "k": "THYAO",
+     "ad": "TÜRK HAVA YOLLARI A.O.",
+     "w": 6.25,
+     "n": 21
+    },
+    {
+     "isin": "TRAAKBNK91N6",
+     "k": "AKBNK",
+     "ad": "AKBANK T.A.Ş",
+     "w": 5.86,
+     "n": 26
+    },
+    {
+     "isin": "TRAYKBNK91N6",
+     "k": "YKBNK",
+     "ad": "YAPI KREDİ BANKASI",
+     "w": 4.1,
+     "n": 38
+    },
+    {
+     "isin": "TRAKCHOL91Q8",
+     "k": "KCHOL",
+     "ad": "KOÇ HOLDİNG A.Ş.",
+     "w": 3.93,
+     "n": 25
+    },
+    {
+     "isin": "TRAEREGL91G3",
+     "k": "EREGL",
+     "ad": "EREĞLİ DEMİR VE ÇELİK FABRİKALARI T.A.Ş.",
+     "w": 3.48,
+     "n": 25
+    },
+    {
+     "isin": "TRAISCTR91N2",
+     "k": "ISCTR",
+     "ad": "T.IS BANKASI",
+     "w": 3.23,
+     "n": 35
+    },
+    {
+     "isin": "TRASAHOL91Q5",
+     "k": "SAHOL",
+     "ad": "HACI ÖMER SABANCI HOLDİNG A.Ş.",
+     "w": 3.17,
+     "n": 34
+    }
+   ],
+   "ilk10": 67.11,
+   "sn": 4.0
+  },
+  "TIE": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 16:32:44",
+   "satir": 361,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 3.9
+  },
+  "DKH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DKH')",
+   "sn": 0.5
+  },
+  "FUA": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: FUA')",
+   "sn": 0.5
+  },
+  "YHS": {
+   "donem": "2026-10",
+   "yayin": "09.11.2026 11:33:00",
+   "satir": 497,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.9
+  },
+  "ZPE": {
+   "donem": "2026-10",
+   "yayin": "09.11.2026 10:34:28",
+   "satir": 3368,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 10.6
+  },
+  "GZR": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GZR')",
+   "sn": 2.2
+  },
+  "TZD": {
+   "donem": "2026-10",
+   "yayin": "09.11.2026 10:11:59",
+   "satir": 537,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 3.4
+  },
+  "YDI": {
+   "donem": "2026-10",
+   "yayin": "09.11.2026 11:37:14",
+   "satir": 294,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.6
+  },
+  "GHS": {
+   "donem": "2026-10",
+   "yayin": "09.11.2026 19:07:15",
+   "satir": 465,
+   "benzersiz": 38,
+   "toplam": 97.46,
+   "ornek": [
+    "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 44,393.00 20.26 03.02.2026 0.00% 0 0.00 15.43 684,983.99 0.03% 0.03%",
+    "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 300,000.00 20.21 05.06.2026 0.00% 0 0.00 15.43 4,629,000.00 0.21% 0.20%",
+    "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 72,838.00 20.14 08.06.2026 0.00% 0 0.00 15.43 1,123,890.34 0.05% 0.05%",
+    "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 120,964.00 19.98 10.06.2026 0.00% 0 0.00 15.43 1,866,474.52 0.08% 0.08%"
+   ],
+   "durum": "ok",
+   "poz": [
+    {
+     "isin": "TRAASELS91H2",
+     "k": "ASELS",
+     "ad": "ASELSAN ELEKTRONİK SANAYİ VE TİCARET A.Ş.",
+     "w": 9.48,
+     "n": 10
+    },
+    {
+     "isin": "TRAAKBNK91N6",
+     "k": "AKBNK",
+     "ad": "AKBANK T.A.Ş",
+     "w": 8.48,
+     "n": 21
+    },
+    {
+     "isin": "TREBIMM00018",
+     "k": "BIMAS",
+     "ad": "BİM BİRLEŞİK MAĞAZALAR A.Ş.",
+     "w": 7.92,
+     "n": 13
+    },
+    {
+     "isin": "TRATUPRS91E8",
+     "k": "TUPRS",
+     "ad": "TÜPRAŞ-TÜRKİYE PETROL RAFİNERİLERİ A.Ş.",
+     "w": 7.73,
+     "n": 11
+    },
+    {
+     "isin": "TRAYKBNK91N6",
+     "k": "YKBNK",
+     "ad": "YAPI KREDİ BANKASI",
+     "w": 5.69,
+     "n": 16
+    },
+    {
+     "isin": "TRAGARAN91N1",
+     "k": "GARAN",
+     "ad": "GARANTİ BANKASI A.Ş",
+     "w": 4.83,
+     "n": 10
+    },
+    {
+     "isin": "TRATHYAO91M5",
+     "k": "THYAO",
+     "ad": "TÜRK HAVA YOLLARI A.O.",
+     "w": 4.58,
+     "n": 12
+    },
+    {
+     "isin": "TRT131027T36",
+     "k": "",
+     "ad": "",
+     "w": 3.59,
+     "n": 3
+    },
+    {
+     "isin": "TRABRSAN91G8",
+     "k": "BRSAN",
+     "ad": "BORUSAN MANNESMANN BORU SANAYİ VE TİCARET A.Ş.",
+     "w": 3.33,
+     "n": 9
+    },
+    {
+     "isin": "TRASAHOL91Q5",
+     "k": "SAHOL",
+     "ad": "HACI ÖMER SABANCI HOLDİNG A.Ş.",
+     "w": 3.13,
+     "n": 8
+    }
+   ],
+   "ilk10": 58.76,
+   "sn": 2.1
+  },
+  "IHT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: IHT')",
+   "sn": 0.6
+  },
+  "IML": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: IML')",
+   "sn": 0.8
+  },
+  "TIL": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: TIL')",
+   "sn": 0.6
+  },
+  "BIG": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: BIG')",
+   "sn": 0.6
+  },
+  "BUY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: BUY')",
+   "sn": 0.5
+  },
+  "SSS": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: SSS')",
+   "sn": 0.5
+  },
+  "DZE": {
+   "donem": "2026-10",
+   "yayin": "03.11.2026 14:18:22",
+   "satir": 97,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 5.7
+  },
+  "VAY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: VAY')",
+   "sn": 1.7
+  },
+  "SAS": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: SAS')",
+   "sn": 0.5
+  },
+  "DAH": {
+   "donem": "2026-10",
+   "yayin": "02.11.2026 17:24:05",
+   "satir": 300,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 2.3
+  },
+  "GNS": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GNS')",
+   "sn": 0.8
+  },
+  "ICZ": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ICZ')",
+   "sn": 0.5
+  },
+  "TI2": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 16:36:33",
+   "satir": 515,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.8
+  },
+  "HIH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: HIH')",
+   "sn": 0.6
+  },
+  "ADP": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 17:12:15",
+   "satir": 1015,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 3.0
+  },
+  "YAS": {
+   "donem": "2026-10",
+   "yayin": "09.11.2026 11:55:42",
+   "satir": 243,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.5
+  },
+  "YLY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YLY')",
+   "sn": 0.5
+  },
+  "BIO": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: BIO')",
+   "sn": 0.5
+  },
+  "TTE": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 16:32:44",
+   "satir": 248,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 3.1
+  },
+  "KPH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: KPH')",
+   "sn": 0.6
+  },
+  "TAU": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 16:32:44",
+   "satir": 175,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 2.8
+  },
+  "BDY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: BDY')",
+   "sn": 0.5
+  },
+  "DTL": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DTL')",
+   "sn": 0.6
+  },
+  "ZJV": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZJV')",
+   "sn": 0.6
+  },
+  "ZJL": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZJL')",
+   "sn": 0.6
+  },
+  "YHB": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YHB')",
+   "sn": 0.5
+  },
+  "ZLH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZLH')",
+   "sn": 0.5
+  },
+  "GRT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GRT')",
+   "sn": 0.4
+  },
+  "KVT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: KVT')",
+   "sn": 0.5
+  },
+  "NST": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: NST')",
+   "sn": 0.5
+  },
+  "GID": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GID')",
+   "sn": 0.5
+  },
+  "GOH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GOH')",
+   "sn": 0.5
+  },
+  "DHJ": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DHJ')",
+   "sn": 0.5
+  },
+  "IDH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: IDH')",
+   "sn": 0.7
+  },
+  "TI3": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 16:36:33",
+   "satir": 140,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 3.5
+  },
+  "BGR": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: BGR')",
+   "sn": 0.5
+  },
+  "PSH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: PSH')",
+   "sn": 0.5
+  },
+  "VHK": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: VHK')",
+   "sn": 0.7
+  },
+  "VPH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: VPH')",
+   "sn": 0.5
+  },
+  "ZTV": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZTV')",
+   "sn": 0.5
+  },
+  "AES": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 17:12:15",
+   "satir": 285,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
    "sn": 2.8
   },
   "SGT": {
+   "durum": "hata",
    "hata": "DataNotAvailableError('Fund not found in KAP: SGT')",
-   "sn": 0.6
+   "sn": 0.5
   },
   "CPT": {
+   "durum": "hata",
    "hata": "DataNotAvailableError('Fund not found in KAP: CPT')",
-   "sn": 0.6
+   "sn": 0.5
+  },
+  "YIT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YIT')",
+   "sn": 0.5
   },
   "ECA": {
-   "rapor_adedi": 12,
-   "son_raporlar": [
-    [
-     2026,
-     10,
-     "03.11.2026 16:00:58",
-     1691629
-    ],
-    [
-     2026,
-     9,
-     "05.10.2026 16:36:49",
-     1672354
-    ],
-    [
-     2026,
-     8,
-     "08.09.2026 16:15:26",
-     1660173
-    ]
-   ],
-   "dosya_id": "4028328da17e515f01a1a161f93a7187",
-   "pdf_boyut": 4904203,
-   "okuma": {
-    "sayfa": 58,
-    "tablo_satiri": 0,
-    "benzersiz": 0,
-    "toplam_pct": 0,
-    "ilk10": [],
-    "ham_satirlar": []
-   },
+   "donem": "2026-10",
+   "yayin": "03.11.2026 16:00:58",
+   "satir": 4494,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
    "sn": 16.8
   },
   "GZG": {
+   "durum": "hata",
    "hata": "DataNotAvailableError('Fund not found in KAP: GZG')",
-   "sn": 2.7
+   "sn": 2.0
+  },
+  "EBD": {
+   "donem": "2026-10",
+   "yayin": "03.11.2026 16:00:28",
+   "satir": 345,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 3.4
+  },
+  "IJZ": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: IJZ')",
+   "sn": 0.6
+  },
+  "GBG": {
+   "donem": "2026-10",
+   "yayin": "10.11.2026 14:50:33",
+   "satir": 217,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.5
+  },
+  "TGE": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 16:34:12",
+   "satir": 180,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.4
+  },
+  "AFS": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 17:12:15",
+   "satir": 291,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 2.0
+  },
+  "SSK": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: SSK')",
+   "sn": 0.5
+  },
+  "ARE": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 19:33:12",
+   "satir": 100,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.4
+  },
+  "DVT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DVT')",
+   "sn": 0.6
+  },
+  "BTE": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: BTE')",
+   "sn": 0.5
+  },
+  "GZL": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GZL')",
+   "sn": 0.5
+  },
+  "RPM": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: RPM')",
+   "sn": 0.4
+  },
+  "BVV": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: BVV')",
+   "sn": 0.5
+  },
+  "TEJ": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: TEJ')",
+   "sn": 0.5
+  },
+  "TFF": {
+   "donem": "2026-10",
+   "yayin": "05.11.2026 09:28:48",
+   "satir": 184,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 2.4
+  },
+  "YTV": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YTV')",
+   "sn": 0.6
+  },
+  "AFV": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 17:08:20",
+   "satir": 334,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.9
+  },
+  "IRT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: IRT')",
+   "sn": 0.5
+  },
+  "OJT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: OJT')",
+   "sn": 0.5
+  },
+  "IJC": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: IJC')",
+   "sn": 0.5
+  },
+  "HOY": {
+   "donem": "2026-10",
+   "yayin": "09.11.2026 15:29:23",
+   "satir": 264,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.6
+  },
+  "GBV": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GBV')",
+   "sn": 0.5
+  },
+  "MET": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: MET')",
+   "sn": 0.5
+  },
+  "TMG": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 16:36:33",
+   "satir": 496,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 2.0
+  },
+  "YJK": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YJK')",
+   "sn": 0.5
+  },
+  "YZC": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YZC')",
+   "sn": 0.5
+  },
+  "AFA": {
+   "donem": "2026-10",
+   "yayin": "04.11.2026 17:12:15",
+   "satir": 342,
+   "benzersiz": 0,
+   "toplam": 0,
+   "ornek": [],
+   "durum": "tablo_okunamadi",
+   "sn": 1.9
+  },
+  "DFC": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DFC')",
+   "sn": 0.5
+  },
+  "GUH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GUH')",
+   "sn": 0.4
+  },
+  "ZTG": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZTG')",
+   "sn": 1.3
+  },
+  "RUT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: RUT')",
+   "sn": 0.9
+  },
+  "GMD": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GMD')",
+   "sn": 1.3
+  },
+  "GPT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GPT')",
+   "sn": 1.1
+  },
+  "RTG": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: RTG')",
+   "sn": 1.3
+  },
+  "GBC": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GBC')",
+   "sn": 1.2
+  },
+  "JET": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: JET')",
+   "sn": 0.9
+  },
+  "YLC": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YLC')",
+   "sn": 1.1
+  },
+  "MTV": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: MTV')",
+   "sn": 1.3
+  },
+  "BCK": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: BCK')",
+   "sn": 0.8
+  },
+  "VCY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: VCY')",
+   "sn": 1.2
+  },
+  "TAR": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: TAR')",
+   "sn": 0.8
+  },
+  "HOA": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: HOA')",
+   "sn": 0.9
+  },
+  "DYN": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DYN')",
+   "sn": 1.0
+  },
+  "PIL": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: PIL')",
+   "sn": 0.8
+  },
+  "YAY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YAY')",
+   "sn": 0.8
+  },
+  "IVY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: IVY')",
+   "sn": 0.8
+  },
+  "GZH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GZH')",
+   "sn": 1.2
+  },
+  "TMZ": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: TMZ')",
+   "sn": 0.9
+  },
+  "NTI": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: NTI')",
+   "sn": 0.8
+  },
+  "DTZ": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DTZ')",
+   "sn": 1.0
+  },
+  "IEV": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: IEV')",
+   "sn": 0.9
+  },
+  "MTS": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: MTS')",
+   "sn": 0.9
+  },
+  "ZFB": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZFB')",
+   "sn": 0.8
+  },
+  "OLD": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: OLD')",
+   "sn": 1.6
+  },
+  "AOY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: AOY')",
+   "sn": 0.8
+  },
+  "GZZ": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: GZZ')",
+   "sn": 0.8
+  },
+  "YJH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YJH')",
+   "sn": 1.1
+  },
+  "FLY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: FLY')",
+   "sn": 1.6
+  },
+  "DHT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DHT')",
+   "sn": 1.2
+  },
+  "MTD": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: MTD')",
+   "sn": 1.4
+  },
+  "AFT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: AFT')",
+   "sn": 0.9
+  },
+  "URA": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: URA')",
+   "sn": 1.3
+  },
+  "ZMY": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZMY')",
+   "sn": 0.8
+  },
+  "EVM": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: EVM')",
+   "sn": 1.0
+  },
+  "YTD": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YTD')",
+   "sn": 1.1
+  },
+  "DRT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: DRT')",
+   "sn": 0.8
+  },
+  "HTK": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: HTK')",
+   "sn": 1.7
+  },
+  "RFM": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: RFM')",
+   "sn": 1.3
+  },
+  "SGK": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: SGK')",
+   "sn": 1.3
+  },
+  "YZT": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: YZT')",
+   "sn": 0.8
+  },
+  "ZIH": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZIH')",
+   "sn": 1.3
+  },
+  "ZTS": {
+   "durum": "hata",
+   "hata": "DataNotAvailableError('Fund not found in KAP: ZTS')",
+   "sn": 0.8
   }
+ },
+ "ozet": {
+  "hata": 113,
+  "tablo_okunamadi": 29,
+  "ok": 2
  }
 }
