@@ -9,7 +9,7 @@ from borsapy._providers.kap_holdings import get_kap_holdings_provider
 
 BASLA = time.time()
 SURE = 34 * 60
-FON_SURE = 150          # tek fona en fazla ~2,5 dk (takilan fon tum isi durdurmasin)
+FON_SURE = 240          # tek fona en fazla ~2,5 dk (takilan fon tum isi durdurmasin)
 P = get_kap_holdings_provider()
 C = P._client
 SIMDI = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=3)
@@ -199,7 +199,7 @@ def sutun_bul(kay):
                 en_iyi = aday
     return en_iyi
 
-def rapor_coz(b, fon_ad):
+def rapor_coz(b, fon_ad, beklenen=None):
     bolum = None
     if b[:4] == b"%PDF":
         satir, ilk, bolum = pdf_satirlar(b)
@@ -227,6 +227,7 @@ def rapor_coz(b, fon_ad):
         d = agg.setdefault(isin, {"isin": isin, "k": kod_turet(isin, once), "ad": "", "w": 0.0, "tl": 0.0})
         if not d["ad"]:
             ad = " ".join(str(t) for t in once if isinstance(t, str) and re.search(r"[A-Za-zÇĞİÖŞÜçğıöşü]{2,}", t) and not re.fullmatch(r"[A-Z0-9]{3,6}\.E", t))
+            ad = " ".join(w for w in ad.split() if w.upper() not in ("TL", "USD", "EUR", d["k"]))
             d["ad"] = re.sub(r"\s+", " ", ad).strip()[:48]
         d["w"] += sy[p]; d["tl"] += sy[v]
     L = []
@@ -240,7 +241,12 @@ def rapor_coz(b, fon_ad):
     L.sort(key=lambda x: -x["w"])
     if not L:
         return None, "hisse/fon pozisyonu yok"
-    return {"poz": L[:10], "ilk10": round(sum(x["w"] for x in L[:10]), 2), "toplam_menkul": round(tp, 2),
+    hs = round(sum(x["w"] for x in L), 2)
+    if oran < 0.9:
+        return None, "satirlarin bir kismi tutarsiz (%.2f)" % oran
+    if beklenen is not None and hs < beklenen:
+        return None, "eksik okuma: hisse/fon toplami %%%.1f, en az %%%.0f bekleniyor" % (hs, beklenen)
+    return {"poz": L[:10], "ilk10": round(sum(x["w"] for x in L[:10]), 2), "toplam_menkul": round(tp, 2), "hisse_toplam": hs, "kural": 2,
             "satir": len(kay), "tutarlilik": round(oran, 3), "bicim": kaynak}, None
 
 # ---------------------------------------------------------------- KAP
@@ -248,8 +254,20 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 SLUG = None
 TANI = KONTROL.setdefault("tani", {})
 
+def tekrar(fn, *a, **kw):
+    """KAP cok istek gelince baglantiyi kesiyor: bekleyip yeniden dener."""
+    for i in range(4):
+        try:
+            return fn(*a, **kw)
+        except Exception as e:
+            if i == 3:
+                raise
+            KONTROL.setdefault("tekrar_sayisi", 0)
+            KONTROL["tekrar_sayisi"] += 1
+            time.sleep(6 * (i + 1) ** 2)
+
 def kap_get(u, tm=30):
-    return C.get(u, timeout=tm, headers=UA, follow_redirects=True)
+    return tekrar(C.get, u, timeout=tm, headers=UA, follow_redirects=True)
 
 def slug_listesi():
     """KAP'in kendi fon listesi sayfalarindan kod -> sayfa adresi (TEFAS'a sorulmaz)."""
@@ -310,7 +328,7 @@ def fon_id(k, ad):
 def raporlar(k):
     for gun in (365, 200):
         try:
-            ds = P.get_disclosures(k, days=gun)
+            ds = tekrar(P.get_disclosures, k, days=gun)
             if ds:
                 return ds
         except Exception as e:
@@ -318,11 +336,11 @@ def raporlar(k):
     return []
 
 def dosyalar(idx):
-    t = C.get("%s/%s" % (P.DISCLOSURE_PAGE_URL, idx), timeout=30).text
+    t = kap_get("%s/%s" % (P.DISCLOSURE_PAGE_URL, idx)).text
     return list(dict.fromkeys(re.findall(r"file/download/([a-f0-9]{32})", t)))
 
 def indir(fid):
-    b = C.get("%s/%s" % (P.FILE_DOWNLOAD_URL, fid), timeout=60).content
+    b = kap_get("%s/%s" % (P.FILE_DOWNLOAD_URL, fid), 60).content
     for imza in (b"%PDF-", b"PK\x03\x04", b"\xd0\xcf\x11\xe0"):
         i = b.find(imza)
         if i != -1:
@@ -333,7 +351,7 @@ def gecen_ay():
     d = SIMDI.date().replace(day=1) - datetime.timedelta(days=1)
     return "%d-%02d" % (d.year, d.month)
 
-def fon_isle(k, ad):
+def fon_isle(k, ad, beklenen):
     o = {}
     fid, kaynak = fon_id(k, ad)
     o["id_kaynak"] = kaynak
@@ -356,7 +374,7 @@ def fon_isle(k, ad):
             b = indir(f)
             if not b:
                 sorun.append([donem, "dosya inmedi"]); continue
-            r = rapor_coz(b, ad)
+            r = rapor_coz(b, ad, beklenen)
             if r[0]:
                 IDS[k] = fid
                 res = dict(r[0], donem=donem, yayin=(d.get("publish_date") or "")[:10], bildirim=d.get("disclosure_index"))
@@ -379,10 +397,17 @@ def kaydet():
     json.dump(IDS, open("kap-fon-id.json", "w", encoding="utf-8"), indent=0, ensure_ascii=False, sort_keys=True)
     json.dump(KONTROL, open("fon-icerik-kontrol.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
 
-fonlar = []
+fonlar, BEK = [], {}
 for dosya, tr in (("fonlar.json", "hisse"), ("yabanci.json", "tema")):
     for r in oku_json(dosya, {}).get("fonlar", []):
         fonlar.append((r["k"], r.get("ad") or "", tr))
+        if tr == "hisse":
+            BEK[r["k"]] = 75.0
+        else:
+            h = (r.get("yab") or 0) + (r.get("yur") or 0)
+            BEK[r["k"]] = max(30.0, h - 15) if h > 0 else 50.0
+# eski kurallarla (kontrolsuz) kaydedilmis sonuclar silinir, yeniden okunur
+ESKI = {k: v for k, v in ESKI.items() if v.get("kural") == 2}
 GA = gecen_ay()
 sira = sorted(fonlar, key=lambda x: (x[0] in ESKI, ESKI.get(x[0], {}).get("donem", "")))
 SONUC = dict(ESKI)
@@ -393,7 +418,7 @@ for k, ad, tr in sira:
         KONTROL["durdu"] = "sure doldu (kalanlar sonraki gece)"; break
     t0 = time.time()
     try:
-        res, o = fon_isle(k, ad)
+        res, o = fon_isle(k, ad, BEK.get(k))
         if res:
             SONUC[k] = res
     except Exception as e:
@@ -401,7 +426,7 @@ for k, ad, tr in sira:
     o["sn"] = round(time.time() - t0, 1)
     KONTROL["fonlar"][k] = o
     kaydet()
-    time.sleep(1)
+    time.sleep(2.5)
 
 kaydet()
 oz = {}
