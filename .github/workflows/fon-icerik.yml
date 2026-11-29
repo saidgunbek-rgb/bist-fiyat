@@ -26,6 +26,7 @@ jobs:
         run: pip install borsapy pypdf openpyxl xlrd 2>&1 | tail -1
 
       - name: KAP raporlarini oku
+        timeout-minutes: 40
         run: python3 fon_icerik.py
 
       - name: Kaydet
