@@ -8,22 +8,21 @@
    "Fund.history(self, period: str = '1mo', start: datetime.datetime | str | None = None, end: datetime.datetime | str | None = None) -> pandas.DataFrame",
    "screen_funds(YAT, tumu): 2135 kayit, 2135 yeni fon",
    "ornek alanlar: ['index', 'fund_code', 'name', 'fund_type', 'return_1m', 'return_3m', 'return_6m', 'return_ytd', 'return_1y', 'return_3y', 'return_5y']",
-   "search_funds(borçlanma): 1000 kayit, 239 yeni fon",
+   "search_funds(borçlanma): 1000 kayit, 240 yeni fon",
    "ornek alanlar: ['fund_code', 'name', 'fund_type', 'return_1y']",
    "search_funds(BORÇLANMA ARAÇLARI): 1000 kayit, 0 yeni fon",
    "ornek alanlar: ['fund_code', 'name', 'fund_type', 'return_1y']",
    "search_funds(BORCLANMA): 1000 kayit, 0 yeni fon",
    "ornek alanlar: ['fund_code', 'name', 'fund_type', 'return_1y']",
-   "Toplam aday fon: 2374",
+   "Toplam aday fon: 2375",
    "Enflasyon: {'y': 29.77, 't': '2026-11-30', 'k': 'borsapy:latest'}",
-   "BIST100 kaynaklar: {'yahoo': {'a1': 2.86, 'a3': -24.41, 'a6': -18.99, 'y1': 1.55, 'y3': 39.24, 'y5': 511.57, '_risk': {'mdd': -29.59, 'vol': 25.56}, 'd1': 0.83, '_d1t': '2026-11-30'}, 'borsapy': {'a1': 2.86, 'a3': -24.41, 'a6': -18.99, 'y1': 1.55, 'y3': 39.24, 'y5': 511.59, '_risk': {'mdd': -29.59, ",
-   "BIST100 (teyitli): {'a1': 2.86, 'a3': -24.41, 'a6': -18.99, 'y1': 1.55, 'y3': 39.24, 'y5': 511.59, 'd1': 0.82, 'mdd': -29.59, 'vol': 25.56, 'reel_y1': -21.75}",
+   "BIST100 kaynaklar: {'yahoo': {'a1': 1.72, 'a3': -25.25, 'a6': -19.89, 'y1': 0.42, 'y3': 37.7, 'y5': 504.79, '_risk': {'mdd': -29.59, 'vol': 25.6}, 'd1': -0.29, '_d1t': '2026-11-30'}, 'borsapy': {'a1': 1.72, 'a3': -25.25, 'a6': -19.89, 'y1': 0.42, 'y3': 37.7, 'y5': 504.81, '_risk': {'mdd': -29.59, 'v",
+   "BIST100 (teyitli): {'a1': 1.72, 'a3': -25.25, 'a6': -19.89, 'y1': 0.42, 'y3': 37.7, 'y5': 504.81, 'd1': -0.29, 'mdd': -29.59, 'vol': 25.6, 'reel_y1': -22.62}",
    "Sorgulanacak fon: 44",
-   "Verisi alinamayan 42 fon yeniden denenecek (tur 1)",
-   "Verisi alinamayan 39 fon yeniden denenecek (tur 2)",
-   "Verisi alinamayan 1 fon yeniden denenecek (tur 3)",
-   "Listeye giren: 27 | Atlanan: {'borçlanma fonu değil': 2284, 'banka fonu değil': 46, \"TEFAS'ta işlem görmüyor\": 9, 'özel fon (sınırlı yatırımcı)': 8}",
-   "Grafik verisi: 27 fon, BIST100 1259 gun"
+   "Verisi alinamayan 5 fon yeniden denenecek (tur 1)",
+   "Verisi alinamayan 4 fon yeniden denenecek (tur 2)",
+   "Listeye giren: 26 | Atlanan: {'borçlanma fonu değil': 2285, 'banka fonu değil': 46, \"TEFAS'ta işlem görmüyor\": 9, 'özel fon (sınırlı yatırımcı)': 8, 'işleme kapalı (fiyatı güncel değil)': 1}",
+   "Grafik verisi: 26 fon, BIST100 1259 gun"
   ],
   "banka_disi_kurucular": {
    "ALLIANZ YASAM VE EMEKLILIK A.S": 2,
@@ -284,6 +283,7 @@
    "BHO",
    "BHS",
    "BHT",
+   "BHY",
    "BI5",
    "BIA",
    "BID",
@@ -2410,6 +2410,9 @@
    "TPE",
    "TPO",
    "YOA"
+  ],
+  "işleme kapalı (fiyatı güncel değil)": [
+   "YAE"
   ]
  }
 }
