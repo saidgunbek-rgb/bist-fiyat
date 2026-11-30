@@ -12,7 +12,7 @@ def oku(ad, v):
     try: return json.load(open(ad, encoding="utf-8"))
     except Exception: return v
 
-ESKI = oku("varlik-dagilim.json", {}).get("fonlar", {})
+ESKI = {k: v for k, v in oku("varlik-dagilim.json", {}).get("fonlar", {}).items() if v.get("v") == 2}   # Ingilizce etiketli eski kayitlar atilir
 KONTROL = {"zaman": SIMDI.strftime("%Y-%m-%d %H:%M"), "fonlar": {}, "tani": {}}
 KOD = {"HS": "Yerli hisse senedi", "YHS": "Yabancı hisse senedi", "DT": "Devlet tahvili", "FB": "Finansman bonosu",
        "OST": "Özel sektör tahvili", "VM": "Mevduat", "R": "Repo", "TR": "Ters repo", "YBA": "Yabancı borçlanma aracı",
@@ -46,7 +46,7 @@ def coz(raw):
     rs = kayitlar(raw)
     if not rs: return None, "bos"
     r0 = rs[0]
-    ak = anahtar(r0, ("asset_name", "name", "varlik", "asset", "asset_type", "type", "tur"))
+    ak = anahtar(r0, ("asset_type", "varlik", "tur", "type", "asset_name", "name", "asset"))
     ak2 = anahtar(r0, ("asset_type", "type", "code", "kod"))
     wk = anahtar(r0, ("weight", "percentage", "percent", "oran", "yuzde", "pct", "value"))
     dk = anahtar(r0, ("date", "tarih", "t"))
@@ -58,7 +58,7 @@ def coz(raw):
     d = {}
     for r in rs:
         ad = str(r.get(ak) or "").strip(); w = sayi(r.get(wk))
-        if not ad or w is None: continue
+        if not ad or ad.lower() == "nan" or w is None: continue
         if ad.upper() in KOD: ad = KOD[ad.upper()]
         elif ak2 and str(r.get(ak2) or "").upper() in KOD and ad.upper() == str(r.get(ak2)).upper(): ad = KOD[ad.upper()]
         d[ad] = d.get(ad, 0) + w
@@ -72,7 +72,7 @@ def coz(raw):
     liste = sorted(((k, round(v, 1)) for k, v in d.items() if v >= 0.05), key=lambda a: -a[1])
     kucuk = round(top - sum(v for _, v in liste), 1)
     if kucuk >= 0.1: liste.append(("Diğer", kucuk))
-    return {"tarih": son, "d": [[a, b] for a, b in liste]}, None
+    return {"v": 2, "tarih": son, "d": [[a, b] for a, b in liste]}, None
 
 def fon_isle(k):
     son_hata = ""
