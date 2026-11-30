@@ -3,6 +3,7 @@ name: Borclanma fonlari
 on:
   schedule:
     - cron: "57 17 * * 1-5"
+    - cron: "25 7 * * 1-5"    # hafta ici 10:25 (Turkiye saati), sabah yedek tur
   workflow_dispatch:
 
 permissions:
