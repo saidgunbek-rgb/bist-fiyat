@@ -73,7 +73,15 @@ def sayi(t, bc):
     except Exception:
         return None
 
+ULKE = "US|LN|NA|SW|GY|GR|FP|JP|HK|CN|KS|TT|IM|SM|CA|AU|DC|SS|FH|NO|BB|ID|AV|PL|LX|IE|KY"
 def kod_turet(isin, once):
+    if not isin.startswith("TR") and once:
+        t0 = str(once[0])
+        m = re.fullmatch(r"([A-Z0-9]{1,6})(?:%s)-[A-Z]{4}" % ULKE, t0) or re.fullmatch(r"([A-Z0-9]{1,6})\.[A-Z]{1,2}", t0)
+        if m:
+            return m.group(1)
+        if len(once) > 1 and re.fullmatch(r"[A-Z0-9]{1,6}", t0) and re.fullmatch(ULKE, str(once[1])):
+            return t0
     for t in once:
         m = re.fullmatch(r"([A-Z0-9]{3,6})\.E", str(t))
         if m:
@@ -174,8 +182,10 @@ def kayitlar(satirlar, bc):
     return out
 
 def sutun_bul(kay):
-    """Deger (TL) ve yuzde sutununu raporun kendi tutarliligindan bulur: deger/yuzde orani satirlarda ayni olmali.
-    Doner: (yuzde_toplami, v, p, S, tutarli_oran, tutarli_satir_indeksleri)"""
+    """Deger (TL) ve yuzde sutununu raporun kendi tutarliligindan bulur.
+    1) Sabit sutun adaylarindan en cok satirda deger/yuzde orani ayni (S) olani secilir -> S bulunur.
+    2) Her satirda (sutun yeri farkli olsa bile) deger/S = yuzde olan sayi cifti aranir.
+    Doner: (yuzde_toplami, S, tutarli_oran, {satir_no: (deger, yuzde)})"""
     en_iyi = None
     for p in (-1, -2, -3, -4):
         for v in (-2, -3, -4, -5, -6):
@@ -189,15 +199,34 @@ def sutun_bul(kay):
             if S <= 0:
                 continue
             iyi = [i for i, val, pc in rows if abs(val / S - pc) <= 0.011 + 0.01 * pc]
-            if len(iyi) < 3 or len(iyi) / len(rows) < 0.6:
+            if len(iyi) < 3:
                 continue
             tp = sum(kay[i][2][p] for i in iyi)
             if not (1 <= tp <= 100.6):
                 continue
-            aday = (tp, v, p, S, len(iyi) / len(rows), set(iyi))
-            if en_iyi is None or len(iyi) > len(en_iyi[5]) + 1 or (abs(len(iyi) - len(en_iyi[5])) <= 1 and (tp < en_iyi[0] - 0.01 or (abs(tp - en_iyi[0]) <= 0.01 and S > en_iyi[3]))):
-                en_iyi = aday
-    return en_iyi
+            if en_iyi is None or len(iyi) > en_iyi[0] + 1 or (abs(len(iyi) - en_iyi[0]) <= 1 and (tp < en_iyi[1] - 0.01 or (abs(tp - en_iyi[1]) <= 0.01 and S > en_iyi[2]))):
+                en_iyi = (len(iyi), tp, S)
+    if not en_iyi:
+        return None
+    S = en_iyi[2]
+    es, sayili = {}, 0
+    for i, (_, _, sy) in enumerate(kay):
+        if len(sy) < 2:
+            continue
+        sayili += 1
+        bul = None
+        for a in range(len(sy)):
+            for b_ in range(a + 1, len(sy)):
+                val, pc = sy[a], sy[b_]
+                if val > 0 and 0.005 < pc <= 100 and abs(val / S - pc) <= 0.011 + 0.01 * pc:
+                    if bul is None or val > bul[0]:
+                        bul = (val, pc)
+        if bul:
+            es[i] = bul
+    tp = sum(x[1] for x in es.values())
+    if not (1 <= tp <= 100.6) or len(es) < 3:
+        return None
+    return (tp, S, len(es) / max(1, sayili), es)
 
 def rapor_coz(b, fon_ad, beklenen=None):
     bolum = None
@@ -213,23 +242,29 @@ def rapor_coz(b, fon_ad, beklenen=None):
         return None, "rapordaki fon adi eslesmedi", sade(ilk)[:300]
     metin = "\n".join(x if isinstance(x, str) else " ".join(map(str, x)) for x in satir)
     bc = bicim(metin)
-    kay = kayitlar(satir, bc)
+    kay, gor = [], set()
+    for x in kayitlar(satir, bc):
+        anah = (x[0], tuple(x[2]))
+        if x[2] and anah in gor:
+            continue
+        gor.add(anah); kay.append(x)
     if len(kay) < 3:
         return None, "portfoy tablosunda yeterli satir yok (%d)" % len(kay), {"bolum": bolum if kaynak == "pdf" else None, "ornek": [str(x)[:160] for x in satir[:8]], "ilk": sade(ilk)[:300]}
     s = sutun_bul(kay)
     if not s:
         return None, "deger/yuzde sutunlari tutarli bulunamadi", [ (a, o[-4:] if o else [], y[-6:]) for a, o, y in kay[:6]]
-    tp, v, p, S, oran, iyi = s
+    tp, S, oran, es = s
     agg = {}
     for i, (isin, once, sy) in enumerate(kay):
-        if i not in iyi:
+        if i not in es:
             continue
         d = agg.setdefault(isin, {"isin": isin, "k": kod_turet(isin, once), "ad": "", "w": 0.0, "tl": 0.0})
         if not d["ad"]:
             ad = " ".join(str(t) for t in once if isinstance(t, str) and re.search(r"[A-Za-zÇĞİÖŞÜçğıöşü]{2,}", t) and not re.fullmatch(r"[A-Z0-9]{3,6}\.E", t))
-            ad = " ".join(w for w in ad.split() if w.upper() not in ("TL", "USD", "EUR", d["k"]))
+            ad = " ".join(w for w in ad.split() if w.upper() not in ("TL", "USD", "EUR", "GBP", "CHF", "JPY", "HKD", d["k"]) and not re.fullmatch(ULKE, w)
+                          and not re.fullmatch(r"[A-Z0-9]{1,6}(?:%s)-[A-Z]{4}|[A-Z0-9]{1,6}\.[A-Z]{1,2}" % ULKE, w))
             d["ad"] = re.sub(r"\s+", " ", ad).strip()[:48]
-        d["w"] += sy[p]; d["tl"] += sy[v]
+        d["tl"] += es[i][0]; d["w"] += es[i][1]
     L = []
     for d in agg.values():
         d["t"] = tur(d["isin"], d["ad"])
@@ -242,7 +277,7 @@ def rapor_coz(b, fon_ad, beklenen=None):
     if not L:
         return None, "hisse/fon pozisyonu yok"
     hs = round(sum(x["w"] for x in L), 2)
-    if oran < 0.9:
+    if oran < 0.85:
         return None, "satirlarin bir kismi tutarsiz (%.2f)" % oran
     if beklenen is not None and hs < beklenen:
         return None, "eksik okuma: hisse/fon toplami %%%.1f, en az %%%.0f bekleniyor" % (hs, beklenen)
