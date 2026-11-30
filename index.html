@@ -195,7 +195,7 @@ window.fetch=function(){return of.apply(this,arguments).then(function(r){try{var
 <div class="card"><details class="cl" id="clt">
 <summary><h2>Alım / satım işlemleri</h2></summary>
 <div class="mut" id="pos" style="margin-bottom:10px"></div>
-<div id="enp" style="margin:0 0 10px;padding:10px 12px;background:var(--card);border:1px solid var(--bd,#333);border-radius:12px;font-size:13px"><div style="font-weight:700;margin-bottom:6px">🥇 Sanal alım · Enpara gram altın / gümüş</div><div id="enpv" class="mut">Fiyatlar yükleniyor…</div><div class="row" style="margin-top:8px;gap:8px"><button class="ghost" id="enpa" type="button">Gram altın</button><button class="ghost" id="enpg" type="button">Gram gümüş</button></div><div class="mut" style="margin-top:6px;font-size:11.5px">Sanal kayıttır, gerçek işlem yapmaz. Alımda Enpara <b>satış</b>, satımda <b>alış</b> fiyatı forma gelir; değiştirebilirsin. Değer, Enpara alış fiyatıyla hesaplanır. Kaynak doviz.com, saatlik gecikme olabilir.</div></div>
+<div id="enp" style="margin:0 0 10px;padding:10px 12px;background:var(--card);border:1px solid var(--bd,#333);border-radius:12px;font-size:13px"><div style="font-weight:700;margin-bottom:6px">🥇 Sanal alım · Enpara gram altın</div><div id="enpv" class="mut">Fiyatlar yükleniyor…</div><div class="row" style="margin-top:8px;gap:8px"><button class="ghost" id="enpa" type="button">Gram altın</button></div><div class="mut" style="margin-top:6px;font-size:11.5px">Sanal kayıttır, gerçek işlem yapmaz. Alımda Enpara <b>satış</b>, satımda <b>alış</b> fiyatı forma gelir; değiştirebilirsin. Değer, Enpara alış fiyatıyla hesaplanır. Kaynak doviz.com, saatlik gecikme olabilir.</div></div>
 <div class="row"><label for="td">Tarih</label><input type="date" id="td" style="flex:2"></div>
 <div class="row"><label for="tt">Hisse</label><input id="tt" type="text" placeholder="THYAO" style="flex:2"></div>
 <div class="row"><label for="ty">İşlem</label><select id="ty" style="flex:2"><option value="a">Alım</option><option value="s">Satım</option></select></div>
@@ -226,6 +226,7 @@ var KEY="bist-takip-v2",PL=[];
 var S={"d":[],"t":[],"v":[],"seed":6};
 function mig(o){if(!o.t){o.t=(o.h||[]).map(function(h){return{d:"2026-11-01",t:h.t,y:"a",q:h.q,p:h.c,o:1};});delete o.h;}return o;}
 try{var raw=localStorage.getItem(KEY);if(raw){var o0=JSON.parse(raw);if(o0&&o0.d)S=mig(o0);}}catch(e){}
+(function(){try{if(S.gx)return;var G="GRAMGUMUS",y={t:(S.t||[]).filter(function(x){return x.t===G;}),v:(S.v||[]).filter(function(x){return x.t===G;})};if(y.t.length||y.v.length){try{localStorage.setItem("bist-gumus-yedek",JSON.stringify(y));}catch(e){}}S.t=(S.t||[]).filter(function(x){return x.t!==G;});if(S.v)S.v=S.v.filter(function(x){return x.t!==G;});(S.d||[]).forEach(function(x){if(x&&x.p&&typeof x.p==="object")delete x.p[G];});S.gx=1;localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}})();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var SEED=[];
 (function(){if(S.seed>=6)return;if(!(S.seed>=5)){var ds=["2026-11-02","2026-11-03"].concat(SEED.map(function(s){return s[0];}));S.d=S.d.filter(function(x){return ds.indexOf(x.d)<0;});}SEED.forEach(function(s){var f=S.d.filter(function(x){return x.d===s[0];})[0];if(f){if(!(f.b>0))f.b=s[2];}else S.d.push({d:s[0],p:s[1],b:s[2]});});S.seed=6;persist();})();
@@ -506,8 +507,8 @@ var ENP=null;
 function enpGec(q){if(!q||!(q.alis>0)||q.gecerli!==true)return false;var z=q.zaman?new Date(q.zaman).getTime():0;return z>0&&Date.now()-z<6*3600*1000;}
 function enpLive(k){var q=ENP&&ENP[k];if(!enpGec(q))return null;var t=new Date(ENP.updatedAt||q.zaman);return{p:q.alis,s:"Enpara "+t.toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"})};}
 function enpYaz(){var el=document.getElementById("enpv");if(!el)return;
-  var AD={GRAMALTIN:"Gram altın",GRAMGUMUS:"Gram gümüş"},h="",kz="",m=pos("9999-12-31");
-  ["GRAMALTIN","GRAMGUMUS"].forEach(function(t){var q=ENP&&ENP[t],ok=enpGec(q);
+  var AD={GRAMALTIN:"Gram altın"},h="",kz="",m=pos("9999-12-31");
+  ["GRAMALTIN"].forEach(function(t){var q=ENP&&ENP[t],ok=enpGec(q);
     if(!ok)h+='<div>'+AD[t]+': <b>—</b> <span class="mut">('+(q&&q.alis>0&&q.gecerli===false?'fiyat kontrolden geçmedi':q&&q.alis>0?'veri eski':'fiyat alınamadı')+', fiyatı kendin yaz)</span></div>';
     else h+='<div>'+AD[t]+': alış <b>'+fmt(q.alis)+'</b> · satış <b>'+(q.tamam===false?'—':fmt(q.satis))+'</b>'+(q.tamam===false?' <span class="mut">(satış doğrulanamadı, fark %'+String(q.makas).replace(".",",")+')</span>':'')+'</div>';
     var z=m[t];if(z&&z.q>0){if(ok){var v=z.q*q.alis,c=z.q*z.c,d=v-c;kz+='<div>'+AD[t]+' '+fq(z.q)+' g · maliyet '+fmt(c)+' · şimdi (Enpara alış) '+fmt(v)+' · <b style="color:'+(d>=0?'var(--pos)':'var(--neg)')+'">K/Z '+sg(d)+' TL ('+(d>=0?'+':'')+fmt(d/c*100)+'%)</b></div>';}
@@ -519,7 +520,7 @@ function enpDoldur(t){var e=document.getElementById("terr"),q=ENP&&ENP[t],y=docu
   var v=enpGec(q)?(y==="a"?(q.tamam===false?0:q.satis):q.alis):0;
   if(v>0){document.getElementById("tp").value=fx(v);e.textContent="";}
   else{document.getElementById("tp").value="";e.textContent=(y==="a"?"Enpara satış fiyatı doğrulanamadı":"Enpara alış fiyatı doğrulanamadı")+", fiyatı kendin yaz.";}}
-(function(){var a=document.getElementById("enpa"),g=document.getElementById("enpg");if(a)a.onclick=function(){enpDoldur("GRAMALTIN");};if(g)g.onclick=function(){enpDoldur("GRAMGUMUS");};
+(function(){var a=document.getElementById("enpa");if(a)a.onclick=function(){enpDoldur("GRAMALTIN");};
   fetch("enpara.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){ENP=j;enpYaz();try{kartlar();}catch(e){}try{renderBys();}catch(e){}}).catch(function(){ENP=null;enpYaz();});})();
 var INV={GRAMALTIN:"https://altin.doviz.com/enpara/gram-altin",GRAMGUMUS:"https://altin.doviz.com/enpara/gumus",THYAO:"https://www.investing.com/equities/turk-hava-yollari-historical-data",FROTO:"https://www.investing.com/equities/ford-otosan-historical-data"};
 document.getElementById("kb").onclick=function(){
@@ -580,7 +581,7 @@ window.addEventListener("message",function(e){if(e.source===fu.contentWindow&&e.
 /* ---- Panel ekleri: Bugun dikkat + hisse kartlari (karne.json'dan durum ve seviyeler) ---- */
 (function(){
 var ALIAS={"AKBANK":"AKBNK"},KR=null,KZ=null;
-var EMT={GRAMGUMUS:["GGUM","Gram gümüş"],GRAMALTIN:["GRAM","Gram altın"]};
+var EMT={GRAMALTIN:["GRAM","Gram altın"]};
 window.__emtiaKarne=function(k){var z=EMT[k];if(!z)return;
   var o=document.getElementById("emtk");if(!o){o=document.createElement("div");o.id="emtk";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;overflow:auto;padding:16px;box-sizing:border-box";document.body.appendChild(o);}
   function kapat(){o.style.display="none";document.body.style.overflow="";}
