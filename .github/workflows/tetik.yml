@@ -3,6 +3,7 @@
 #   Enpara gram altin / gumus .... 09:07 - 18:37 (enpara.yml)
 #   Analiz verisi (hisse gun ici) .. 10:07 - 17:37 (analiz.yml)
 #   BIST kapanis fiyatlari ......... 18:37'de bir kez (fiyat.yml); 18:23'teki kendi zamanlamasi de aynen duruyor
+#   FON BEKCISI .................... 11:07 - 18:37: fon verisi (fon/yabanci/borclanma/para) o gunun fiyatina gelmediyse ilgili botu baslatir
 # Yeni bot eklemek icin asagidaki listeye bir satir eklemek yeter. Baska dosyaya dokunmaz.
 name: Tetikleyici
 
@@ -22,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Saate gore botlari baslat
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,3 +41,16 @@ jobs:
           if [ "$H" -ge 9 ] && [ "$H" -le 18 ]; then baslat enpara.yml; fi
           if [ "$H" -ge 10 ] && [ "$H" -le 17 ]; then baslat analiz.yml; fi
           if [ "$H" -eq 18 ] && [ "$M" -ge 30 ]; then baslat fiyat.yml; fi
+          # ---- Fon bekcisi: veri tarihi beklenen gunden gerideyse ilgili botu baslat ----
+          if [ "$H" -ge 11 ] && [ "$H" -le 18 ]; then
+            BEKLENEN=$(TZ=Europe/Istanbul date +%F)
+            for cift in fon.yml:fonlar.json yabanci.yml:yabanci.json borclanma.yml:borclanma.json para.yml:para.json; do
+              WF=${cift%%:*}; JS=${cift##*:}
+              VERI=$(python3 -c "import json,collections;d=json.load(open('$JS'));c=collections.Counter(f.get('son_tarih') for f in d.get('fonlar',[]) if f.get('son_tarih'));print(c.most_common(1)[0][0] if c else '')" 2>/dev/null || echo "")
+              echo "$WF: veri tarihi='$VERI', beklenen='$BEKLENEN'"
+              if [ "$VERI" \< "$BEKLENEN" ]; then
+                DURUM=$(gh run list --workflow "$WF" --limit 1 --json status --jq '.[0].status' 2>/dev/null || echo "")
+                if [ "$DURUM" = "in_progress" ] || [ "$DURUM" = "queued" ]; then echo "$WF zaten calisiyor, atlandi."; else baslat "$WF"; fi
+              fi
+            done
+          fi
