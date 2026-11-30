@@ -161,18 +161,22 @@ function seriYukle(cb){var t=Object.keys(KAY).filter(function(x){return DATA[x]&
 function filtreler(){var L=["Hepsi"];if(TS==="tum")return L;
   ROWS.filter(function(r){return r.tur===TS;}).forEach(function(r){if(L.indexOf(r.alt)<0)L.push(r.alt);});return L;}
 /* ---- Fon verisi durumu: hangi fon grubu ne zaman guncellendi / ne zaman bekleniyor (saatler = botlarin zamanlamasi, TSI) ---- */
-var FSAAT={hisse:["10:20","20:37","22:20"],tema:["10:15","20:50","22:15"],borc:["10:25","20:57","22:25"],para:["10:30","21:05","22:30"]};
+var FSAAT={hisse:["09:20","10:20","11:20","12:20","20:37","22:20"],tema:["09:15","10:15","11:15","12:15","20:50","22:15"],borc:["09:25","10:25","11:25","12:25","20:57","22:25"],para:["09:30","10:30","11:30","12:30","21:05","22:30"]};
 var FAD={hisse:"Hisse fonları",tema:"Yabancı / tematik",borc:"Borçlanma araçları",para:"Para piyasası"};
 function fdTR(ms){var d=new Date(ms+108e5),p=function(n){return("0"+n).slice(-2);};return p(d.getUTCHours())+":"+p(d.getUTCMinutes());}
 function fdGun(ms){var d=new Date(ms+108e5),p=function(n){return("0"+n).slice(-2);};return p(d.getUTCDate())+"."+p(d.getUTCMonth()+1);}
 function fdSlotlar(t,now){var L=[],g=Math.floor((now+108e5)/864e5);for(var i=-6;i<=3;i++){var gm=(g+i)*864e5,w=new Date(gm).getUTCDay();if(w===0||w===6)continue;FSAAT[t].forEach(function(h){var a=h.split(":");L.push(gm+(+a[0]*60+ +a[1])*6e4-108e5);});}return L.sort(function(a,b){return a-b;});}
+function fdVeriGunu(d){var c={},en="",n=0;(d.fonlar||[]).forEach(function(f){var x=f.son_tarih;if(x){c[x]=(c[x]||0)+1;if(c[x]>n){n=c[x];en=x;}}});return en;}
+function fdBeklenen(now){var g=Math.floor((now+108e5)/864e5),dk=((now+108e5)%864e5)/6e4;var w=new Date(g*864e5).getUTCDay();
+  var gun=g;if(!(w>=1&&w<=5&&dk>=11*60+10)){gun=g-1;}while(true){var q=new Date(gun*864e5).getUTCDay();if(q===0||q===6)gun--;else break;}
+  return new Date(gun*864e5).toISOString().slice(0,10);}
 function fdSatir(t,now){var d=DATA[t];if(!d)return null;var u=Date.parse(d.updatedAt||"");if(!(u>0))return null;
   var L=fdSlotlar(t,now),son=null,sir=null;L.forEach(function(x){if(x<=now)son=x;else if(sir===null)sir=x;});
-  var bugun=fdGun(now)===fdGun(sir||now);
-  var sirS=sir?(fdGun(sir)===fdGun(now)?"bugün ":fdGun(sir)+" ")+fdTR(sir):"";
-  if(son!==null&&u>=son-5*6e4)return{ic:"✓",renk:"#4ade80",d:"güncel",y:"güncellendi "+(fdGun(u)===fdGun(now)?"":fdGun(u)+" ")+fdTR(u)+(sirS?" · sıradaki "+sirS:"")};
-  if(son!==null&&now-son<90*6e4)return{ic:"⏱",renk:"#facc15",d:"bekleniyor",y:"planlı "+fdTR(son)+" güncellemesi bekleniyor · son güncelleme "+fdGun(u)+" "+fdTR(u)};
-  return{ic:"!",renk:"#fb923c",d:"gecikti",y:"planlı güncelleme gelmedi (otomatik yeniden denenir) · son güncelleme "+fdGun(u)+" "+fdTR(u)+(sirS?" · sıradaki "+sirS:"")};}
+  var vg=fdVeriGunu(d),bk=fdBeklenen(now),vt=vg?vg.slice(8,10)+"."+vg.slice(5,7):"?",bt=bk.slice(8,10)+"."+bk.slice(5,7);
+  var sirS=sir?(fdGun(sir)===fdGun(now)?"bugün ":fdGun(sir)+" ")+fdTR(sir):"",gs=fdGun(u)+" "+fdTR(u);
+  if(vg>=bk)return{ic:"✓",renk:"#4ade80",d:"güncel",y:vt+" fiyatları alındı · güncellendi "+gs+(sirS?" · sıradaki kontrol "+sirS:"")};
+  if(son!==null&&now-son<90*6e4)return{ic:"⏱",renk:"#facc15",d:"bekleniyor",y:bt+" fiyatları bekleniyor (TEFAS yayınlayınca alınır) · şu an "+vt+" fiyatları · kontrol "+(sirS||"-")};
+  return{ic:"!",renk:"#fb923c",d:"gecikti",y:bt+" fiyatı alınamadı, otomatik yeniden denenir · şu an "+vt+" fiyatları"+(sirS?" · sıradaki "+sirS:"")};}
 function fdCiz(){var el=document.getElementById("fdur");if(!el)return;var now=Date.now(),T=TS==="tum"?["hisse","tema","borc","para"]:[TS],h="",say=0;
   T.forEach(function(t){var x=fdSatir(t,now);if(!x)return;say++;h+='<div class="fdl"><span class="fdi" style="background:'+x.renk+'">'+x.ic+'</span><span class="fdn"><b>'+FAD[t]+'</b><small>'+esc(x.y)+'</small></span><span class="fdd" style="color:'+x.renk+'">'+x.d+'</span></div>';});
   el.innerHTML=say?'<div class="fdr"><div class="fdt">Fon verisi durumu</div>'+h+'</div>':"";}
