@@ -7,6 +7,7 @@ on:
   schedule:
     - cron: "50 17 * * 1-5"    # hafta ici 20:50 (Turkiye saati)
     - cron: "15 7 * * 1-5"    # hafta ici 10:15 (Turkiye saati), sabah yedek tur
+    - cron: "15 19 * * 1-5"    # hafta ici 22:15 (Turkiye saati), gece yedek tur
   workflow_dispatch:
 
 permissions:
