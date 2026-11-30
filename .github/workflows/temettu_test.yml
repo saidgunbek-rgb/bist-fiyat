@@ -1,0 +1,22 @@
+name: Temettu kaynak testi
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install borsapy 2>&1 | tail -1
+      - run: python3 temettu_test.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add temettu-test.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Temettu kaynak testi"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
