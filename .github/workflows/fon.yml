@@ -3,7 +3,7 @@ name: Fon bulucu
 on:
   schedule:
     - cron: "37 17 * * 1-5"
-    - cron: "20 7 * * 1-5"    # hafta ici 10:20 (Turkiye saati), sabah yedek tur
+    - cron: "20 6,7,8,9 * * 1-5"    # hafta ici 09:20, 10:20, 11:20, 12:20 (Turkiye saati): TEFAS gunun fiyatini sabah yayinlar, gelene kadar tekrar dener
     - cron: "20 19 * * 1-5"    # hafta ici 22:20 (Turkiye saati), gece yedek tur
   workflow_dispatch:
 
