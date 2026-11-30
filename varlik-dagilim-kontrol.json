@@ -1,10 +1,6 @@
 {
- "zaman": "2026-11-30 08:22",
+ "zaman": "2026-11-30 08:47",
  "fonlar": {
-  "ZTG": "yuzde aralik disi",
-  "DRT": "yuzde aralik disi",
-  "ZIH": "ok",
-  "ZTS": "ok",
   "YHK": "ok",
   "YHZ": "ok",
   "AKU": "ok",
@@ -19,7 +15,7 @@
   "AK3": "ok",
   "YEF": "ok",
   "ZHH": "ok",
-  "YLE": "ok",
+  "YLE": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
   "ALC": "ok",
   "DXP": "ok",
   "GAE": "ok",
@@ -32,7 +28,7 @@
   "TZD": "ok",
   "YDI": "ok",
   "GHS": "ok",
-  "IHT": "ok",
+  "IHT": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
   "IML": "ok",
   "TIL": "ok",
   "BIG": "ok",
@@ -51,21 +47,21 @@
   "YLY": "ok",
   "BIO": "ok",
   "TTE": "ok",
-  "KPH": "ok",
-  "TAU": "ok",
+  "KPH": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
+  "TAU": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
   "BDY": "ok",
   "DTL": "ok",
   "ZJV": "ok",
   "ZJL": "ok",
   "YHB": "ok",
-  "ZLH": "ok",
+  "ZLH": "ConnectTimeout: timed out",
   "GRT": "ok",
   "KVT": "ok",
   "NST": "ok",
   "GID": "ok",
   "GOH": "ok",
   "DHJ": "ok",
-  "IDH": "ok",
+  "IDH": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
   "TI3": "ok",
   "BGR": "ok",
   "PSH": "ok",
@@ -73,13 +69,13 @@
   "VPH": "ok",
   "ZTV": "ok",
   "AES": "ok",
-  "SGT": "ok",
+  "SGT": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
   "CPT": "ok",
   "YIT": "ok",
   "ECA": "ok",
   "GZG": "ok",
   "EBD": "ok",
-  "IJZ": "ok",
+  "IJZ": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
   "GBG": "ok",
   "TGE": "ok",
   "AFS": "ok",
@@ -92,9 +88,9 @@
   "BVV": "ok",
   "TEJ": "ok",
   "TFF": "ok",
-  "YTV": "ok",
-  "AFV": "ok",
-  "IRT": "ok",
+  "YTV": "ConnectTimeout: timed out",
+  "AFV": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
+  "IRT": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
   "OJT": "ok",
   "IJC": "ok",
   "HOY": "ok",
@@ -106,6 +102,7 @@
   "AFA": "ok",
   "DFC": "ok",
   "GUH": "ok",
+  "ZTG": "yuzde aralik disi",
   "RUT": "ok",
   "GMD": "ok",
   "GPT": "ok",
@@ -114,7 +111,7 @@
   "JET": "ok",
   "YLC": "ok",
   "MTV": "ok",
-  "BCK": "ok",
+  "BCK": "ConnectTimeout: timed out",
   "VCY": "ok",
   "TAR": "ok",
   "HOA": "ok",
@@ -123,10 +120,10 @@
   "YAY": "ok",
   "IVY": "ok",
   "GZH": "ok",
-  "TMZ": "ok",
-  "NTI": "ok",
+  "TMZ": "APIError: API Error: TEFAS dagilimSiraliGetirT rate limited (HTTP 429). The block clears in about 45 seconds.",
+  "NTI": "ConnectTimeout: timed out",
   "DTZ": "ok",
-  "IEV": "ok",
+  "IEV": "ConnectTimeout: timed out",
   "MTS": "ok",
   "ZFB": "ok",
   "OLD": "ok",
@@ -139,131 +136,88 @@
   "AFT": "ok",
   "URA": "ok",
   "ZMY": "ok",
-  "EVM": "ok",
-  "YTD": "ok",
+  "EVM": "ConnectTimeout: timed out",
+  "YTD": "ConnectTimeout: timed out",
+  "DRT": "yuzde aralik disi",
   "HTK": "ok",
   "RFM": "ok",
-  "SGK": "sure doldu",
-  "YZT": "sure doldu"
+  "SGK": "ok",
+  "YZT": "ok",
+  "ZIH": "ok",
+  "ZTS": "ok"
  },
  "tani": {
-  "ZTG": {
-   "tip": "DataFrame",
-   "satir": 5,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 62.8
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 37.97
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "d",
-     "asset_type": "Diğer",
-     "asset_name": "Other",
-     "weight": -5.37
-    }
-   ]
-  },
-  "DRT": {
-   "tip": "DataFrame",
-   "satir": 6,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 59.47
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "ybyf",
-     "asset_type": "Yabancı Borsa Yatırım Fonları",
-     "asset_name": "Foreign ETFs",
-     "weight": 34.11
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 22.13
-    }
-   ]
-  },
-  "ZTS": {
+  "AKU": {
    "tip": "DataFrame",
    "satir": 4,
    "ornek": [
     {
      "index": 0,
      "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 55.61
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
      "code": "hs",
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
-     "weight": 21.28
+     "weight": 82.41
     },
     {
-     "index": 2,
+     "index": 1,
      "Date": "2026-11-27 00:00:00",
      "code": "tr",
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
-     "weight": 12.95
-    }
-   ]
-  },
-  "ZIH": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 67.55
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 16.32
+     "weight": 7.35
     },
     {
      "index": 2,
      "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 6.98
+    }
+   ]
+  },
+  "GKG": {
+   "tip": "DataFrame",
+   "satir": 2,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 86.12
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 13.88
+    }
+   ]
+  },
+  "YHK": {
+   "tip": "DataFrame",
+   "satir": 2,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 92.72
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
      "code": "yyf",
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
-     "weight": 9.76
+     "weight": 7.28
     }
    ]
   },
@@ -297,110 +251,6 @@
     }
    ]
   },
-  "AKU": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 82.41
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 7.35
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 6.98
-    }
-   ]
-  },
-  "YHK": {
-   "tip": "DataFrame",
-   "satir": 2,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 92.72
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 7.28
-    }
-   ]
-  },
-  "GTH": {
-   "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 87.95
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 11.08
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 0.97
-    }
-   ]
-  },
-  "GKG": {
-   "tip": "DataFrame",
-   "satir": 2,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 86.12
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 13.88
-    }
-   ]
-  },
   "GKV": {
    "tip": "DataFrame",
    "satir": 2,
@@ -420,66 +270,6 @@
      "asset_type": "Katılma Hesabı (TL)",
      "asset_name": "TL Participation Accounts",
      "weight": 9.58
-    }
-   ]
-  },
-  "KH1": {
-   "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 81.49
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "btas",
-     "asset_type": "BİST Taahhütlü İşlem Pazarı Satım",
-     "asset_name": "BIST Committed Transactions Market Sale",
-     "weight": 9.61
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "khtl",
-     "asset_type": "Katılma Hesabı (TL)",
-     "asset_name": "TL Participation Accounts",
-     "weight": 8.9
-    }
-   ]
-  },
-  "DLD": {
-   "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 88.63
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tpp",
-     "asset_type": "Takasbank Para Piyasası",
-     "asset_name": "Takasbank Money Market",
-     "weight": 9.33
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vmtl",
-     "asset_type": "Mevduat (TL)",
-     "asset_name": "TL Deposits",
-     "weight": 2.04
     }
    ]
   },
@@ -513,6 +303,66 @@
     }
    ]
   },
+  "GTH": {
+   "tip": "DataFrame",
+   "satir": 3,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 87.95
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 11.08
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 0.97
+    }
+   ]
+  },
+  "KH1": {
+   "tip": "DataFrame",
+   "satir": 3,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 81.49
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "btas",
+     "asset_type": "BİST Taahhütlü İşlem Pazarı Satım",
+     "asset_name": "BIST Committed Transactions Market Sale",
+     "weight": 9.61
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "khtl",
+     "asset_type": "Katılma Hesabı (TL)",
+     "asset_name": "TL Participation Accounts",
+     "weight": 8.9
+    }
+   ]
+  },
   "DPT": {
    "tip": "DataFrame",
    "satir": 4,
@@ -543,6 +393,36 @@
     }
    ]
   },
+  "DLD": {
+   "tip": "DataFrame",
+   "satir": 3,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 88.63
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tpp",
+     "asset_type": "Takasbank Para Piyasası",
+     "asset_name": "Takasbank Money Market",
+     "weight": 9.33
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vmtl",
+     "asset_type": "Mevduat (TL)",
+     "asset_name": "TL Deposits",
+     "weight": 2.04
+    }
+   ]
+  },
   "GIE": {
    "tip": "DataFrame",
    "satir": 4,
@@ -570,36 +450,6 @@
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
      "weight": 0.83
-    }
-   ]
-  },
-  "AK3": {
-   "tip": "DataFrame",
-   "satir": 7,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 84.85
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 9.97
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 4.02
     }
    ]
   },
@@ -655,9 +505,9 @@
     }
    ]
   },
-  "YLE": {
+  "AK3": {
    "tip": "DataFrame",
-   "satir": 3,
+   "satir": 7,
    "ornek": [
     {
      "index": 0,
@@ -665,53 +515,23 @@
      "code": "hs",
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
-     "weight": 88.55
+     "weight": 84.85
     },
     {
      "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 11.05
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 0.4
-    }
-   ]
-  },
-  "ALC": {
-   "tip": "DataFrame",
-   "satir": 5,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 90.47
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 3.75
-    },
-    {
-     "index": 2,
      "Date": "2026-11-27 00:00:00",
      "code": "tr",
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
-     "weight": 3.31
+     "weight": 9.97
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 4.02
     }
    ]
   },
@@ -745,36 +565,6 @@
     }
    ]
   },
-  "TIE": {
-   "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 96.33
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 2.97
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 0.7
-    }
-   ]
-  },
   "GAE": {
    "tip": "DataFrame",
    "satir": 5,
@@ -805,7 +595,7 @@
     }
    ]
   },
-  "DKH": {
+  "TIE": {
    "tip": "DataFrame",
    "satir": 3,
    "ornek": [
@@ -815,37 +605,7 @@
      "code": "hs",
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
-     "weight": 92.7
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "khtl",
-     "asset_type": "Katılma Hesabı (TL)",
-     "asset_name": "TL Participation Accounts",
-     "weight": 5.6
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "osks",
-     "asset_type": "Özel Sektör Kira Sertifikaları",
-     "asset_name": "Corporate Sukuk",
-     "weight": 1.7
-    }
-   ]
-  },
-  "FUA": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 84.48
+     "weight": 96.33
     },
     {
      "index": 1,
@@ -853,7 +613,7 @@
      "code": "tr",
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
-     "weight": 11.58
+     "weight": 2.97
     },
     {
      "index": 2,
@@ -861,7 +621,37 @@
      "code": "yyf",
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
-     "weight": 3.55
+     "weight": 0.7
+    }
+   ]
+  },
+  "ALC": {
+   "tip": "DataFrame",
+   "satir": 5,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 90.47
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 3.75
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 3.31
     }
    ]
   },
@@ -1015,36 +805,6 @@
     }
    ]
   },
-  "IHT": {
-   "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 91.24
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 6.78
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 1.98
-    }
-   ]
-  },
   "GHS": {
    "tip": "DataFrame",
    "satir": 4,
@@ -1075,29 +835,7 @@
     }
    ]
   },
-  "BIG": {
-   "tip": "DataFrame",
-   "satir": 2,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 92.09
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 7.91
-    }
-   ]
-  },
-  "IML": {
+  "DKH": {
    "tip": "DataFrame",
    "satir": 3,
    "ornek": [
@@ -1107,23 +845,23 @@
      "code": "hs",
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
-     "weight": 95.31
+     "weight": 92.7
     },
     {
      "index": 1,
      "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 4.01
+     "code": "khtl",
+     "asset_type": "Katılma Hesabı (TL)",
+     "asset_name": "TL Participation Accounts",
+     "weight": 5.6
     },
     {
      "index": 2,
      "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 0.68
+     "code": "osks",
+     "asset_type": "Özel Sektör Kira Sertifikaları",
+     "asset_name": "Corporate Sukuk",
+     "weight": 1.7
     }
    ]
   },
@@ -1157,6 +895,80 @@
     }
    ]
   },
+  "BIG": {
+   "tip": "DataFrame",
+   "satir": 2,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 92.09
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 7.91
+    }
+   ]
+  },
+  "FUA": {
+   "tip": "DataFrame",
+   "satir": 4,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 84.48
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 11.58
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 3.55
+    }
+   ]
+  },
+  "SSS": {
+   "tip": "DataFrame",
+   "satir": 2,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 90.91
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 9.09
+    }
+   ]
+  },
   "BUY": {
    "tip": "DataFrame",
    "satir": 5,
@@ -1187,9 +999,9 @@
     }
    ]
   },
-  "SSS": {
+  "IML": {
    "tip": "DataFrame",
-   "satir": 2,
+   "satir": 3,
    "ornek": [
     {
      "index": 0,
@@ -1197,67 +1009,15 @@
      "code": "hs",
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
-     "weight": 90.91
+     "weight": 95.31
     },
     {
      "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 9.09
-    }
-   ]
-  },
-  "VAY": {
-   "tip": "DataFrame",
-   "satir": 5,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 85.59
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 8.12
-    },
-    {
-     "index": 2,
      "Date": "2026-11-27 00:00:00",
      "code": "tr",
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
-     "weight": 2.89
-    }
-   ]
-  },
-  "DZE": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 92.03
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tpp",
-     "asset_type": "Takasbank Para Piyasası",
-     "asset_name": "Takasbank Money Market",
-     "weight": 5.83
+     "weight": 4.01
     },
     {
      "index": 2,
@@ -1265,7 +1025,7 @@
      "code": "yyf",
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
-     "weight": 1.61
+     "weight": 0.68
     }
    ]
   },
@@ -1296,36 +1056,6 @@
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
      "weight": 1.09
-    }
-   ]
-  },
-  "ICZ": {
-   "tip": "DataFrame",
-   "satir": 5,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 87.98
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 5.88
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 5.28
     }
    ]
   },
@@ -1389,6 +1119,36 @@
     }
    ]
   },
+  "ICZ": {
+   "tip": "DataFrame",
+   "satir": 5,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 87.98
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 5.88
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 5.28
+    }
+   ]
+  },
   "TI2": {
    "tip": "DataFrame",
    "satir": 4,
@@ -1419,9 +1179,9 @@
     }
    ]
   },
-  "HIH": {
+  "DZE": {
    "tip": "DataFrame",
-   "satir": 3,
+   "satir": 4,
    "ornek": [
     {
      "index": 0,
@@ -1429,45 +1189,15 @@
      "code": "hs",
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
-     "weight": 92.56
+     "weight": 92.03
     },
     {
      "index": 1,
      "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 5.34
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 2.1
-    }
-   ]
-  },
-  "ADP": {
-   "tip": "DataFrame",
-   "satir": 6,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 87.35
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "byf",
-     "asset_type": "Borsa Yatırım Fonları Katılma Payları",
-     "asset_name": "ETF Shares",
-     "weight": 7.12
+     "code": "tpp",
+     "asset_type": "Takasbank Para Piyasası",
+     "asset_name": "Takasbank Money Market",
+     "weight": 5.83
     },
     {
      "index": 2,
@@ -1475,37 +1205,7 @@
      "code": "yyf",
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
-     "weight": 2.19
-    }
-   ]
-  },
-  "YLY": {
-   "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 84.62
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 11.71
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 3.67
+     "weight": 1.61
     }
    ]
   },
@@ -1536,6 +1236,66 @@
      "asset_type": "Finansman Bonosu",
      "asset_name": "Commercial Paper",
      "weight": 5.6
+    }
+   ]
+  },
+  "VAY": {
+   "tip": "DataFrame",
+   "satir": 5,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 85.59
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 8.12
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 2.89
+    }
+   ]
+  },
+  "YLY": {
+   "tip": "DataFrame",
+   "satir": 3,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 84.62
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 11.71
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 3.67
     }
    ]
   },
@@ -1599,9 +1359,9 @@
     }
    ]
   },
-  "KPH": {
+  "HIH": {
    "tip": "DataFrame",
-   "satir": 4,
+   "satir": 3,
    "ornek": [
     {
      "index": 0,
@@ -1609,7 +1369,7 @@
      "code": "hs",
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
-     "weight": 90.04
+     "weight": 92.56
     },
     {
      "index": 1,
@@ -1617,7 +1377,7 @@
      "code": "tr",
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
-     "weight": 6.86
+     "weight": 5.34
     },
     {
      "index": 2,
@@ -1625,37 +1385,7 @@
      "code": "vint",
      "asset_type": "Vadeli İşlemler Nakit Teminatları",
      "asset_name": "Futures Margin",
-     "weight": 1.55
-    }
-   ]
-  },
-  "TAU": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 94.94
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 2.73
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 1.25
+     "weight": 2.1
     }
    ]
   },
@@ -1741,6 +1471,36 @@
     }
    ]
   },
+  "ADP": {
+   "tip": "DataFrame",
+   "satir": 6,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 87.35
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "byf",
+     "asset_type": "Borsa Yatırım Fonları Katılma Payları",
+     "asset_name": "ETF Shares",
+     "weight": 7.12
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 2.19
+    }
+   ]
+  },
   "ZJL": {
    "tip": "DataFrame",
    "satir": 3,
@@ -1798,36 +1558,6 @@
      "asset_type": "Vadeli İşlemler Nakit Teminatları",
      "asset_name": "Futures Margin",
      "weight": 2.56
-    }
-   ]
-  },
-  "ZLH": {
-   "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 87.52
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 12.47
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 0.01
     }
    ]
   },
@@ -1981,66 +1711,6 @@
     }
    ]
   },
-  "DHJ": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 90.02
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "gsykb",
-     "asset_type": "Girişim Sermayesi Yatırım Fonları Katılma Payları",
-     "asset_name": "VC Fund Shares",
-     "weight": 5.57
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 3.81
-    }
-   ]
-  },
-  "IDH": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 94.95
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 4.15
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 0.85
-    }
-   ]
-  },
   "TI3": {
    "tip": "DataFrame",
    "satir": 4,
@@ -2131,28 +1801,6 @@
     }
    ]
   },
-  "VPH": {
-   "tip": "DataFrame",
-   "satir": 2,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 96.93
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 3.07
-    }
-   ]
-  },
   "VHK": {
    "tip": "DataFrame",
    "satir": 3,
@@ -2180,6 +1828,28 @@
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
      "weight": 1.18
+    }
+   ]
+  },
+  "VPH": {
+   "tip": "DataFrame",
+   "satir": 2,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 96.93
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 3.07
     }
    ]
   },
@@ -2213,25 +1883,25 @@
     }
    ]
   },
-  "AES": {
+  "DHJ": {
    "tip": "DataFrame",
-   "satir": 5,
+   "satir": 4,
    "ornek": [
     {
      "index": 0,
      "Date": "2026-11-27 00:00:00",
-     "code": "ybyf",
-     "asset_type": "Yabancı Borsa Yatırım Fonları",
-     "asset_name": "Foreign ETFs",
-     "weight": 90.1
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 90.02
     },
     {
      "index": 1,
      "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 6.59
+     "code": "gsykb",
+     "asset_type": "Girişim Sermayesi Yatırım Fonları Katılma Payları",
+     "asset_name": "VC Fund Shares",
+     "weight": 5.57
     },
     {
      "index": 2,
@@ -2239,37 +1909,7 @@
      "code": "tr",
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
-     "weight": 2.8
-    }
-   ]
-  },
-  "SGT": {
-   "tip": "DataFrame",
-   "satir": 7,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 68.16
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 14.3
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 10.55
+     "weight": 3.81
     }
    ]
   },
@@ -2423,25 +2063,25 @@
     }
    ]
   },
-  "IJZ": {
+  "AES": {
    "tip": "DataFrame",
-   "satir": 6,
+   "satir": 5,
    "ornek": [
     {
      "index": 0,
      "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 71.58
+     "code": "ybyf",
+     "asset_type": "Yabancı Borsa Yatırım Fonları",
+     "asset_name": "Foreign ETFs",
+     "weight": 90.1
     },
     {
      "index": 1,
      "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 21.69
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 6.59
     },
     {
      "index": 2,
@@ -2449,7 +2089,7 @@
      "code": "tr",
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
-     "weight": 4.92
+     "weight": 2.8
     }
    ]
   },
@@ -2633,6 +2273,36 @@
     }
    ]
   },
+  "RPM": {
+   "tip": "DataFrame",
+   "satir": 4,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 71.72
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 21.56
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 6.14
+    }
+   ]
+  },
   "BTE": {
    "tip": "DataFrame",
    "satir": 5,
@@ -2663,36 +2333,6 @@
     }
    ]
   },
-  "GZL": {
-   "tip": "DataFrame",
-   "satir": 7,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 56.85
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 18.95
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 10.79
-    }
-   ]
-  },
   "BVV": {
    "tip": "DataFrame",
    "satir": 6,
@@ -2720,36 +2360,6 @@
      "asset_type": "Finansman Bonosu",
      "asset_name": "Commercial Paper",
      "weight": 13.54
-    }
-   ]
-  },
-  "RPM": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 71.72
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 21.56
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 6.14
     }
    ]
   },
@@ -2805,9 +2415,9 @@
     }
    ]
   },
-  "AFV": {
+  "GZL": {
    "tip": "DataFrame",
-   "satir": 3,
+   "satir": 7,
    "ornek": [
     {
      "index": 0,
@@ -2815,83 +2425,23 @@
      "code": "yhs",
      "asset_type": "Yabancı Hisse Senedi",
      "asset_name": "Foreign Stocks",
-     "weight": 97.98
+     "weight": 56.85
     },
     {
      "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 18.95
+    },
+    {
+     "index": 2,
      "Date": "2026-11-27 00:00:00",
      "code": "tr",
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
-     "weight": 1.78
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 0.24
-    }
-   ]
-  },
-  "YTV": {
-   "tip": "DataFrame",
-   "satir": 8,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 55.98
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 16.74
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "ybyf",
-     "asset_type": "Yabancı Borsa Yatırım Fonları",
-     "asset_name": "Foreign ETFs",
-     "weight": 9.47
-    }
-   ]
-  },
-  "IRT": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 65.03
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 21.3
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "ybyf",
-     "asset_type": "Yabancı Borsa Yatırım Fonları",
-     "asset_name": "Foreign ETFs",
-     "weight": 7.08
+     "weight": 10.79
     }
    ]
   },
@@ -2955,36 +2505,6 @@
     }
    ]
   },
-  "GBV": {
-   "tip": "DataFrame",
-   "satir": 8,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 58.27
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 21.67
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "osdb",
-     "asset_type": "Özel Sektör Dış Borçlanma Araçları",
-     "asset_name": "Corporate Eurobonds",
-     "weight": 10.7
-    }
-   ]
-  },
   "HOY": {
    "tip": "DataFrame",
    "satir": 6,
@@ -3015,6 +2535,36 @@
     }
    ]
   },
+  "GBV": {
+   "tip": "DataFrame",
+   "satir": 8,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 58.27
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 21.67
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "osdb",
+     "asset_type": "Özel Sektör Dış Borçlanma Araçları",
+     "asset_name": "Corporate Eurobonds",
+     "weight": 10.7
+    }
+   ]
+  },
   "MET": {
    "tip": "DataFrame",
    "satir": 6,
@@ -3042,6 +2592,36 @@
      "asset_type": "Vadeli İşlemler Nakit Teminatları",
      "asset_name": "Futures Margin",
      "weight": 9.58
+    }
+   ]
+  },
+  "TMG": {
+   "tip": "DataFrame",
+   "satir": 9,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 87.61
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "dt",
+     "asset_type": "Devlet Tahvili",
+     "asset_name": "Government Bonds",
+     "weight": 5.41
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "ybyf",
+     "asset_type": "Yabancı Borsa Yatırım Fonları",
+     "asset_name": "Foreign ETFs",
+     "weight": 3.53
     }
    ]
   },
@@ -3105,96 +2685,6 @@
     }
    ]
   },
-  "TMG": {
-   "tip": "DataFrame",
-   "satir": 9,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 87.61
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "dt",
-     "asset_type": "Devlet Tahvili",
-     "asset_name": "Government Bonds",
-     "weight": 5.41
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "ybyf",
-     "asset_type": "Yabancı Borsa Yatırım Fonları",
-     "asset_name": "Foreign ETFs",
-     "weight": 3.53
-    }
-   ]
-  },
-  "GUH": {
-   "tip": "DataFrame",
-   "satir": 5,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 90.88
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 6.02
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 3.07
-    }
-   ]
-  },
-  "RUT": {
-   "tip": "DataFrame",
-   "satir": 7,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 59.4
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 10.48
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 9.98
-    }
-   ]
-  },
   "AFA": {
    "tip": "DataFrame",
    "satir": 5,
@@ -3255,39 +2745,9 @@
     }
    ]
   },
-  "GMD": {
+  "GUH": {
    "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 74.04
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 18.56
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "gsykb",
-     "asset_type": "Girişim Sermayesi Yatırım Fonları Katılma Payları",
-     "asset_name": "VC Fund Shares",
-     "weight": 7.4
-    }
-   ]
-  },
-  "RTG": {
-   "tip": "DataFrame",
-   "satir": 4,
+   "satir": 5,
    "ornek": [
     {
      "index": 0,
@@ -3295,23 +2755,53 @@
      "code": "yhs",
      "asset_type": "Yabancı Hisse Senedi",
      "asset_name": "Foreign Stocks",
-     "weight": 65.68
+     "weight": 90.88
     },
     {
      "index": 1,
      "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 20.5
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 6.02
     },
     {
      "index": 2,
      "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 3.07
+    }
+   ]
+  },
+  "ZTG": {
+   "tip": "DataFrame",
+   "satir": 5,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 62.8
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
      "code": "yyf",
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
-     "weight": 12.59
+     "weight": 37.97
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "d",
+     "asset_type": "Diğer",
+     "asset_name": "Other",
+     "weight": -5.37
     }
    ]
   },
@@ -3345,7 +2835,7 @@
     }
    ]
   },
-  "GBC": {
+  "RTG": {
    "tip": "DataFrame",
    "satir": 4,
    "ornek": [
@@ -3355,37 +2845,7 @@
      "code": "yhs",
      "asset_type": "Yabancı Hisse Senedi",
      "asset_name": "Foreign Stocks",
-     "weight": 88.56
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vmd",
-     "asset_type": "Mevduat (Döviz)",
-     "asset_name": "FX Deposits",
-     "weight": 10.13
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 0.99
-    }
-   ]
-  },
-  "JET": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 71.02
+     "weight": 65.68
     },
     {
      "index": 1,
@@ -3393,7 +2853,7 @@
      "code": "hs",
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
-     "weight": 21.45
+     "weight": 20.5
     },
     {
      "index": 2,
@@ -3401,7 +2861,37 @@
      "code": "yyf",
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
-     "weight": 7.39
+     "weight": 12.59
+    }
+   ]
+  },
+  "RUT": {
+   "tip": "DataFrame",
+   "satir": 7,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 59.4
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 10.48
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 9.98
     }
    ]
   },
@@ -3435,36 +2925,6 @@
     }
    ]
   },
-  "BCK": {
-   "tip": "DataFrame",
-   "satir": 6,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 57.46
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 16.66
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 13.85
-    }
-   ]
-  },
   "MTV": {
    "tip": "DataFrame",
    "satir": 6,
@@ -3492,6 +2952,126 @@
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
      "weight": 12.31
+    }
+   ]
+  },
+  "GBC": {
+   "tip": "DataFrame",
+   "satir": 4,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 88.56
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vmd",
+     "asset_type": "Mevduat (Döviz)",
+     "asset_name": "FX Deposits",
+     "weight": 10.13
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 0.99
+    }
+   ]
+  },
+  "VCY": {
+   "tip": "DataFrame",
+   "satir": 5,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 59.59
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 26.12
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 7.28
+    }
+   ]
+  },
+  "TAR": {
+   "tip": "DataFrame",
+   "satir": 3,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 65.94
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 31.4
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 2.66
+    }
+   ]
+  },
+  "GMD": {
+   "tip": "DataFrame",
+   "satir": 3,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 74.04
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "vint",
+     "asset_type": "Vadeli İşlemler Nakit Teminatları",
+     "asset_name": "Futures Margin",
+     "weight": 18.56
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "gsykb",
+     "asset_type": "Girişim Sermayesi Yatırım Fonları Katılma Payları",
+     "asset_name": "VC Fund Shares",
+     "weight": 7.4
     }
    ]
   },
@@ -3555,9 +3135,9 @@
     }
    ]
   },
-  "TAR": {
+  "JET": {
    "tip": "DataFrame",
-   "satir": 3,
+   "satir": 4,
    "ornek": [
     {
      "index": 0,
@@ -3565,7 +3145,7 @@
      "code": "yhs",
      "asset_type": "Yabancı Hisse Senedi",
      "asset_name": "Foreign Stocks",
-     "weight": 65.94
+     "weight": 71.02
     },
     {
      "index": 1,
@@ -3573,37 +3153,7 @@
      "code": "hs",
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
-     "weight": 31.4
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 2.66
-    }
-   ]
-  },
-  "VCY": {
-   "tip": "DataFrame",
-   "satir": 5,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 59.59
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 26.12
+     "weight": 21.45
     },
     {
      "index": 2,
@@ -3611,67 +3161,7 @@
      "code": "yyf",
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
-     "weight": 7.28
-    }
-   ]
-  },
-  "PIL": {
-   "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 41.86
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 41.75
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "byf",
-     "asset_type": "Borsa Yatırım Fonları Katılma Payları",
-     "asset_name": "ETF Shares",
-     "weight": 16.39
-    }
-   ]
-  },
-  "YAY": {
-   "tip": "DataFrame",
-   "satir": 3,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 93.87
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 3.96
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "vmd",
-     "asset_type": "Mevduat (Döviz)",
-     "asset_name": "FX Deposits",
-     "weight": 2.17
+     "weight": 7.39
     }
    ]
   },
@@ -3735,39 +3225,9 @@
     }
    ]
   },
-  "TMZ": {
+  "YAY": {
    "tip": "DataFrame",
-   "satir": 5,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 45.3
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "ybyf",
-     "asset_type": "Yabancı Borsa Yatırım Fonları",
-     "asset_name": "Foreign ETFs",
-     "weight": 43.29
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 9.84
-    }
-   ]
-  },
-  "NTI": {
-   "tip": "DataFrame",
-   "satir": 4,
+   "satir": 3,
    "ornek": [
     {
      "index": 0,
@@ -3775,7 +3235,7 @@
      "code": "yhs",
      "asset_type": "Yabancı Hisse Senedi",
      "asset_name": "Foreign Stocks",
-     "weight": 65.91
+     "weight": 93.87
     },
     {
      "index": 1,
@@ -3783,15 +3243,45 @@
      "code": "yyf",
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
-     "weight": 18.56
+     "weight": 3.96
     },
     {
      "index": 2,
      "Date": "2026-11-27 00:00:00",
-     "code": "vint",
-     "asset_type": "Vadeli İşlemler Nakit Teminatları",
-     "asset_name": "Futures Margin",
-     "weight": 13.39
+     "code": "vmd",
+     "asset_type": "Mevduat (Döviz)",
+     "asset_name": "FX Deposits",
+     "weight": 2.17
+    }
+   ]
+  },
+  "PIL": {
+   "tip": "DataFrame",
+   "satir": 3,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 41.86
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 41.75
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "byf",
+     "asset_type": "Borsa Yatırım Fonları Katılma Payları",
+     "asset_name": "ETF Shares",
+     "weight": 16.39
     }
    ]
   },
@@ -3825,36 +3315,6 @@
     }
    ]
   },
-  "IEV": {
-   "tip": "DataFrame",
-   "satir": 5,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 71.83
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 22.37
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 3.42
-    }
-   ]
-  },
   "MTS": {
    "tip": "DataFrame",
    "satir": 2,
@@ -3874,6 +3334,36 @@
      "asset_type": "Yatırım Fonları Katılma Payları",
      "asset_name": "Fund Shares",
      "weight": 20.05
+    }
+   ]
+  },
+  "ZFB": {
+   "tip": "DataFrame",
+   "satir": 4,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 63.88
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 21.51
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 14.01
     }
    ]
   },
@@ -3926,36 +3416,6 @@
      "asset_type": "Ters-Repo",
      "asset_name": "Reverse Repo",
      "weight": 2.79
-    }
-   ]
-  },
-  "ZFB": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 63.88
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 21.51
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 14.01
     }
    ]
   },
@@ -4049,36 +3509,6 @@
     }
    ]
   },
-  "MTD": {
-   "tip": "DataFrame",
-   "satir": 6,
-   "ornek": [
-    {
-     "index": 0,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 65.37
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 12.99
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "fb",
-     "asset_type": "Finansman Bonosu",
-     "asset_name": "Commercial Paper",
-     "weight": 8.48
-    }
-   ]
-  },
   "DHT": {
    "tip": "DataFrame",
    "satir": 8,
@@ -4106,6 +3536,36 @@
      "asset_type": "Hisse Senedi",
      "asset_name": "Stocks",
      "weight": 15.59
+    }
+   ]
+  },
+  "MTD": {
+   "tip": "DataFrame",
+   "satir": 6,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 65.37
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 12.99
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "fb",
+     "asset_type": "Finansman Bonosu",
+     "asset_name": "Commercial Paper",
+     "weight": 8.48
     }
    ]
   },
@@ -4199,9 +3659,9 @@
     }
    ]
   },
-  "EVM": {
+  "DRT": {
    "tip": "DataFrame",
-   "satir": 7,
+   "satir": 6,
    "ornek": [
     {
      "index": 0,
@@ -4209,53 +3669,23 @@
      "code": "yhs",
      "asset_type": "Yabancı Hisse Senedi",
      "asset_name": "Foreign Stocks",
-     "weight": 59.1
+     "weight": 59.47
     },
     {
      "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "hs",
-     "asset_type": "Hisse Senedi",
-     "asset_name": "Stocks",
-     "weight": 18.43
-    },
-    {
-     "index": 2,
-     "Date": "2026-11-27 00:00:00",
-     "code": "tr",
-     "asset_type": "Ters-Repo",
-     "asset_name": "Reverse Repo",
-     "weight": 10.55
-    }
-   ]
-  },
-  "YTD": {
-   "tip": "DataFrame",
-   "satir": 4,
-   "ornek": [
-    {
-     "index": 0,
      "Date": "2026-11-27 00:00:00",
      "code": "ybyf",
      "asset_type": "Yabancı Borsa Yatırım Fonları",
      "asset_name": "Foreign ETFs",
-     "weight": 87.71
-    },
-    {
-     "index": 1,
-     "Date": "2026-11-27 00:00:00",
-     "code": "yhs",
-     "asset_type": "Yabancı Hisse Senedi",
-     "asset_name": "Foreign Stocks",
-     "weight": 7.15
+     "weight": 34.11
     },
     {
      "index": 2,
      "Date": "2026-11-27 00:00:00",
-     "code": "yyf",
-     "asset_type": "Yatırım Fonları Katılma Payları",
-     "asset_name": "Fund Shares",
-     "weight": 3.79
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 22.13
     }
    ]
   },
@@ -4318,10 +3748,130 @@
      "weight": 4.67
     }
    ]
+  },
+  "SGK": {
+   "tip": "DataFrame",
+   "satir": 5,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 70.21
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 23.07
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 4.45
+    }
+   ]
+  },
+  "YZT": {
+   "tip": "DataFrame",
+   "satir": 4,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 61.67
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 29.99
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 5.67
+    }
+   ]
+  },
+  "ZIH": {
+   "tip": "DataFrame",
+   "satir": 4,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 67.55
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 16.32
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yyf",
+     "asset_type": "Yatırım Fonları Katılma Payları",
+     "asset_name": "Fund Shares",
+     "weight": 9.76
+    }
+   ]
+  },
+  "ZTS": {
+   "tip": "DataFrame",
+   "satir": 4,
+   "ornek": [
+    {
+     "index": 0,
+     "Date": "2026-11-27 00:00:00",
+     "code": "yhs",
+     "asset_type": "Yabancı Hisse Senedi",
+     "asset_name": "Foreign Stocks",
+     "weight": 55.61
+    },
+    {
+     "index": 1,
+     "Date": "2026-11-27 00:00:00",
+     "code": "hs",
+     "asset_type": "Hisse Senedi",
+     "asset_name": "Stocks",
+     "weight": 21.28
+    },
+    {
+     "index": 2,
+     "Date": "2026-11-27 00:00:00",
+     "code": "tr",
+     "asset_type": "Ters-Repo",
+     "asset_name": "Reverse Repo",
+     "weight": 12.95
+    }
+   ]
   }
  },
  "ozet": {
   "fon": 144,
-  "dogrulanmis": 142
+  "dogrulanmis": 125
  }
 }
