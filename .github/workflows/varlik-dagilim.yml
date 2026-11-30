@@ -1,0 +1,35 @@
+# Fon varlik dagilimi (TEFAS). Her gece calisir.
+name: Fon varlik dagilimi
+
+on:
+  schedule:
+    - cron: "17 2 * * *"    # her gece 05:17 (Turkiye saati)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: varlik-dagilim
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerekli paketler
+        run: pip install borsapy 2>&1 | tail -1
+      - name: TEFAS varlik dagilimini oku
+        timeout-minutes: 30
+        run: python3 varlik_dagilim.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          for f in varlik-dagilim.json varlik-dagilim-kontrol.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Fon varlik dagilimi"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
