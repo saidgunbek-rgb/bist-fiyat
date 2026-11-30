@@ -4,7 +4,7 @@
 import json, time, datetime, urllib.request, traceback, collections, sys
 UA = {"User-Agent": "Mozilla/5.0"}
 BUGUN = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).date()
-BASLA = time.time(); SURE = 38 * 60
+BASLA = time.time(); SURE = 40 * 60
 ILK_YIL = 2015
 SON_YIL = BUGUN.year - 1            # son tamamlanan yil
 YEDEK = ("AKBNK ARCLK ASELS BIMAS EKGYO ENKAI EREGL FROTO GARAN HALKB ISCTR KCHOL KRDMD MGROS PETKM PGSUS SAHOL SASA SISE "
@@ -140,7 +140,7 @@ def sartlar(yillar):
         if fok.get(y): fn += 1
         else: break
     tn = seri_artis(dps)
-    kes = all(dps.get(y) and dps[y] > 0 for y in range(SON_YIL - 9, SON_YIL + 1))
+    kes = all(dps.get(y) and dps[y] > 0 for y in range(SON_YIL - 5, SON_YIL + 1))   # son 6 yil her yil teyitli temettu
     return tn, fn, bool(kes)
 
 def getiri(yillar, cl):
@@ -153,27 +153,44 @@ def getiri(yillar, cl):
     except Exception:
         return None, None
 
+def islem(k):
+    yillar, yak, es, em, cl, od = hesapla(k)
+    if es == 0 and not yak:
+        return None, "temettu yok / veri yok"
+    tn, fn, kes = sartlar(yillar)
+    f5, t5 = getiri(yillar, cl)
+    son = {"t": od[-1][0], "d": round(od[-1][1], 4)} if od else None
+    kayit = {"y": {str(y): {"d": round(v["d"], 4), "n": v["n"], "v": round(v["v"], 2), "f": v["f"], "t": v["t"]} for y, v in yillar.items() if v["n"] or v["f"]},
+             "yak": yak, "son": son, "tn": tn, "fn": fn, "kes": kes, "gec": bool(tn >= 5 and fn >= 5 and kes), "f5": f5, "t5": t5,
+             "uyum": [es, em], "z": BUGUN.isoformat()}
+    return kayit, "ok (temettu %d yil, fiyat %d yil, kesintisiz %s, kaynak uyumu %d/%d)" % (tn, fn, kes, es, es + em)
+
 def ana():
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     kodlar, kaynak = evren()
+    try:
+        ESKI = json.load(open("temettu.json", encoding="utf-8")).get("hisseler", {})
+    except Exception:
+        ESKI = {}
     SON = {}; KON = {"zaman": (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M"), "evren": kaynak, "hisse": len(kodlar), "durum": {}}
-    for k in kodlar:
+    sira = sorted(kodlar, key=lambda k: (k in ESKI, ESKI.get(k, {}).get("z", "")))     # once hic okunmamis, sonra en eski
+    def is_(k):
         if time.time() - BASLA > SURE:
-            KON["durum"][k] = "sure doldu"; continue
+            return k, None, "sure doldu"
         try:
-            yillar, yak, es, em, cl, od = hesapla(k)
-            if es == 0 and not yak:
-                KON["durum"][k] = "temettu yok / veri yok"; continue
-            tn, fn, kes = sartlar(yillar)
-            f5, t5 = getiri(yillar, cl)
-            son = {"t": od[-1][0], "d": round(od[-1][1], 4)} if od else None
-            SON[k] = {"y": {str(y): {"d": round(v["d"], 4), "n": v["n"], "v": round(v["v"], 2), "f": v["f"], "t": v["t"]} for y, v in yillar.items() if v["n"] or v["f"]},
-                      "yak": yak, "son": son, "tn": tn, "fn": fn, "kes": kes, "gec": bool(tn >= 5 and fn >= 5 and kes), "f5": f5, "t5": t5,
-                      "uyum": [es, em]}
-            KON["durum"][k] = "ok (temettu %d/%d yil, fiyat %d yil, kesintisiz %s, kaynak uyumu %d/%d)" % (tn, 5, fn, kes, es, es + em)
+            kayit, d = islem(k)
+            time.sleep(0.3)
+            return k, kayit, d
         except Exception as e:
-            KON["durum"][k] = "hata: " + (type(e).__name__ + ": " + str(e))[:120]
-        time.sleep(0.4)
-    KON["ozet"] = {"okunan": len(SON), "gecen": sum(1 for v in SON.values() if v["gec"]), "yakin_4yil": sum(1 for v in SON.values() if v["tn"] >= 4 and v["fn"] >= 4 and v["kes"])}
+            return k, None, "hata: " + (type(e).__name__ + ": " + str(e))[:120]
+    with ThreadPoolExecutor(4) as ex:
+        for f in as_completed([ex.submit(is_, k) for k in sira]):
+            k, kayit, d = f.result()
+            if kayit: SON[k] = kayit
+            elif k in ESKI and (d == "sure doldu" or d.startswith("hata")):
+                SON[k] = ESKI[k]; d += " (onceki sonuc korundu: %s)" % ESKI[k].get("z", "?")
+            KON["durum"][k] = d
+    KON["ozet"] = {"okunan": len(SON), "bu_kosuda": sum(1 for v in SON.values() if v.get("z") == BUGUN.isoformat()), "gecen": sum(1 for v in SON.values() if v["gec"]), "yakin_4yil": sum(1 for v in SON.values() if v["tn"] >= 4 and v["fn"] >= 4 and v["kes"])}
     json.dump({"guncel": KON["zaman"], "son_yil": SON_YIL, "hisseler": SON}, open("temettu.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(KON, open("temettu-kontrol.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(KON["ozet"])
