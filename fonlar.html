@@ -55,10 +55,12 @@ canvas{width:100%;height:150px;display:block}
 .kdn{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.kbos{background:var(--bg);border-radius:12px;padding:46px 10px;text-align:center;color:var(--mut);font-weight:700;font-size:15px}.kbos small{display:block;font-weight:400;font-size:12.5px;margin-top:6px}
 .kl{display:inline-block;margin:8px 14px 0 0;font-size:13.5px;font-weight:700}.ktb{border-radius:12px;background:var(--bg);overflow-x:auto}.ktb table{min-width:100%}.ktb th{cursor:default;background:var(--bg);text-align:right}.ktb th:first-child,.ktb td:first-child{position:static;box-shadow:none;text-align:left;width:auto;min-width:0;padding:10px 8px;color:var(--tx);background:transparent;font-weight:700}.ktb td{padding:10px 8px}.ktb td b{font-size:inherit!important;margin:0!important;display:inline!important;color:inherit}.koz{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:8px 0}.kozt{font-weight:700;font-size:13px;margin-bottom:6px}.kozr{display:flex;gap:10px}.kozr label{flex:1;font-size:11.5px;color:var(--mut);display:block}.kozr input{display:block;width:100%;margin-top:4px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font-size:14px;box-sizing:border-box;color-scheme:dark}.ktb td small{font-size:10.5px;color:var(--mut);font-weight:400}.ktb tr.ksl td{background:rgba(139,124,246,.12)}
 #kcv{height:auto;aspect-ratio:520/330;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-</style></head><body>
+</style><style>.fdr{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:0 0 12px}.fdr .fdt{font-size:12.5px;font-weight:700;margin-bottom:2px}.fdr .fdl{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid var(--ln);font-size:13px}.fdr .fdl:first-of-type{border-top:0}.fdr .fdi{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#0d0d16}.fdr .fdn{flex:1}.fdr .fdn small{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}.fdr .fdd{font-weight:700;font-size:12px;white-space:nowrap}</style>
+</head><body>
 <div><a href="index.html">‹ Panele dön</a></div>
 <h1>💼 Fonlar</h1>
 <div class="sub" id="sub">Yükleniyor…</div>
+<div id="fdur"></div>
 <div id="kar"></div>
 <div id="msg"></div>
 <div class="seg" id="tur"></div>
@@ -157,6 +159,22 @@ function seriYukle(cb){var t=Object.keys(KAY).filter(function(x){return DATA[x]&
 /* ---- Cizim ---- */
 function filtreler(){var L=["Hepsi"];if(TS==="tum")return L;
   ROWS.filter(function(r){return r.tur===TS;}).forEach(function(r){if(L.indexOf(r.alt)<0)L.push(r.alt);});return L;}
+/* ---- Fon verisi durumu: hangi fon grubu ne zaman guncellendi / ne zaman bekleniyor (saatler = botlarin zamanlamasi, TSI) ---- */
+var FSAAT={hisse:["10:20","20:37","22:20"],tema:["10:15","20:50","22:15"],borc:["10:25","20:57","22:25"],para:["10:30","21:05","22:30"]};
+var FAD={hisse:"Hisse fonları",tema:"Yabancı / tematik",borc:"Borçlanma araçları",para:"Para piyasası"};
+function fdTR(ms){var d=new Date(ms+108e5),p=function(n){return("0"+n).slice(-2);};return p(d.getUTCHours())+":"+p(d.getUTCMinutes());}
+function fdGun(ms){var d=new Date(ms+108e5),p=function(n){return("0"+n).slice(-2);};return p(d.getUTCDate())+"."+p(d.getUTCMonth()+1);}
+function fdSlotlar(t,now){var L=[],g=Math.floor((now+108e5)/864e5);for(var i=-6;i<=3;i++){var gm=(g+i)*864e5,w=new Date(gm).getUTCDay();if(w===0||w===6)continue;FSAAT[t].forEach(function(h){var a=h.split(":");L.push(gm+(+a[0]*60+ +a[1])*6e4-108e5);});}return L.sort(function(a,b){return a-b;});}
+function fdSatir(t,now){var d=DATA[t];if(!d)return null;var u=Date.parse(d.updatedAt||"");if(!(u>0))return null;
+  var L=fdSlotlar(t,now),son=null,sir=null;L.forEach(function(x){if(x<=now)son=x;else if(sir===null)sir=x;});
+  var bugun=fdGun(now)===fdGun(sir||now);
+  var sirS=sir?(fdGun(sir)===fdGun(now)?"bugün ":fdGun(sir)+" ")+fdTR(sir):"";
+  if(son!==null&&u>=son-5*6e4)return{ic:"✓",renk:"#4ade80",d:"güncel",y:"güncellendi "+(fdGun(u)===fdGun(now)?"":fdGun(u)+" ")+fdTR(u)+(sirS?" · sıradaki "+sirS:"")};
+  if(son!==null&&now-son<90*6e4)return{ic:"⏱",renk:"#facc15",d:"bekleniyor",y:"planlı "+fdTR(son)+" güncellemesi bekleniyor · son güncelleme "+fdGun(u)+" "+fdTR(u)};
+  return{ic:"!",renk:"#fb923c",d:"gecikti",y:"planlı güncelleme gelmedi (otomatik yeniden denenir) · son güncelleme "+fdGun(u)+" "+fdTR(u)+(sirS?" · sıradaki "+sirS:"")};}
+function fdCiz(){var el=document.getElementById("fdur");if(!el)return;var now=Date.now(),T=TS==="tum"?["hisse","tema","borc","para"]:[TS],h="",say=0;
+  T.forEach(function(t){var x=fdSatir(t,now);if(!x)return;say++;h+='<div class="fdl"><span class="fdi" style="background:'+x.renk+'">'+x.ic+'</span><span class="fdn"><b>'+FAD[t]+'</b><small>'+esc(x.y)+'</small></span><span class="fdd" style="color:'+x.renk+'">'+x.d+'</span></div>';});
+  el.innerHTML=say?'<div class="fdr"><div class="fdt">Fon verisi durumu</div>'+h+'</div>':"";}
 function ciz(){
   var h="";TUR.forEach(function(t){var n=t[0]==="tum"?ROWS.length:say(t[0]);h+='<button data-t="'+t[0]+'" class="'+(TS===t[0]?"on":"")+'">'+t[1]+(((t[0]==="borc"||t[0]==="para")&&!DATA[t[0]])?"":" · "+n)+'</button>';});
   document.getElementById("tur").innerHTML=h;
@@ -166,7 +184,7 @@ function ciz(){
   var s="",grs=["Getiri","Risk","Büyüklük","Likidite","Puan","Teknik"];grs.forEach(function(g,gi){s+='<div class="gb gb'+gi+'"><div class="sg">'+(g==="Teknik"?"Teknik (fiyat geçmişinden)":g)+'</div>';COL.filter(function(c){return c.gr===g;}).forEach(function(c){s+='<button class="ch'+(SEL.indexOf(c.id)>=0?" on":"")+'" data-c="'+c.id+'">'+c.ad+'</button>';});s+='</div>';});
   document.getElementById("sut").innerHTML=s;
   var F=filtreler();if(F.indexOf(FIL)<0)FIL="Hepsi";var f="";if(F.length>1)F.forEach(function(x){f+='<button data-f="'+esc(x)+'" class="'+(FIL===x?"on":"")+'">'+esc(x)+'</button>';});document.getElementById("flt").innerHTML=f;
-  tablo();karCiz();}
+  fdCiz();tablo();karCiz();}
 function tablo(){
   var msg=document.getElementById("msg"),cols=COL.filter(function(c){return SEL.indexOf(c.id)>=0;});
   var needS=cols.some(function(c){return c.seri;})||(CI[SK]&&CI[SK].seri);
