@@ -93,7 +93,8 @@ def hesapla(k):
     for d, a, r in bdv:
         if d < "%d-01-01" % ILK_YIL or a <= 0: continue
         if d > BUGUN.isoformat():
-            yak.append({"t": d, "d": round(a, 4), "n": round(a * r, 4) if r else None}); continue
+            sf = cl[max(cl)] if cl else None
+            yak.append({"t": d, "d": round(a, 4), "n": round(a * r, 4) if r else None, "v": round(a / sf * 100, 2) if sf else None}); continue
         F = 1.0
         for sd, f in sp:
             if sd > d: F *= f
@@ -107,8 +108,8 @@ def hesapla(k):
         if bulunan:
             kullanilan.add(bulunan[0]); eslesti += 1
             yillar[y]["d"] += bulunan[1]; yillar[y]["n"] += 1; odenen.append((d, bulunan[1]))
-            yillar[y]["o"].append([d, round(bulunan[1], 4), round(bulunan[1] * r, 4) if r else None])
             _, p = onceki_kapanis(cl, d)
+            yillar[y]["o"].append([d, round(bulunan[1], 4), round(bulunan[1] * r, 4) if r else None, round(bulunan[1] / p * 100, 2) if p else None])
             if p: yillar[y]["v"] += bulunan[1] / p * 100
         else:
             eslesmedi += 1; yillar[y]["t"] = 0
@@ -169,7 +170,7 @@ def islem(k):
     son = None
     if od:
         sy = max(y for y in yillar if yillar[y]["o"]); so = sorted(yillar[sy]["o"])[-1]
-        son = {"t": so[0], "d": so[1], "n": so[2]}
+        son = {"t": so[0], "d": so[1], "n": so[2], "v": so[3]}
     kayit = {"y": {str(y): {"d": round(v["d"], 4), "n": v["n"], "v": round(v["v"], 2), "f": v["f"], "t": v["t"], "o": sorted(v["o"])} for y, v in yillar.items() if v["n"] or v["f"]},
              "yak": yak, "son": son, "tn": tn, "fn": fn, "kes": kes, "gec": bool(tn >= 5 and fn >= 5 and kes), "f5": f5, "t5": t5,
              "uyum": [es, em], "z": BUGUN.isoformat()}

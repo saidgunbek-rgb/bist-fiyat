@@ -21,6 +21,11 @@ h2{font-size:16px;margin:16px 0 6px}
 .kt .c{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid}
 .kt .c.o{color:var(--g);background:#16341f;border-color:var(--g)}.kt .c.x{color:var(--r);background:#3a1c1f;border-color:var(--r)}
 .kt .sy{display:flex;gap:18px;margin:2px 0 6px}.kt .sy div{font-size:11.5px;color:var(--mut)}.kt .sy b{display:block;font-size:19px}
+.kt{padding:10px 12px 10px 12px}.kt .k{font-size:19px}.kt .ch{margin:6px 0}.kt .c{font-size:11px;padding:3px 8px}
+.kt .nt{font-size:11px;color:var(--r);margin:-2px 0 4px}
+.kt .sy{gap:16px;margin:2px 0 4px;align-items:baseline}.kt .sy div{display:flex;gap:6px;align-items:baseline;font-size:11.5px;color:var(--mut)}.kt .sy b{display:inline;font-size:15px}
+.kt .od{display:flex;align-items:center;gap:8px;font-size:12px;padding:2px 0}.kt .od span:first-child{flex:0 0 112px}.kt .od span:nth-child(2){flex:1;color:var(--tx)}.kt .od.yk{color:var(--g);font-weight:700}.kt .od.yk span:nth-child(2){color:var(--g)}
+.kt .vr{background:#26402e;color:var(--g);border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:700;white-space:nowrap}
 .kt .bt{display:flex;align-items:flex-end;gap:5px;height:56px;margin-top:6px}.kt .bt i{flex:1;border-radius:4px 4px 0 0;background:var(--ac);min-height:2px;position:relative}.kt .bt i.z{background:var(--ln)}
 .kt .bt i span{position:absolute;bottom:-15px;left:0;right:0;text-align:center;font-size:9.5px;color:var(--mut);font-style:normal}
 .kt .al{margin-top:20px;font-size:12.5px;color:var(--mut);line-height:1.55}.kt .al b{color:var(--tx)}
@@ -51,22 +56,27 @@ function pc(n){return n==null?"—":'<b class="'+(n>=0?"pos":"neg")+'">'+(n>=0?"
 function tg(s){if(!s)return"—";var p=String(s).split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:s;}
 function skor(v){var a=[];if(v.f5!=null)a.push(v.f5);if(v.t5!=null)a.push(v.t5);return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:-1e9;}
 function durum(v){function t(a){return a?'✓':'✗';}return'<span class="rozet s" style="text-align:center">Temettü '+t(v.tn>=5)+'<br>Fiyat '+t(v.fn>=5)+'<br>Kesintisiz '+t(v.kes)+'</span>';}
+var AYL=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function gtr(t){return t?(+t.slice(8,10))+' '+AYL[+t.slice(5,7)-1]+' '+t.slice(0,4):'—';}
+function vr(p){return p==null?'':'<span class="vr">%'+f2(p)+' verim</span>';}
 function satir(k,v,s){var n=(v.tn>=5?1:0)+(v.fn>=5?1:0)+(v.kes?1:0),ac=n==3?"var(--g)":n==0?"var(--r)":"var(--y)";
   function ch(t,o){return'<span class="c '+(o?'o':'x')+'">'+(o?'✓ ':'✗ ')+t+'</span>';}
-  function rk(v){return v==null?'<b class="mut">—</b>':'<b class="'+(v>=0?'pos':'neg')+'">'+(v>=0?'+':'')+f2(v)+'%</b>';}
-  var yl=[];for(var y=D.son_yil-7;y<=D.son_yil;y++)yl.push(y);var mx=0;yl.forEach(function(y){var r=v.y[y];if(r&&r.t===1&&r.d>mx)mx=r.d;});
-  var bt=yl.map(function(y){var r=v.y[y],d=r&&r.t===1?r.d:0,h=mx?Math.round(d/mx*100):0;return'<i class="'+(d>0?'':'z')+'" style="height:'+(d>0?Math.max(h,6):4)+'%"><span>'+String(y).slice(2)+'</span></i>';}).join("");
-  var e=v.son?'son ödenen ('+tg(v.son.t)+'): brüt <b>'+f2(v.son.d)+' TL</b> · net <b>'+(v.son.n==null?'—':f2(v.son.n)+' TL')+'</b>':'son ödenen: —',yk='';
-  (v.yak||[]).slice(0,3).forEach(function(z){yk+='<br><span class="pos">▶ yaklaşan (kesinleşti) '+tg(z.t)+':</span> brüt <b>'+f2(z.d)+' TL</b> · net <b>'+(z.n==null?'—':f2(z.n)+' TL')+'</b>';});
-  return'<div class="card kt" style="--ac:'+ac+'"><div data-k="'+esc(k)+'" style="cursor:pointer"><div class="ust"><span class="k">'+esc(k)+'</span><span class="rz">'+n+'/3 şart</span></div><div class="ch">'+ch('Temettü '+Math.min(v.tn,10)+' yıl',v.tn>=5)+ch('Fiyat '+Math.min(v.fn,10)+' yıl',v.fn>=5)+ch('6 yıl kesintisiz',v.kes)+'</div><div class="sy"><div>5 yıl fiyat'+rk(v.f5)+'</div><div>temettü büyüme/yıl'+rk(v.t5)+'</div></div><div class="bt">'+bt+'</div><div class="al">'+e+yk+'</div></div></div>';}
+  function rk(x){return x==null?'<b class="mut">—</b>':'<b class="'+(x>=0?'pos':'neg')+'">'+(x>=0?'+':'')+Math.round(x)+'%</b>';}
+  var not='';if(v.fn<5){var yy=D.son_yil-v.fn,a=v.y[yy],b=v.y[yy-1];if(a&&b&&a.f&&b.f)not='<div class="nt">yıl sonu fiyatı '+yy+"'te düştü: "+f2(a.f)+' TL ('+(yy-1)+': '+f2(b.f)+' TL)</div>';}
+  var ol=[];Object.keys(v.y).forEach(function(y){(v.y[y].o||[]).forEach(function(p){ol.push(p);});});ol.sort(function(x,z){return x[0]<z[0]?1:-1;});
+  var sat='';
+  (v.yak||[]).slice(0,2).forEach(function(z){sat+='<div class="od yk"><span>▶ '+gtr(z.t)+'</span><span>brüt '+f2(z.d)+' · net '+(z.n==null?'—':f2(z.n))+' TL</span>'+vr(z.v)+'</div>';});
+  if(ol.length)ol.slice(0,3).forEach(function(p){sat+='<div class="od"><span>'+gtr(p[0])+'</span><span>brüt '+f2(p[1])+' · net '+(p[2]==null?'—':f2(p[2]))+' TL</span>'+vr(p[3])+'</div>';});
+  else if(v.son)sat+='<div class="od"><span>'+gtr(v.son.t)+'</span><span>brüt '+f2(v.son.d)+' · net '+(v.son.n==null?'—':f2(v.son.n))+' TL</span>'+vr(v.son.v)+'</div>';
+  return'<div class="card kt" style="--ac:'+ac+'"><div data-k="'+esc(k)+'" style="cursor:pointer"><div class="ust"><span class="k">'+esc(k)+'</span><span class="rz">'+n+'/3 şart</span></div><div class="ch">'+ch('Temettü '+Math.min(v.tn,10)+' yıl ↑',v.tn>=5)+ch('Fiyat '+Math.min(v.fn,10)+' yıl ↑',v.fn>=5)+ch('6 yıl ödedi',v.kes)+'</div>'+not+'<div class="sy"><div>5y fiyat '+rk(v.f5)+'</div><div>temettü/yıl '+rk(v.t5)+'</div></div>'+sat+'</div></div>';}
 function ac(k){var v=D.hisseler[k];if(!v)return;var ys=Object.keys(v.y).map(Number).sort(function(a,b){return b-a;}).slice(0,9),h='<h2 style="margin-top:0">'+esc(k)+'</h2><div class="sub">Temettü 5 yıl şartı: '+(v.tn>=5?"✓":"✗")+' ('+Math.min(v.tn,10)+' yıl) · Fiyat 5 yıl şartı: '+(v.fn>=5?"✓":"✗")+' ('+Math.min(v.fn,10)+' yıl) · Son 6 yıl kesintisiz ödeme: '+(v.kes?"✓":"✗")+'<br>Kaynak uyumu: '+v.uyum[0]+' temettü eşleşti'+(v.uyum[1]?', <b class="neg">'+v.uyum[1]+' eşleşmedi</b>':"")+'</div><table><tr><th>Yıl</th><th>Temettü (TL)</th><th>Ödeme</th><th>Yıl sonu fiyat</th><th>Verim</th></tr>';
   ys.forEach(function(y){var r=v.y[y];h+='<tr><td>'+y+(y>D.son_yil?' <span class="mut">(şimdiye kadar)</span>':'')+'</td><td>'+(r.t===1?f2(r.d):'<span class="mut">— teyitsiz</span>')+'</td><td>'+(r.t===1?r.n:'—')+'</td><td>'+(r.f?f2(r.f):'—')+(y>D.son_yil?'':'')+'</td><td>'+(r.t===1&&r.v?'%'+f2(r.v):'—')+'</td></tr>';});
   h+='</table>';
   var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  if(v.yak&&v.yak.length){h+='<h2>Kesinleşen yaklaşan temettüler</h2><table><tr><th>Tarih</th><th>Brüt (TL)</th><th>Net (TL)</th></tr>';v.yak.forEach(function(z){h+='<tr><td>'+tg(z.t)+' <span class="mut">('+AY[+z.t.slice(5,7)-1]+')</span></td><td>'+f2(z.d)+'</td><td>'+(z.n==null?'—':f2(z.n))+'</td></tr>';});h+='</table>';}
+  if(v.yak&&v.yak.length){h+='<h2>Kesinleşen yaklaşan temettüler</h2><table><tr><th>Tarih</th><th>Brüt (TL)</th><th>Net (TL)</th><th>Verim</th></tr>';v.yak.forEach(function(z){h+='<tr><td>'+tg(z.t)+' <span class="mut">('+AY[+z.t.slice(5,7)-1]+')</span></td><td>'+f2(z.d)+'</td><td>'+(z.n==null?'—':f2(z.n))+'</td><td>'+(z.v==null?'—':'%'+f2(z.v))+'</td></tr>';});h+='</table>';}
   var ol=[];ys.forEach(function(y){var r=v.y[y];if(r&&r.o)r.o.forEach(function(p){ol.push(p);});});ol.sort(function(a,b){return a[0]<b[0]?1:-1;});
   h+='<h2>Ödeme geçmişi (hisse başına)</h2>';
-  if(ol.length){h+='<table><tr><th>Tarih</th><th>Brüt (TL)</th><th>Net (TL)</th></tr>';ol.forEach(function(p){h+='<tr><td>'+tg(p[0])+' <span class="mut">('+AY[+p[0].slice(5,7)-1]+')</span></td><td>'+f2(p[1])+'</td><td>'+(p[2]==null?'—':f2(p[2]))+'</td></tr>';});h+='</table>';}else h+='<div class="sub">Ödeme ayrıntısı bir sonraki taramada eklenecek.</div>';
+  if(ol.length){h+='<table><tr><th>Tarih</th><th>Brüt (TL)</th><th>Net (TL)</th><th>Verim</th></tr>';ol.forEach(function(p){h+='<tr><td>'+tg(p[0])+' <span class="mut">('+AY[+p[0].slice(5,7)-1]+')</span></td><td>'+f2(p[1])+'</td><td>'+(p[2]==null?'—':f2(p[2]))+'</td><td>'+(p[3]==null?'—':'%'+f2(p[3]))+'</td></tr>';});h+='</table>';}else h+='<div class="sub">Ödeme ayrıntısı bir sonraki taramada eklenecek.</div>';
   h+='<div class="not">Verim: her ödemenin, ödeme (ex-tarihi) öncesi son kapanışa oranı, yıl içinde toplanır.'+(v.yak&&v.yak.length?'<br>Yaklaşan temettü: '+f2(v.yak[0].d)+' TL, '+tg(v.yak[0].t)+' (kaynakta açıklanmış kayıt). Açıklanmamışsa tahmin yazılmaz.':'<br>Yaklaşan temettü: henüz açıklanmadı.')+'</div><button id="kp">Kapat</button>';
   document.getElementById("det").innerHTML=h;document.getElementById("ov").style.display="block";document.body.style.overflow="hidden";document.getElementById("kp").onclick=kapat;}
 function kapat(){document.getElementById("ov").style.display="none";document.body.style.overflow="";}
