@@ -33,14 +33,15 @@ button{background:transparent;border:1px solid var(--ln);color:var(--tx);border-
 <div class="not">Bilgi amaçlıdır; al/sat önerisi değildir. Temettü tutarları hisse başına brüt TL'dir, bedelsiz bölünmelere göre düzeltilmiştir. Bir yılın temettüsü iki ayrı kaynakla (İş Yatırım, Yahoo) uyuşmuyorsa o yıl "—" görünür ve şart hesabına katılmaz. Geçmiş temettü ve fiyat, gelecekte aynısının olacağı anlamına gelmez.</div>
 <div id="ov"><div class="in" id="det"></div></div>
 <script>
-var D=null,SY=0;
+var D=null,SY=0,TAKIP=['FROTO','ISMEN','SAHOL','AKSA','TUPRS','DOAS'];
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function f2(n){return n==null?"—":(+n).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function pc(n){return n==null?"—":'<b class="'+(n>=0?"pos":"neg")+'">'+(n>=0?"+":"")+f2(n)+"%</b>";}
 function tg(s){if(!s)return"—";var p=String(s).split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:s;}
 function skor(v){var a=[];if(v.f5!=null)a.push(v.f5);if(v.t5!=null)a.push(v.t5);return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:-1e9;}
+function durum(v){function t(a){return a?'✓':'✗';}return'<span class="rozet s" style="text-align:center">Temettü '+t(v.tn>=5)+'<br>Fiyat '+t(v.fn>=5)+'<br>Kesintisiz '+t(v.kes)+'</span>';}
 function satir(k,v,s){var e=v.son?"son ödenen: <b>"+f2(v.son.d)+" TL</b> ("+tg(v.son.t)+")":"son ödenen: —",y=v.yak&&v.yak.length?"<br>yaklaşan: <b>"+f2(v.yak[0].d)+" TL</b> ("+tg(v.yak[0].t)+", açıklandı)":"";
-  return'<div class="card"><div class="hs" data-k="'+esc(k)+'"><div class="k">'+esc(k)+'</div><div class="m">temettü <b>'+Math.min(v.tn,10)+'</b> yıl art arda arttı · fiyat <b>'+Math.min(v.fn,10)+'</b> yıl art arda arttı<br>5 yıl: fiyat '+pc(v.f5)+' · temettü (yıllık) '+pc(v.t5)+'<br>'+e+y+'</div>'+(s?'<span class="rozet s">yakın</span>':'<span class="rozet">3/3</span>')+'</div></div>';}
+  return'<div class="card"><div class="hs" data-k="'+esc(k)+'"><div class="k">'+esc(k)+'</div><div class="m">temettü <b>'+Math.min(v.tn,10)+'</b> yıl art arda arttı · fiyat <b>'+Math.min(v.fn,10)+'</b> yıl art arda arttı<br>5 yıl: fiyat '+pc(v.f5)+' · temettü (yıllık) '+pc(v.t5)+'<br>'+e+y+'</div>'+(s==2?durum(v):s?'<span class="rozet s">'+((v.tn>=5?1:0)+(v.fn>=5?1:0)+(v.kes?1:0))+'/3</span>':'<span class="rozet">3/3</span>')+'</div></div>';}
 function ac(k){var v=D.hisseler[k];if(!v)return;var ys=Object.keys(v.y).map(Number).sort(function(a,b){return b-a;}).slice(0,9),h='<h2 style="margin-top:0">'+esc(k)+'</h2><div class="sub">Temettü 5 yıl şartı: '+(v.tn>=5?"✓":"✗")+' ('+Math.min(v.tn,10)+' yıl) · Fiyat 5 yıl şartı: '+(v.fn>=5?"✓":"✗")+' ('+Math.min(v.fn,10)+' yıl) · Son 6 yıl kesintisiz ödeme: '+(v.kes?"✓":"✗")+'<br>Kaynak uyumu: '+v.uyum[0]+' temettü eşleşti'+(v.uyum[1]?', <b class="neg">'+v.uyum[1]+' eşleşmedi</b>':"")+'</div><table><tr><th>Yıl</th><th>Temettü (TL)</th><th>Ödeme</th><th>Yıl sonu fiyat</th><th>Verim</th></tr>';
   ys.forEach(function(y){var r=v.y[y];h+='<tr><td>'+y+(y>D.son_yil?' <span class="mut">(şimdiye kadar)</span>':'')+'</td><td>'+(r.t===1?f2(r.d):'<span class="mut">— teyitsiz</span>')+'</td><td>'+(r.t===1?r.n:'—')+'</td><td>'+(r.f?f2(r.f):'—')+(y>D.son_yil?'':'')+'</td><td>'+(r.t===1&&r.v?'%'+f2(r.v):'—')+'</td></tr>';});
   h+='</table><div class="not">Verim: her ödemenin, ödeme (ex-tarihi) öncesi son kapanışa oranı, yıl içinde toplanır.'+(v.yak&&v.yak.length?'<br>Yaklaşan temettü: '+f2(v.yak[0].d)+' TL, '+tg(v.yak[0].t)+' (kaynakta açıklanmış kayıt). Açıklanmamışsa tahmin yazılmaz.':'<br>Yaklaşan temettü: henüz açıklanmadı.')+'</div><button id="kp">Kapat</button>';
@@ -50,7 +51,9 @@ document.getElementById("ov").onclick=function(e){if(e.target===this)kapat();};
 document.addEventListener("click",function(e){var n=e.target.closest&&e.target.closest("[data-k]");if(n)ac(n.getAttribute("data-k"));});
 function ciz(){var H=D.hisseler,K=Object.keys(H),gec=K.filter(function(k){return H[k].gec;}).sort(function(a,b){return skor(H[b])-skor(H[a]);}),yak=K.filter(function(k){return !H[k].gec&&H[k].tn>=4&&H[k].fn>=4&&H[k].kes;}).sort(function(a,b){return skor(H[b])-skor(H[a]);});
   document.getElementById("sub").innerHTML='Son hesaplama: <b>'+esc(D.guncel)+'</b> · '+K.length+' hisse tarandı · son tamamlanan yıl: '+D.son_yil+'<br>Şartlar: temettü ve yıl sonu fiyatı 5 yıl art arda arttı, son 6 yıl her yıl temettü ödendi. İki kaynakla doğrulanır.';
-  var h='<h2>Üç şartı da sağlayanlar ('+gec.length+')</h2>';
+  var h='<h2>⭐ Takip ettiklerim</h2><div class="sub">Şartları sağlasın sağlamasın hep burada görünür. ✓ şartı sağlıyor, ✗ sağlamıyor.</div>';
+  TAKIP.forEach(function(k){if(H[k])h+=satir(k,H[k],2);else h+='<div class="card mut"><b>'+k+'</b> · temettü verisi doğrulanamadı</div>';});
+  h+='<h2>Üç şartı da sağlayanlar ('+gec.length+')</h2>';
   if(gec.length)gec.forEach(function(k){h+=satir(k,H[k],0);});else h+='<div class="card mut">Şu an üç şartı birden sağlayan hisse yok.</div>';
   if(yak.length){h+='<h2>Yakın olanlar (4+ yıl)</h2><div class="sub">Üç şartı tam sağlamıyor ama temettü ve fiyatı en az 4 yıl art arda arttı.</div>';yak.slice(0,15).forEach(function(k){h+=satir(k,H[k],1);});}
   document.getElementById("ana").innerHTML=h;}
