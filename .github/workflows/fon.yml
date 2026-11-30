@@ -3,6 +3,7 @@ name: Fon bulucu
 on:
   schedule:
     - cron: "37 17 * * 1-5"
+    - cron: "20 7 * * 1-5"    # hafta ici 10:20 (Turkiye saati), sabah yedek tur
   workflow_dispatch:
 
 permissions:
