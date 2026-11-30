@@ -579,6 +579,32 @@ window.addEventListener("message",function(e){if(e.source===fu.contentWindow&&e.
 /* ---- Panel ekleri: Bugun dikkat + hisse kartlari (karne.json'dan durum ve seviyeler) ---- */
 (function(){
 var ALIAS={"AKBANK":"AKBNK"},KR=null,KZ=null;
+var EMT={GRAMGUMUS:["GGUM","Gram gümüş"],GRAMALTIN:["GRAM","Gram altın"]};
+window.__emtiaKarne=function(k){var z=EMT[k];if(!z)return;
+  var o=document.getElementById("emtk");if(!o){o=document.createElement("div");o.id="emtk";o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;overflow:auto;padding:16px;box-sizing:border-box";document.body.appendChild(o);}
+  function kapat(){o.style.display="none";document.body.style.overflow="";}
+  function kutu(ic){o.style.display="block";document.body.style.overflow="hidden";o.innerHTML='<div style="max-width:560px;margin:0 auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:16px">'+ic+'<button id="emtx" style="margin-top:14px;width:100%;padding:11px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-size:15px">Kapat</button></div>';o.onclick=function(e){if(e.target===o)kapat();};document.getElementById("emtx").onclick=kapat;}
+  kutu('<div class="mut">'+esc(z[1])+' karnesi yükleniyor…</div>');
+  fetch("altin.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+    var sr=j&&j.stocks&&j.stocks[z[0]],d=sr&&sr.d;if(!d||d.length<260)throw 0;
+    var c=d.map(function(x){return x[4];}),n=c.length,son=d[n-1],p=son[4];if(!(p>0))throw 0;
+    function ort(m){var t=0;for(var i=n-m;i<n;i++)t+=c[i];return t/m;}
+    function at(ay){var t=new Date(son[0]+"T00:00:00Z");t.setUTCMonth(t.getUTCMonth()-ay);var h=t.toISOString().slice(0,10),v=null;for(var i=0;i<n;i++){if(d[i][0]<=h)v=c[i];else break;}return v;}
+    var ls=new Date(son[0]+"T00:00:00Z");ls.setUTCFullYear(ls.getUTCFullYear()-1);var h52=ls.toISOString().slice(0,10),y=[];for(var i=0;i<n;i++)if(d[i][0]>=h52)y.push(c[i]);
+    var hi=Math.max.apply(null,y),lo=Math.min.apply(null,y),m50=ort(50),m200=ort(200),kon=hi>lo?(p-lo)/(hi-lo):0;
+    function gt(ay){var v=at(ay);return v>0?p/v-1:null;}
+    function yz(v){return v==null?"—":'<b class="'+cls(v)+'">'+pc(v)+'</b>';}
+    function uz(v){var r=p/v-1;return"fiyat %"+Math.abs(r*100).toFixed(1).replace(".",",")+(r<0?" altında":" üstünde");}
+    var tp=son[0].split("-"),tr=tp[2]+"."+tp[1]+"."+tp[0];
+    var rows=[["50 günlük ortalama",m50],["200 günlük ortalama",m200],["52 hafta dip",lo],["52 hafta tepe",hi]].map(function(q){return'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 0;border-top:1px solid var(--bd)"><div><div>'+q[0]+'</div><div class="mut" style="font-size:12px">'+uz(q[1])+'</div></div><b>'+fmt(q[1])+' TL</b></div>';}).join("");
+    var dur=kon<=0.10?"Fiyat 52 haftalık aralığın alt %10'luk bölgesinde":kon>=0.90?"Fiyat 52 haftalık aralığın üst %10'luk bölgesinde":"Fiyat 52 haftalık aralığın orta bölgesinde";
+    dur+=p<m200?" ve 200 günlük ortalamanın altında.":" ve 200 günlük ortalamanın üstünde.";
+    kutu('<div style="font-size:20px;font-weight:700">'+esc(k)+' · Karne</div><div class="mut" style="font-size:12.5px;margin:2px 0 8px">'+esc(z[1])+' · piyasa (spot) fiyatı · '+tr+' son fiyat (gün içi olabilir)</div><div style="font-size:28px;font-weight:800;margin:4px 0 10px">'+fmt(p)+' TL</div>'+
+      '<div style="display:flex;gap:8px;margin-bottom:12px">'+[["1 ay",gt(1)],["3 ay",gt(3)],["1 yıl",gt(12)]].map(function(q){return'<div style="flex:1;border-radius:10px;padding:8px 10px;background:var(--bg)"><div class="mut" style="font-size:12px">'+q[0]+'</div><div style="font-size:16px">'+yz(q[1])+'</div></div>';}).join("")+'</div>'+
+      '<div style="font-weight:700;margin-bottom:6px">52 haftalık aralıktaki yeri</div><div style="position:relative;height:10px;border-radius:5px;background:var(--bd)"><div style="position:absolute;left:0;top:0;height:10px;border-radius:5px;background:#f472b6;width:'+(kon*100).toFixed(1)+'%"></div><div style="position:absolute;top:-4px;left:calc('+(kon*100).toFixed(1)+'% - 9px);width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--bd)"></div></div><div class="mut" style="display:flex;justify-content:space-between;font-size:12px;margin:8px 0 12px"><span>En düşük '+fmt(lo)+'</span><span>En yüksek '+fmt(hi)+'</span></div>'+
+      '<div style="font-weight:700;margin-bottom:2px">Seviyeler</div>'+rows+'<div style="border-top:1px solid var(--bd)"></div>'+
+      '<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg)"><b style="color:#d9a400">'+esc(dur)+'</b><div class="mut" style="font-size:12px;margin-top:4px">Bilgi amaçlıdır; al/sat önerisi değildir.</div></div><div class="mut" style="font-size:11.5px;margin-top:10px">Emtia olduğu için bilanço/KAP yoktur. Kaynak: altin.json (Yahoo); bu kart panelde güncel Enpara fiyatından farklı olabilir.</div>');
+  }).catch(function(){kutu('<div>'+esc(z[1])+' karnesi şu an okunamadı (veri yok). Kapatıp tekrar dene.</div>');});};
 function kod(t){t=String(t||"").toUpperCase();return ALIAS[t]||t;}
 function karneUrl(){var u=(typeof feedUrl==="function"&&feedUrl())||"";return u&&/prices\.json/.test(u)?u.replace(/prices\.json.*$/,"karne.json"):"https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/karne.json";}
 function gun(d){var t=new Date(String(d).replace(" ","T")+(String(d).length>10?":00":"T00:00:00")+"+03:00").getTime();return isFinite(t)?(Date.now()-t)/864e5:1e9;}
@@ -612,7 +638,7 @@ function kartlar(){var el=document.getElementById("byk");if(!el)return;var L=eld
   el.innerHTML=dg+L.map(function(x,i){
     return'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--hkbg,rgba(255,255,255,.05));margin-bottom:8px;border-left:3px solid '+REN[i%6]+'">'+
       '<div style="white-space:nowrap"><b style="font-size:16px">'+esc(x.k)+'</b><div class="mut" style="font-size:12.5px;margin-top:2px">'+fq(x.q)+' adet · maliyet '+fmt(x.c)+'</div>'+
-      (KR&&KR.stocks&&KR.stocks[kod(x.k)]?'<a href="#" onclick="if(window.__sekme)window.__sekme(\'karne\');return false;" style="display:inline-block;margin-top:4px;font-size:12px;color:#a78bfa;text-decoration:none">Karne ›</a>':'')+'</div>'+
+      (KR&&KR.stocks&&KR.stocks[kod(x.k)]?'<a href="#" onclick="if(window.__sekme)window.__sekme(\'karne\');return false;" style="display:inline-block;margin-top:4px;font-size:12px;color:#a78bfa;text-decoration:none">Karne ›</a>':EMT[kod(x.k)]?'<a href="#" onclick="if(window.__emtiaKarne)window.__emtiaKarne(\''+kod(x.k)+'\');return false;" style="display:inline-block;margin-top:4px;font-size:12px;color:#a78bfa;text-decoration:none">Karne ›</a>':'')+'</div>'+
       '<div style="text-align:right;white-space:nowrap"><b style="font-size:16px">'+fmt(x.p)+'</b>'+(x.gi?'<div style="font-size:10px;color:#fbbf24">GÜN İÇİ · '+x.gi+'</div>':'')+'<div class="'+cls(x.g)+'" style="font-weight:700;font-size:13.5px">'+sg(x.g)+' TL</div><div style="font-size:12px"><span class="'+cls(x.g)+'" style="font-weight:700">'+pc(x.gp)+'</span><span class="mut"> · pay %'+Math.round(x.pay*100)+'</span></div></div></div>';}).join("")+
     (L.length>1?'<div style="display:flex;justify-content:flex-end;font-size:13px;margin:2px 2px 4px"><span class="mut">Toplam:&nbsp;</span><b class="'+cls(top)+'">'+sg(top)+' TL</b></div>':'');}
 function dikkat(){var el=document.getElementById("dik");if(!el)return;var L=eldekiler(),A=[];
