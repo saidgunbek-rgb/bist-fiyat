@@ -60,7 +60,13 @@ def borsapy_k(k):
         if x is None: return []
         if hasattr(x, "reset_index"): x = x.reset_index()
         return x.to_dict("records") if hasattr(x, "to_dict") else []
-    dv = [(tarih(r.get("Date")), float(r.get("Amount") or 0)) for r in rows(t.dividends) if r.get("Date") is not None]
+    def oran(r):
+        try:
+            g = float(r.get("GrossRate") or 0); n = float(r.get("NetRate") or 0)
+            return round(n / g, 4) if g > 0 and 0 < n <= g else None
+        except Exception:
+            return None
+    dv = [(tarih(r.get("Date")), float(r.get("Amount") or 0), oran(r)) for r in rows(t.dividends) if r.get("Date") is not None]
     sp = [(tarih(r.get("Date")), 1 + (float(r.get("BonusFromCapital") or 0) + float(r.get("BonusFromDividend") or 0)) / 100) for r in rows(t.splits) if r.get("Date") is not None]
     h = {}
     try:
@@ -81,13 +87,13 @@ def onceki_kapanis(cl, gun):
 def hesapla(k):
     cl, ydv = yahoo(k)
     bdv, sp, bh = borsapy_k(k)
-    yillar = {y: {"d": 0.0, "n": 0, "v": 0.0, "t": 1} for y in range(ILK_YIL, BUGUN.year + 1)}
+    yillar = {y: {"d": 0.0, "n": 0, "v": 0.0, "t": 1, "o": []} for y in range(ILK_YIL, BUGUN.year + 1)}
     yak = []; eslesti = 0; eslesmedi = 0; odenen = []
     kullanilan = set()
-    for d, a in bdv:
+    for d, a, r in bdv:
         if d < "%d-01-01" % ILK_YIL or a <= 0: continue
         if d > BUGUN.isoformat():
-            yak.append({"t": d, "d": round(a, 4)}); continue
+            yak.append({"t": d, "d": round(a, 4), "n": round(a * r, 4) if r else None}); continue
         F = 1.0
         for sd, f in sp:
             if sd > d: F *= f
@@ -101,6 +107,7 @@ def hesapla(k):
         if bulunan:
             kullanilan.add(bulunan[0]); eslesti += 1
             yillar[y]["d"] += bulunan[1]; yillar[y]["n"] += 1; odenen.append((d, bulunan[1]))
+            yillar[y]["o"].append([d, round(bulunan[1], 4), round(bulunan[1] * r, 4) if r else None])
             _, p = onceki_kapanis(cl, d)
             if p: yillar[y]["v"] += bulunan[1] / p * 100
         else:
@@ -159,8 +166,11 @@ def islem(k):
         return None, "temettu yok / veri yok"
     tn, fn, kes = sartlar(yillar)
     f5, t5 = getiri(yillar, cl)
-    son = {"t": od[-1][0], "d": round(od[-1][1], 4)} if od else None
-    kayit = {"y": {str(y): {"d": round(v["d"], 4), "n": v["n"], "v": round(v["v"], 2), "f": v["f"], "t": v["t"]} for y, v in yillar.items() if v["n"] or v["f"]},
+    son = None
+    if od:
+        sy = max(y for y in yillar if yillar[y]["o"]); so = sorted(yillar[sy]["o"])[-1]
+        son = {"t": so[0], "d": so[1], "n": so[2]}
+    kayit = {"y": {str(y): {"d": round(v["d"], 4), "n": v["n"], "v": round(v["v"], 2), "f": v["f"], "t": v["t"], "o": sorted(v["o"])} for y, v in yillar.items() if v["n"] or v["f"]},
              "yak": yak, "son": son, "tn": tn, "fn": fn, "kes": kes, "gec": bool(tn >= 5 and fn >= 5 and kes), "f5": f5, "t5": t5,
              "uyum": [es, em], "z": BUGUN.isoformat()}
     return kayit, "ok (temettu %d yil, fiyat %d yil, kesintisiz %s, kaynak uyumu %d/%d)" % (tn, fn, kes, es, es + em)
