@@ -612,7 +612,7 @@ function kartlar(){var el=document.getElementById("byk");if(!el)return;var L=eld
   el.innerHTML=dg+L.map(function(x,i){
     return'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--hkbg,rgba(255,255,255,.05));margin-bottom:8px;border-left:3px solid '+REN[i%6]+'">'+
       '<div style="white-space:nowrap"><b style="font-size:16px">'+esc(x.k)+'</b><div class="mut" style="font-size:12.5px;margin-top:2px">'+fq(x.q)+' adet · maliyet '+fmt(x.c)+'</div>'+
-      '<a href="#" onclick="if(window.__sekme)window.__sekme(\'karne\');return false;" style="display:inline-block;margin-top:4px;font-size:12px;color:#a78bfa;text-decoration:none">Karne ›</a></div>'+
+      (KR&&KR.stocks&&KR.stocks[kod(x.k)]?'<a href="#" onclick="if(window.__sekme)window.__sekme(\'karne\');return false;" style="display:inline-block;margin-top:4px;font-size:12px;color:#a78bfa;text-decoration:none">Karne ›</a>':'')+'</div>'+
       '<div style="text-align:right;white-space:nowrap"><b style="font-size:16px">'+fmt(x.p)+'</b>'+(x.gi?'<div style="font-size:10px;color:#fbbf24">GÜN İÇİ · '+x.gi+'</div>':'')+'<div class="'+cls(x.g)+'" style="font-weight:700;font-size:13.5px">'+sg(x.g)+' TL</div><div style="font-size:12px"><span class="'+cls(x.g)+'" style="font-weight:700">'+pc(x.gp)+'</span><span class="mut"> · pay %'+Math.round(x.pay*100)+'</span></div></div></div>';}).join("")+
     (L.length>1?'<div style="display:flex;justify-content:flex-end;font-size:13px;margin:2px 2px 4px"><span class="mut">Toplam:&nbsp;</span><b class="'+cls(top)+'">'+sg(top)+' TL</b></div>':'');}
 function dikkat(){var el=document.getElementById("dik");if(!el)return;var L=eldekiler(),A=[];
