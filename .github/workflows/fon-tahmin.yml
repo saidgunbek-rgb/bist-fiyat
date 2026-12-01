@@ -1,0 +1,27 @@
+name: Fon tahmini fiyat
+on:
+  schedule:
+    - cron: "40 15 * * 1-5"
+    - cron: "50 17 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fon-tahmin
+  cancel-in-progress: false
+jobs:
+  tahmin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fon_tahmin.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add fon-tahmin.json fon-tahmin-kontrol.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Fon tahmini fiyat"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
