@@ -1,128 +1,607 @@
 {
- "zaman": "2026-12-01 12:11",
+ "zaman": "2026-12-01 12:38",
+ "faktor": {
+  "XU100.IS": "ok",
+  "^NDX": "ok",
+  "^GSPC": "ok",
+  "TRY=X": "ok",
+  "XLE": "ok",
+  "SOXX": "ok",
+  "XLV": "ok",
+  "CIBR": "ok",
+  "GLD": "ok",
+  "MOO": "ok",
+  "BOTZ": "ok",
+  "IGV": "ok",
+  "VGK": "ok",
+  "BLOK": "ok",
+  "ESPO": "ok",
+  "XLF": "ok"
+ },
  "fonlar": {
-  "GKG": {
-   "hisse_agirlik": 39.6,
-   "fiyati_olan_agirlik": 39.6,
-   "gun": 40,
-   "mae": 1.211,
-   "kor": 0.017,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  "YHK": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
   },
-  "GTH": {
-   "hisse_agirlik": 42.6,
-   "fiyati_olan_agirlik": 42.6,
-   "gun": 40,
-   "mae": 1.549,
-   "kor": -0.125,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "GKV": {
-   "hisse_agirlik": 31.1,
-   "fiyati_olan_agirlik": 31.1,
-   "gun": 40,
-   "mae": 1.482,
-   "kor": 0.005,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "GAE": {
-   "hisse_agirlik": 56.7,
-   "fiyati_olan_agirlik": 56.7,
-   "gun": 40,
-   "mae": 1.517,
-   "kor": -0.063,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "YHS": {
-   "hisse_agirlik": 34.2,
-   "fiyati_olan_agirlik": 34.2,
-   "gun": 40,
-   "mae": 1.314,
-   "kor": -0.088,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "GHS": {
-   "hisse_agirlik": 31.0,
-   "fiyati_olan_agirlik": 31.0,
-   "gun": 40,
-   "mae": 1.493,
-   "kor": -0.044,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "HIH": {
-   "hisse_agirlik": 46.4,
-   "fiyati_olan_agirlik": 46.4,
-   "gun": 40,
-   "mae": 1.321,
-   "kor": 0.104,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "TTE": {
-   "hisse_agirlik": 30.5,
-   "fiyati_olan_agirlik": 30.5,
-   "gun": 40,
-   "mae": 1.983,
-   "kor": -0.172,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "TAU": {
-   "hisse_agirlik": 85.1,
-   "fiyati_olan_agirlik": 85.1,
-   "gun": 40,
-   "mae": 2.001,
-   "kor": 0.076,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "GRT": {
-   "hisse_agirlik": 29.8,
-   "fiyati_olan_agirlik": 29.8,
-   "gun": 40,
-   "mae": 1.931,
-   "kor": -0.171,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "GID": {
-   "hisse_agirlik": 26.1,
-   "fiyati_olan_agirlik": 26.1,
-   "gun": 40,
-   "mae": 1.478,
-   "kor": -0.067,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "GOH": {
-   "hisse_agirlik": 3.4,
-   "fiyati_olan_agirlik": 3.4,
-   "gun": 40,
-   "mae": 1.443,
-   "kor": 0.001,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "TI3": {
-   "hisse_agirlik": 84.8,
-   "fiyati_olan_agirlik": 80.2,
-   "gun": 40,
-   "mae": 1.646,
-   "kor": 0.085,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  "YHZ": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
   },
   "AKU": {
-   "hisse_agirlik": 51.1,
-   "fiyati_olan_agirlik": 51.1,
-   "gun": 40,
-   "mae": 1.302,
-   "kor": -0.045,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GTH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GKV": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GKG": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "KH1": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DLD": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DPT": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GTM": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YEF": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "AK3": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GIE": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YLE": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DXP": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ALC": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GAE": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZHH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TIE": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "FUA": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DKH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YHS": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZPE": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GZR": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TZD": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "HVI": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YDI": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GHS": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "IHT": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TIL": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "IML": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "BUY": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "SSS": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DZE": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "BIG": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DAH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GNS": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "VAY": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ICZ": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
   },
   "SAS": {
-   "hisse_agirlik": 64.0,
-   "fiyati_olan_agirlik": 64.0,
-   "gun": 40,
-   "mae": 1.504,
-   "kor": 0.025,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TI2": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "HIH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YAS": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TTE": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YLY": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "KPH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "BIO": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "IHK": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ADP": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "BDY": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DTL": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZJV": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YHB": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZJL": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZLH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "KVT": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GRT": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TAU": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "NST": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GID": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DHJ": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GOH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "IDH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TI3": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "BGR": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "PSH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "VHK": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (63)"
+  },
+  "VPH": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (63)"
+  },
+  "ZTV": {
+   "tur": "hisse",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "AES": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "SGT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "CPT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "IJZ": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YIT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ECA": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "EBD": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GZG": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GBG": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TGE": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DVT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ARE": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TEJ": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "SSK": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "AFS": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "IJC": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "BVV": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GZL": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YJK": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TFF": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "OJT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "BTE": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YTV": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "RPM": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "IRT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YZC": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GUH": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "AFV": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "AFA": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "MET": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TMG": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "HOY": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YAY": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GBV": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DFC": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "RUT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "RTG": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZTG": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "MTV": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GPT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GBC": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "VCY": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GMD": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "JET": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "BCK": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YLC": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "HOA": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DYN": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "IVY": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TAR": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "NTI": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DTZ": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "TMZ": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "PIL": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZFB": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GZH": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "MTS": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "IEV": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YJH": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "AOY": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "OLD": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "GZZ": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DHT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "FLY": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "AFT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "MTD": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "HTK": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZMY": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YTD": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "URA": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "EVM": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "DRT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "RFM": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "SGK": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "YZT": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZIH": {
+   "tur": "tema",
+   "durum": "ortak gun yetersiz (69)"
+  },
+  "ZTS": {
+   "tur": "tema",
+   "durum": "fiyat gecmisi yetersiz"
   }
- },
- "hisse": {
-  "ISGEN": "<HTTPError 404: 'Not Found'>"
  }
 }
