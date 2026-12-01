@@ -1,8 +1,10 @@
 name: Fon tahmini fiyat
 on:
   schedule:
-    - cron: "40 15 * * 1-5"
-    - cron: "50 17 * * 1-5"
+    - cron: "30 19 * * 1-5"
+    - cron: "35 21 * * 1-5"
+    - cron: "30 5 * * 1-5"
+    - cron: "30 6 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write
