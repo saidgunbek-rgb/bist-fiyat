@@ -12,12 +12,13 @@
    "2026-11-25": true,
    "2026-11-26": true,
    "2026-11-27": true,
-   "2026-11-30": false
+   "2026-11-30": true
   },
   "kaynaklar": [
+   "yahoo",
    "borsapy"
   ],
-  "teyit": false
+  "teyit": true
  },
  "deneme": {
   "fiyat|2026-11-30": {
@@ -43,17 +44,17 @@
  },
  "enf": {
   "k": "borsapy:latest",
-  "t": "2026-11-30",
+  "t": "2026-12-01",
   "y": 29.77
  },
  "islem_gunu": "2026-11-30",
  "kaynaklar": {
   "fiyat": {
    "deneme": 2,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "BIST 100 kapanışı iki kaynakla teyit edilemedi",
-   "saat": "2026-11-30T16:26:58Z",
+   "not": "",
+   "saat": "2026-11-30T21:39:15Z",
    "veri": "2026-11-30"
   },
   "fon": {
@@ -69,16 +70,16 @@
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-11-30 21:19",
-   "veri": "2026-11-30 21:19"
+   "saat": "2026-12-01 10:37",
+   "veri": "2026-12-01 10:37"
   },
   "karne": {
    "deneme": 1,
-   "durum": "ok",
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
-   "saat": "2026-11-30T16:39:25Z",
-   "veri": "2026-11-30"
+   "not": "THYAO fiyatı uyuşmuyor, FROTO fiyatı uyuşmuyor · seans kapanınca (18:15 sonrası) yeniden hesaplanacak",
+   "saat": "2026-12-01T07:29:13Z",
+   "veri": "2026-12-01"
   },
   "kutuphane": {
    "deneme": 0,
@@ -89,5 +90,5 @@
    "veri": "2026-11-30"
   }
  },
- "kontrolAt": "2026-11-30T21:38:44Z"
+ "kontrolAt": "2026-12-01T07:53:58Z"
 }
