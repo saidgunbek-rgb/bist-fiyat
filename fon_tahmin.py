@@ -10,7 +10,7 @@ SIMDI = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
 BUGUN = SIMDI.strftime("%Y-%m-%d")
 KONTROL = {"zaman": SIMDI.strftime("%Y-%m-%d %H:%M"), "faktor": {}, "fonlar": {}}
 FAKTOR = ["XU100.IS", "^NDX", "^GSPC", "TRY=X", "XLE", "SOXX", "XLV", "CIBR", "GLD", "MOO", "BOTZ", "IGV", "VGK", "BLOK", "ESPO", "XLF"]
-TEST_GUN = 30; EGITIM_GUN = 90; MAX_FAKTOR = 3
+TEST_GUN = 20; EGITIM_GUN = 40; MAX_FAKTOR = 3
 
 def oku(ad, v):
     try:
@@ -139,7 +139,7 @@ def ana():
             if len(fx) == len(FR):
                 satir.append((L, r, fx))
         satir = satir[-(EGITIM_GUN + TEST_GUN):]
-        if len(satir) < EGITIM_GUN + TEST_GUN - 5:
+        if len(satir) < EGITIM_GUN + TEST_GUN - 5:  # seri ~70 gun
             kt["durum"] = "ortak gun yetersiz (%d)" % len(satir); continue
         egit, test = satir[:-TEST_GUN], satir[-TEST_GUN:]
         ad = list(FR)
