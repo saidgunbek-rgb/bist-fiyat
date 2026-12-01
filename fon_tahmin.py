@@ -13,6 +13,10 @@ FAKTOR_H = ["XU100.IS", "^NDX", "^GSPC", "TRY=X", "XLE", "SOXX", "XLV", "CIBR", 
 ABD = ["^NDX", "^GSPC", "QQQ", "XLK", "SMH", "SOXX", "XLV", "IBB", "CIBR", "GLD", "SLV", "MOO", "BOTZ", "IGV", "VGK", "EEM", "BLOK", "ESPO", "XLF", "XLE", "XLI", "ITA", "ICLN", "URA"]
 # Tematik fonlarin TL fiyati, Turkiye'de fiyatlama saatindeki (ABD acilisi civari) yabanci fiyatlari yansitir;
 # bu yuzden ABD faktorleri iki bicimde denenir: a = gunluk acilis, s = acilistan ~1 saat sonraki fiyat (saatlik ilk mum kapanisi).
+ASYA = ["^TWII", "^KS11", "^N225", "^HSI", "000001.SS", "^BSESN"]          # gunluk kapanis (TR sabahi kesinlesir)
+AVRUPA = ["^STOXX50E", "^GDAXI", "^FTSE", "^FCHI", "ASML.AS"]          # gunluk kapanis + TR 18:00 civari fiyat (e)
+# Asya/Avrupa faktorleri YALNIZCA ABD faktorleriyle gecmis testini gecemeyen tematik fonlarda ek deneme olarak kullanilir;
+# ABD faktorleriyle gecen fonlarin tahmini hic degismez.
 TEST_GUN = 20; EGITIM_GUN = 40; MAX_FAKTOR = 3
 
 def oku(ad, v):
@@ -25,13 +29,13 @@ def oku(ad, v):
 def yahoo(arg):
     sembol, aralik = arg
     rng = "1y" if aralik == "1d" else "6mo"
-    u = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=%s&events=split" % (sembol.replace("^", "%5E"), rng, aralik)
+    u = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=%s&events=split" % (sembol.replace("^", "%5E"), rng, "1h" if aralik == "1hE" else aralik)
     err = ""
     for _ in range(3):
         try:
             rq = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
             r = json.load(urllib.request.urlopen(rq, timeout=25))["chart"]["result"][0]
-            q = r["indicators"]["quote"][0]; ts = r["timestamp"]
+            q = r["indicators"]["quote"][0]; ts = r["timestamp"]; gmt = int(r.get("meta", {}).get("gmtoffset") or 10800)
             bol = [(int(sp["date"]), sp["numerator"] / sp["denominator"]) for sp in (r.get("events", {}).get("splits", {}) or {}).values() if sp.get("denominator")]
             def duz(t, v):   # bolunme oncesi fiyatlari bolunme sonrasina cevir
                 for sd, kat in bol:
@@ -43,8 +47,12 @@ def yahoo(arg):
                 if not o or not c:
                     continue
                 if aralik == "1d":
-                    d = (datetime.datetime.utcfromtimestamp(t) + datetime.timedelta(hours=3)).strftime("%Y-%m-%d")
+                    d = datetime.datetime.utcfromtimestamp(t + gmt).strftime("%Y-%m-%d")
                     out[d] = (duz(t, float(o)), duz(t, float(c)))
+                elif aralik == "1hE":   # Avrupa: 14:00 UTC mumu (TR 17:00-18:00) kapanisi
+                    u_ = datetime.datetime.utcfromtimestamp(t)
+                    if u_.hour == 14:
+                        out[u_.strftime("%Y-%m-%d")] = (duz(t, float(o)), duz(t, float(c)))
                 else:   # saatlik: her gunun ilk mumunun kapanisi
                     d = datetime.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d")
                     if d not in out:
@@ -135,12 +143,18 @@ def ana():
     GUN = dict(oku("fon-seri.json", {}).get("gun", {}))
     GUN.update(oku("yabanci-seri.json", {}).get("gun", {}))
     ESKI = oku("fon-tahmin.json", {})
-    istek = [(f, "1d") for f in sorted(set(FAKTOR_H + ABD))] + [(f, "1h") for f in ABD]
+    istek = [(f, "1d") for f in sorted(set(FAKTOR_H + ABD + ASYA + AVRUPA))] + [(f, "1h") for f in ABD] + [(f, "1hE") for f in AVRUPA]
     with ThreadPoolExecutor(6) as ex:
         Y = dict(ex.map(yahoo, istek))
     def tamam(f, tip, d):   # o gunun degeri kesinlesti mi? (TR saati)
         dt = datetime.datetime.fromisoformat(d)
-        if tip == "k":
+        if tip == "k" and f in ASYA:
+            kap = dt + datetime.timedelta(hours=10)
+        elif tip == "k" and f in AVRUPA:
+            kap = dt + datetime.timedelta(hours=20)
+        elif tip == "e":
+            kap = dt + datetime.timedelta(hours=18, minutes=15)
+        elif tip == "k":
             kap = dt + (datetime.timedelta(hours=18, minutes=30) if f == "XU100.IS" else datetime.timedelta(days=1, minutes=30))
         elif tip == "a":
             kap = dt + datetime.timedelta(hours=18)
@@ -153,6 +167,8 @@ def ana():
             SER[f + ":k"] = {d: v[1] for d, v in s.items() if tamam(f, "k", d)}
             if f in ABD:
                 SER[f + ":a"] = {d: v[0] for d, v in s.items() if tamam(f, "a", d)}
+        elif ar == "1hE":
+            SER[f + ":e"] = {d: v[1] for d, v in s.items() if tamam(f, "e", d)}
         else:
             SER[f + ":s"] = {d: v[1] for d, v in s.items() if tamam(f, "s", d)}
     FR = {c: getiri(s) for c, s in SER.items() if len(s) > 60}
@@ -161,6 +177,7 @@ def ana():
     srt = {c: sorted(FR[c]) for c in FR}
     ADAY = {"hisse": [f + ":k" for f in FAKTOR_H if f + ":k" in FR],
             "tema": [c for c in FR if c.endswith(":a") or c.endswith(":s")] + [c for c in ("TRY=X:k", "XU100.IS:k") if c in FR]}
+    EK = [c for c in FR if (c.endswith(":k") and c.split(":")[0] in ASYA + AVRUPA) or c.endswith(":e")]
     sonuc = {}
     for k, (tur, F) in FON.items():
         kt = KONTROL["fonlar"].setdefault(k, {"tur": tur})
@@ -169,34 +186,45 @@ def ana():
         t0 = F.get("d1_tarih") or ""
         if len(fk) < 50 or not F.get("fiyat") or not t0:
             kt["durum"] = "fiyat gecmisi yetersiz"; continue
-        AD = ADAY[tur]
-        satir = []
-        for i in range(1, len(fk)):
-            L = fk[i]; r = fs[L] / fs[fk[i - 1]] - 1
-            if abs(r) > 0.25:
-                continue
-            fx = {}
-            for c in AD:
-                d = onceki_oturum(srt[c], L)
-                if d:
-                    fx[c] = FR[c][d]
-            if len(fx) == len(AD):
-                satir.append((L, r, fx))
-        satir = satir[-(EGITIM_GUN + TEST_GUN):]
-        if len(satir) < 45:
-            kt["durum"] = "ortak gun yetersiz (%d)" % len(satir); continue
-        test_n = min(TEST_GUN, len(satir) // 3)
-        egit, test = satir[:-test_n], satir[-test_n:]
-        sec_f = sec([r[2] for r in egit], [r[1] for r in egit], AD)
-        if not sec_f:
-            kt["durum"] = "anlamli faktor bulunamadi"; continue
-        w = ols([[r[2][f] for f in sec_f] for r in egit], [r[1] for r in egit])
-        e = [sum(a * r[2][f] for a, f in zip(w, sec_f)) * 100 for r in test]; a_ = [r[1] * 100 for r in test]
-        mae = sum(abs(x - y) for x, y in zip(e, a_)) / len(e)
-        sd = math.sqrt(sum((y - sum(a_) / len(a_)) ** 2 for y in a_) / len(a_)) or 1e-9
-        kor = korelasyon(e, a_)
-        kt.update({"faktor": sec_f, "mae": round(mae, 3), "kor": round(kor, 3), "sd": round(sd, 3)})
-        if kor < 0.85 or mae > 0.5 * sd:
+        def dene(AD):
+            satir = []
+            for i in range(1, len(fk)):
+                L = fk[i]; r = fs[L] / fs[fk[i - 1]] - 1
+                if abs(r) > 0.25:
+                    continue
+                fx = {}
+                for c in AD:
+                    d = onceki_oturum(srt[c], L)
+                    if d:
+                        fx[c] = FR[c][d]
+                if len(fx) == len(AD):
+                    satir.append((L, r, fx))
+            satir = satir[-(EGITIM_GUN + TEST_GUN):]
+            if len(satir) < 45:
+                return None, "ortak gun yetersiz (%d)" % len(satir)
+            test_n = min(TEST_GUN, len(satir) // 3)
+            egit, test = satir[:-test_n], satir[-test_n:]
+            sec_f = sec([r[2] for r in egit], [r[1] for r in egit], AD)
+            if not sec_f:
+                return None, "anlamli faktor bulunamadi"
+            w = ols([[r[2][f] for f in sec_f] for r in egit], [r[1] for r in egit])
+            e = [sum(a * r[2][f] for a, f in zip(w, sec_f)) * 100 for r in test]; a_ = [r[1] * 100 for r in test]
+            mae = sum(abs(x - y) for x, y in zip(e, a_)) / len(e)
+            sd = math.sqrt(sum((y - sum(a_) / len(a_)) ** 2 for y in a_) / len(a_)) or 1e-9
+            kor = korelasyon(e, a_)
+            bilgi = {"faktor": sec_f, "mae": round(mae, 3), "kor": round(kor, 3), "sd": round(sd, 3)}
+            gecti = kor >= 0.85 and mae <= 0.5 * sd
+            return (satir, sec_f, mae, bilgi, gecti), None
+        R, neden = dene(ADAY[tur])
+        if R and not R[4] and tur == "tema" and EK:   # ABD ile gecmeyen tematik: Asya/Avrupa ekleyerek bir kez daha dene
+            R2, _ = dene(ADAY[tur] + EK)
+            if R2 and R2[4]:
+                R = R2; R[3]["ek"] = "Asya/Avrupa"
+        if not R:
+            kt["durum"] = neden; continue
+        satir, sec_f, mae, bilgi, gecti = R
+        kt.update(bilgi)
+        if not gecti:
             kt["durum"] = "gecmis testi tutmadi, tahmin yazilmadi"; continue
         w = ols([[r[2][f] for f in sec_f] for r in satir], [r[1] for r in satir])
         N = sonraki_haftaici(t0)
