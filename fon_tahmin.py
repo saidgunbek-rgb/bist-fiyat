@@ -1,7 +1,7 @@
 # Fon sabah tahmini: TEFAS'in o gunku fiyati aciklanmadan once, fonun TL fiyatinin tahmini.
 # Yontem: fonun gecmis gunluk getirisi, onceki islem gununun piyasa getirileriyle (BIST100, Nasdaq-100, S&P500, USDTRY, tema ETF'leri)
-# istatistiksel olarak eslenir (en fazla 3 faktor, en kucuk kareler). Fiyat tarihi D, D'den onceki son islem gununun kapanisini yansitir.
-# Her fon icin "gecmis testi" yapilir (katsayilar son 30 gune BAKMADAN bulunur, o 30 gunde sapma olculur);
+# istatistiksel olarak eslenir (en fazla 3 faktor, en kucuk kareler). Fiyat tarihi D, D'den onceki islem gununu yansitir (hisse fonu: BIST kapanisi; tematik: o gun TR fiyatlama saatindeki ABD fiyati).
+# Her fon icin "gecmis testi" yapilir (katsayilar son 20 gune BAKMADAN bulunur, o 20 gunde sapma olculur);
 # test tutmazsa tahmin YAZILMAZ. TEFAS gercek fiyati gelince sayfa tahmini kendiliginden gizler. Yapay zeka kullanilmaz.
 import json, time, datetime, math, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -9,8 +9,10 @@ from concurrent.futures import ThreadPoolExecutor
 SIMDI = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
 BUGUN = SIMDI.strftime("%Y-%m-%d")
 KONTROL = {"zaman": SIMDI.strftime("%Y-%m-%d %H:%M"), "faktor": {}, "fonlar": {}}
-FAKTOR = ["XU100.IS", "^NDX", "^GSPC", "TRY=X", "XLE", "SOXX", "XLV", "CIBR", "GLD", "MOO", "BOTZ", "IGV", "VGK", "BLOK", "ESPO", "XLF", "XLK", "SLV", "EEM", "IBB", "XLY", "XLI", "XLU", "XLP", "ICLN", "ITA", "URA", "SMH"]
-GECIKME = [0, 1, 2, 3]   # faktor oturumu, fiyat tarihinden kac oturum once alinacak (her fon icin veriden secilir)
+FAKTOR_H = ["XU100.IS", "^NDX", "^GSPC", "TRY=X", "XLE", "SOXX", "XLV", "CIBR", "GLD", "MOO", "BOTZ", "IGV", "VGK", "BLOK", "ESPO", "XLF"]   # hisse fonlari: gunluk kapanis
+ABD = ["^NDX", "^GSPC", "QQQ", "XLK", "SMH", "SOXX", "XLV", "IBB", "CIBR", "GLD", "SLV", "MOO", "BOTZ", "IGV", "VGK", "EEM", "BLOK", "ESPO", "XLF", "XLE", "XLI", "ITA", "ICLN", "URA"]
+# Tematik fonlarin TL fiyati, Turkiye'de fiyatlama saatindeki (ABD acilisi civari) yabanci fiyatlari yansitir;
+# bu yuzden ABD faktorleri iki bicimde denenir: a = gunluk acilis, s = acilistan ~1 saat sonraki fiyat (saatlik ilk mum kapanisi).
 TEST_GUN = 20; EGITIM_GUN = 40; MAX_FAKTOR = 3
 
 def oku(ad, v):
@@ -19,26 +21,46 @@ def oku(ad, v):
     except Exception:
         return v
 
-def yahoo(sembol):
-    u = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=1y&interval=1d" % sembol.replace("^", "%5E")
+
+def yahoo(arg):
+    sembol, aralik = arg
+    rng = "1y" if aralik == "1d" else "6mo"
+    u = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=%s&events=split" % (sembol.replace("^", "%5E"), rng, aralik)
     err = ""
     for _ in range(3):
         try:
             rq = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
             r = json.load(urllib.request.urlopen(rq, timeout=25))["chart"]["result"][0]
+            q = r["indicators"]["quote"][0]; ts = r["timestamp"]
+            bol = [(int(sp["date"]), sp["numerator"] / sp["denominator"]) for sp in (r.get("events", {}).get("splits", {}) or {}).values() if sp.get("denominator")]
+            def duz(t, v):   # bolunme oncesi fiyatlari bolunme sonrasina cevir
+                for sd, kat in bol:
+                    if t < sd and kat:
+                        v = v / kat
+                return v
             out = {}
-            for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
-                if c:
-                    out[(datetime.datetime.utcfromtimestamp(t) + datetime.timedelta(hours=3)).strftime("%Y-%m-%d")] = float(c)
-            return sembol, out
+            for t, o, c in zip(ts, q["open"], q["close"]):
+                if not o or not c:
+                    continue
+                if aralik == "1d":
+                    d = (datetime.datetime.utcfromtimestamp(t) + datetime.timedelta(hours=3)).strftime("%Y-%m-%d")
+                    out[d] = (duz(t, float(o)), duz(t, float(c)))
+                else:   # saatlik: her gunun ilk mumunun kapanisi
+                    d = datetime.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d")
+                    if d not in out:
+                        out[d] = (duz(t, float(o)), duz(t, float(c)))
+            return arg, out
         except Exception as e:
             err = repr(e)[:80]; time.sleep(2)
-    KONTROL["faktor"][sembol] = "HATA " + err
-    return sembol, {}
+    KONTROL["faktor"][sembol + "/" + aralik] = "HATA " + err
+    return arg, {}
 
 def getiri(seri):
-    ks = sorted(seri)
-    return {ks[i]: seri[ks[i]] / seri[ks[i - 1]] - 1 for i in range(1, len(ks))}
+    ks = sorted(seri); out = {}
+    for i in range(1, len(ks)):
+        r = seri[ks[i]] / seri[ks[i - 1]] - 1
+        out[ks[i]] = 0.0 if abs(r) > 0.3 else r   # bolunme/veri hatasi korumasi
+    return out
 
 def onceki_oturum(srt, L):   # L tarihinden onceki son oturum gunu
     ok = [d for d in srt if d < L]
@@ -86,7 +108,7 @@ def sec(rows, y, adaylar):
     while len(secili) < MAX_FAKTOR:
         iyi = None
         for f in adaylar:
-            if f in secili or f.split("@")[0] in [g.split("@")[0] for g in secili]:
+            if f in secili or f.split(":")[0] in [g.split(":")[0] for g in secili]:
                 continue
             X = [[r[g] for g in secili + [f]] for r in rows]
             w = ols(X, y)
@@ -113,47 +135,59 @@ def ana():
     GUN = dict(oku("fon-seri.json", {}).get("gun", {}))
     GUN.update(oku("yabanci-seri.json", {}).get("gun", {}))
     ESKI = oku("fon-tahmin.json", {})
+    istek = [(f, "1d") for f in sorted(set(FAKTOR_H + ABD))] + [(f, "1h") for f in ABD]
     with ThreadPoolExecutor(6) as ex:
-        Y = dict(ex.map(yahoo, FAKTOR))
-    def kapandi(f, d):   # oturum tamamlandi mi? (TR saati; kis saatinde ABD kapanisi 00:00)
+        Y = dict(ex.map(yahoo, istek))
+    def tamam(f, tip, d):   # o gunun degeri kesinlesti mi? (TR saati)
         dt = datetime.datetime.fromisoformat(d)
-        if f == "XU100.IS":
-            kap = dt + datetime.timedelta(hours=18, minutes=30)
+        if tip == "k":
+            kap = dt + (datetime.timedelta(hours=18, minutes=30) if f == "XU100.IS" else datetime.timedelta(days=1, minutes=30))
+        elif tip == "a":
+            kap = dt + datetime.timedelta(hours=18)
         else:
-            kap = dt + datetime.timedelta(days=1, minutes=30)
+            kap = dt + datetime.timedelta(hours=19, minutes=15)
         return SIMDI >= kap
-    Y = {f: {d: v for d, v in s.items() if kapandi(f, d)} for f, s in Y.items()}
-    FR = {f: getiri(s) for f, s in Y.items() if len(s) > 60}
-    for f in FAKTOR:
-        KONTROL["faktor"].setdefault(f, "ok" if f in FR else "veri yok")
-    srt = {f: sorted(FR[f]) for f in FR}
+    SER = {}
+    for (f, ar), s in Y.items():
+        if ar == "1d":
+            SER[f + ":k"] = {d: v[1] for d, v in s.items() if tamam(f, "k", d)}
+            if f in ABD:
+                SER[f + ":a"] = {d: v[0] for d, v in s.items() if tamam(f, "a", d)}
+        else:
+            SER[f + ":s"] = {d: v[1] for d, v in s.items() if tamam(f, "s", d)}
+    FR = {c: getiri(s) for c, s in SER.items() if len(s) > 60}
+    for c in SER:
+        KONTROL["faktor"].setdefault(c, "ok" if c in FR else "veri yok/az")
+    srt = {c: sorted(FR[c]) for c in FR}
+    ADAY = {"hisse": [f + ":k" for f in FAKTOR_H if f + ":k" in FR],
+            "tema": [c for c in FR if c.endswith(":a") or c.endswith(":s")] + [c for c in ("TRY=X:k", "XU100.IS:k") if c in FR]}
     sonuc = {}
     for k, (tur, F) in FON.items():
         kt = KONTROL["fonlar"].setdefault(k, {"tur": tur})
         fs = {d: v for d, v in (GUN.get(k) or [])}
         fk = sorted(fs)
         t0 = F.get("d1_tarih") or ""
-        if len(fk) < 60 or not F.get("fiyat") or not t0:
+        if len(fk) < 50 or not F.get("fiyat") or not t0:
             kt["durum"] = "fiyat gecmisi yetersiz"; continue
-        satir = []   # (etiket, fon getirisi, {faktor: getiri})
+        AD = ADAY[tur]
+        satir = []
         for i in range(1, len(fk)):
             L = fk[i]; r = fs[L] / fs[fk[i - 1]] - 1
             if abs(r) > 0.25:
                 continue
             fx = {}
-            for f in FR:
-                for g_ in GECIKME:
-                    d = geri(srt[f], L, g_ + 1)
-                    if d:
-                        fx[f + "@" + str(g_)] = FR[f][d]
-            if len(fx) == len(FR) * len(GECIKME):
+            for c in AD:
+                d = onceki_oturum(srt[c], L)
+                if d:
+                    fx[c] = FR[c][d]
+            if len(fx) == len(AD):
                 satir.append((L, r, fx))
         satir = satir[-(EGITIM_GUN + TEST_GUN):]
-        if len(satir) < EGITIM_GUN + TEST_GUN - 5:  # seri ~70 gun
+        if len(satir) < 45:
             kt["durum"] = "ortak gun yetersiz (%d)" % len(satir); continue
-        egit, test = satir[:-TEST_GUN], satir[-TEST_GUN:]
-        ad = list(satir[0][2])
-        sec_f = sec([r[2] for r in egit], [r[1] for r in egit], ad)
+        test_n = min(TEST_GUN, len(satir) // 3)
+        egit, test = satir[:-test_n], satir[-test_n:]
+        sec_f = sec([r[2] for r in egit], [r[1] for r in egit], AD)
         if not sec_f:
             kt["durum"] = "anlamli faktor bulunamadi"; continue
         w = ols([[r[2][f] for f in sec_f] for r in egit], [r[1] for r in egit])
@@ -164,26 +198,22 @@ def ana():
         kt.update({"faktor": sec_f, "mae": round(mae, 3), "kor": round(kor, 3), "sd": round(sd, 3)})
         if kor < 0.85 or mae > 0.5 * sd:
             kt["durum"] = "gecmis testi tutmadi, tahmin yazilmadi"; continue
-        # uretim katsayilari: tum satirlarla
         w = ols([[r[2][f] for f in sec_f] for r in satir], [r[1] for r in satir])
         N = sonraki_haftaici(t0)
-        sinir = sonraki_haftaici(BUGUN) if SIMDI.hour >= 18 else BUGUN   # aksam turunda ertesi sabahki etiket de hesaplanir
+        sinir = sonraki_haftaici(BUGUN) if SIMDI.hour >= 18 else BUGUN
         if N > sinir:
             kt["durum"] = "yeni etiket henuz beklenmiyor (%s)" % N; continue
+        bek = datetime.date.fromisoformat(N) - datetime.timedelta(days=1)
+        while bek.weekday() >= 5:
+            bek -= datetime.timedelta(days=1)
         g = 0.0
-        for a, f in zip(w, sec_f):
-            fa, ga = f.split("@"); n_ = int(ga) + 1
-            v0 = geri(srt[fa], t0, n_); vN = geri(srt[fa], N, n_)
-            bek = datetime.date.fromisoformat(N)
-            for _ in range(n_):
-                bek -= datetime.timedelta(days=1)
-                while bek.weekday() >= 5:
-                    bek -= datetime.timedelta(days=1)
+        for a, c in zip(w, sec_f):
+            v0 = onceki_oturum(srt[c], t0); vN = onceki_oturum(srt[c], N)
             if not v0 or not vN or vN < bek.isoformat():
                 g = None; break
-            g += a * sum(FR[fa][d] for d in srt[fa] if v0 < d <= vN)
+            g += a * sum(FR[c][d] for d in srt[c] if v0 < d <= vN)
         if g is None:
-            kt["durum"] = "faktor oturumu henuz kapanmadi/yok"; continue
+            kt["durum"] = "faktor degeri henuz kesinlesmedi"; continue
         sonuc[k] = {"t": N, "t0": t0, "f0": F["fiyat"], "p": round(F["fiyat"] * (1 + g), 6), "g": round(g * 100, 2), "mae": round(mae, 2), "fk": sec_f, "tur": tur}
         kt["durum"] = "tahmin yazildi"
     gecmis = ESKI.get("gecmis", {})
