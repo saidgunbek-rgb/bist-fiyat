@@ -1,0 +1,51 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
+<title>Nakit kâr payı fonları</title>
+<style>
+:root{--bg:#12131c;--card:#1b1d2a;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--p:#8b7cf6;--ln:#3a3d55}
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:16px}
+a{color:var(--p);text-decoration:none}
+h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f0957a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:12.5px;color:var(--mut);margin-bottom:14px;line-height:1.5}
+.kt{position:relative;background:var(--card);padding:10px 12px;margin:0 0 26px;border:1px solid #4a4e70;border-left:5px solid var(--p);border-radius:10px;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.kt::after{content:'';position:absolute;left:8%;right:8%;bottom:-14px;height:3px;border-radius:3px;background:linear-gradient(90deg,#8b7cf6,#f0957a,#facc15)}
+.ust{display:flex;align-items:center;gap:8px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--ln)}
+.k{font-size:19px;font-weight:800}
+.ch{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:#2a2550;color:#c9c2ff;white-space:nowrap}
+.ad{font-size:12px;color:var(--mut);margin:0 0 6px;line-height:1.4}
+.od{display:flex;align-items:center;gap:6px;font-size:13px;padding:3px 0;white-space:nowrap}
+.od+.od{border-top:1px dashed #30334a}
+.od .t{flex:0 0 118px;color:var(--mut)}.od .v{flex:1;color:var(--tx)}
+.vr{background:#26402e;color:var(--g);border-radius:999px;padding:0 7px;font-size:11px;font-weight:700}
+.od.yk{color:var(--g)}.od.yk .t,.od.yk .v{color:var(--g)}
+.od .n{font-size:11px;color:var(--mut);white-space:normal}
+.bos{font-size:12.5px;color:var(--y);padding:4px 0}
+.not{font-size:12px;color:var(--mut);line-height:1.55;margin-top:6px}
+</style></head><body>
+<a href="index.html">‹ Panele dön</a>
+<h1>💵 Nakit kâr payı fonları</h1>
+<div class="sub" id="sub">Yükleniyor…</div>
+<div id="ana"></div>
+<div class="not">Bilgi amaçlıdır; al/sat önerisi değildir. Bu fonlar kâr payını fona eklemez, yatırımcının hesabına nakit öder; ödeme günü fon fiyatı dağıtılan tutar kadar düşer. Aracı kurum/banka ödemeyi hesabınıza yansıtır (Enpara'da fonun satışta olduğunu ve ödemenin vadesiz hesaba yattığını uygulamadan teyit edin). "Sıradaki" tarihler fon izahnamesindeki programdır; tutar ve oran ödeme gününe yakın açıklanır. Oran = pay başına tutar / ödemeden önceki son fon fiyatı. Doğrulanamayan bilgi "—" gösterilir.</div>
+<script>
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+function gtr(s){var p=String(s).split("-");return +p[2]+" "+AY[+p[1]-1]+" "+p[0];}
+function tl(n){return (+n).toLocaleString("tr-TR",{minimumFractionDigits:4,maximumFractionDigits:6});}
+function ora(r){var o=r.o!=null?r.o:r.o_hesap;return o==null?"—":"%"+(+o).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+fetch("nakit-fon.json?t="+Date.now()).then(function(r){return r.json();}).then(function(D){
+ document.getElementById("sub").textContent="Son güncelleme: "+D.guncel+" · "+Object.keys(D.fonlar).length+" fon";
+ var h="";
+ Object.keys(D.fonlar).forEach(function(k){
+  var f=D.fonlar[k],o=f.odemeler||[];
+  h+='<div class="kt"><div class="ust"><span class="k">'+k+'</span><span class="ch">'+esc(f.sik)+'</span></div><div class="ad">'+esc(f.ad)+'</div>';
+  if(f.siradaki)h+='<div class="od yk"><span class="t">▶ '+gtr(f.siradaki.t)+'</span><span class="v n">'+esc(f.siradaki.not)+'</span></div>';
+  else h+='<div class="od"><span class="t">▶ Sıradaki</span><span class="v n">program doğrulanamadı</span></div>';
+  if(!o.length)h+='<div class="bos">Geçmiş ödeme kaydı henüz doğrulanamadı (—). Bot her gün yeniden dener.</div>';
+  o.slice(0,6).forEach(function(r){h+='<div class="od"><span class="t">'+gtr(r.t)+'</span><span class="v">'+tl(r.d)+' TL/pay</span><span class="vr">'+ora(r)+'</span></div>';});
+  h+='</div>';
+ });
+ document.getElementById("ana").innerHTML=h;
+}).catch(function(){document.getElementById("sub").textContent="Veri henüz yok; bot ilk çalışmasından sonra dolacak.";});
+</script></body></html>
