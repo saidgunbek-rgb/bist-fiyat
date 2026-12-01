@@ -1,6 +1,8 @@
 {
- "zaman": "2026-12-01 15:38",
+ "zaman": "2026-12-01 15:51",
  "faktor": {
+  "000001.SS:k": "ok",
+  "ASML.AS:k": "ok",
   "BLOK:k": "ok",
   "BLOK:a": "ok",
   "BOTZ:k": "ok",
@@ -47,10 +49,19 @@
   "XLV:k": "ok",
   "XLV:a": "ok",
   "XU100.IS:k": "ok",
+  "^BSESN:k": "ok",
+  "^FCHI:k": "ok",
+  "^FTSE:k": "ok",
+  "^GDAXI:k": "ok",
   "^GSPC:k": "ok",
   "^GSPC:a": "ok",
+  "^HSI:k": "ok",
+  "^KS11:k": "ok",
+  "^N225:k": "ok",
   "^NDX:k": "ok",
   "^NDX:a": "ok",
+  "^STOXX50E:k": "ok",
+  "^TWII:k": "ok",
   "^NDX:s": "ok",
   "^GSPC:s": "ok",
   "QQQ:s": "ok",
@@ -74,7 +85,12 @@
   "XLI:s": "ok",
   "ITA:s": "ok",
   "ICLN:s": "ok",
-  "URA:s": "ok"
+  "URA:s": "ok",
+  "^STOXX50E:e": "ok",
+  "^GDAXI:e": "ok",
+  "^FTSE:e": "ok",
+  "^FCHI:e": "ok",
+  "ASML.AS:e": "ok"
  },
  "fonlar": {
   "YHK": {
@@ -1127,12 +1143,13 @@
    "faktor": [
     "MOO:s",
     "XU100.IS:k",
-    "URA:a"
+    "000001.SS:k"
    ],
-   "mae": 0.468,
-   "kor": 0.849,
+   "mae": 0.466,
+   "kor": 0.859,
    "sd": 1.089,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+   "ek": "Asya/Avrupa",
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-02)"
   },
   "RPM": {
    "tur": "tema",
