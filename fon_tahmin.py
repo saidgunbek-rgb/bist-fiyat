@@ -9,7 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 SIMDI = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
 BUGUN = SIMDI.strftime("%Y-%m-%d")
 KONTROL = {"zaman": SIMDI.strftime("%Y-%m-%d %H:%M"), "faktor": {}, "fonlar": {}}
-FAKTOR = ["XU100.IS", "^NDX", "^GSPC", "TRY=X", "XLE", "SOXX", "XLV", "CIBR", "GLD", "MOO", "BOTZ", "IGV", "VGK", "BLOK", "ESPO", "XLF"]
+FAKTOR = ["XU100.IS", "^NDX", "^GSPC", "TRY=X", "XLE", "SOXX", "XLV", "CIBR", "GLD", "MOO", "BOTZ", "IGV", "VGK", "BLOK", "ESPO", "XLF", "XLK", "SLV", "EEM", "IBB", "XLY", "XLI", "XLU", "XLP", "ICLN", "ITA", "URA", "SMH"]
+GECIKME = [0, 1, 2, 3]   # faktor oturumu, fiyat tarihinden kac oturum once alinacak (her fon icin veriden secilir)
 TEST_GUN = 20; EGITIM_GUN = 40; MAX_FAKTOR = 3
 
 def oku(ad, v):
@@ -42,6 +43,14 @@ def getiri(seri):
 def onceki_oturum(srt, L):   # L tarihinden onceki son oturum gunu
     ok = [d for d in srt if d < L]
     return ok[-1] if ok else None
+
+def geri(srt, L, n):   # L tarihinden n oturum once
+    d = L
+    for _ in range(n):
+        d = onceki_oturum(srt, d)
+        if not d:
+            return None
+    return d
 
 def sonraki_haftaici(t):
     d = datetime.date.fromisoformat(t) + datetime.timedelta(days=1)
@@ -77,7 +86,7 @@ def sec(rows, y, adaylar):
     while len(secili) < MAX_FAKTOR:
         iyi = None
         for f in adaylar:
-            if f in secili:
+            if f in secili or f.split("@")[0] in [g.split("@")[0] for g in secili]:
                 continue
             X = [[r[g] for g in secili + [f]] for r in rows]
             w = ols(X, y)
@@ -133,16 +142,17 @@ def ana():
                 continue
             fx = {}
             for f in FR:
-                d = onceki_oturum(srt[f], L)
-                if d:
-                    fx[f] = FR[f][d]
-            if len(fx) == len(FR):
+                for g_ in GECIKME:
+                    d = geri(srt[f], L, g_ + 1)
+                    if d:
+                        fx[f + "@" + str(g_)] = FR[f][d]
+            if len(fx) == len(FR) * len(GECIKME):
                 satir.append((L, r, fx))
         satir = satir[-(EGITIM_GUN + TEST_GUN):]
         if len(satir) < EGITIM_GUN + TEST_GUN - 5:  # seri ~70 gun
             kt["durum"] = "ortak gun yetersiz (%d)" % len(satir); continue
         egit, test = satir[:-TEST_GUN], satir[-TEST_GUN:]
-        ad = list(FR)
+        ad = list(satir[0][2])
         sec_f = sec([r[2] for r in egit], [r[1] for r in egit], ad)
         if not sec_f:
             kt["durum"] = "anlamli faktor bulunamadi"; continue
@@ -162,13 +172,16 @@ def ana():
             kt["durum"] = "yeni etiket henuz beklenmiyor (%s)" % N; continue
         g = 0.0
         for a, f in zip(w, sec_f):
-            v0 = onceki_oturum(srt[f], t0); vN = onceki_oturum(srt[f], N)
-            bek = datetime.date.fromisoformat(N) - datetime.timedelta(days=1)
-            while bek.weekday() >= 5:
+            fa, ga = f.split("@"); n_ = int(ga) + 1
+            v0 = geri(srt[fa], t0, n_); vN = geri(srt[fa], N, n_)
+            bek = datetime.date.fromisoformat(N)
+            for _ in range(n_):
                 bek -= datetime.timedelta(days=1)
+                while bek.weekday() >= 5:
+                    bek -= datetime.timedelta(days=1)
             if not v0 or not vN or vN < bek.isoformat():
                 g = None; break
-            g += a * sum(FR[f][d] for d in srt[f] if v0 < d <= vN)
+            g += a * sum(FR[fa][d] for d in srt[fa] if v0 < d <= vN)
         if g is None:
             kt["durum"] = "faktor oturumu henuz kapanmadi/yok"; continue
         sonuc[k] = {"t": N, "t0": t0, "f0": F["fiyat"], "p": round(F["fiyat"] * (1 + g), 6), "g": round(g * 100, 2), "mae": round(mae, 2), "fk": sec_f, "tur": tur}
