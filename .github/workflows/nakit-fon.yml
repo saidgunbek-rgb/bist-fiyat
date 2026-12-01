@@ -1,0 +1,28 @@
+name: Nakit kar payi fonlari
+on:
+  schedule:
+    - cron: "45 23 * * *"
+    - cron: "45 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nakit-fon
+  cancel-in-progress: false
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install borsapy 2>&1 | tail -1
+      - run: python3 nakit_fon.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add nakit-fon.json nakit-fon-kontrol.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Nakit kar payi fonlari"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
