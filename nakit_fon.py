@@ -11,13 +11,36 @@ FONLAR = {
     "KPD": {"ad": "Kuveyt Türk Portföy Kâr Payı Ödeyen Katılım Serbest (Döviz)", "sik": "Aylık", "kural": "aylik"},
     "GSP": {"ad": "Azimut Portföy Kâr Payı Ödeyen Hisse", "sik": "6 ayda bir", "kural": "yariyil"},
     "KPH": {"ad": "İş Portföy Kâr Payı Ödeyen Hisse (TL)", "sik": "6 ayda bir", "kural": "yariyil"},
-    "AYA": {"ad": "Ata Portföy Kâr Payı Ödeyen Hisse (TL)", "sik": "sıklık doğrulanamadı", "kural": None},
+    "AYA": {"ad": "Ata Portföy Kâr Payı Ödeyen Hisse (TL)", "sik": "3 ayda bir", "kural": "ceyrek"},
 }
 # dogrulanmis tohum (fon sirketi / KAP belgesinden okunan)
 TOHUM = {
-    "KPA": [{"t": "2026-10-01", "d": 0.003477099355, "k": "Kuveyt Türk Portföy duyurusu"}],
-    "KPD": [{"t": "2026-10-01", "d": 0.146559629712, "k": "Kuveyt Türk Portföy duyurusu"}],
-    "GSP": [{"t": "2025-01-02", "d": 0.002380895322, "o": 0.64, "k": "KAP kupon ödemesi bildirimi"}],
+    # her kayit fon sirketi / KAP / fon sirketi X duyurusundan okunmustur; "y":1 = duyuruda yuvarlak ("yaklasik") yazilmis
+    "KPA": [{"t": "2025-04-02", "d": 0.01, "y": 1, "k": "Kuveyt Türk Portföy duyurusu"},
+            {"t": "2026-04-01", "d": 0.0026, "y": 1, "k": "Kuveyt Türk Portföy duyurusu"},
+            {"t": "2026-10-01", "d": 0.003477099355, "k": "Kuveyt Türk Portföy / KAP duyurusu"}],
+    "KPD": [{"t": "2026-04-01", "d": 0.133828750180, "k": "KAP genel açıklama"},
+            {"t": "2026-06-01", "d": 0.139281424056, "k": "Kuveyt Türk Portföy duyurusu"},
+            {"t": "2026-07-01", "d": 0.142871309614, "k": "Kuveyt Türk Portföy duyurusu"},
+            {"t": "2026-08-03", "d": 0.144489235170, "k": "KAP genel açıklama"},
+            {"t": "2026-09-01", "d": 0.1474188170477262, "k": "KAP bildirimi 1656818"},
+            {"t": "2026-10-01", "d": 0.146559629712, "k": "Kuveyt Türk Portföy / KAP duyurusu"}],
+    "GSP": [{"t": "2022-07-01", "d": 0.006003689623, "k": "KAP bildirimi 1040657"},
+            {"t": "2025-01-02", "d": 0.002380895322, "o": 0.64, "k": "KAP bildirimi 1371279"},
+            {"t": "2026-07-01", "d": 0.005737164932, "o": 1.03, "k": "KAP kupon ödemesi bildirimi"}],
+    "KPH": [{"t": "2025-01-02", "d": 0.00576, "o": 0.56, "k": "İş Portföy duyurusu (net)"},
+            {"t": "2025-07-01", "d": 0.041096, "o": 4.20, "k": "İş Portföy duyurusu (net)"},
+            {"t": "2026-01-02", "d": 0.014773, "o": 1.32, "k": "İş Portföy duyurusu (net)"},
+            {"t": "2026-07-01", "d": 0.03542161, "o": 2.65, "k": "İş Portföy duyurusu (net)"}],
+    "AYA": [{"t": "2024-01-02", "d": 0.120840, "o": 1.15509, "k": "Ata Portföy duyurusu (net)"},
+            {"t": "2024-04-01", "d": 0.1445, "o": 1.0870728, "k": "Ata Portföy duyurusu (net)"},
+            {"t": "2024-07-01", "d": 0.499079, "o": 3.317027, "k": "Ata Portföy duyurusu (net)"},
+            {"t": "2024-10-01", "d": 0.269308, "o": 1.94073, "k": "Ata Portföy duyurusu (net)"},
+            {"t": "2025-01-02", "d": 0.141118, "o": 0.9862595, "k": "Ata Portföy duyurusu (net)"},
+            {"t": "2025-07-01", "d": 0.721164, "o": 5.0277444, "k": "Ata Portföy duyurusu (net)"},
+            {"t": "2025-10-01", "d": 0.118344, "k": "Ata Portföy duyurusu (net)"},
+            {"t": "2026-01-02", "d": 0.095939, "o": 0.5936351, "k": "Ata Portföy duyurusu (net)"},
+            {"t": "2026-10-01", "d": 0.1310099, "k": "Ata Portföy fon sayfası (net)"}],
 }
 AY = {"ocak": 1, "şubat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "haziran": 6, "temmuz": 7, "ağustos": 8, "eylül": 9, "ekim": 10, "kasım": 11, "aralık": 12}
 KONTROL = {"zaman": (datetime.datetime.utcnow() + timedelta(hours=3)).strftime("%Y-%m-%d %H:%M"), "kaynaklar": {}}
@@ -160,11 +183,11 @@ def ana():
         for t in sorted(kay, reverse=True):
             r = dict(kay[t])
             if fy:
-                ft, fp = onceki_fiyat(fy, t)
-                if fp:
+                ft, fp = onceki_fiyat({d: v for d, v in fy.items() if v > 0}, t)
+                if fp and not r.get("y"):
                     r["f"] = round(fp, 6); r["o_hesap"] = round(r["d"] / fp * 100, 3)
             lst.append(r)
-        sonuc[k] = {"ad": f["ad"], "sik": f["sik"], "odemeler": lst, "siradaki": siradaki(f["kural"]), "fiyat": (round(fy[max(fy)], 6) if fy else None), "fiyat_t": (max(fy) if fy else None)}
+        sonuc[k] = {"ad": f["ad"], "sik": f["sik"], "odemeler": lst, "siradaki": siradaki(f["kural"]), "fiyat": (round(fy[max(fy)], 6) if fy and fy[max(fy)] > 0 else None), "fiyat_t": (max(fy) if fy and fy[max(fy)] > 0 else None)}
     json.dump({"guncel": KONTROL["zaman"], "fonlar": sonuc}, open("nakit-fon.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(KONTROL, open("nakit-fon-kontrol.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print({k: len(v["odemeler"]) for k, v in sonuc.items()})

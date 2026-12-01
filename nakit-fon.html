@@ -43,7 +43,7 @@ fetch("nakit-fon.json?t="+Date.now()).then(function(r){return r.json();}).then(f
   if(f.siradaki)h+='<div class="od yk"><span class="t">▶ '+gtr(f.siradaki.t)+'</span><span class="v n">'+esc(f.siradaki.not)+'</span></div>';
   else h+='<div class="od"><span class="t">▶ Sıradaki</span><span class="v n">program doğrulanamadı</span></div>';
   if(!o.length)h+='<div class="bos">Geçmiş ödeme kaydı henüz doğrulanamadı (—). Bot her gün yeniden dener.</div>';
-  o.slice(0,6).forEach(function(r){h+='<div class="od"><span class="t">'+gtr(r.t)+'</span><span class="v">'+tl(r.d)+' TL/pay</span><span class="vr">'+ora(r)+'</span></div>';});
+  o.slice(0,8).forEach(function(r){h+='<div class="od"><span class="t">'+gtr(r.t)+'</span><span class="v">'+(r.y?"≈ ":"")+tl(r.d)+' TL/pay</span><span class="vr">'+(r.y?"—":ora(r))+'</span></div>';});
   h+='</div>';
  });
  document.getElementById("ana").innerHTML=h;
