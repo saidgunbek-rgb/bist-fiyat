@@ -79,7 +79,7 @@ function basT(){var e=bitis();if(PER=="T"){var m=e;kodlar().forEach(function(k){
  var d=new Date(e+"T00:00:00Z");d.setUTCFullYear(d.getUTCFullYear()-(+PER));return d.toISOString().slice(0,10);}
 function dilim(k,b){var s=KS[k];if(!s||!s.length)return null;var i=0;while(i<s.length&&s[i][0]<b)i++;var x=s.slice(Math.max(0,i));return x.length>1?x:null;}
 function yil(a,b){return (Date.parse(b)-Date.parse(a))/31557600000;}
-function basEt(k,ilk,b){var f=KD.fonlar[k];if(ilk<=b)return "";var c=f.cikis&&Math.abs(Date.parse(f.cikis)-Date.parse(ilk))<20*864e5;return (c?"çıkış ":"veri ")+ay(ilk);}
+function basEt(k,ilk,b){var f=KD.fonlar[k];var tl=new Date(Date.parse(b)+12*864e5).toISOString().slice(0,10);if(ilk<=tl)return "";var c=f.cikis&&Math.abs(Date.parse(f.cikis)-Date.parse(ilk))<20*864e5;return (c?"çıkış ":"veri ")+ay(ilk);}
 function grafik(){
  var el=document.getElementById("b1i");if(!KS){el.innerHTML='<div class="m">'+(KSY?"Fiyat geçmişi henüz yok; bot ilk çalışmasından sonra dolacak.":"Yükleniyor…")+'</div>';return;}
  var b=basT(),e=bitis(),L=[],mn=0,mx=0;
@@ -110,7 +110,7 @@ function son12Html(f){var s=f.son12||{};if(!s.beklenen)return '<div class="m">So
 function buyume(){
  var el=document.getElementById("b2i");if(!KS){el.innerHTML='<div class="m">'+(KSY?"Fiyat geçmişi henüz yok.":"Yükleniyor…")+'</div>';return;}
  var b=basT(),R=[];
- kodlar().forEach(function(k){var x=dilim(k,b),f=KD.fonlar[k];var r={k:k,f:f,g:null};if(x){var a=x[0],z=x[x.length-1];r.g=(z[1]/a[1]-1)*100;r.yl=yil(a[0],z[0]);r.yo=r.yl>0.3?(Math.pow(z[1]/a[1],1/r.yl)-1)*100:null;r.t=a[0]>b?basEt(k,a[0],"0000"):"";}R.push(r);});
+ kodlar().forEach(function(k){var x=dilim(k,b),f=KD.fonlar[k];var r={k:k,f:f,g:null};if(x){var a=x[0],z=x[x.length-1];r.g=(z[1]/a[1]-1)*100;r.yl=yil(a[0],z[0]);r.yo=r.yl>0.3?(Math.pow(z[1]/a[1],1/r.yl)-1)*100:null;r.t=basEt(k,a[0],b);}R.push(r);});
  var mx=0;R.forEach(function(r){if(r.g!=null&&Math.abs(r.g)>mx)mx=Math.abs(r.g);});
  R.sort(function(a,c){return (c.g==null?-1e9:c.g)-(a.g==null?-1e9:a.g);});
  var h=tabs();
