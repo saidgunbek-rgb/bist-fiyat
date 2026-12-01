@@ -83,14 +83,14 @@ function sade(x){x=String(x||"").replace(/i̇/g,"i").toUpperCase();[["İ","I"],[
 var BNK=/^(AK PORTFÖY|GARANTİ|DENİZ|İŞ PORTFÖY|YAPI KREDİ|QNB|AKTİF|ZİRAAT|HSBC|TEB)/;
 var KAY={hisse:["fonlar.json","fon-seri.json","Hisse"],tema:["yabanci.json","yabanci-seri.json","Tematik"],borc:["borclanma.json","borclanma-seri.json","Borçlanma"],para:["para.json","para-seri.json","Para piyasası"]};
 var TUR=[["tum","Tümü"],["hisse","Hisse"],["tema","Tematik"],["borc","Borçlanma"],["para","Para piyasası"]];
-var WMSG="",DATA={},SER={},SERY={},ROWS=[],TS=sg("fonlar-tur","tum"),FIL="Hepsi",ARA="";
+var TAH={},WMSG="",DATA={},SER={},SERY={},ROWS=[],TS=sg("fonlar-tur","tum"),FIL="Hepsi",ARA="";
 if(!KAY[TS]&&TS!=="tum")TS="tum";
 
 /* ---- Sutunlar ---- */
 function G(a){return function(r){var g=r.f.g||{};return g[a]==null?null:g[a];};}
 function RK(a){return function(r){var k=r.f.rk||{};return k[a]==null?null:k[a];};}
 var COL=[
- {id:"d1",ad:"Günlük",gr:"Getiri",v:G("d1"),t:"p"},{id:"w1",ad:"1 Hafta",gr:"Getiri",v:G("w1"),t:"p"},
+ {id:"d1",ad:"Günlük",gr:"Getiri",v:G("d1"),t:"p"},{id:"tah",ad:"Tahmini bugün*",gr:"Getiri",v:function(r){var t=TAH[r.k];if(!t||r.tur!=="hisse")return null;if((r.f.d1_tarih||"")>=t.t)return null;return t.g;},t:"p"},{id:"w1",ad:"1 Hafta",gr:"Getiri",v:G("w1"),t:"p"},
  {id:"a1",ad:"1 Ay",gr:"Getiri",v:G("a1"),t:"p"},{id:"a3",ad:"3 Ay",gr:"Getiri",v:G("a3"),t:"p"},{id:"a6",ad:"6 Ay",gr:"Getiri",v:G("a6"),t:"p"},
  {id:"ytd",ad:"YBB",gr:"Getiri",v:G("ytd"),t:"p"},{id:"y1",ad:"1 Yıl",gr:"Getiri",v:G("y1"),t:"p"},{id:"y3",ad:"3 Yıl",gr:"Getiri",v:G("y3"),t:"p"},{id:"y5",ad:"5 Yıl",gr:"Getiri",v:G("y5"),t:"p"},
  {id:"tumg",ad:"Tüm zaman",gr:"Getiri",v:function(r){var t=tek(r);return t?t.tum:null;},t:"p",seri:1},
@@ -113,8 +113,8 @@ var COL=[
  {id:"s13y",ad:"Fiyat / SMA 13",gr:"Teknik",v:function(r){var t=tek(r);return t&&t.s13!=null?(t.s13>=0?1:-1):null;},t:"trend",seri:1}
 ];
 var CI={};COL.forEach(function(c){CI[c.id]=c;});
-var PRE=[["📈 Getiri",["d1","w1","a1","a3","a6","y1"],"y1"],["📅 Uzun vade",["y1","y3","y5","tumg","gecm"],"y3"],["🎯 Dibe yakın bakış",["kon","zr","tr","reel","y1"],"kon"],["🛡️ Risk",["mdd","vol","gr","rsk","y1"],"mdd"],["💰 Büyüklük",["buy","yat","puan","y1"],"buy"],["🏅 Puan",["puan","y1","mdd","gr"],"puan"],["⏱️ Valör",["vb","vs","y1"],"vb"]];
-var SEL=sg("fonlar-sut","d1,a1,a3,a6,y1,vb,vs").split(",").filter(function(c){return CI[c];});if(!SEL.length)SEL=["d1","a1","a3","a6","y1","vb","vs"];
+var PRE=[["📈 Getiri",["d1","tah","w1","a1","a3","a6","y1"],"y1"],["📅 Uzun vade",["y1","y3","y5","tumg","gecm"],"y3"],["🎯 Dibe yakın bakış",["kon","zr","tr","reel","y1"],"kon"],["🛡️ Risk",["mdd","vol","gr","rsk","y1"],"mdd"],["💰 Büyüklük",["buy","yat","puan","y1"],"buy"],["🏅 Puan",["puan","y1","mdd","gr"],"puan"],["⏱️ Valör",["vb","vs","y1"],"vb"]];
+var SEL=sg("fonlar-sut","d1,tah,a1,a3,a6,y1,vb,vs").split(",").filter(function(c){return CI[c];});if(!SEL.length)SEL=["d1","tah","a1","a3","a6","y1","vb","vs"];
 if(sg("fonlar-vb","")!=="1"){["vb","vs"].forEach(function(c){if(SEL.indexOf(c)<0)SEL.push(c);});ss("fonlar-vb","1");ss("fonlar-sut",SEL.join(","));}
 var SK=sg("fonlar-sk","y1"),SD=sg("fonlar-sd","desc");if(!CI[SK]){SK="y1";SD="desc";}
 
@@ -150,6 +150,7 @@ function kur(){ROWS=[];
   var B=DATA.borc;if(B&&B.fonlar)B.fonlar.forEach(function(f){ROWS.push({k:f.k,ad:f.ad||"",tur:"borc",alt:altBorc(f.ad),f:f});});}
 function say(t){return ROWS.filter(function(r){return r.tur===t;}).length;}
 function yukle(){var bek=Object.keys(KAY).map(function(t){return fetch(KAY[t][0]+"?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){DATA[t]=d;}).catch(function(){DATA[t]=null;});});
+  bek.push(fetch("fon-tahmin.json?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){TAH=d.fonlar||{};}).catch(function(){TAH={};}));
   Promise.all(bek).then(function(){kur();var m=[];if(!DATA.hisse)m.push("Hisse");if(!DATA.tema)m.push("Tematik");
     if(m.length)WMSG='<div class="warn">'+m.join(" ve ")+' fon verisi şu an okunamadı. Sayfa yenilenince tekrar denenir.</div>';
     ciz();});}
@@ -210,7 +211,7 @@ function tablo(){
   if(!L.length)h+='<tr><td colspan="'+(cols.length+2)+'" style="text-align:center;color:var(--mut)">Gösterilecek fon yok</td></tr>';
   document.getElementById("tb").innerHTML=h;
   document.getElementById("bilgi").textContent=L.length+" fon · sütun başlığına dokununca o sütuna göre sıralanır (tekrar dokununca ters) · satıra dokununca fon penceresi açılır · tabloyu sağa kaydır →";
-  var nt="Getiriler fonun TEFAS fiyat geçmişinden hesaplanır ve TEFAS’ın bildirdiği değerle teyit edilir; tutmayan fon listeye girmez. “—” = veri yok ya da bu fon için hesaplanamadı. ";
+  var nt=(cols.some(function(c){return c.id==="tah";})?"* Tahmini bugün: TEFAS fiyatı DEĞİLDİR; fonun son açıklanan portföyündeki hisselerin bugünkü değişiminden hesaplanan tahmindir ve TEFAS gerçek fiyatı açıklanınca kendiliğinden kalkar. Yalnızca portföyü doğrulanmış ve geçmiş testi tutan hisse fonları için gösterilir; diğerleri “—”. ":"")+"Getiriler fonun TEFAS fiyat geçmişinden hesaplanır ve TEFAS’ın bildirdiği değerle teyit edilir; tutmayan fon listeye girmez. “—” = veri yok ya da bu fon için hesaplanamadı. ";
   if(cols.some(function(c){return c.id==="fark";}))nt+="Endeksten fark: Hisse fonlarında BIST 100, Tematik fonlarda Nasdaq-100’e göre 1 yıllık getiri farkıdır; Borçlanma fonlarında yoktur. ";
   if(cols.some(function(c){return c.id==="tumg"||c.id==="gecm";}))nt+="Tüm zaman: fonun elimizdeki en eski fiyatından bugüne getiri. Fiyat geçmişi en fazla yaklaşık 5 yıl geriye gidebildiği için daha eski fonlarda bu, fonun kuruluşundan değil kayıtlı geçmişin başından itibarendir; “Kayıtlı geçmiş” sütunu bunun kaç yıl olduğunu gösterir. ";
   if(needS)nt+="52 hf konum: fiyatın son 1 yılın en düşüğü (%0) ile en yükseği (%100) arasındaki yeri; Trend: haftalık EMA 13’ün EMA 39’un üstünde olup olmadığı. ";
