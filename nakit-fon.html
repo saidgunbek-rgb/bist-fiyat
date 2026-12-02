@@ -63,7 +63,7 @@ var AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","E
 function gtr(s){var p=String(s).split("-");return +p[2]+" "+AY[+p[1]-1]+" "+p[0];}
 function tl(n){return (+n).toLocaleString("tr-TR",{minimumFractionDigits:4,maximumFractionDigits:6});}
 function ora(r){if(r.no)return "—";var o=r.o!=null?r.o:r.o_hesap;return o==null?"—":(r.y?"≈":"")+"%"+(+o).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});}
-var RK={KPH:"#f472b6",KPD:"#60a5fa",AYA:"#a78bfa",GSP:"#facc15",KPA:"#4ade80"};
+var RK={KPH:"#f472b6",KPD:"#60a5fa",AYA:"#a78bfa",GSP:"#facc15",KPA:"#4ade80",FBC:"#fb923c"};
 function sg(k,v){try{var x=localStorage.getItem(k);return x==null?v:JSON.parse(x);}catch(e){return v;}}
 function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function yz(n,d){return (n>=0?"+":"")+"%"+(+n).toLocaleString("tr-TR",{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d});}
@@ -118,7 +118,7 @@ function buyume(){
   h+='<div class="r3"><b style="color:'+RK[r.k]+'">'+r.k+'</b><div><div class="m">Büyüme'+(r.t?'<span class="tg">'+(r.t.indexOf("çıkış")==0?"çıkıştan beri":"veri başlangıcından")+' · '+r.yl.toLocaleString("tr-TR",{maximumFractionDigits:1})+' yıl</span>':'')+'</div>';
   if(r.g==null)h+='<strong>—</strong><small>fiyat verisi yok</small>';
   else h+='<strong>'+yz(r.g)+'</strong><small>'+(r.yo!=null?"yıllık ort. "+yz(r.yo):"&nbsp;")+'</small><div class="bar"><i style="width:'+(mx?Math.max(2,Math.abs(r.g)/mx*100):0).toFixed(0)+'%"></i></div>';
-  h+='</div><div>'+son12Html(f).replace('<strong>','<strong style="color:'+RK[r.k]+'">')+'<div class="m" style="margin-top:3px">Yıllık tahmin <b style="color:var(--tx)">'+(f.yillik_tahmin!=null?pc(f.yillik_tahmin,1):"—")+'</b></div></div></div>';});
+  h+='</div><div>'+son12Html(f).replace('<strong>','<strong style="color:'+RK[r.k]+'">')+'<div class="m" style="margin-top:3px">Yıllık tahmin <b style="color:var(--tx)">'+(f.yillik_tahmin!=null?pc(f.yillik_tahmin,1):(f.degisken?"tutar değişken":"—"))+'</b></div></div></div>';});
  h+='<div class="m" style="margin-top:8px"><b>Büyüme</b> = seçilen dönemde TEFAS fiyat değişimi (kâr payı hariç). <b>Son 12 ayda ödenen</b> = son bir yılın gerçek ödemelerinin toplam oranı. <span class="bok">kesin</span> tüm ödemeler bulundu; <span class="bek">en az</span> bazı ödemeler henüz doğrulanamadı, gerçek toplam daha yüksektir. "≈" tutarı duyuruda yuvarlak yazılmış demektir. <b>Yıllık tahmin</b> = son ödeme oranı × yıllık ödeme sayısı; ileriye dönük varsayımdır, garanti değildir.</div>';
  el.innerHTML=h;}
 function valor(){var h="";kodlar().forEach(function(k){var v=KD.fonlar[k].valor;h+='<div class="vl"><b style="color:'+RK[k]+'">'+k+'</b><span>'+(v?'Alış valörü <b>T+'+v.alis+'</b> · Satış valörü <b>T+'+v.satis+'</b>':'—')+'</span></div>';});

@@ -1,4 +1,4 @@
-# Nakit kar payi (kupon) odeyen fonlar: KPA, KPD, GSP, KPH, AYA. Yapay zeka KULLANILMAZ.
+# Nakit kar payi (kupon) odeyen fonlar: KPA, KPD, GSP, KPH, AYA, FBC. Yapay zeka KULLANILMAZ.
 # Kaynaklar (oncelik sirasiyla): 1) fon sirketi sayfalari (Kuveyt Turk Portfoy duyurulari, Ata Portfoy fon sayfasi)
 # 2) KAP fon bildirimleri 3) dogrulanmis tohum kayitlar 4) yedek: temettufonlari.com takvimi (yuvarlak tutar -> "yaklasik").
 # Ayni ay icin birden fazla kaynak varsa en guvenilir olan (q en yuksek) kalir. Dogrulanamayan yazilmaz ("—").
@@ -13,6 +13,7 @@ FONLAR = {
     "GSP": {"ad": "Azimut Portföy Kâr Payı Ödeyen Hisse", "sik": "6 ayda bir", "kural": "yariyil", "cikis": "2009-10-13"},
     "KPH": {"ad": "İş Portföy Kâr Payı Ödeyen Hisse (TL)", "sik": "6 ayda bir", "kural": "yariyil", "cikis": "2024-07-02"},
     "AYA": {"ad": "Ata Portföy Kâr Payı Ödeyen Hisse (TL)", "sik": "3 ayda bir", "kural": "ceyrek", "cikis": None},
+    "FBC": {"ad": "One Portföy Kâr Payı Ödeyen Katılım", "sik": "6 ayda bir", "kural": "yariyil", "cikis": "2023-06-15"},
 }
 # alis / satis valoru (is gunu). Kaynak: fintables fon kunyesi + KAP fon bilgileri; 5 fon icin T+1 / T+2 dogrulandi.
 VALOR = {k: {"alis": 1, "satis": 2} for k in FONLAR}
@@ -55,6 +56,10 @@ TOHUM = {
             {"t": "2026-07-01", "d": 0.2666817, "q": 3, "k": "Ata Portföy fon sayfası (net)"},
             {"t": "2026-10-01", "d": 0.1310099, "q": 3, "k": "Ata Portföy fon sayfası (net)"}],
 }
+TOHUM["FBC"] = [
+    {"t": "2025-01-07", "d": 0.01, "y": 1, "q": 2, "k": "KAP bildirimi 1373711 (0,01 TL)"},
+    {"t": "2026-01-05", "d": 0.11, "o": 5.65, "y": 1, "q": 2, "k": "Fon duyurusu (0,11 TL, %5,65)"},
+    {"t": "2026-07-02", "d": 0.07, "y": 1, "q": 2, "k": "KAP bildirimi 1622913 (0,07 TL)"}]
 AY = {"ocak": 1, "şubat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "haziran": 6, "temmuz": 7, "ağustos": 8, "eylül": 9, "ekim": 10, "kasım": 11, "aralık": 12}
 AYRE = "Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık"
 KONTROL = {"zaman": (datetime.datetime.utcnow() + timedelta(hours=3)).strftime("%Y-%m-%d %H:%M"), "kaynaklar": {}}
@@ -213,9 +218,29 @@ def yedek():
     return out
 
 # ------------------------------------------------------------ fiyat gecmisi (TEFAS)
+def yahoo_fiyat(sembol):
+    u = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=2y&interval=1d" % sembol
+    r = json.loads(get(u))["chart"]["result"][0]
+    gmt = int(r.get("meta", {}).get("gmtoffset") or 10800)
+    s = {}
+    for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]):
+        if c:
+            s[datetime.datetime.utcfromtimestamp(t + gmt).strftime("%Y-%m-%d")] = float(c)
+    return s
+
 def fiyatlar(k):
     import borsapy as bp
     son_hata = None
+    if FONLAR[k].get("yahoo"):
+        try:
+            s = yahoo_fiyat(FONLAR[k]["yahoo"])
+            if len(s) > 20:
+                KONTROL["kaynaklar"]["fiyat_" + k] = {"donem": "yahoo", "gun": len(s), "ilk": min(s), "son": max(s)}
+                return s
+        except Exception as e:
+            son_hata = repr(e)[:120]
+        KONTROL["kaynaklar"]["fiyat_" + k] = {"durum": "HATA", "hata": son_hata}
+        return {}
     for per in ("max", "5y", "3y", "1y"):
         try:
             df = bp.Fund(k).history(period=per)
@@ -354,7 +379,8 @@ def ana():
         son_o = next((oran(r) for r in lst if oran(r) is not None), None)
         sonuc[k] = {"ad": f["ad"], "sik": f["sik"], "kural": f["kural"], "adet": ADET[f["kural"]],
                     "cikis": cik, "veri_bas": veri_bas, "valor": VALOR[k], "odemeler": lst,
-                    "son12": s12, "yillik_tahmin": (round(son_o * ADET[f["kural"]], 3) if son_o is not None else None),
+                    "son12": s12, "yillik_tahmin": (round(son_o * ADET[f["kural"]], 3) if son_o is not None and not f.get("degisken") else None),
+                    "degisken": bool(f.get("degisken")),
                     "siradaki": siradaki(f["kural"]),
                     "fiyat": (round(fy[max(fy)], 6) if fy else ESKI.get(k, {}).get("fiyat")),
                     "fiyat_t": (max(fy) if fy else ESKI.get(k, {}).get("fiyat_t"))}
