@@ -1,7 +1,7 @@
 {
  "bist": {
-  "b": 11140.63,
-  "d": "2026-12-01",
+  "b": null,
+  "d": "2026-12-02",
   "gunler": {
    "2026-11-18": true,
    "2026-11-19": true,
@@ -14,11 +14,8 @@
    "2026-11-30": true,
    "2026-12-01": true
   },
-  "kaynaklar": [
-   "yahoo",
-   "borsapy"
-  ],
-  "teyit": true
+  "kaynaklar": [],
+  "teyit": false
  },
  "deneme": {
   "fiyat|2026-11-30": {
@@ -28,6 +25,10 @@
   "fiyat|2026-12-01": {
    "n": 2,
    "son": "2026-12-02T00:04"
+  },
+  "fiyat|2026-12-02": {
+   "n": 1,
+   "son": "2026-12-02T18:58"
   },
   "fon|2026-11-30": {
    "n": 1,
@@ -75,21 +76,21 @@
   "t": "2026-12-02",
   "y": 29.77
  },
- "islem_gunu": "2026-12-01",
+ "islem_gunu": "2026-12-02",
  "kaynaklar": {
   "fiyat": {
-   "deneme": 2,
-   "durum": "ok",
+   "deneme": 1,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "Teyit edilemeyen: THYAO, FROTO",
    "saat": "2026-12-01T21:05:20Z",
-   "veri": "2026-12-01"
+   "veri": "2026-12-02"
   },
   "fon": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
+   "not": "Bugünün fon taraması yok",
    "saat": "2026-12-01T21:11:58Z",
    "veri": "2026-12-02"
   },
@@ -98,25 +99,25 @@
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-12-02 14:32",
-   "veri": "2026-12-02 14:32"
+   "saat": "2026-12-02 18:33",
+   "veri": "2026-12-02 18:33"
   },
   "karne": {
-   "deneme": 1,
-   "durum": "deneniyor",
+   "deneme": 0,
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "THYAO fiyatı uyuşmuyor, FROTO fiyatı uyuşmuyor · seans kapanınca (18:15 sonrası) yeniden hesaplanacak",
+   "not": "bugünün hesabı yok",
    "saat": "2026-12-02T07:31:39Z",
    "veri": "2026-12-02"
   },
   "kutuphane": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
+   "not": "bugünün verisi yok",
    "saat": "2026-12-01T19:57:41Z",
    "veri": "2026-12-01"
   }
  },
- "kontrolAt": "2026-12-02T13:38:21Z"
+ "kontrolAt": "2026-12-02T15:58:27Z"
 }
