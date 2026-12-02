@@ -179,7 +179,7 @@ function fdSatir(t,now){var d=DATA[t];if(!d)return null;var u=Date.parse(d.updat
   var sirS=sir?(fdGun(sir)===fdGun(now)?"bugün ":fdGun(sir)+" ")+fdTR(sir):"",gs=fdGun(u)+" "+fdTR(u);
   if(vg>=bk)return{ic:"✓",renk:"#4ade80",d:"güncel",y:vt+" fiyatları alındı · güncellendi "+gs+(sirS?" · sıradaki kontrol "+sirS:"")};
   if(son!==null&&now-son<90*6e4)return{ic:"⏱",renk:"#facc15",d:"bekleniyor",y:bt+" fiyatları bekleniyor (TEFAS yayınlayınca alınır) · şu an "+vt+" fiyatları · kontrol "+(sirS||"-")};
-  return{ic:"!",renk:"#fb923c",d:"gecikti",y:bt+" fiyatı alınamadı, otomatik yeniden denenir · şu an "+vt+" fiyatları"+(sirS?" · sıradaki "+sirS:"")};}
+  return{ic:"⏱",renk:"#facc15",d:"bekleniyor",y:bt+" fiyatları bekleniyor (TEFAS yayınlayınca otomatik alınır) · şu an "+vt+" fiyatları"+(sirS?" · sıradaki kontrol "+sirS:"")};}
 function fdCiz(){var el=document.getElementById("fdur");if(!el)return;var now=Date.now(),T=TS==="tum"?["hisse","tema","borc","para"]:[TS],h="",say=0;
   T.forEach(function(t){var x=fdSatir(t,now);if(!x)return;say++;h+='<div class="fdl"><span class="fdi" style="background:'+x.renk+'">'+x.ic+'</span><span class="fdn"><b>'+FAD[t]+'</b><small>'+esc(x.y)+'</small></span><span class="fdd" style="color:'+x.renk+'">'+x.d+'</span></div>';});
   el.innerHTML=say?'<div class="fdr"><div class="fdt">Fon verisi durumu</div>'+h+'</div>':"";}
