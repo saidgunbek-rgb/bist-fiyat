@@ -4,7 +4,7 @@
 name: Fon fiyatlari (portfoy)
 on:
   workflow_run:
-    workflows: ["Yabanci fonlar", "Fon verisi"]
+    workflows: ["Yabanci fonlar", "Fon bulucu"]
     types: [completed]
   schedule:
     - cron: "50 6 * * 1-5"     # 09:50
