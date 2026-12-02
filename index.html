@@ -565,6 +565,8 @@ function mergeFeed(f){var days=S.t.length?((f&&f.days)||{}):{},ch=0,fd=S.t.lengt
   FEED=f;renderAst(f);var gl=document.getElementById("gtl"),gd=document.getElementById("gtd");if(gl&&f&&f.updated)gl.textContent=trDate(f.updated);if(gd&&last)gd.textContent=trDate(last);var am=document.getElementById("am");if(am&&f&&f.updated)am.textContent="Otomatik fiyat sistemi açık. Son otomatik güncelleme: "+trDate(f.updated)+(last?" (son kapanış kaydı "+trDate(last)+")":"")+".";}
 if((typeof claude==="undefined"||!claude.use)&&!feedUrl())setAst("na","Otomatik fiyat ayarlı değil. “Otomatik fiyat ayarı” sekmesine GitHub fiyat dosyası adresini ekleyebilirsin. Şimdilik fiyatları elle gir.");
 loadUrl();
+function loadFon(){fetch("fon-fiyat.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){addFeed(j);}).catch(function(){});}
+loadFon();
 (function(){var gi=document.getElementById("gu"),gb=document.getElementById("gub");if(!gi||!gb)return;gi.value=feedUrl();
   gb.onclick=function(){var v=gi.value.trim(),m=document.getElementById("gum");try{if(v)localStorage.setItem("bist-feed-url",v);else localStorage.removeItem("bist-feed-url");}catch(e){}
     m.textContent=v?"Kaydedildi. Fiyatlar okunuyor…":"Adres silindi.";if(v)loadUrl();else setAst("na","Otomatik fiyat ayarlı değil.");};})();
