@@ -175,6 +175,8 @@ def ana():
     for c in SER:
         KONTROL["faktor"].setdefault(c, "ok" if c in FR else "veri yok/az")
     srt = {c: sorted(FR[c]) for c in FR}
+    KONTROL["son_tarih"] = {c: srt[c][-1] for c in srt}
+    KONTROL["bar_son"] = {"%s/%s" % k: (sorted(v)[-1] if v else None) for k, v in Y.items()}
     ADAY = {"hisse": [f + ":k" for f in FAKTOR_H if f + ":k" in FR],
             "tema": [c for c in FR if c.endswith(":a") or c.endswith(":s")] + [c for c in ("TRY=X:k", "XU100.IS:k") if c in FR]}
     EK = [c for c in FR if (c.endswith(":k") and c.split(":")[0] in ASYA + AVRUPA) or c.endswith(":e")]
@@ -241,7 +243,7 @@ def ana():
                 g = None; break
             g += a * sum(FR[c][d] for d in srt[c] if v0 < d <= vN)
         if g is None:
-            kt["durum"] = "faktor degeri henuz kesinlesmedi"; continue
+            kt["durum"] = "faktor degeri henuz kesinlesmedi"; kt["bek"] = bek.isoformat(); kt["N"] = N; kt["vN"] = {c: onceki_oturum(srt[c], N) for c in sec_f}; continue
         sonuc[k] = {"t": N, "t0": t0, "f0": F["fiyat"], "p": round(F["fiyat"] * (1 + g), 6), "g": round(g * 100, 2), "mae": round(mae, 2), "fk": sec_f, "tur": tur}
         kt["durum"] = "tahmin yazildi"
     gecmis = ESKI.get("gecmis", {})
