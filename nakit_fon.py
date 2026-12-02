@@ -57,9 +57,13 @@ TOHUM = {
             {"t": "2026-10-01", "d": 0.1310099, "q": 3, "k": "Ata Portföy fon sayfası (net)"}],
 }
 TOHUM["FBC"] = [
-    {"t": "2025-01-07", "d": 0.01, "y": 1, "q": 2, "k": "KAP bildirimi 1373711 (0,01 TL)"},
+    {"t": "2024-01-02", "d": 0.13, "o": 10.55, "y": 1, "q": 1, "k": "temettufonlari.com (tutar yuvarlak)"},
+    {"t": "2024-07-01", "d": 0.02, "o": 1.53, "y": 1, "q": 1, "k": "temettufonlari.com (tutar yuvarlak)"},
+    {"t": "2025-01-07", "d": 0.01, "o": 0.68, "y": 1, "q": 2, "k": "KAP bildirimi 1373711 (0,01 TL)"},
+    {"t": "2025-08-20", "d": 0.0107, "o": 0.64, "q": 1, "k": "temettufonlari.com"},
     {"t": "2026-01-05", "d": 0.11, "o": 5.65, "y": 1, "q": 2, "k": "Fon duyurusu (0,11 TL, %5,65)"},
-    {"t": "2026-07-02", "d": 0.07, "y": 1, "q": 2, "k": "KAP bildirimi 1622913 (0,07 TL)"}]
+    {"t": "2026-07-02", "d": 0.07, "o": 3.17, "y": 1, "q": 2, "k": "KAP bildirimi 1622913 (0,07 TL); oran temettufonlari.com"}]
+TOHUM["KPD"].append({"t": "2026-11-02", "d": 0.150406427986, "q": 3, "k": "KAP genel açıklama (Ekim dönemi)"})
 AY = {"ocak": 1, "şubat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "haziran": 6, "temmuz": 7, "ağustos": 8, "eylül": 9, "ekim": 10, "kasım": 11, "aralık": 12}
 AYRE = "Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık"
 KONTROL = {"zaman": (datetime.datetime.utcnow() + timedelta(hours=3)).strftime("%Y-%m-%d %H:%M"), "kaynaklar": {}}
@@ -342,6 +346,7 @@ def son12(kural, lst, cikis):
 
 def ana():
     ESKI = oku("nakit-fon.json", {}).get("fonlar", {})
+    ES = oku("nakit-fon-seri.json", {}).get("seri", {})
     kv, at, kp, yd = kuveyt(), ata(), kap(), yedek()
     sonuc, seri = {}, {}
     for k, f in FONLAR.items():
@@ -365,13 +370,20 @@ def ana():
         except Exception as e:
             KONTROL["kaynaklar"]["fiyat_" + k] = {"durum": "HATA", "hata": repr(e)[:120]}
             fy = {}
+        fy_eski = False
+        if not fy and ES.get(k):          # TEFAS cevap vermediyse son kaydedilen fiyat serisiyle devam et
+            fy = {d: v for d, v in ES[k]}; fy_eski = True
+            KONTROL["kaynaklar"]["fiyat_" + k] = {"durum": "TEFAS yok, kayitli seri kullanildi", "son": max(fy)}
+        eski_o = {r.get("t"): r for r in ESKI.get(k, {}).get("odemeler", [])}
         lst = []
         for ay in sorted(kay, reverse=True):
             r = dict(kay[ay])
-            if fy and not r.get("no"):
+            if fy and not r.get("no") and not (fy_eski and eski_o.get(r["t"], {}).get("o_hesap") is not None):
                 ft, fp = onceki_fiyat(fy, r["t"])
                 if fp and ft >= (date.fromisoformat(r["t"]) - timedelta(days=10)).isoformat():
                     r["f"] = round(fp, 6); r["o_hesap"] = round(r["d"] / fp * 100, 3)
+            if r.get("o_hesap") is None and not r.get("no") and eski_o.get(r["t"], {}).get("o_hesap") is not None:
+                r["f"] = eski_o[r["t"]].get("f"); r["o_hesap"] = eski_o[r["t"]]["o_hesap"]    # fiyat bulunamazsa eski hesap silinmesin
             lst.append(r)
         cik = f["cikis"]
         veri_bas = min(fy) if fy else None
@@ -384,11 +396,11 @@ def ana():
                     "siradaki": siradaki(f["kural"]),
                     "fiyat": (round(fy[max(fy)], 6) if fy else ESKI.get(k, {}).get("fiyat")),
                     "fiyat_t": (max(fy) if fy else ESKI.get(k, {}).get("fiyat_t"))}
-        if fy:
+        if fy and not fy_eski:
             seri[k] = seri_kucult(fy)
     json.dump({"guncel": KONTROL["zaman"], "fonlar": sonuc}, open("nakit-fon.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if seri:
-        es = oku("nakit-fon-seri.json", {}).get("seri", {})
+        es = ES
         for k in FONLAR:
             if k not in seri and k in es:
                 seri[k] = es[k]          # bu calismada fiyat gelmediyse eski seri kalir
