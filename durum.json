@@ -1,9 +1,8 @@
 {
  "bist": {
-  "b": null,
+  "b": 11107.58,
   "d": "2026-12-02",
   "gunler": {
-   "2026-11-18": true,
    "2026-11-19": true,
    "2026-11-20": true,
    "2026-11-23": true,
@@ -12,10 +11,14 @@
    "2026-11-26": true,
    "2026-11-27": true,
    "2026-11-30": true,
-   "2026-12-01": true
+   "2026-12-01": true,
+   "2026-12-02": true
   },
-  "kaynaklar": [],
-  "teyit": false
+  "kaynaklar": [
+   "yahoo",
+   "borsapy"
+  ],
+  "teyit": true
  },
  "deneme": {
   "fiyat|2026-11-30": {
@@ -66,9 +69,17 @@
    "n": 1,
    "son": "2026-12-01T19:58"
   },
+  "karne|2026-12-02": {
+   "n": 1,
+   "son": "2026-12-02T20:03"
+  },
   "kutuphane|2026-12-01": {
    "n": 1,
    "son": "2026-12-01T19:58"
+  },
+  "kutuphane|2026-12-02": {
+   "n": 1,
+   "son": "2026-12-02T20:03"
   }
  },
  "enf": {
@@ -80,10 +91,10 @@
  "kaynaklar": {
   "fiyat": {
    "deneme": 1,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "Teyit edilemeyen: THYAO, FROTO",
-   "saat": "2026-12-01T21:05:20Z",
+   "not": "",
+   "saat": "2026-12-02T15:58:54Z",
    "veri": "2026-12-02"
   },
   "fon": {
@@ -103,21 +114,21 @@
    "veri": "2026-12-02 18:33"
   },
   "karne": {
-   "deneme": 0,
-   "durum": "bekliyor",
+   "deneme": 1,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "bugünün hesabı yok",
+   "not": "bugünün hesabı yok, THYAO fiyatı uyuşmuyor, FROTO fiyatı uyuşmuyor",
    "saat": "2026-12-02T07:31:39Z",
    "veri": "2026-12-02"
   },
   "kutuphane": {
-   "deneme": 0,
-   "durum": "bekliyor",
+   "deneme": 1,
+   "durum": "deneniyor",
    "maks": 4,
    "not": "bugünün verisi yok",
    "saat": "2026-12-01T19:57:41Z",
    "veri": "2026-12-01"
   }
  },
- "kontrolAt": "2026-12-02T15:58:27Z"
+ "kontrolAt": "2026-12-02T17:03:03Z"
 }
