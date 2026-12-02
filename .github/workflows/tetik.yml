@@ -4,6 +4,7 @@
 #   Analiz verisi (hisse gun ici) .. 10:07 - 17:37 (analiz.yml)
 #   BIST kapanis fiyatlari ......... 18:37'de bir kez (fiyat.yml); 18:23'teki kendi zamanlamasi de aynen duruyor
 #   FON TAHMINI .................... 09:07, 11:07 ve 18:37 (fon-tahmin.yml)
+#   PORTFOY FON FIYATI ............. 10:07-17:07 saat basi ve 18:37 (fon-fiyat.yml)
 #   FON BEKCISI .................... 11:07 - 18:37: fon verisi (fon/yabanci/borclanma/para) o gunun fiyatina gelmediyse ilgili botu baslatir
 # Yeni bot eklemek icin asagidaki listeye bir satir eklemek yeter. Baska dosyaya dokunmaz.
 name: Tetikleyici
@@ -46,6 +47,10 @@ jobs:
           if [ "$H" -eq 9 ] || [ "$H" -eq 11 ] || { [ "$H" -eq 18 ] && [ "$M" -ge 30 ]; }; then
             DURUM=$(gh run list --workflow fon-tahmin.yml --limit 1 --json status --jq '.[0].status' 2>/dev/null || echo "")
             if [ "$DURUM" = "in_progress" ] || [ "$DURUM" = "queued" ]; then echo "fon-tahmin.yml zaten calisiyor, atlandi."; else baslat fon-tahmin.yml; fi
+          fi
+          # ---- Portfoy fon fiyati (IJC vb.): 10:07-17:07 saat basi + 18:37 (fon-fiyat.yml) ----
+          if { [ "$H" -ge 10 ] && [ "$H" -le 17 ] && [ "$M" -lt 30 ]; } || { [ "$H" -eq 18 ] && [ "$M" -ge 30 ]; }; then
+            baslat fon-fiyat.yml
           fi
           # ---- Fon bekcisi: veri tarihi beklenen gunden gerideyse ilgili botu baslat ----
           if [ "$H" -ge 11 ] && [ "$H" -le 18 ]; then
