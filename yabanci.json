@@ -1,62 +1,60 @@
 {
- "updatedAt": "2026-12-01T21:21:14Z",
- "updated": "2026-12-02",
+ "updatedAt": "2026-12-03T10:04:33Z",
+ "updated": "2026-12-03",
  "olcut": {
   "ndx": {
-   "a1": -1.31,
-   "a3": -0.35,
-   "a6": -0.17,
-   "y1": 29.99,
-   "y3": 202.75,
+   "a1": -0.48,
+   "a3": -1.16,
+   "a6": -1.2,
+   "y1": 28.39,
+   "y3": 201.18,
    "y5": null,
-   "d1": 1.77,
-   "tarih": "2026-12-01",
+   "d1": -0.52,
+   "tarih": "2026-12-02",
    "ad": "Nasdaq-100"
   },
   "spx": {
-   "a1": -0.59,
-   "a3": 2.14,
-   "a6": 7.83,
-   "y1": 30.08,
-   "y3": 183.56,
-   "y5": null,
-   "d1": 0.88,
-   "tarih": "2026-12-01",
+   "a1": -0.11,
+   "a3": 1.61,
+   "a6": 7.65,
+   "y1": 29.93,
+   "y3": 183.6,
+   "y5": 511.72,
+   "d1": 0.01,
+   "tarih": "2026-12-02",
    "ad": "S&P 500"
   }
  },
  "fonlar": [
   {
    "k": "AES",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY PETROL YABANCI BYF FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 1324862745.68,
-   "yatirimci": 34655.0,
+   "buyukluk": 1354979819.44,
+   "yatirimci": 34393.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 7.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Genel yabancı hisse",
    "kor": {
-    "ndx": -0.071,
-    "spx": -0.091,
-    "bist": -0.295
+    "ndx": -0.093,
+    "spx": -0.099,
+    "bist": -0.353
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -21.74,
-    "vol": 40.46
+    "vol": 48.0
    },
-   "fiyat": 0.205584,
+   "fiyat": 0.210184,
    "aylik": {
     "2026-01": 13.35,
-    "2026-02": -0.22,
-    "2026-03": 49.67,
+    "2026-02": -3.05,
+    "2026-03": 54.04,
     "2026-04": 10.51,
     "2026-05": 0.47,
     "2026-06": -18.0,
@@ -65,36 +63,29 @@
     "2026-09": 13.75,
     "2026-10": 13.56,
     "2026-11": -11.21,
-    "2026-12": 0.49
+    "2026-12": 2.74
    },
    "g": {
-    "a1": -10.77,
-    "a3": 11.47,
-    "a6": 13.41,
-    "y1": 113.77,
-    "y3": 167.27,
-    "y5": 743.18,
-    "d1": 0.49,
-    "w1": 3.0,
-    "ytd": 113.19
+    "a1": -6.05,
+    "a3": 11.18,
+    "a6": 20.33,
+    "y1": 118.06,
+    "y3": 173.25,
+    "d1": 2.47,
+    "w1": 4.88,
+    "ytd": 117.96
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -9.46,
-    "a3": 11.82,
-    "a6": 13.58,
-    "y1": 83.78
+    "a1": -5.57,
+    "a3": 12.34,
+    "a6": 21.53,
+    "y1": 89.67
    },
    "dagilim": [
     [
@@ -125,35 +116,33 @@
   },
   {
    "k": "SGT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY SİBER GÜVENLİK TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 311224588.93,
-   "yatirimci": 3228.0,
+   "buyukluk": 314649086.26,
+   "yatirimci": 3238.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Siber güvenlik",
    "kor": {
-    "ndx": 0.48,
-    "spx": 0.407,
-    "bist": 0.158
+    "ndx": 0.54,
+    "spx": 0.477,
+    "bist": 0.17
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -13.23,
-    "vol": 23.86
+    "vol": 24.08
    },
-   "fiyat": 2.013727,
+   "fiyat": 2.032849,
    "aylik": {
     "2026-01": 4.86,
-    "2026-02": -5.89,
-    "2026-03": 0.2,
+    "2026-02": -4.03,
+    "2026-03": -1.75,
     "2026-04": 10.02,
     "2026-05": 15.36,
     "2026-06": 5.57,
@@ -162,32 +151,28 @@
     "2026-09": 1.22,
     "2026-10": 5.33,
     "2026-11": -9.02,
-    "2026-12": 3.14
+    "2026-12": 4.12
    },
    "g": {
-    "a1": -6.16,
-    "a3": 1.14,
-    "a6": 20.41,
-    "y1": 53.28,
-    "d1": 3.14,
-    "w1": 2.65,
-    "ytd": 49.53
+    "a1": 1.58,
+    "a3": 6.03,
+    "a6": 9.16,
+    "y1": 53.7,
+    "d1": -0.4,
+    "w1": 8.19,
+    "ytd": 50.95
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 444,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2025-02-21",
+   "gun": 411,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2025-03-14",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -4.85,
-    "a3": 1.49,
-    "a6": 20.58,
-    "y1": 23.29
+    "a1": 2.06,
+    "a3": 7.19,
+    "a6": 10.36,
+    "y1": 25.31
    },
    "dagilim": [
     [
@@ -226,35 +211,33 @@
   },
   {
    "k": "CPT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ROTA PORTFÖY ÇİP TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 423032087.03,
-   "yatirimci": 9416.0,
+   "buyukluk": 430208856.22,
+   "yatirimci": 9327.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.631,
-    "spx": 0.534,
-    "bist": 0.606
+    "ndx": 0.657,
+    "spx": 0.553,
+    "bist": 0.543
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -30.31,
-    "vol": 30.09
+    "vol": 30.28
    },
-   "fiyat": 3.244109,
+   "fiyat": 3.317368,
    "aylik": {
     "2026-01": 21.16,
-    "2026-02": 3.04,
-    "2026-03": -10.39,
+    "2026-02": -5.81,
+    "2026-03": -1.97,
     "2026-04": 31.37,
     "2026-05": 11.08,
     "2026-06": 6.73,
@@ -263,32 +246,28 @@
     "2026-09": 2.96,
     "2026-10": -7.3,
     "2026-11": -13.52,
-    "2026-12": 3.77
+    "2026-12": 6.12
    },
    "g": {
-    "a1": -10.26,
-    "a3": -12.55,
-    "a6": -12.43,
-    "y1": 51.78,
-    "d1": 3.77,
-    "w1": -0.62,
-    "ytd": 41.75
+    "a1": -5.2,
+    "a3": -10.56,
+    "a6": -18.1,
+    "y1": 51.83,
+    "d1": -0.02,
+    "w1": 12.55,
+    "ytd": 44.95
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 731,
-   "son_tarih": "2026-12-01",
+   "gun": 691,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2023-12-29",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -8.95,
-    "a3": -12.2,
-    "a6": -12.26,
-    "y1": 21.79
+    "a1": -4.72,
+    "a3": -9.4,
+    "a6": -16.9,
+    "y1": 23.44
    },
    "dagilim": [
     [
@@ -319,35 +298,33 @@
   },
   {
    "k": "IJZ",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY SİBER GÜVENLİK TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 799588792.43,
-   "yatirimci": 13211.0,
+   "buyukluk": 809245861.96,
+   "yatirimci": 13161.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Siber güvenlik",
    "kor": {
-    "ndx": 0.543,
-    "spx": 0.481,
-    "bist": 0.22
+    "ndx": 0.584,
+    "spx": 0.531,
+    "bist": 0.236
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -13.95,
-    "vol": 21.98
+    "vol": 22.6
    },
-   "fiyat": 13.838878,
+   "fiyat": 14.030481,
    "aylik": {
     "2026-01": 4.87,
-    "2026-02": -6.37,
-    "2026-03": 2.24,
+    "2026-02": -5.59,
+    "2026-03": 1.4,
     "2026-04": 13.26,
     "2026-05": 18.86,
     "2026-06": 5.91,
@@ -356,36 +333,29 @@
     "2026-09": -5.12,
     "2026-10": 4.91,
     "2026-11": -8.97,
-    "2026-12": 2.09
+    "2026-12": 3.5
    },
    "g": {
-    "a1": -7.07,
-    "a3": -6.72,
-    "a6": 8.45,
-    "y1": 49.04,
-    "y3": 175.04,
-    "y5": 708.9,
-    "d1": 2.09,
-    "w1": 2.44,
-    "ytd": 47.1
+    "a1": 0.24,
+    "a3": -1.88,
+    "a6": -0.06,
+    "y1": 50.05,
+    "y3": 178.85,
+    "d1": -0.05,
+    "w1": 7.61,
+    "ytd": 49.13
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -5.76,
-    "a3": -6.37,
-    "a6": 8.62,
-    "y1": 19.05
+    "a1": 0.72,
+    "a3": -0.72,
+    "a6": 1.14,
+    "y1": 21.66
    },
    "dagilim": [
     [
@@ -420,35 +390,33 @@
   },
   {
    "k": "YIT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY YARI İLETKEN TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 1351222206.73,
-   "yatirimci": 12399.0,
+   "buyukluk": 1387304941.07,
+   "yatirimci": 12368.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Yarı iletken",
    "kor": {
-    "ndx": 0.641,
-    "spx": 0.528,
-    "bist": 0.565
+    "ndx": 0.677,
+    "spx": 0.558,
+    "bist": 0.541
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -34.64,
-    "vol": 34.01
+    "vol": 34.07
    },
-   "fiyat": 2.22047,
+   "fiyat": 2.261128,
    "aylik": {
     "2026-01": 18.88,
-    "2026-02": 1.1,
-    "2026-03": -7.78,
+    "2026-02": -7.88,
+    "2026-03": 1.21,
     "2026-04": 32.09,
     "2026-05": 13.0,
     "2026-06": 7.4,
@@ -457,32 +425,28 @@
     "2026-09": 2.27,
     "2026-10": -6.41,
     "2026-11": -15.86,
-    "2026-12": 3.08
+    "2026-12": 4.96
    },
    "g": {
-    "a1": -13.27,
-    "a3": -15.12,
-    "a6": -16.01,
-    "y1": 48.3,
-    "d1": 3.08,
-    "w1": -0.72,
-    "ytd": 37.93
+    "a1": -6.43,
+    "a3": -11.55,
+    "a6": -21.02,
+    "y1": 47.28,
+    "d1": -0.14,
+    "w1": 12.48,
+    "ytd": 40.46
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 439,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2025-02-28",
+   "gun": 411,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2025-03-14",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -11.96,
-    "a3": -14.77,
-    "a6": -15.84,
-    "y1": 18.31
+    "a1": -5.95,
+    "a3": -10.39,
+    "a6": -19.82,
+    "y1": 18.89
    },
    "dagilim": [
     [
@@ -521,35 +485,33 @@
   },
   {
    "k": "ECA",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GLOBAL MD PORTFÖY BİRİNCİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 241498786.23,
-   "yatirimci": 658.0,
+   "buyukluk": 246327656.98,
+   "yatirimci": 657.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Küresel",
    "kor": {
-    "ndx": 0.264,
-    "spx": 0.255,
-    "bist": 0.774
+    "ndx": 0.311,
+    "spx": 0.299,
+    "bist": 0.762
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -16.97,
-    "vol": 16.67
+    "vol": 16.37
    },
-   "fiyat": 1.821731,
+   "fiyat": 1.865767,
    "aylik": {
     "2026-01": 9.49,
-    "2026-02": 2.2,
-    "2026-03": 3.04,
+    "2026-02": 1.07,
+    "2026-03": 4.2,
     "2026-04": 7.6,
     "2026-05": 1.01,
     "2026-06": 9.66,
@@ -558,36 +520,29 @@
     "2026-09": -2.69,
     "2026-10": -8.33,
     "2026-11": -1.93,
-    "2026-12": 0.59
+    "2026-12": 3.03
    },
    "g": {
-    "a1": -1.34,
-    "a3": -11.12,
-    "a6": 6.13,
-    "y1": 46.34,
-    "y3": 146.47,
-    "y5": 853.16,
-    "d1": 0.59,
-    "w1": -0.72,
-    "ytd": 32.58
+    "a1": 2.58,
+    "a3": -8.71,
+    "a6": 5.93,
+    "y1": 45.34,
+    "y3": 152.43,
+    "d1": 0.78,
+    "w1": 5.75,
+    "ytd": 35.78
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -0.03,
-    "a3": -10.77,
-    "a6": 6.3,
-    "y1": 16.35
+    "a1": 3.06,
+    "a3": -7.55,
+    "a6": 7.13,
+    "y1": 16.95
    },
    "dagilim": [
     [
@@ -613,125 +568,34 @@
    "fkb": 0
   },
   {
-   "k": "EBD",
-   "ad": "GLOBAL MD PORTFÖY İKİNCİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 64851816.35,
-   "yatirimci": 467.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 0.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Küresel",
-   "kor": {
-    "ndx": 0.483,
-    "spx": 0.424,
-    "bist": 0.506
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -15.85,
-    "vol": 17.45
-   },
-   "fiyat": 0.246735,
-   "aylik": {
-    "2026-01": 11.11,
-    "2026-02": 0.75,
-    "2026-03": -2.55,
-    "2026-04": 12.06,
-    "2026-05": 14.95,
-    "2026-06": 2.15,
-    "2026-07": -3.48,
-    "2026-08": 0.4,
-    "2026-09": 1.18,
-    "2026-10": -6.08,
-    "2026-11": -1.04,
-    "2026-12": 0.48
-   },
-   "g": {
-    "a1": -0.57,
-    "a3": -5.03,
-    "a6": -6.65,
-    "y1": 44.44,
-    "y3": 161.63,
-    "y5": 621.68,
-    "d1": 0.48,
-    "w1": 4.13,
-    "ytd": 31.42
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": 0.74,
-    "a3": -4.68,
-    "a6": -6.48,
-    "y1": 14.45
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     78.22
-    ],
-    [
-     "Futures Margin",
-     17.7
-    ],
-    [
-     "Other",
-     4.08
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 78.2,
-   "yur": 0,
-   "fkb": 0
-  },
-  {
    "k": "GZG",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY SAĞLIK VE GENETİK TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 379444352.9,
-   "yatirimci": 3671.0,
+   "buyukluk": 382928202.62,
+   "yatirimci": 3697.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Sağlık",
    "kor": {
-    "ndx": 0.275,
-    "spx": 0.365,
-    "bist": 0.422
+    "ndx": 0.305,
+    "spx": 0.399,
+    "bist": 0.434
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -8.18,
-    "vol": 14.79
+    "vol": 15.69
    },
-   "fiyat": 7.727831,
+   "fiyat": 7.766935,
    "aylik": {
     "2026-01": 4.63,
-    "2026-02": -0.92,
-    "2026-03": -3.67,
+    "2026-02": -0.61,
+    "2026-03": -3.98,
     "2026-04": 3.1,
     "2026-05": 8.71,
     "2026-06": 13.12,
@@ -740,36 +604,29 @@
     "2026-09": -3.69,
     "2026-10": -0.5,
     "2026-11": 5.51,
-    "2026-12": -0.04
+    "2026-12": 0.46
    },
    "g": {
-    "a1": 5.46,
-    "a3": 2.84,
-    "a6": 24.67,
-    "y1": 41.55,
-    "y3": 142.65,
-    "y5": 457.58,
-    "d1": -0.04,
-    "w1": 2.66,
-    "ytd": 39.49
+    "a1": 2.71,
+    "a3": 1.64,
+    "a6": 26.55,
+    "y1": 43.57,
+    "y3": 143.88,
+    "d1": 0.52,
+    "w1": 1.13,
+    "ytd": 40.19
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 6.77,
-    "a3": 3.19,
-    "a6": 24.84,
-    "y1": 11.56
+    "a1": 3.19,
+    "a3": 2.8,
+    "a6": 27.75,
+    "y1": 15.18
    },
    "dagilim": [
     [
@@ -804,35 +661,33 @@
   },
   {
    "k": "GBG",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "INVEO PORTFÖY G-20 ÜLKELERİ YABANCI HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 144824180.93,
-   "yatirimci": 3234.0,
+   "buyukluk": 147063056.66,
+   "yatirimci": 3225.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Genel yabancı hisse",
    "kor": {
-    "ndx": 0.731,
-    "spx": 0.697,
-    "bist": 0.53
+    "ndx": 0.77,
+    "spx": 0.725,
+    "bist": 0.525
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -14.23,
-    "vol": 16.49
+    "vol": 16.59
    },
-   "fiyat": 0.554405,
+   "fiyat": 0.563433,
    "aylik": {
     "2026-01": 10.31,
-    "2026-02": 3.03,
-    "2026-03": -5.16,
+    "2026-02": -0.87,
+    "2026-03": -1.43,
     "2026-04": 14.87,
     "2026-05": 8.48,
     "2026-06": 4.27,
@@ -841,36 +696,29 @@
     "2026-09": 2.77,
     "2026-10": -2.41,
     "2026-11": -7.78,
-    "2026-12": 1.03
+    "2026-12": 2.67
    },
    "g": {
-    "a1": -6.84,
-    "a3": -6.42,
-    "a6": 0.43,
-    "y1": 40.14,
-    "y3": 149.35,
-    "y5": 441.7,
-    "d1": 1.03,
-    "w1": 3.77,
-    "ytd": 34.83
+    "a1": -4.0,
+    "a3": -4.54,
+    "a6": -1.57,
+    "y1": 41.35,
+    "y3": 153.41,
+    "d1": 0.3,
+    "w1": 6.53,
+    "ytd": 37.02
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -5.53,
-    "a3": -6.07,
-    "a6": 0.6,
-    "y1": 10.15
+    "a1": -3.52,
+    "a3": -3.38,
+    "a6": -0.37,
+    "y1": 12.96
    },
    "dagilim": [
     [
@@ -892,36 +740,114 @@
    "fkb": 1.2
   },
   {
+   "k": "EBD",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "GLOBAL MD PORTFÖY İKİNCİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 64926808.52,
+   "yatirimci": 470.0,
+   "vb": 1.0,
+   "vs": 2.0,
+   "risk": 0.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Küresel",
+   "kor": {
+    "ndx": 0.54,
+    "spx": 0.493,
+    "bist": 0.502
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -15.85,
+    "vol": 16.8
+   },
+   "fiyat": 0.247017,
+   "aylik": {
+    "2026-01": 11.11,
+    "2026-02": -1.11,
+    "2026-03": -0.72,
+    "2026-04": 12.06,
+    "2026-05": 14.95,
+    "2026-06": 2.15,
+    "2026-07": -3.48,
+    "2026-08": 0.4,
+    "2026-09": 1.18,
+    "2026-10": -6.08,
+    "2026-11": -1.04,
+    "2026-12": 0.59
+   },
+   "g": {
+    "a1": -0.09,
+    "a3": -4.03,
+    "a6": -7.8,
+    "y1": 40.42,
+    "y3": 161.93,
+    "d1": 0.17,
+    "w1": 3.41,
+    "ytd": 31.57
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": 0.39,
+    "a3": -2.87,
+    "a6": -6.6,
+    "y1": 12.03
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     78.22
+    ],
+    [
+     "Futures Margin",
+     17.7
+    ],
+    [
+     "Other",
+     4.08
+    ]
+   ],
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 78.2,
+   "yur": 0,
+   "fkb": 0
+  },
+  {
    "k": "TGE",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY EMTİA YABANCI BYF FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 2603093701.28,
-   "yatirimci": 32993.0,
+   "buyukluk": 2633907489.37,
+   "yatirimci": 32756.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Genel yabancı hisse",
    "kor": {
-    "ndx": 0.242,
-    "spx": 0.233,
-    "bist": 0.016
+    "ndx": 0.221,
+    "spx": 0.232,
+    "bist": -0.096
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -12.13,
-    "vol": 17.5
+    "vol": 19.2
    },
-   "fiyat": 0.287802,
+   "fiyat": 0.292178,
    "aylik": {
     "2026-01": 15.92,
-    "2026-02": -5.28,
-    "2026-03": 13.0,
+    "2026-02": -7.9,
+    "2026-03": 16.21,
     "2026-04": 3.79,
     "2026-05": 3.64,
     "2026-06": -9.63,
@@ -930,36 +856,29 @@
     "2026-09": 3.12,
     "2026-10": 4.08,
     "2026-11": -9.02,
-    "2026-12": -0.73
+    "2026-12": 0.78
    },
    "g": {
-    "a1": -9.68,
-    "a3": -3.33,
-    "a6": -0.65,
-    "y1": 39.67,
-    "y3": 139.79,
-    "y5": 435.39,
-    "d1": -0.73,
-    "w1": 0.74,
-    "ytd": 31.67
+    "a1": -6.47,
+    "a3": -2.68,
+    "a6": -0.18,
+    "y1": 39.66,
+    "y3": 143.43,
+    "d1": 1.17,
+    "w1": 4.35,
+    "ytd": 33.68
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -8.37,
-    "a3": -2.98,
-    "a6": -0.48,
-    "y1": 9.68
+    "a1": -5.99,
+    "a3": -1.52,
+    "a6": 1.02,
+    "y1": 11.27
    },
    "dagilim": [
     [
@@ -994,35 +913,33 @@
   },
   {
    "k": "DVT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY METAVERSE VE DİJİTAL YAŞAM TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 631240163.17,
-   "yatirimci": 9101.0,
+   "buyukluk": 638625921.35,
+   "yatirimci": 9062.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.691,
-    "spx": 0.624,
-    "bist": 0.587
+    "ndx": 0.742,
+    "spx": 0.686,
+    "bist": 0.554
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -19.2,
-    "vol": 22.41
+    "vol": 23.25
    },
-   "fiyat": 8.722708,
+   "fiyat": 8.869359,
    "aylik": {
     "2026-01": 8.72,
-    "2026-02": -1.01,
-    "2026-03": -5.61,
+    "2026-02": -3.85,
+    "2026-03": -2.83,
     "2026-04": 21.83,
     "2026-05": 14.41,
     "2026-06": 0.33,
@@ -1031,34 +948,29 @@
     "2026-09": -1.38,
     "2026-10": -5.55,
     "2026-11": -7.84,
-    "2026-12": 1.28
+    "2026-12": 2.98
    },
    "g": {
-    "a1": -6.66,
-    "a3": -11.83,
-    "a6": -7.94,
-    "y1": 37.64,
-    "y3": 187.97,
-    "d1": 1.28,
-    "w1": 1.04,
-    "ytd": 30.94
+    "a1": -1.17,
+    "a3": -9.41,
+    "a6": -12.63,
+    "y1": 37.4,
+    "y3": 192.81,
+    "d1": 0.3,
+    "w1": 7.77,
+    "ytd": 33.14
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1090,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-08-03",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -5.35,
-    "a3": -11.48,
-    "a6": -7.77,
-    "y1": 7.65
+    "a1": -0.69,
+    "a3": -8.25,
+    "a6": -11.43,
+    "y1": 9.01
    },
    "dagilim": [
     [
@@ -1104,125 +1016,34 @@
    "fkb": 7.7
   },
   {
-   "k": "ARE",
-   "ad": "İSTANBUL PORTFÖY YABANCI HİSSE SENEDİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 37036952.06,
-   "yatirimci": 1736.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Genel yabancı hisse",
-   "kor": {
-    "ndx": 0.573,
-    "spx": 0.674,
-    "bist": 0.374
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -8.09,
-    "vol": 16.18
-   },
-   "fiyat": 0.258854,
-   "aylik": {
-    "2026-01": 5.55,
-    "2026-02": 2.06,
-    "2026-03": -8.09,
-    "2026-04": 12.41,
-    "2026-05": 5.37,
-    "2026-06": -2.37,
-    "2026-07": 7.94,
-    "2026-08": 7.8,
-    "2026-09": -7.27,
-    "2026-10": 7.42,
-    "2026-11": -1.02,
-    "2026-12": -0.11
-   },
-   "g": {
-    "a1": -1.13,
-    "a3": -1.62,
-    "a6": 12.0,
-    "y1": 36.16,
-    "y3": 108.29,
-    "y5": 256.04,
-    "d1": -0.11,
-    "w1": 4.17,
-    "ytd": 31.2
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": 0.18,
-    "a3": -1.27,
-    "a6": 12.17,
-    "y1": 6.17
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     93.9
-    ],
-    [
-     "Foreign Corporate Debt",
-     5.35
-    ],
-    [
-     "REIF Shares",
-     0.75
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 93.9,
-   "yur": 0,
-   "fkb": 0
-  },
-  {
    "k": "TEJ",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AZİMUT PORTFÖY TEKNOLOJİ FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 551091455.4,
-   "yatirimci": 1083.0,
+   "buyukluk": 553498536.99,
+   "yatirimci": 1081.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.73,
-    "spx": 0.658,
-    "bist": 0.466
+    "ndx": 0.775,
+    "spx": 0.7,
+    "bist": 0.448
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -21.15,
-    "vol": 22.94
+    "vol": 23.42
    },
-   "fiyat": 2.454682,
+   "fiyat": 2.492277,
    "aylik": {
     "2026-01": 7.81,
-    "2026-02": -1.29,
-    "2026-03": -6.91,
+    "2026-02": -6.58,
+    "2026-03": -1.63,
     "2026-04": 20.88,
     "2026-05": 13.48,
     "2026-06": 3.25,
@@ -1231,32 +1052,28 @@
     "2026-09": 0.3,
     "2026-10": -2.1,
     "2026-11": -11.89,
-    "2026-12": 1.16
+    "2026-12": 2.71
    },
    "g": {
-    "a1": -10.87,
-    "a3": -11.27,
-    "a6": -4.13,
-    "y1": 35.45,
-    "d1": 1.16,
-    "w1": 0.27,
-    "ytd": 30.55
+    "a1": -5.83,
+    "a3": -8.52,
+    "a6": -10.12,
+    "y1": 36.2,
+    "d1": 0.19,
+    "w1": 7.78,
+    "ytd": 32.55
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 655,
-   "son_tarih": "2026-12-01",
+   "gun": 615,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2024-04-19",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -9.56,
-    "a3": -10.92,
-    "a6": -3.96,
-    "y1": 5.46
+    "a1": -5.35,
+    "a3": -7.36,
+    "a6": -8.92,
+    "y1": 7.81
    },
    "dagilim": [
     [
@@ -1278,36 +1095,118 @@
    "fkb": 14.8
   },
   {
+   "k": "AFS",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AK PORTFÖY SAĞLIK SEKTÖRÜ YABANCI HİSSE SENEDİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 1201643820.33,
+   "yatirimci": 29970.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Sağlık",
+   "kor": {
+    "ndx": 0.248,
+    "spx": 0.449,
+    "bist": -0.088
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -6.61,
+    "vol": 14.56
+   },
+   "fiyat": 0.400399,
+   "aylik": {
+    "2026-01": 1.03,
+    "2026-02": 1.45,
+    "2026-03": -3.67,
+    "2026-04": -0.02,
+    "2026-05": 3.8,
+    "2026-06": 4.03,
+    "2026-07": 2.66,
+    "2026-08": 8.58,
+    "2026-09": -0.11,
+    "2026-10": 8.74,
+    "2026-11": 4.05,
+    "2026-12": -0.46
+   },
+   "g": {
+    "a1": 0.25,
+    "a3": 11.31,
+    "a6": 33.71,
+    "y1": 35.75,
+    "y3": 116.41,
+    "d1": -0.08,
+    "w1": -0.1,
+    "ytd": 33.68
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": 0.73,
+    "a3": 12.47,
+    "a6": 34.91,
+    "y1": 7.36
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     86.59
+    ],
+    [
+     "Foreign ETFs",
+     8.01
+    ],
+    [
+     "Reverse Repo",
+     4.23
+    ],
+    [
+     "Fund Shares",
+     1.17
+    ]
+   ],
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 94.6,
+   "yur": 0,
+   "fkb": 1.2
+  },
+  {
    "k": "SSK",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY SAĞLIK SEKTÖRÜ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 44786696.85,
-   "yatirimci": 534.0,
+   "buyukluk": 44752882.47,
+   "yatirimci": 533.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Sağlık",
    "kor": {
-    "ndx": 0.321,
-    "spx": 0.515,
-    "bist": 0.346
+    "ndx": 0.348,
+    "spx": 0.533,
+    "bist": 0.35
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -7.31,
-    "vol": 10.82
+    "mdd": -5.51,
+    "vol": 10.77
    },
-   "fiyat": 1.869703,
+   "fiyat": 1.866766,
    "aylik": {
     "2026-01": 4.03,
-    "2026-02": 1.95,
-    "2026-03": -6.61,
+    "2026-02": 0.5,
+    "2026-03": -5.27,
     "2026-04": 4.19,
     "2026-05": 4.66,
     "2026-06": 5.65,
@@ -1316,32 +1215,28 @@
     "2026-09": -0.17,
     "2026-10": 2.27,
     "2026-11": 2.91,
-    "2026-12": 0.23
+    "2026-12": 0.08
    },
    "g": {
-    "a1": 3.14,
-    "a3": 5.95,
-    "a6": 22.16,
-    "y1": 35.17,
-    "d1": 0.23,
-    "w1": 2.96,
-    "ytd": 31.84
+    "a1": 1.25,
+    "a3": 4.62,
+    "a6": 23.24,
+    "y1": 35.75,
+    "d1": -0.31,
+    "w1": 0.8,
+    "ytd": 31.64
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 490,
-   "son_tarih": "2026-12-01",
+   "gun": 450,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2024-12-18",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 4.45,
-    "a3": 6.3,
-    "a6": 22.33,
-    "y1": 5.18
+    "a1": 1.73,
+    "a3": 5.78,
+    "a6": 24.44,
+    "y1": 7.36
    },
    "dagilim": [
     [
@@ -1387,129 +1282,114 @@
    "fkb": 11.3
   },
   {
-   "k": "AFS",
-   "ad": "AK PORTFÖY SAĞLIK SEKTÖRÜ YABANCI HİSSE SENEDİ FONU",
+   "k": "ARE",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "İSTANBUL PORTFÖY YABANCI HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 1201634929.7,
-   "yatirimci": 30010.0,
+   "buyukluk": 36723423.03,
+   "yatirimci": 1731.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Sağlık",
+   "tema": "Genel yabancı hisse",
    "kor": {
-    "ndx": 0.229,
-    "spx": 0.431,
-    "bist": -0.069
+    "ndx": 0.605,
+    "spx": 0.699,
+    "bist": 0.403
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -7.35,
-    "vol": 14.53
+    "mdd": -7.36,
+    "vol": 16.41
    },
-   "fiyat": 0.4028,
+   "fiyat": 0.256233,
    "aylik": {
-    "2026-01": 1.03,
-    "2026-02": 3.49,
-    "2026-03": -5.56,
-    "2026-04": -0.02,
-    "2026-05": 3.8,
-    "2026-06": 4.03,
-    "2026-07": 2.66,
-    "2026-08": 8.58,
-    "2026-09": -0.11,
-    "2026-10": 8.74,
-    "2026-11": 4.05,
-    "2026-12": 0.14
+    "2026-01": 5.55,
+    "2026-02": -3.21,
+    "2026-03": -3.09,
+    "2026-04": 12.41,
+    "2026-05": 5.37,
+    "2026-06": -2.37,
+    "2026-07": 7.94,
+    "2026-08": 7.8,
+    "2026-09": -7.27,
+    "2026-10": 7.42,
+    "2026-11": -1.02,
+    "2026-12": -1.12
    },
    "g": {
-    "a1": 4.19,
-    "a3": 13.62,
-    "a6": 31.28,
-    "y1": 34.73,
-    "y3": 117.7,
-    "y5": 336.58,
-    "d1": 0.14,
-    "w1": 4.43,
-    "ytd": 34.48
+    "a1": -3.08,
+    "a3": -1.56,
+    "a6": 11.04,
+    "y1": 34.57,
+    "y3": 106.18,
+    "d1": -0.1,
+    "w1": 1.49,
+    "ytd": 29.87
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 5.5,
-    "a3": 13.97,
-    "a6": 31.45,
-    "y1": 4.74
+    "a1": -2.6,
+    "a3": -0.4,
+    "a6": 12.24,
+    "y1": 6.18
    },
    "dagilim": [
     [
      "Foreign Stocks",
-     86.59
+     93.9
     ],
     [
-     "Foreign ETFs",
-     8.01
+     "Foreign Corporate Debt",
+     5.35
     ],
     [
-     "Reverse Repo",
-     4.23
-    ],
-    [
-     "Fund Shares",
-     1.17
+     "REIF Shares",
+     0.75
     ]
    ],
    "kap": "Yalnızca yabancı hisse",
-   "yab": 94.6,
+   "yab": 93.9,
    "yur": 0,
-   "fkb": 1.2
+   "fkb": 0
   },
   {
    "k": "IJC",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY YARI İLETKEN TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 3059622360.04,
-   "yatirimci": 34336.0,
+   "buyukluk": 3142794562.27,
+   "yatirimci": 34154.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Yarı iletken",
    "kor": {
-    "ndx": 0.678,
-    "spx": 0.581,
-    "bist": 0.518
+    "ndx": 0.703,
+    "spx": 0.598,
+    "bist": 0.501
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -39.23,
-    "vol": 34.26
+    "vol": 35.02
    },
-   "fiyat": 12.481295,
+   "fiyat": 12.836234,
    "aylik": {
     "2026-01": 12.36,
-    "2026-02": 1.63,
-    "2026-03": -4.64,
+    "2026-02": -4.81,
+    "2026-03": 1.81,
     "2026-04": 33.45,
     "2026-05": 20.47,
     "2026-06": -0.04,
@@ -1518,36 +1398,29 @@
     "2026-09": -3.01,
     "2026-10": -7.76,
     "2026-11": -14.38,
-    "2026-12": 1.75
+    "2026-12": 4.64
    },
    "g": {
-    "a1": -12.89,
-    "a3": -20.29,
-    "a6": -28.12,
-    "y1": 32.77,
-    "y3": 159.46,
-    "y5": 573.51,
-    "d1": 1.75,
-    "w1": -0.8,
-    "ytd": 27.4
+    "a1": -6.03,
+    "a3": -16.28,
+    "a6": -29.92,
+    "y1": 34.11,
+    "y3": 166.84,
+    "d1": 0.04,
+    "w1": 12.7,
+    "ytd": 31.02
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -11.58,
-    "a3": -19.94,
-    "a6": -27.95,
-    "y1": 2.78
+    "a1": -5.55,
+    "a3": -15.12,
+    "a6": -28.72,
+    "y1": 5.72
    },
    "dagilim": [
     [
@@ -1581,36 +1454,190 @@
    "fkb": 1.1
   },
   {
+   "k": "YJK",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "YAPI KREDİ PORTFÖY ROBOTİK VE YARI İLETKEN TEKNOLOJİLERİ FON SEPETİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 774907270.54,
+   "yatirimci": 11618.0,
+   "vb": 1.0,
+   "vs": 2.0,
+   "risk": 5.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Yarı iletken",
+   "kor": {
+    "ndx": 0.778,
+    "spx": 0.694,
+    "bist": 0.475
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -26.24,
+    "vol": 27.27
+   },
+   "fiyat": 4.94722,
+   "aylik": {
+    "2026-01": 10.87,
+    "2026-02": -6.55,
+    "2026-03": -0.77,
+    "2026-04": 22.66,
+    "2026-05": 12.19,
+    "2026-06": 2.91,
+    "2026-07": -6.05,
+    "2026-08": 7.66,
+    "2026-09": 0.21,
+    "2026-10": -6.01,
+    "2026-11": -13.38,
+    "2026-12": 5.42
+   },
+   "g": {
+    "a1": -6.21,
+    "a3": -11.43,
+    "a6": -15.82,
+    "y1": 32.72,
+    "y3": 165.33,
+    "d1": 0.45,
+    "w1": 11.98,
+    "ytd": 26.66
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -5.73,
+    "a3": -10.27,
+    "a6": -14.62,
+    "y1": 4.33
+   },
+   "dagilim": [
+    [
+     "Foreign ETFs",
+     69.6
+    ],
+    [
+     "Fund Shares",
+     30.34
+    ],
+    [
+     "Futures Margin",
+     0.06
+    ]
+   ],
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 69.6,
+   "yur": 0,
+   "fkb": 30.3
+  },
+  {
+   "k": "TFF",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "TEB PORTFÖY AMERİKA TEKNOLOJİ YABANCI BYF FON SEPETİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 1119776647.29,
+   "yatirimci": 8222.0,
+   "vb": 1.0,
+   "vs": 4.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.853,
+    "spx": 0.778,
+    "bist": 0.328
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -20.28,
+    "vol": 24.71
+   },
+   "fiyat": 41.15216,
+   "aylik": {
+    "2026-01": 2.68,
+    "2026-02": -6.36,
+    "2026-03": -3.77,
+    "2026-04": 20.6,
+    "2026-05": 13.73,
+    "2026-06": 2.02,
+    "2026-07": -2.51,
+    "2026-08": 9.26,
+    "2026-09": 5.21,
+    "2026-10": -1.19,
+    "2026-11": -12.38,
+    "2026-12": 2.8
+   },
+   "g": {
+    "a1": -5.87,
+    "a3": -4.37,
+    "a6": -5.03,
+    "y1": 32.47,
+    "y3": 173.15,
+    "d1": 0.26,
+    "w1": 7.57,
+    "ytd": 29.14
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -5.39,
+    "a3": -3.21,
+    "a6": -3.83,
+    "y1": 4.08
+   },
+   "dagilim": [
+    [
+     "Foreign ETFs",
+     99.31
+    ],
+    [
+     "TL Deposits",
+     0.69
+    ]
+   ],
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 99.3,
+   "yur": 0,
+   "fkb": 0
+  },
+  {
    "k": "BVV",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "BV PORTFÖY TEKNOLOJİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 44332663.64,
-   "yatirimci": 715.0,
+   "buyukluk": 44961237.79,
+   "yatirimci": 708.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.607,
-    "spx": 0.46,
-    "bist": 0.493
+    "ndx": 0.645,
+    "spx": 0.506,
+    "bist": 0.491
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -25.68,
-    "vol": 25.48
+    "vol": 26.1
    },
-   "fiyat": 2.86788,
+   "fiyat": 2.913769,
    "aylik": {
     "2026-01": 9.97,
-    "2026-02": -1.93,
-    "2026-03": -6.17,
+    "2026-02": -7.42,
+    "2026-03": -0.61,
     "2026-04": 22.09,
     "2026-05": 17.13,
     "2026-06": 5.56,
@@ -1619,34 +1646,29 @@
     "2026-09": 1.64,
     "2026-10": -5.22,
     "2026-11": -17.06,
-    "2026-12": 0.86
+    "2026-12": 2.48
    },
    "g": {
-    "a1": -16.34,
-    "a3": -18.65,
-    "a6": -13.77,
-    "y1": 32.01,
-    "y3": 163.95,
-    "d1": 0.86,
-    "w1": -4.12,
-    "ytd": 24.95
+    "a1": -11.43,
+    "a3": -15.42,
+    "a6": -19.06,
+    "y1": 31.92,
+    "y3": 168.18,
+    "d1": 0.13,
+    "w1": 0.4,
+    "ytd": 26.95
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 772,
-   "son_tarih": "2026-12-01",
+   "gun": 732,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2023-11-02",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -15.03,
-    "a3": -18.3,
-    "a6": -13.6,
-    "y1": 2.02
+    "a1": -10.95,
+    "a3": -14.26,
+    "a6": -17.86,
+    "y1": 3.53
    },
    "dagilim": [
     [
@@ -1680,36 +1702,206 @@
    "fkb": 17.0
   },
   {
+   "k": "RPM",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "ROTA PORTFÖY İLAÇ VE MEDİKAL TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 52950235.18,
+   "yatirimci": 2067.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.285,
+    "spx": 0.401,
+    "bist": 0.629
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -12.59,
+    "vol": 16.55
+   },
+   "fiyat": 4.42779,
+   "aylik": {
+    "2026-01": 9.92,
+    "2026-02": -0.97,
+    "2026-03": -2.13,
+    "2026-04": 3.3,
+    "2026-05": 3.45,
+    "2026-06": 6.28,
+    "2026-07": 2.32,
+    "2026-08": 10.57,
+    "2026-09": -8.43,
+    "2026-10": -2.4,
+    "2026-11": 5.82,
+    "2026-12": 1.53
+   },
+   "g": {
+    "a1": 5.13,
+    "a3": -3.15,
+    "a6": 14.41,
+    "y1": 31.9,
+    "y3": 148.23,
+    "d1": 0.55,
+    "w1": 2.63,
+    "ytd": 31.44
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": 5.61,
+    "a3": -1.99,
+    "a6": 15.61,
+    "y1": 3.51
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     71.66
+    ],
+    [
+     "Stocks",
+     21.13
+    ],
+    [
+     "Futures Margin",
+     6.12
+    ],
+    [
+     "Fund Shares",
+     0.58
+    ],
+    [
+     "Takasbank Money Market",
+     0.51
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 71.7,
+   "yur": 21.1,
+   "fkb": 0.6
+  },
+  {
+   "k": "OJT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "QNB PORTFÖY TEKNOLOJİ FON SEPETİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 3179472853.59,
+   "yatirimci": 9420.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.802,
+    "spx": 0.719,
+    "bist": 0.455
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -22.05,
+    "vol": 24.08
+   },
+   "fiyat": 11.698155,
+   "aylik": {
+    "2026-01": 6.35,
+    "2026-02": -6.45,
+    "2026-03": -1.56,
+    "2026-04": 21.52,
+    "2026-05": 12.09,
+    "2026-06": 1.07,
+    "2026-07": -3.06,
+    "2026-08": 9.2,
+    "2026-09": 0.36,
+    "2026-10": -2.27,
+    "2026-11": -12.05,
+    "2026-12": 3.25
+   },
+   "g": {
+    "a1": -5.33,
+    "a3": -8.32,
+    "a6": -11.57,
+    "y1": 31.27,
+    "y3": 181.35,
+    "d1": 0.24,
+    "w1": 8.55,
+    "ytd": 27.12
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -4.85,
+    "a3": -7.16,
+    "a6": -10.37,
+    "y1": 2.88
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     77.77
+    ],
+    [
+     "Stocks",
+     14.14
+    ],
+    [
+     "Reverse Repo",
+     4.61
+    ],
+    [
+     "Fund Shares",
+     3.48
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 77.8,
+   "yur": 14.1,
+   "fkb": 3.5
+  },
+  {
    "k": "GZL",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY TARIM VE GIDA SEKTÖRÜ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 354577956.32,
-   "yatirimci": 5444.0,
+   "buyukluk": 357011255.58,
+   "yatirimci": 5437.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Tarım",
    "kor": {
-    "ndx": 0.145,
-    "spx": 0.254,
-    "bist": 0.692
+    "ndx": 0.171,
+    "spx": 0.281,
+    "bist": 0.702
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -13.96,
-    "vol": 15.21
+    "vol": 14.34
    },
-   "fiyat": 5.255009,
+   "fiyat": 5.293766,
    "aylik": {
     "2026-01": 15.32,
-    "2026-02": 3.44,
-    "2026-03": -1.78,
+    "2026-02": 1.88,
+    "2026-03": -0.28,
     "2026-04": 6.19,
     "2026-05": 1.38,
     "2026-06": 2.3,
@@ -1718,36 +1910,29 @@
     "2026-09": -4.29,
     "2026-10": -3.85,
     "2026-11": -0.92,
-    "2026-12": 0.52
+    "2026-12": 1.26
    },
    "g": {
-    "a1": -0.41,
-    "a3": -8.37,
-    "a6": -0.32,
-    "y1": 32.0,
-    "y3": 79.5,
-    "y5": 303.95,
-    "d1": 0.52,
-    "w1": 1.71,
-    "ytd": 25.47
+    "a1": -1.22,
+    "a3": -9.58,
+    "a6": -0.81,
+    "y1": 31.08,
+    "y3": 80.83,
+    "d1": 0.31,
+    "w1": 4.18,
+    "ytd": 26.39
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 0.9,
-    "a3": -8.02,
-    "a6": -0.15,
-    "y1": 2.01
+    "a1": -0.74,
+    "a3": -8.42,
+    "a6": 0.39,
+    "y1": 2.69
    },
    "dagilim": [
     [
@@ -1785,303 +1970,202 @@
    "fkb": 0
   },
   {
-   "k": "YJK",
-   "ad": "YAPI KREDİ PORTFÖY ROBOTİK VE YARI İLETKEN TEKNOLOJİLERİ FON SEPETİ FONU",
+   "k": "IRT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "INVEO PORTFÖY TEKNOLOJİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 763586236.6,
-   "yatirimci": 11706.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 5.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Yarı iletken",
-   "kor": {
-    "ndx": 0.737,
-    "spx": 0.661,
-    "bist": 0.499
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -26.24,
-    "vol": 27.02
-   },
-   "fiyat": 4.83903,
-   "aylik": {
-    "2026-01": 10.87,
-    "2026-02": 0.52,
-    "2026-03": -7.74,
-    "2026-04": 22.66,
-    "2026-05": 12.19,
-    "2026-06": 2.91,
-    "2026-07": -6.05,
-    "2026-08": 7.66,
-    "2026-09": 0.21,
-    "2026-10": -6.01,
-    "2026-11": -13.38,
-    "2026-12": 3.11
-   },
-   "g": {
-    "a1": -10.69,
-    "a3": -15.3,
-    "a6": -12.67,
-    "y1": 31.78,
-    "y3": 159.52,
-    "y5": 287.92,
-    "d1": 3.11,
-    "w1": 1.01,
-    "ytd": 23.89
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": -9.38,
-    "a3": -14.95,
-    "a6": -12.5,
-    "y1": 1.79
-   },
-   "dagilim": [
-    [
-     "Foreign ETFs",
-     69.6
-    ],
-    [
-     "Fund Shares",
-     30.34
-    ],
-    [
-     "Futures Margin",
-     0.06
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 69.6,
-   "yur": 0,
-   "fkb": 30.3
-  },
-  {
-   "k": "TFF",
-   "ad": "TEB PORTFÖY AMERİKA TEKNOLOJİ YABANCI BYF FON SEPETİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 1102834312.66,
-   "yatirimci": 8246.0,
-   "vb": 1.0,
-   "vs": 4.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.816,
-    "spx": 0.731,
-    "bist": 0.333
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -20.28,
-    "vol": 23.48
-   },
-   "fiyat": 40.539306,
-   "aylik": {
-    "2026-01": 2.68,
-    "2026-02": -2.78,
-    "2026-03": -7.31,
-    "2026-04": 20.6,
-    "2026-05": 13.73,
-    "2026-06": 2.02,
-    "2026-07": -2.51,
-    "2026-08": 9.26,
-    "2026-09": 5.21,
-    "2026-10": -1.19,
-    "2026-11": -12.38,
-    "2026-12": 1.27
-   },
-   "g": {
-    "a1": -11.26,
-    "a3": -7.29,
-    "a6": -1.21,
-    "y1": 31.31,
-    "y3": 169.08,
-    "y5": 439.63,
-    "d1": 1.27,
-    "w1": 1.3,
-    "ytd": 27.22
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": -9.95,
-    "a3": -6.94,
-    "a6": -1.04,
-    "y1": 1.32
-   },
-   "dagilim": [
-    [
-     "Foreign ETFs",
-     99.31
-    ],
-    [
-     "TL Deposits",
-     0.69
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 99.3,
-   "yur": 0,
-   "fkb": 0
-  },
-  {
-   "k": "OJT",
-   "ad": "QNB PORTFÖY TEKNOLOJİ FON SEPETİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 3125705339.29,
-   "yatirimci": 9468.0,
+   "buyukluk": 77321041.46,
+   "yatirimci": 1170.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.767,
-    "spx": 0.682,
-    "bist": 0.468
+    "ndx": 0.737,
+    "spx": 0.657,
+    "bist": 0.641
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -22.05,
-    "vol": 23.38
+    "mdd": -23.47,
+    "vol": 24.67
    },
-   "fiyat": 11.511274,
+   "fiyat": 6.897425,
    "aylik": {
-    "2026-01": 6.35,
-    "2026-02": -2.27,
-    "2026-03": -5.77,
-    "2026-04": 21.52,
-    "2026-05": 12.09,
-    "2026-06": 1.07,
-    "2026-07": -3.06,
-    "2026-08": 9.2,
-    "2026-09": 0.36,
-    "2026-10": -2.27,
-    "2026-11": -12.05,
-    "2026-12": 1.6
+    "2026-01": 12.08,
+    "2026-02": -4.61,
+    "2026-03": -5.56,
+    "2026-04": 21.43,
+    "2026-05": 12.41,
+    "2026-06": 5.32,
+    "2026-07": -7.62,
+    "2026-08": 10.38,
+    "2026-09": -1.61,
+    "2026-10": -4.27,
+    "2026-11": -11.9,
+    "2026-12": 3.12
    },
    "g": {
-    "a1": -10.64,
-    "a3": -11.31,
-    "a6": -6.03,
-    "y1": 31.02,
-    "y3": 176.85,
-    "y5": 574.71,
-    "d1": 1.6,
-    "w1": 0.27,
-    "ytd": 25.09
+    "a1": -6.73,
+    "a3": -12.11,
+    "a6": -13.49,
+    "y1": 29.69,
+    "y3": 180.59,
+    "d1": 0.16,
+    "w1": 8.75,
+    "ytd": 26.63
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -9.33,
-    "a3": -10.96,
-    "a6": -5.86,
-    "y1": 1.03
+    "a1": -6.25,
+    "a3": -10.95,
+    "a6": -12.29,
+    "y1": 1.3
    },
    "dagilim": [
     [
      "Foreign Stocks",
-     77.77
+     67.12
     ],
     [
      "Stocks",
-     14.14
+     21.09
     ],
     [
-     "Reverse Repo",
-     4.61
+     "Foreign ETFs",
+     7.51
     ],
     [
      "Fund Shares",
-     3.48
+     4.28
     ]
    ],
    "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 77.8,
-   "yur": 14.1,
-   "fkb": 3.5
+   "yab": 74.6,
+   "yur": 21.1,
+   "fkb": 4.3
+  },
+  {
+   "k": "YZC",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "YAPI KREDİ PORTFÖY FİNTECH VE BLOCKCHAİN TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 529160148.07,
+   "yatirimci": 10980.0,
+   "vb": 1.0,
+   "vs": 2.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.745,
+    "spx": 0.675,
+    "bist": 0.578
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -24.83,
+    "vol": 24.74
+   },
+   "fiyat": 4.486565,
+   "aylik": {
+    "2026-01": 8.27,
+    "2026-02": -7.01,
+    "2026-03": -2.43,
+    "2026-04": 22.01,
+    "2026-05": 11.44,
+    "2026-06": 0.68,
+    "2026-07": -3.48,
+    "2026-08": 11.44,
+    "2026-09": 1.91,
+    "2026-10": -5.11,
+    "2026-11": -14.02,
+    "2026-12": 3.83
+   },
+   "g": {
+    "a1": -7.73,
+    "a3": -11.89,
+    "a6": -12.79,
+    "y1": 29.56,
+    "y3": 229.69,
+    "d1": 0.24,
+    "w1": 8.72,
+    "ytd": 24.86
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -7.25,
+    "a3": -10.73,
+    "a6": -11.59,
+    "y1": 1.17
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     69.1
+    ],
+    [
+     "Stocks",
+     18.01
+    ],
+    [
+     "Fund Shares",
+     12.8
+    ],
+    [
+     "Futures Margin",
+     0.09
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 69.1,
+   "yur": 18.0,
+   "fkb": 12.8
   },
   {
    "k": "BTE",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "BV PORTFÖY OYUN VE TEKNOLOJİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 93215040.13,
-   "yatirimci": 758.0,
+   "buyukluk": 86983904.17,
+   "yatirimci": 756.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Oyun",
    "kor": {
-    "ndx": 0.541,
-    "spx": 0.486,
-    "bist": 0.529
+    "ndx": 0.607,
+    "spx": 0.57,
+    "bist": 0.536
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -13.24,
-    "vol": 20.92
+    "vol": 20.84
    },
-   "fiyat": 4.806069,
+   "fiyat": 4.84841,
    "aylik": {
     "2026-01": 3.31,
-    "2026-02": -7.97,
-    "2026-03": -5.59,
+    "2026-02": -9.2,
+    "2026-03": -4.31,
     "2026-04": 16.93,
     "2026-05": 10.52,
     "2026-06": 5.58,
@@ -2090,34 +2174,29 @@
     "2026-09": -3.68,
     "2026-10": -6.23,
     "2026-11": 0.73,
-    "2026-12": 0.37
+    "2026-12": 1.25
    },
    "g": {
-    "a1": 1.1,
-    "a3": -7.33,
-    "a6": 6.65,
-    "y1": 30.3,
-    "y3": 196.58,
-    "d1": 0.37,
-    "w1": 1.08,
-    "ytd": 23.67
+    "a1": 3.24,
+    "a3": -4.99,
+    "a6": -0.3,
+    "y1": 29.48,
+    "y3": 199.19,
+    "d1": 0.22,
+    "w1": 1.62,
+    "ytd": 24.76
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 961,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2023-02-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 2.41,
-    "a3": -6.98,
-    "a6": 6.82,
-    "y1": 0.31
+    "a1": 3.72,
+    "a3": -3.83,
+    "a6": 0.9,
+    "y1": 1.09
    },
    "dagilim": [
     [
@@ -2151,36 +2230,118 @@
    "fkb": 19.8
   },
   {
+   "k": "GUH",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "GARANTİ PORTFÖY YABANCI TEKNOLOJİ HİSSE SENEDİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 4136497680.22,
+   "yatirimci": 36203.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.759,
+    "spx": 0.665,
+    "bist": 0.371
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -31.74,
+    "vol": 32.59
+   },
+   "fiyat": 0.397006,
+   "aylik": {
+    "2026-01": 5.3,
+    "2026-02": -7.79,
+    "2026-03": -3.66,
+    "2026-04": 24.37,
+    "2026-05": 15.77,
+    "2026-06": 4.8,
+    "2026-07": -5.19,
+    "2026-08": 7.39,
+    "2026-09": 8.4,
+    "2026-10": -5.8,
+    "2026-11": -20.1,
+    "2026-12": 7.11
+   },
+   "g": {
+    "a1": -8.45,
+    "a3": -10.35,
+    "a6": -15.85,
+    "y1": 28.69,
+    "y3": 183.29,
+    "d1": 0.65,
+    "w1": 14.29,
+    "ytd": 25.56
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -7.97,
+    "a3": -9.19,
+    "a6": -14.65,
+    "y1": 0.3
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     88.99
+    ],
+    [
+     "Reverse Repo",
+     8.34
+    ],
+    [
+     "Futures Margin",
+     2.64
+    ],
+    [
+     "FX Deposits",
+     0.03
+    ]
+   ],
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 89.0,
+   "yur": 0,
+   "fkb": 0
+  },
+  {
    "k": "YTV",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY TARIM DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 178486511.3,
-   "yatirimci": 2023.0,
+   "buyukluk": 179538079.76,
+   "yatirimci": 2012.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Tarım",
    "kor": {
-    "ndx": 0.047,
-    "spx": 0.203,
-    "bist": 0.636
+    "ndx": 0.062,
+    "spx": 0.206,
+    "bist": 0.619
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -12.43,
-    "vol": 14.71
+    "vol": 13.96
    },
-   "fiyat": 2.953211,
+   "fiyat": 2.972454,
    "aylik": {
     "2026-01": 12.4,
-    "2026-02": 4.13,
-    "2026-03": -1.53,
+    "2026-02": 2.13,
+    "2026-03": 0.4,
     "2026-04": 3.4,
     "2026-05": 1.0,
     "2026-06": 3.02,
@@ -2189,34 +2350,29 @@
     "2026-09": -5.17,
     "2026-10": -2.41,
     "2026-11": 0.94,
-    "2026-12": 0.36
+    "2026-12": 1.02
    },
    "g": {
-    "a1": 1.31,
-    "a3": -6.91,
-    "a6": 4.12,
-    "y1": 29.64,
-    "y3": 114.44,
-    "d1": 0.36,
-    "w1": 1.76,
-    "ytd": 25.13
+    "a1": 0.64,
+    "a3": -7.61,
+    "a6": 4.38,
+    "y1": 28.41,
+    "y3": 115.84,
+    "d1": 0.18,
+    "w1": 4.55,
+    "ytd": 25.95
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 883,
-   "son_tarih": "2026-12-01",
+   "gun": 843,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2023-05-25",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 2.62,
-    "a3": -6.56,
-    "a6": 4.29,
-    "y1": -0.35
+    "a1": 1.12,
+    "a3": -6.45,
+    "a6": 5.58,
+    "y1": 0.02
    },
    "dagilim": [
     [
@@ -2254,495 +2410,110 @@
    "fkb": 6.8
   },
   {
-   "k": "RPM",
-   "ad": "ROTA PORTFÖY İLAÇ VE MEDİKAL TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "k": "YAY",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "YAPI KREDİ PORTFÖY YABANCI TEKNOLOJİ SEKTÖRÜ HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 52200306.05,
-   "yatirimci": 2072.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.24,
-    "spx": 0.345,
-    "bist": 0.617
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -12.59,
-    "vol": 15.16
-   },
-   "fiyat": 4.360801,
-   "aylik": {
-    "2026-01": 9.92,
-    "2026-02": -0.69,
-    "2026-03": -2.41,
-    "2026-04": 3.3,
-    "2026-05": 3.45,
-    "2026-06": 6.28,
-    "2026-07": 2.32,
-    "2026-08": 10.57,
-    "2026-09": -8.43,
-    "2026-10": -2.4,
-    "2026-11": 5.82,
-    "2026-12": -0.0
-   },
-   "g": {
-    "a1": 5.81,
-    "a3": -4.44,
-    "a6": 13.38,
-    "y1": 29.39,
-    "y3": 144.47,
-    "d1": -0.0,
-    "w1": 2.46,
-    "ytd": 29.45
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
-   "celiski": [],
-   "gun": 1123,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-06-14",
-   "fark": {
-    "a1": 7.12,
-    "a3": -4.09,
-    "a6": 13.55,
-    "y1": -0.6
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     71.66
-    ],
-    [
-     "Stocks",
-     21.13
-    ],
-    [
-     "Futures Margin",
-     6.12
-    ],
-    [
-     "Fund Shares",
-     0.58
-    ],
-    [
-     "Takasbank Money Market",
-     0.51
-    ]
-   ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 71.7,
-   "yur": 21.1,
-   "fkb": 0.6
-  },
-  {
-   "k": "IRT",
-   "ad": "INVEO PORTFÖY TEKNOLOJİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 77064866.48,
-   "yatirimci": 1171.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.708,
-    "spx": 0.626,
-    "bist": 0.611
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -23.47,
-    "vol": 23.26
-   },
-   "fiyat": 6.723998,
-   "aylik": {
-    "2026-01": 12.08,
-    "2026-02": -2.43,
-    "2026-03": -7.68,
-    "2026-04": 21.43,
-    "2026-05": 12.41,
-    "2026-06": 5.32,
-    "2026-07": -7.62,
-    "2026-08": 10.38,
-    "2026-09": -1.61,
-    "2026-10": -4.27,
-    "2026-11": -11.9,
-    "2026-12": 0.52
-   },
-   "g": {
-    "a1": -11.44,
-    "a3": -15.11,
-    "a6": -10.0,
-    "y1": 28.6,
-    "y3": 173.53,
-    "d1": 0.52,
-    "w1": 2.27,
-    "ytd": 23.45
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
-   "celiski": [],
-   "gun": 1228,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-01-12",
-   "fark": {
-    "a1": -10.13,
-    "a3": -14.76,
-    "a6": -9.83,
-    "y1": -1.39
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     67.12
-    ],
-    [
-     "Stocks",
-     21.09
-    ],
-    [
-     "Foreign ETFs",
-     7.51
-    ],
-    [
-     "Fund Shares",
-     4.28
-    ]
-   ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 74.6,
-   "yur": 21.1,
-   "fkb": 4.3
-  },
-  {
-   "k": "YZC",
-   "ad": "YAPI KREDİ PORTFÖY FİNTECH VE BLOCKCHAİN TEKNOLOJİLERİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 520199955.83,
-   "yatirimci": 11018.0,
+   "buyukluk": 10263675489.18,
+   "yatirimci": 38697.0,
    "vb": 1.0,
    "vs": 2.0,
-   "risk": 6.0,
+   "risk": 7.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.713,
-    "spx": 0.638,
-    "bist": 0.583
+    "ndx": 0.732,
+    "spx": 0.647,
+    "bist": 0.423
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -24.83,
-    "vol": 24.15
+    "mdd": -33.6,
+    "vol": 35.37
    },
-   "fiyat": 4.404347,
+   "fiyat": 1589.794555,
    "aylik": {
-    "2026-01": 8.27,
-    "2026-02": -2.96,
-    "2026-03": -6.5,
-    "2026-04": 22.01,
-    "2026-05": 11.44,
-    "2026-06": 0.68,
-    "2026-07": -3.48,
-    "2026-08": 11.44,
-    "2026-09": 1.91,
-    "2026-10": -5.11,
-    "2026-11": -14.02,
-    "2026-12": 1.93
+    "2026-01": 8.51,
+    "2026-02": -8.83,
+    "2026-03": -5.51,
+    "2026-04": 26.15,
+    "2026-05": 13.86,
+    "2026-06": 5.44,
+    "2026-07": -7.25,
+    "2026-08": 8.88,
+    "2026-09": 8.18,
+    "2026-10": -8.97,
+    "2026-11": -19.49,
+    "2026-12": 8.38
    },
    "g": {
-    "a1": -12.36,
-    "a3": -14.21,
-    "a6": -8.26,
-    "y1": 28.56,
-    "y3": 223.65,
-    "d1": 1.93,
-    "w1": -0.59,
-    "ytd": 22.57
+    "a1": -8.35,
+    "a3": -12.31,
+    "a6": -17.57,
+    "y1": 26.85,
+    "y3": 179.67,
+    "d1": 0.94,
+    "w1": 16.41,
+    "ytd": 22.82
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1220,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-01-24",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -11.05,
-    "a3": -13.86,
-    "a6": -8.09,
-    "y1": -1.43
+    "a1": -7.87,
+    "a3": -11.15,
+    "a6": -16.37,
+    "y1": -1.54
    },
    "dagilim": [
     [
      "Foreign Stocks",
-     69.1
-    ],
-    [
-     "Stocks",
-     18.01
+     97.99
     ],
     [
      "Fund Shares",
-     12.8
-    ],
-    [
-     "Futures Margin",
-     0.09
-    ]
-   ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 69.1,
-   "yur": 18.0,
-   "fkb": 12.8
-  },
-  {
-   "k": "GUH",
-   "ad": "GARANTİ PORTFÖY YABANCI TEKNOLOJİ HİSSE SENEDİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 4069992065.01,
-   "yatirimci": 36267.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.721,
-    "spx": 0.615,
-    "bist": 0.385
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -31.74,
-    "vol": 31.44
-   },
-   "fiyat": 0.386725,
-   "aylik": {
-    "2026-01": 5.3,
-    "2026-02": -2.04,
-    "2026-03": -9.32,
-    "2026-04": 24.37,
-    "2026-05": 15.77,
-    "2026-06": 4.8,
-    "2026-07": -5.19,
-    "2026-08": 7.39,
-    "2026-09": 8.4,
-    "2026-10": -5.8,
-    "2026-11": -20.1,
-    "2026-12": 4.34
-   },
-   "g": {
-    "a1": -16.64,
-    "a3": -14.17,
-    "a6": -9.44,
-    "y1": 27.33,
-    "y3": 175.95,
-    "y5": 418.11,
-    "d1": 4.34,
-    "w1": 0.15,
-    "ytd": 22.31
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": -15.33,
-    "a3": -13.82,
-    "a6": -9.27,
-    "y1": -2.66
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     88.99
-    ],
-    [
-     "Reverse Repo",
-     8.34
-    ],
-    [
-     "Futures Margin",
-     2.64
-    ],
-    [
-     "FX Deposits",
-     0.03
+     2.01
     ]
    ],
    "kap": "Yalnızca yabancı hisse",
-   "yab": 89.0,
+   "yab": 98.0,
    "yur": 0,
-   "fkb": 0
-  },
-  {
-   "k": "AFV",
-   "ad": "AK PORTFÖY AVRUPA YABANCI HİSSE SENEDİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 1142940987.37,
-   "yatirimci": 13459.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Avrupa",
-   "kor": {
-    "ndx": 0.457,
-    "spx": 0.613,
-    "bist": 0.469
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -10.8,
-    "vol": 15.14
-   },
-   "fiyat": 0.597825,
-   "aylik": {
-    "2026-01": 5.83,
-    "2026-02": 3.61,
-    "2026-03": -10.1,
-    "2026-04": 7.22,
-    "2026-05": 6.04,
-    "2026-06": 1.62,
-    "2026-07": 4.35,
-    "2026-08": 3.75,
-    "2026-09": -2.85,
-    "2026-10": -0.01,
-    "2026-11": -0.24,
-    "2026-12": 0.17
-   },
-   "g": {
-    "a1": -0.06,
-    "a3": -2.53,
-    "a6": 6.63,
-    "y1": 26.09,
-    "y3": 139.88,
-    "y5": 467.99,
-    "d1": 0.17,
-    "w1": 2.27,
-    "ytd": 19.7
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": 1.25,
-    "a3": -2.18,
-    "a6": 6.8,
-    "y1": -3.9
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     98.09
-    ],
-    [
-     "Reverse Repo",
-     1.67
-    ],
-    [
-     "Fund Shares",
-     0.24
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 98.1,
-   "yur": 0,
-   "fkb": 0.2
+   "fkb": 2.0
   },
   {
    "k": "AFA",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY AMERİKA YABANCI HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 4531452455.15,
-   "yatirimci": 43547.0,
+   "buyukluk": 4567247696.13,
+   "yatirimci": 43378.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Amerika",
    "kor": {
-    "ndx": 0.755,
-    "spx": 0.785,
-    "bist": 0.38
+    "ndx": 0.771,
+    "spx": 0.809,
+    "bist": 0.407
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -10.93,
-    "vol": 17.47
+    "vol": 18.36
    },
-   "fiyat": 1.250293,
+   "fiyat": 1.25838,
    "aylik": {
     "2026-01": 2.05,
-    "2026-02": -1.3,
-    "2026-03": -7.8,
+    "2026-02": -3.34,
+    "2026-03": -5.85,
     "2026-04": 16.17,
     "2026-05": 8.24,
     "2026-06": -0.75,
@@ -2751,36 +2522,29 @@
     "2026-09": 1.26,
     "2026-10": 0.44,
     "2026-11": -6.4,
-    "2026-12": 1.01
+    "2026-12": 1.66
    },
    "g": {
-    "a1": -5.46,
-    "a3": -3.36,
-    "a6": 5.6,
-    "y1": 25.76,
-    "y3": 176.81,
-    "y5": 473.5,
-    "d1": 1.01,
-    "w1": 1.99,
-    "ytd": 23.25
+    "a1": -3.52,
+    "a3": -2.59,
+    "a6": 3.16,
+    "y1": 26.14,
+    "y3": 178.6,
+    "d1": 0.23,
+    "w1": 5.37,
+    "ytd": 24.05
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -4.15,
-    "a3": -3.01,
-    "a6": 5.77,
-    "y1": -4.23
+    "a1": -3.04,
+    "a3": -1.43,
+    "a6": 4.36,
+    "y1": -2.25
    },
    "dagilim": [
     [
@@ -2810,135 +2574,114 @@
    "fkb": 0.4
   },
   {
-   "k": "MET",
-   "ad": "GARANTİ PORTFÖY METAVERSE VE YENİ TEKNOLOJİLER DEĞİŞKEN FON",
+   "k": "AFV",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AK PORTFÖY AVRUPA YABANCI HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 735704291.52,
-   "yatirimci": 5995.0,
+   "buyukluk": 1144010263.51,
+   "yatirimci": 13423.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
+   "tema": "Avrupa",
    "kor": {
-    "ndx": 0.713,
-    "spx": 0.683,
-    "bist": 0.597
+    "ndx": 0.52,
+    "spx": 0.668,
+    "bist": 0.485
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -15.94,
-    "vol": 20.57
+    "mdd": -7.9,
+    "vol": 14.76
    },
-   "fiyat": 5.74366,
+   "fiyat": 0.600161,
    "aylik": {
-    "2026-01": 7.03,
-    "2026-02": -4.6,
-    "2026-03": -5.7,
-    "2026-04": 20.05,
-    "2026-05": 5.71,
-    "2026-06": -0.68,
-    "2026-07": 0.09,
-    "2026-08": 6.35,
-    "2026-09": 2.2,
-    "2026-10": -3.08,
-    "2026-11": -5.99,
-    "2026-12": 1.07
+    "2026-01": 5.83,
+    "2026-02": -1.01,
+    "2026-03": -5.9,
+    "2026-04": 7.22,
+    "2026-05": 6.04,
+    "2026-06": 1.62,
+    "2026-07": 4.35,
+    "2026-08": 3.75,
+    "2026-09": -2.85,
+    "2026-10": -0.01,
+    "2026-11": -0.24,
+    "2026-12": 0.57
    },
    "g": {
-    "a1": -4.98,
-    "a3": -4.18,
-    "a6": -0.16,
-    "y1": 25.06,
-    "y3": 185.45,
-    "d1": 1.07,
-    "w1": 1.21,
-    "ytd": 21.59
+    "a1": -0.91,
+    "a3": -0.92,
+    "a6": 7.59,
+    "y1": 26.04,
+    "y3": 140.82,
+    "d1": 0.36,
+    "w1": 2.12,
+    "ytd": 20.17
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1178,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-03-23",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -3.67,
-    "a3": -3.83,
-    "a6": 0.01,
-    "y1": -4.93
+    "a1": -0.43,
+    "a3": 0.24,
+    "a6": 8.79,
+    "y1": -2.35
    },
    "dagilim": [
     [
      "Foreign Stocks",
-     65.7
-    ],
-    [
-     "Stocks",
-     18.72
-    ],
-    [
-     "Futures Margin",
-     9.34
+     98.09
     ],
     [
      "Reverse Repo",
-     6.11
+     1.67
     ],
     [
-     "TL Deposits",
-     0.08
-    ],
-    [
-     "FX Deposits",
-     0.06
+     "Fund Shares",
+     0.24
     ]
    ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 65.7,
-   "yur": 18.7,
-   "fkb": 0
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 98.1,
+   "yur": 0,
+   "fkb": 0.2
   },
   {
    "k": "TMG",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY YABANCI HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 4793922673.93,
-   "yatirimci": 33041.0,
+   "buyukluk": 4842285498.65,
+   "yatirimci": 32928.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 0.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Genel yabancı hisse",
    "kor": {
-    "ndx": 0.744,
-    "spx": 0.804,
-    "bist": 0.427
+    "ndx": 0.768,
+    "spx": 0.815,
+    "bist": 0.453
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -8.66,
-    "vol": 15.32
+    "mdd": -8.65,
+    "vol": 16.41
    },
-   "fiyat": 1.42518,
+   "fiyat": 1.436387,
    "aylik": {
     "2026-01": 2.34,
-    "2026-02": 0.78,
-    "2026-03": -8.66,
+    "2026-02": -2.15,
+    "2026-03": -5.92,
     "2026-04": 15.08,
     "2026-05": 7.6,
     "2026-06": -2.18,
@@ -2947,36 +2690,29 @@
     "2026-09": 1.07,
     "2026-10": 1.52,
     "2026-11": -5.61,
-    "2026-12": 0.54
+    "2026-12": 1.33
    },
    "g": {
-    "a1": -5.1,
-    "a3": -2.27,
-    "a6": 5.67,
-    "y1": 25.04,
-    "y3": 184.42,
-    "y5": 520.51,
-    "d1": 0.54,
-    "w1": 1.12,
-    "ytd": 22.88
+    "a1": -2.69,
+    "a3": -1.27,
+    "a6": 4.11,
+    "y1": 25.91,
+    "y3": 186.65,
+    "d1": 0.11,
+    "w1": 4.14,
+    "ytd": 23.85
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -3.79,
-    "a3": -1.92,
-    "a6": 5.84,
-    "y1": -4.95
+    "a1": -2.21,
+    "a3": -0.11,
+    "a6": 5.31,
+    "y1": -2.48
    },
    "dagilim": [
     [
@@ -3022,222 +2758,126 @@
    "fkb": 1.9
   },
   {
-   "k": "HOY",
-   "ad": "HSBC PORTFÖY YABANCI BYF FON SEPETI",
+   "k": "MET",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "GARANTİ PORTFÖY METAVERSE VE YENİ TEKNOLOJİLER DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 1234788026.68,
-   "yatirimci": 2326.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 0.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Genel yabancı hisse",
-   "kor": {
-    "ndx": 0.761,
-    "spx": 0.78,
-    "bist": 0.601
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -6.96,
-    "vol": 10.58
-   },
-   "fiyat": 0.363647,
-   "aylik": {
-    "2026-01": 5.75,
-    "2026-02": 1.89,
-    "2026-03": -6.7,
-    "2026-04": 8.95,
-    "2026-05": 5.61,
-    "2026-06": 2.07,
-    "2026-07": 0.16,
-    "2026-08": 4.49,
-    "2026-09": -0.14,
-    "2026-10": 0.06,
-    "2026-11": -2.3,
-    "2026-12": 0.87
-   },
-   "g": {
-    "a1": -1.45,
-    "a3": -1.31,
-    "a6": 4.19,
-    "y1": 24.8,
-    "y3": 132.42,
-    "y5": 395.14,
-    "d1": 0.87,
-    "w1": 1.85,
-    "ytd": 21.66
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": -0.14,
-    "a3": -0.96,
-    "a6": 4.36,
-    "y1": -5.19
-   },
-   "dagilim": [
-    [
-     "Foreign ETFs",
-     87.41
-    ],
-    [
-     "Foreign Stocks",
-     5.59
-    ],
-    [
-     "Fund Shares",
-     3.73
-    ],
-    [
-     "Corporate Eurobonds",
-     2.1
-    ],
-    [
-     "Futures Margin",
-     1.16
-    ],
-    [
-     "Takasbank Money Market",
-     0.01
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 93.0,
-   "yur": 0,
-   "fkb": 3.7
-  },
-  {
-   "k": "YAY",
-   "ad": "YAPI KREDİ PORTFÖY YABANCI TEKNOLOJİ SEKTÖRÜ HİSSE SENEDİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 9981531831.36,
-   "yatirimci": 38855.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 7.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.694,
-    "spx": 0.602,
-    "bist": 0.395
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -33.6,
-    "vol": 33.77
-   },
-   "fiyat": 1541.626935,
-   "aylik": {
-    "2026-01": 8.51,
-    "2026-02": -5.32,
-    "2026-03": -9.02,
-    "2026-04": 26.15,
-    "2026-05": 13.86,
-    "2026-06": 5.44,
-    "2026-07": -7.25,
-    "2026-08": 8.88,
-    "2026-09": 8.18,
-    "2026-10": -8.97,
-    "2026-11": -19.49,
-    "2026-12": 5.1
-   },
-   "g": {
-    "a1": -15.39,
-    "a3": -15.91,
-    "a6": -11.38,
-    "y1": 24.32,
-    "y3": 171.19,
-    "y5": 447.54,
-    "d1": 5.1,
-    "w1": -1.12,
-    "ytd": 19.1
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": -14.08,
-    "a3": -15.56,
-    "a6": -11.21,
-    "y1": -5.67
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     97.99
-    ],
-    [
-     "Fund Shares",
-     2.01
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 98.0,
-   "yur": 0,
-   "fkb": 2.0
-  },
-  {
-   "k": "GBV",
-   "ad": "GARANTİ PORTFÖY BLOCKCHAİN TEKNOLOJİLERİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 1633204702.29,
-   "yatirimci": 18683.0,
+   "buyukluk": 751082232.54,
+   "yatirimci": 5983.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.636,
-    "spx": 0.551,
-    "bist": 0.614
+    "ndx": 0.748,
+    "spx": 0.722,
+    "bist": 0.615
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -15.94,
+    "vol": 21.63
+   },
+   "fiyat": 5.870099,
+   "aylik": {
+    "2026-01": 7.03,
+    "2026-02": -5.6,
+    "2026-03": -4.7,
+    "2026-04": 20.05,
+    "2026-05": 5.71,
+    "2026-06": -0.68,
+    "2026-07": 0.09,
+    "2026-08": 6.35,
+    "2026-09": 2.2,
+    "2026-10": -3.08,
+    "2026-11": -5.99,
+    "2026-12": 3.3
+   },
+   "g": {
+    "a1": 1.13,
+    "a3": -1.33,
+    "a6": -2.55,
+    "y1": 25.67,
+    "y3": 191.73,
+    "d1": 0.64,
+    "w1": 8.22,
+    "ytd": 24.27
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": 1.61,
+    "a3": -0.17,
+    "a6": -1.35,
+    "y1": -2.72
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     65.7
+    ],
+    [
+     "Stocks",
+     18.72
+    ],
+    [
+     "Futures Margin",
+     9.34
+    ],
+    [
+     "Reverse Repo",
+     6.11
+    ],
+    [
+     "TL Deposits",
+     0.08
+    ],
+    [
+     "FX Deposits",
+     0.06
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 65.7,
+   "yur": 18.7,
+   "fkb": 0
+  },
+  {
+   "k": "GBV",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "GARANTİ PORTFÖY BLOCKCHAİN TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 1663792520.96,
+   "yatirimci": 18619.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.683,
+    "spx": 0.594,
+    "bist": 0.615
+   },
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -22.66,
-    "vol": 25.94
+    "vol": 26.09
    },
-   "fiyat": 11.673866,
+   "fiyat": 11.919664,
    "aylik": {
     "2026-01": 10.65,
-    "2026-02": -2.2,
-    "2026-03": -10.36,
+    "2026-02": -8.03,
+    "2026-03": -4.68,
     "2026-04": 22.23,
     "2026-05": 13.2,
     "2026-06": 3.3,
@@ -3246,36 +2886,29 @@
     "2026-09": 1.85,
     "2026-10": -6.85,
     "2026-11": -8.76,
-    "2026-12": 1.37
+    "2026-12": 3.5
    },
    "g": {
-    "a1": -7.51,
-    "a3": -10.77,
-    "a6": -9.38,
-    "y1": 23.68,
-    "y3": 277.01,
-    "y5": 770.02,
-    "d1": 1.37,
-    "w1": -0.92,
-    "ytd": 21.41
+    "a1": -3.26,
+    "a3": -7.55,
+    "a6": -15.03,
+    "y1": 25.23,
+    "y3": 284.95,
+    "d1": 0.44,
+    "w1": 8.4,
+    "ytd": 23.97
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -6.2,
-    "a3": -10.42,
-    "a6": -9.21,
-    "y1": -6.31
+    "a1": -2.78,
+    "a3": -6.39,
+    "a6": -13.83,
+    "y1": -3.16
    },
    "dagilim": [
     [
@@ -3317,131 +2950,126 @@
    "fkb": 0
   },
   {
-   "k": "DFC",
-   "ad": "DENİZ PORTFÖY TARIM VE GIDA DEĞİŞKEN FON",
+   "k": "HOY",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "HSBC PORTFÖY YABANCI BYF FON SEPETI",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 93557792.77,
-   "yatirimci": 1358.0,
+   "buyukluk": 1234193363.98,
+   "yatirimci": 2322.0,
    "vb": 1.0,
    "vs": 2.0,
-   "risk": 6.0,
+   "risk": 0.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Tarım",
+   "tema": "Genel yabancı hisse",
    "kor": {
-    "ndx": 0.153,
-    "spx": 0.252,
-    "bist": 0.627
+    "ndx": 0.837,
+    "spx": 0.837,
+    "bist": 0.563
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -12.39,
-    "vol": 14.98
+    "mdd": -5.37,
+    "vol": 10.25
    },
-   "fiyat": 3.002236,
+   "fiyat": 0.36421,
    "aylik": {
-    "2026-01": 16.31,
-    "2026-02": 2.38,
-    "2026-03": -0.07,
-    "2026-04": 3.36,
-    "2026-05": 1.36,
-    "2026-06": -0.74,
-    "2026-07": 1.85,
-    "2026-08": 1.77,
-    "2026-09": -3.73,
-    "2026-10": -2.46,
-    "2026-11": -0.89,
-    "2026-12": 0.15
+    "2026-01": 5.75,
+    "2026-02": -2.06,
+    "2026-03": -2.95,
+    "2026-04": 8.95,
+    "2026-05": 5.61,
+    "2026-06": 2.07,
+    "2026-07": 0.16,
+    "2026-08": 4.49,
+    "2026-09": -0.14,
+    "2026-10": 0.06,
+    "2026-11": -2.3,
+    "2026-12": 1.02
    },
    "g": {
-    "a1": -0.74,
-    "a3": -7.02,
-    "a6": -3.82,
-    "y1": 22.31,
-    "y3": 65.43,
-    "d1": 0.15,
-    "w1": 1.3,
-    "ytd": 19.54
+    "a1": -0.63,
+    "a3": -0.29,
+    "a6": 2.79,
+    "y1": 24.89,
+    "y3": 132.78,
+    "d1": -0.02,
+    "w1": 3.29,
+    "ytd": 21.85
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1102,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-07-18",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 0.57,
-    "a3": -6.67,
-    "a6": -3.65,
-    "y1": -7.68
+    "a1": -0.15,
+    "a3": 0.87,
+    "a6": 3.99,
+    "y1": -3.5
    },
    "dagilim": [
     [
+     "Foreign ETFs",
+     87.41
+    ],
+    [
      "Foreign Stocks",
-     67.18
+     5.59
     ],
     [
-     "Stocks",
-     14.87
+     "Fund Shares",
+     3.73
     ],
     [
-     "Reverse Repo",
-     13.88
+     "Corporate Eurobonds",
+     2.1
     ],
     [
-     "FX Deposits",
-     3.3
+     "Futures Margin",
+     1.16
     ],
     [
-     "TL Deposits",
-     0.77
+     "Takasbank Money Market",
+     0.01
     ]
    ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 67.2,
-   "yur": 14.9,
-   "fkb": 0
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 93.0,
+   "yur": 0,
+   "fkb": 3.7
   },
   {
    "k": "RUT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "BV PORTFÖY ROBOTİK VE UZAY TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 76636624.37,
-   "yatirimci": 3343.0,
+   "buyukluk": 71820663.94,
+   "yatirimci": 3326.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Robotik",
    "kor": {
-    "ndx": 0.677,
-    "spx": 0.572,
-    "bist": 0.448
+    "ndx": 0.701,
+    "spx": 0.616,
+    "bist": 0.426
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -20.66,
-    "vol": 23.09
+    "vol": 23.45
    },
-   "fiyat": 2.137131,
+   "fiyat": 2.180569,
    "aylik": {
     "2026-01": 6.79,
-    "2026-02": -3.37,
-    "2026-03": -4.99,
+    "2026-02": -7.26,
+    "2026-03": -1.0,
     "2026-04": 16.92,
     "2026-05": 12.52,
     "2026-06": 0.36,
@@ -3450,32 +3078,28 @@
     "2026-09": -2.34,
     "2026-10": -2.9,
     "2026-11": -13.1,
-    "2026-12": 1.17
+    "2026-12": 3.23
    },
    "g": {
-    "a1": -12.08,
-    "a3": -15.72,
-    "a6": -11.86,
-    "y1": 21.46,
-    "d1": 1.17,
-    "w1": 0.28,
-    "ytd": 13.47
+    "a1": -7.52,
+    "a3": -11.71,
+    "a6": -14.8,
+    "y1": 22.57,
+    "d1": 0.51,
+    "w1": 4.68,
+    "ytd": 15.77
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 608,
-   "son_tarih": "2026-12-01",
+   "gun": 568,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2024-07-02",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -10.77,
-    "a3": -15.37,
-    "a6": -11.69,
-    "y1": -8.53
+    "a1": -7.04,
+    "a3": -10.55,
+    "a6": -13.6,
+    "y1": -5.82
    },
    "dagilim": [
     [
@@ -3513,36 +3137,122 @@
    "fkb": 18.4
   },
   {
+   "k": "DFC",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "DENİZ PORTFÖY TARIM VE GIDA DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 94441302.77,
+   "yatirimci": 1357.0,
+   "vb": 1.0,
+   "vs": 2.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Tarım",
+   "kor": {
+    "ndx": 0.175,
+    "spx": 0.28,
+    "bist": 0.647
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -12.39,
+    "vol": 13.91
+   },
+   "fiyat": 3.030998,
+   "aylik": {
+    "2026-01": 16.31,
+    "2026-02": 0.82,
+    "2026-03": 1.48,
+    "2026-04": 3.36,
+    "2026-05": 1.36,
+    "2026-06": -0.74,
+    "2026-07": 1.85,
+    "2026-08": 1.77,
+    "2026-09": -3.73,
+    "2026-10": -2.46,
+    "2026-11": -0.89,
+    "2026-12": 1.11
+   },
+   "g": {
+    "a1": -0.97,
+    "a3": -7.39,
+    "a6": -3.54,
+    "y1": 21.82,
+    "y3": 67.01,
+    "d1": 0.36,
+    "w1": 4.59,
+    "ytd": 20.68
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -0.49,
+    "a3": -6.23,
+    "a6": -2.34,
+    "y1": -6.57
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     67.18
+    ],
+    [
+     "Stocks",
+     14.87
+    ],
+    [
+     "Reverse Repo",
+     13.88
+    ],
+    [
+     "FX Deposits",
+     3.3
+    ],
+    [
+     "TL Deposits",
+     0.77
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 67.2,
+   "yur": 14.9,
+   "fkb": 0
+  },
+  {
    "k": "RTG",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ATA PORTFÖY ROBOTİK TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 157031716.68,
-   "yatirimci": 3676.0,
+   "buyukluk": 159628951.23,
+   "yatirimci": 3663.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Robotik",
    "kor": {
-    "ndx": 0.669,
-    "spx": 0.564,
-    "bist": 0.581
+    "ndx": 0.702,
+    "spx": 0.601,
+    "bist": 0.551
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -29.55,
-    "vol": 29.16
+    "vol": 30.28
    },
-   "fiyat": 4.735296,
+   "fiyat": 4.832131,
    "aylik": {
     "2026-01": 8.12,
-    "2026-02": -3.57,
-    "2026-03": -8.84,
+    "2026-02": -6.79,
+    "2026-03": -5.69,
     "2026-04": 26.89,
     "2026-05": 11.95,
     "2026-06": 5.09,
@@ -3551,34 +3261,29 @@
     "2026-09": 0.56,
     "2026-10": -7.76,
     "2026-11": -15.15,
-    "2026-12": 3.48
+    "2026-12": 5.6
    },
    "g": {
-    "a1": -12.19,
-    "a3": -16.79,
-    "a6": -14.13,
-    "y1": 20.7,
-    "y3": 135.03,
-    "d1": 3.48,
-    "w1": -0.53,
-    "ytd": 15.62
+    "a1": -6.49,
+    "a3": -14.05,
+    "a6": -22.11,
+    "y1": 21.8,
+    "y3": 139.84,
+    "d1": 0.26,
+    "w1": 10.56,
+    "ytd": 17.98
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1026,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-11-02",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -10.88,
-    "a3": -16.44,
-    "a6": -13.96,
-    "y1": -9.29
+    "a1": -6.01,
+    "a3": -12.89,
+    "a6": -20.91,
+    "y1": -6.59
    },
    "dagilim": [
     [
@@ -3605,35 +3310,33 @@
   },
   {
    "k": "ZTG",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ZİRAAT PORTFÖY TARIM VE GIDA FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 28815465.43,
-   "yatirimci": 907.0,
+   "buyukluk": 29065023.56,
+   "yatirimci": 911.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Tarım",
    "kor": {
-    "ndx": 0.247,
-    "spx": 0.35,
-    "bist": 0.532
+    "ndx": 0.241,
+    "spx": 0.334,
+    "bist": 0.483
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -10.92,
-    "vol": 9.04
+    "vol": 9.12
    },
-   "fiyat": 1.259908,
+   "fiyat": 1.269336,
    "aylik": {
     "2026-01": 5.56,
-    "2026-02": 1.64,
-    "2026-03": 1.44,
+    "2026-02": 0.33,
+    "2026-03": 2.76,
     "2026-04": 3.28,
     "2026-05": 0.47,
     "2026-06": 0.38,
@@ -3642,32 +3345,28 @@
     "2026-09": -3.34,
     "2026-10": -2.64,
     "2026-11": -1.99,
-    "2026-12": 0.62
+    "2026-12": 1.37
    },
    "g": {
-    "a1": -1.39,
-    "a3": -7.47,
-    "a6": 5.3,
-    "y1": 20.34,
-    "d1": 0.62,
-    "w1": 1.35,
-    "ytd": 18.85
+    "a1": -0.61,
+    "a3": -7.53,
+    "a6": 6.5,
+    "y1": 21.02,
+    "d1": 0.49,
+    "w1": 3.51,
+    "ytd": 19.74
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 335,
-   "son_tarih": "2026-12-01",
+   "gun": 317,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2025-08-05",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -0.08,
-    "a3": -7.12,
-    "a6": 5.47,
-    "y1": -9.65
+    "a1": -0.13,
+    "a3": -6.37,
+    "a6": 7.7,
+    "y1": -7.37
    },
    "dagilim": [
     [
@@ -3693,36 +3392,193 @@
    "fkb": 37.3
   },
   {
+   "k": "GBC",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AZİMUT PORTFÖY YABANCI HİSSE SENEDİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 324620532.81,
+   "yatirimci": 1445.0,
+   "vb": 1.0,
+   "vs": 2.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Genel yabancı hisse",
+   "kor": {
+    "ndx": 0.814,
+    "spx": 0.764,
+    "bist": 0.494
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -14.27,
+    "vol": 19.45
+   },
+   "fiyat": 0.299731,
+   "aylik": {
+    "2026-01": 5.75,
+    "2026-02": -4.74,
+    "2026-03": -3.65,
+    "2026-04": 14.63,
+    "2026-05": 8.38,
+    "2026-06": -0.98,
+    "2026-07": -2.94,
+    "2026-08": 8.57,
+    "2026-09": 2.35,
+    "2026-10": -2.71,
+    "2026-11": -6.58,
+    "2026-12": 2.8
+   },
+   "g": {
+    "a1": -2.52,
+    "a3": -2.77,
+    "a6": -4.64,
+    "y1": 20.91,
+    "y3": 132.02,
+    "d1": 0.5,
+    "w1": 6.1,
+    "ytd": 20.33
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -2.04,
+    "a3": -1.61,
+    "a6": -3.44,
+    "y1": -7.48
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     98.51
+    ],
+    [
+     "Fund Shares",
+     1.13
+    ],
+    [
+     "Futures Margin",
+     0.36
+    ]
+   ],
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 98.5,
+   "yur": 0,
+   "fkb": 1.1
+  },
+  {
+   "k": "GPT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AKTİF PORTFÖY ROBOTİK TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 63103389.35,
+   "yatirimci": 2389.0,
+   "vb": 1.0,
+   "vs": 2.0,
+   "risk": 5.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Robotik",
+   "kor": {
+    "ndx": 0.7,
+    "spx": 0.619,
+    "bist": 0.581
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -26.29,
+    "vol": 24.98
+   },
+   "fiyat": 2.313094,
+   "aylik": {
+    "2026-01": 11.0,
+    "2026-02": -4.42,
+    "2026-03": -3.52,
+    "2026-04": 19.56,
+    "2026-05": 10.59,
+    "2026-06": 3.33,
+    "2026-07": -7.37,
+    "2026-08": 9.3,
+    "2026-09": -2.44,
+    "2026-10": -6.25,
+    "2026-11": -12.01,
+    "2026-12": 1.31
+   },
+   "g": {
+    "a1": -7.4,
+    "a3": -15.85,
+    "a6": -22.09,
+    "y1": 20.69,
+    "d1": -0.08,
+    "w1": 5.7,
+    "ytd": 15.45
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 672,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2024-01-26",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -6.92,
+    "a3": -14.69,
+    "a6": -20.89,
+    "y1": -7.7
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     56.17
+    ],
+    [
+     "Stocks",
+     38.05
+    ],
+    [
+     "Fund Shares",
+     5.78
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 56.2,
+   "yur": 38.0,
+   "fkb": 5.8
+  },
+  {
    "k": "MTV",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY METAVERSE VE DİJİTAL YAŞAM TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 119417192.04,
-   "yatirimci": 11618.0,
+   "buyukluk": 120845871.06,
+   "yatirimci": 11579.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.726,
-    "spx": 0.712,
-    "bist": 0.546
+    "ndx": 0.767,
+    "spx": 0.778,
+    "bist": 0.569
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -15.82,
-    "vol": 19.8
+    "vol": 19.99
    },
-   "fiyat": 5.054637,
+   "fiyat": 5.141529,
    "aylik": {
     "2026-01": 4.14,
-    "2026-02": -3.94,
-    "2026-03": -4.33,
+    "2026-02": -5.17,
+    "2026-03": -3.08,
     "2026-04": 18.79,
     "2026-05": 6.12,
     "2026-06": -1.93,
@@ -3731,34 +3587,29 @@
     "2026-09": -3.32,
     "2026-10": -1.76,
     "2026-11": -4.97,
-    "2026-12": 1.1
+    "2026-12": 2.84
    },
    "g": {
-    "a1": -3.93,
-    "a3": -7.74,
-    "a6": -3.94,
-    "y1": 19.88,
-    "y3": 139.23,
-    "d1": 1.1,
-    "w1": 1.95,
-    "ytd": 15.48
+    "a1": -0.48,
+    "a3": -5.07,
+    "a6": -6.02,
+    "y1": 20.66,
+    "y3": 143.35,
+    "d1": 0.6,
+    "w1": 7.41,
+    "ytd": 17.46
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1164,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-04-12",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -2.62,
-    "a3": -7.39,
-    "a6": -3.77,
-    "y1": -10.11
+    "a1": 0.0,
+    "a3": -3.91,
+    "a6": -4.82,
+    "y1": -7.73
    },
    "dagilim": [
     [
@@ -3788,210 +3639,117 @@
    "fkb": 11.8
   },
   {
-   "k": "GPT",
-   "ad": "AKTİF PORTFÖY ROBOTİK TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "k": "JET",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "ATA PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 65319008.09,
-   "yatirimci": 2402.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 5.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Robotik",
-   "kor": {
-    "ndx": 0.679,
-    "spx": 0.596,
-    "bist": 0.596
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -26.29,
-    "vol": 24.22
-   },
-   "fiyat": 2.26701,
-   "aylik": {
-    "2026-01": 11.0,
-    "2026-02": -0.21,
-    "2026-03": -7.59,
-    "2026-04": 19.56,
-    "2026-05": 10.59,
-    "2026-06": 3.33,
-    "2026-07": -7.37,
-    "2026-08": 9.3,
-    "2026-09": -2.44,
-    "2026-10": -6.25,
-    "2026-11": -12.01,
-    "2026-12": -0.71
-   },
-   "g": {
-    "a1": -12.63,
-    "a3": -18.83,
-    "a6": -17.08,
-    "y1": 19.74,
-    "d1": -0.71,
-    "w1": -2.1,
-    "ytd": 13.15
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
-   "celiski": [],
-   "gun": 712,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2024-01-26",
-   "fark": {
-    "a1": -11.32,
-    "a3": -18.48,
-    "a6": -16.91,
-    "y1": -10.25
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     56.17
-    ],
-    [
-     "Stocks",
-     38.05
-    ],
-    [
-     "Fund Shares",
-     5.78
-    ]
-   ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 56.2,
-   "yur": 38.0,
-   "fkb": 5.8
-  },
-  {
-   "k": "GBC",
-   "ad": "AZİMUT PORTFÖY YABANCI HİSSE SENEDİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 324660057.45,
-   "yatirimci": 1445.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Genel yabancı hisse",
-   "kor": {
-    "ndx": 0.776,
-    "spx": 0.734,
-    "bist": 0.475
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -14.27,
-    "vol": 18.73
-   },
-   "fiyat": 0.295549,
-   "aylik": {
-    "2026-01": 5.75,
-    "2026-02": 0.01,
-    "2026-03": -8.23,
-    "2026-04": 14.63,
-    "2026-05": 8.38,
-    "2026-06": -0.98,
-    "2026-07": -2.94,
-    "2026-08": 8.57,
-    "2026-09": 2.35,
-    "2026-10": -2.71,
-    "2026-11": -6.58,
-    "2026-12": 1.37
-   },
-   "g": {
-    "a1": -5.3,
-    "a3": -5.14,
-    "a6": -1.65,
-    "y1": 19.48,
-    "y3": 128.78,
-    "y5": 354.74,
-    "d1": 1.37,
-    "w1": 1.45,
-    "ytd": 18.65
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": -3.99,
-    "a3": -4.79,
-    "a6": -1.48,
-    "y1": -10.51
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     98.51
-    ],
-    [
-     "Fund Shares",
-     1.13
-    ],
-    [
-     "Futures Margin",
-     0.36
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 98.5,
-   "yur": 0,
-   "fkb": 1.1
-  },
-  {
-   "k": "VCY",
-   "ad": "AK PORTFÖY ELEKTRİKLİ VE OTONOM ARAÇ TEKNOLOJİLERİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 129500148.22,
-   "yatirimci": 11109.0,
+   "buyukluk": 329723501.9,
+   "yatirimci": 13413.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.677,
-    "spx": 0.658,
-    "bist": 0.709
+    "ndx": 0.39,
+    "spx": 0.443,
+    "bist": 0.431
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -18.17,
+    "vol": 23.23
+   },
+   "fiyat": 2.190079,
+   "aylik": {
+    "2026-01": 13.28,
+    "2026-02": -3.64,
+    "2026-03": -2.83,
+    "2026-04": 4.26,
+    "2026-05": 1.39,
+    "2026-06": 1.16,
+    "2026-07": 0.46,
+    "2026-08": 8.07,
+    "2026-09": -9.56,
+    "2026-10": 0.56,
+    "2026-11": -2.69,
+    "2026-12": 3.62
+   },
+   "g": {
+    "a1": -0.27,
+    "a3": -4.34,
+    "a6": -2.27,
+    "y1": 20.1,
+    "d1": 1.48,
+    "w1": 8.08,
+    "ytd": 12.93
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 610,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2024-04-29",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": 0.21,
+    "a3": -3.18,
+    "a6": -1.07,
+    "y1": -8.29
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     70.81
+    ],
+    [
+     "Stocks",
+     21.09
+    ],
+    [
+     "Fund Shares",
+     7.52
+    ],
+    [
+     "Futures Margin",
+     0.58
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 70.8,
+   "yur": 21.1,
+   "fkb": 7.5
+  },
+  {
+   "k": "VCY",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AK PORTFÖY ELEKTRİKLİ VE OTONOM ARAÇ TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 130493062.05,
+   "yatirimci": 11077.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.727,
+    "spx": 0.707,
+    "bist": 0.688
+   },
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -17.01,
-    "vol": 19.33
+    "vol": 19.93
    },
-   "fiyat": 3.151555,
+   "fiyat": 3.186439,
    "aylik": {
     "2026-01": 9.05,
-    "2026-02": 0.17,
-    "2026-03": -8.39,
+    "2026-02": -4.14,
+    "2026-03": -4.27,
     "2026-04": 16.79,
     "2026-05": 4.69,
     "2026-06": -2.29,
@@ -4000,34 +3758,29 @@
     "2026-09": -2.17,
     "2026-10": -2.35,
     "2026-11": -7.72,
-    "2026-12": 1.01
+    "2026-12": 2.13
    },
    "g": {
-    "a1": -6.79,
-    "a3": -9.63,
-    "a6": -7.72,
-    "y1": 18.12,
-    "y3": 93.44,
-    "d1": 1.01,
-    "w1": 1.41,
-    "ytd": 12.04
+    "a1": -3.94,
+    "a3": -7.38,
+    "a6": -10.65,
+    "y1": 18.44,
+    "y3": 95.58,
+    "d1": 0.08,
+    "w1": 7.36,
+    "ytd": 13.28
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1178,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-03-23",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -5.48,
-    "a3": -9.28,
-    "a6": -7.55,
-    "y1": -11.87
+    "a1": -3.46,
+    "a3": -6.22,
+    "a6": -9.45,
+    "y1": -9.95
    },
    "dagilim": [
     [
@@ -4058,35 +3811,33 @@
   },
   {
    "k": "GMD",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GLOBAL MD PORTFÖY BİRİNCİ FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 14450110.64,
+   "buyukluk": 14583484.81,
    "yatirimci": 86.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Küresel",
    "kor": {
-    "ndx": 0.33,
-    "spx": 0.288,
-    "bist": 0.883
+    "ndx": 0.371,
+    "spx": 0.339,
+    "bist": 0.881
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -7.88,
-    "vol": 9.32
+    "vol": 9.46
    },
-   "fiyat": 2.608858,
+   "fiyat": 2.632937,
    "aylik": {
     "2026-01": 4.41,
-    "2026-02": -0.1,
-    "2026-03": 0.09,
+    "2026-02": -0.45,
+    "2026-03": 0.44,
     "2026-04": 7.22,
     "2026-05": 2.67,
     "2026-06": 2.97,
@@ -4095,34 +3846,29 @@
     "2026-09": -3.34,
     "2026-10": -3.62,
     "2026-11": 0.53,
-    "2026-12": -0.04
+    "2026-12": 0.88
    },
    "g": {
-    "a1": 0.48,
-    "a3": -5.72,
-    "a6": -0.66,
-    "y1": 17.35,
-    "y3": 22.35,
-    "d1": -0.04,
-    "w1": -0.24,
-    "ytd": 14.2
+    "a1": 1.76,
+    "a3": -4.53,
+    "a6": -1.12,
+    "y1": 18.18,
+    "y3": 23.48,
+    "d1": 0.21,
+    "w1": 1.88,
+    "ytd": 15.25
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1235,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-01-03",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 1.79,
-    "a3": -5.37,
-    "a6": -0.49,
-    "y1": -12.64
+    "a1": 2.24,
+    "a3": -3.37,
+    "a6": 0.08,
+    "y1": -10.21
    },
    "dagilim": [
     [
@@ -4144,125 +3890,34 @@
    "fkb": 81.5
   },
   {
-   "k": "JET",
-   "ad": "ATA PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 321805166.4,
-   "yatirimci": 13470.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.388,
-    "spx": 0.45,
-    "bist": 0.492
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -18.17,
-    "vol": 23.05
-   },
-   "fiyat": 2.131793,
-   "aylik": {
-    "2026-01": 13.28,
-    "2026-02": 1.11,
-    "2026-03": -7.39,
-    "2026-04": 4.26,
-    "2026-05": 1.39,
-    "2026-06": 1.16,
-    "2026-07": 0.46,
-    "2026-08": 8.07,
-    "2026-09": -9.56,
-    "2026-10": 0.56,
-    "2026-11": -2.69,
-    "2026-12": 0.86
-   },
-   "g": {
-    "a1": -1.85,
-    "a3": -8.85,
-    "a6": -1.46,
-    "y1": 16.8,
-    "d1": 0.86,
-    "w1": 3.23,
-    "ytd": 9.92
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
-   "celiski": [],
-   "gun": 650,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2024-04-29",
-   "fark": {
-    "a1": -0.54,
-    "a3": -8.5,
-    "a6": -1.29,
-    "y1": -13.19
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     70.81
-    ],
-    [
-     "Stocks",
-     21.09
-    ],
-    [
-     "Fund Shares",
-     7.52
-    ],
-    [
-     "Futures Margin",
-     0.58
-    ]
-   ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 70.8,
-   "yur": 21.1,
-   "fkb": 7.5
-  },
-  {
    "k": "BCK",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY BLOCKCHAİN VE FINTECH TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 81485858.05,
-   "yatirimci": 2056.0,
+   "buyukluk": 86432141.83,
+   "yatirimci": 2060.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.667,
-    "spx": 0.575,
-    "bist": 0.667
+    "ndx": 0.721,
+    "spx": 0.65,
+    "bist": 0.669
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -21.1,
-    "vol": 22.59
+    "vol": 22.54
    },
-   "fiyat": 1.774109,
+   "fiyat": 1.81557,
    "aylik": {
     "2026-01": 9.47,
-    "2026-02": -2.46,
-    "2026-03": -6.74,
+    "2026-02": -5.65,
+    "2026-03": -3.59,
     "2026-04": 18.5,
     "2026-05": 10.01,
     "2026-06": 1.61,
@@ -4271,32 +3926,28 @@
     "2026-09": -1.5,
     "2026-10": -6.87,
     "2026-11": -8.47,
-    "2026-12": 0.91
+    "2026-12": 3.26
    },
    "g": {
-    "a1": -7.64,
-    "a3": -13.65,
-    "a6": -10.99,
-    "y1": 15.93,
-    "d1": 0.91,
-    "w1": -0.21,
-    "ytd": 15.88
+    "a1": -1.87,
+    "a3": -10.78,
+    "a6": -13.73,
+    "y1": 17.67,
+    "d1": 0.59,
+    "w1": 7.6,
+    "ytd": 18.59
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 418,
-   "son_tarih": "2026-12-01",
+   "gun": 400,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2025-04-02",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -6.33,
-    "a3": -13.3,
-    "a6": -10.82,
-    "y1": -14.06
+    "a1": -1.39,
+    "a3": -9.62,
+    "a6": -12.53,
+    "y1": -10.72
    },
    "dagilim": [
     [
@@ -4330,127 +3981,209 @@
    "fkb": 0
   },
   {
-   "k": "YLC",
-   "ad": "ATA PORTFÖY TARIM VE GIDA DEĞİŞKEN FON",
+   "k": "NTI",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "NEO PORTFÖY TEKNOLOJİ VE İNOVASYON DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 60321856.62,
-   "yatirimci": 1098.0,
+   "buyukluk": 153761089.76,
+   "yatirimci": 919.0,
    "vb": 1.0,
-   "vs": 3.0,
-   "risk": 5.0,
+   "vs": 2.0,
+   "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Tarım",
+   "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.144,
-    "spx": 0.237,
-    "bist": 0.648
+    "ndx": 0.735,
+    "spx": 0.612,
+    "bist": 0.406
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -19.24,
-    "vol": 13.86
+    "mdd": -34.43,
+    "vol": 34.38
    },
-   "fiyat": 3.436659,
+   "fiyat": 1.30123,
    "aylik": {
-    "2026-01": 12.17,
-    "2026-02": 4.29,
-    "2026-03": -0.78,
-    "2026-04": 4.63,
-    "2026-05": 0.57,
-    "2026-06": -1.05,
-    "2026-07": 5.32,
-    "2026-08": 2.57,
-    "2026-09": -5.53,
-    "2026-10": -3.8,
-    "2026-11": -4.48,
-    "2026-12": -0.32
+    "2026-01": 12.86,
+    "2026-02": -9.39,
+    "2026-03": -5.74,
+    "2026-04": 21.63,
+    "2026-05": 20.1,
+    "2026-06": 4.3,
+    "2026-07": -14.41,
+    "2026-08": 9.88,
+    "2026-09": 8.2,
+    "2026-10": -9.5,
+    "2026-11": -20.72,
+    "2026-12": 6.13
    },
    "g": {
-    "a1": -4.79,
-    "a3": -13.41,
-    "a6": -7.29,
-    "y1": 15.71,
-    "y3": 58.74,
-    "d1": -0.32,
-    "w1": 0.2,
-    "ytd": 12.97
+    "a1": -10.39,
+    "a3": -15.49,
+    "a6": -26.62,
+    "y1": 17.24,
+    "d1": 0.82,
+    "w1": 10.27,
+    "ytd": 13.78
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1206,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-02-11",
+   "gun": 330,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2025-07-17",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -3.48,
-    "a3": -13.06,
-    "a6": -7.12,
-    "y1": -14.28
+    "a1": -9.91,
+    "a3": -14.33,
+    "a6": -25.42,
+    "y1": -11.15
    },
    "dagilim": [
     [
      "Foreign Stocks",
-     69.48
-    ],
-    [
-     "Stocks",
-     26.86
-    ],
-    [
-     "Futures Margin",
-     3.18
+     67.02
     ],
     [
      "Fund Shares",
-     0.48
+     17.11
+    ],
+    [
+     "Futures Margin",
+     11.79
+    ],
+    [
+     "TL Deposits",
+     2.14
+    ],
+    [
+     "Stocks",
+     1.94
     ]
    ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 69.5,
-   "yur": 26.9,
-   "fkb": 0.5
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 67.0,
+   "yur": 1.9,
+   "fkb": 17.1
+  },
+  {
+   "k": "IVY",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "İSTANBUL PORTFÖY BLOCKCHAIN TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 462496494.19,
+   "yatirimci": 10438.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.735,
+    "spx": 0.646,
+    "bist": 0.424
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -24.5,
+    "vol": 26.32
+   },
+   "fiyat": 5.568702,
+   "aylik": {
+    "2026-01": 4.99,
+    "2026-02": -10.77,
+    "2026-03": 0.81,
+    "2026-04": 17.34,
+    "2026-05": 15.54,
+    "2026-06": -0.19,
+    "2026-07": -4.32,
+    "2026-08": 8.79,
+    "2026-09": 6.15,
+    "2026-10": -7.85,
+    "2026-11": -11.0,
+    "2026-12": 3.39
+   },
+   "g": {
+    "a1": -4.64,
+    "a3": -7.26,
+    "a6": -10.62,
+    "y1": 16.9,
+    "y3": 242.11,
+    "d1": 0.32,
+    "w1": 8.03,
+    "ytd": 19.73
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -4.16,
+    "a3": -6.1,
+    "a6": -9.42,
+    "y1": -11.49
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     61.27
+    ],
+    [
+     "Commercial Paper",
+     13.22
+    ],
+    [
+     "Fund Shares",
+     9.97
+    ],
+    [
+     "Foreign ETFs",
+     9.14
+    ],
+    [
+     "Takasbank Money Market",
+     6.4
+    ]
+   ],
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 70.4,
+   "yur": 0,
+   "fkb": 10.0
   },
   {
    "k": "HOA",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "HSBC PORTFÖY TEKNOLOJİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 1415626797.01,
-   "yatirimci": 2945.0,
+   "buyukluk": 1460044859.87,
+   "yatirimci": 2939.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 0.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.765,
-    "spx": 0.681,
+    "ndx": 0.802,
+    "spx": 0.717,
     "bist": 0.491
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -22.63,
-    "vol": 22.81
+    "vol": 23.95
    },
-   "fiyat": 0.21326,
+   "fiyat": 0.216667,
    "aylik": {
     "2026-01": 7.81,
-    "2026-02": -2.74,
-    "2026-03": -7.52,
+    "2026-02": -5.23,
+    "2026-03": -5.09,
     "2026-04": 18.6,
     "2026-05": 8.58,
     "2026-06": -1.16,
@@ -4459,36 +4192,29 @@
     "2026-09": 2.63,
     "2026-10": -4.53,
     "2026-11": -12.48,
-    "2026-12": 0.79
+    "2026-12": 2.4
    },
    "g": {
-    "a1": -11.78,
-    "a3": -12.47,
-    "a6": -10.08,
-    "y1": 15.51,
-    "y3": 186.9,
-    "y5": 507.8,
-    "d1": 0.79,
-    "w1": 0.28,
-    "ytd": 12.72
+    "a1": -6.02,
+    "a3": -9.98,
+    "a6": -14.06,
+    "y1": 16.68,
+    "y3": 191.49,
+    "d1": 0.19,
+    "w1": 6.36,
+    "ytd": 14.52
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -10.47,
-    "a3": -12.12,
-    "a6": -9.91,
-    "y1": -14.48
+    "a1": -5.54,
+    "a3": -8.82,
+    "a6": -12.86,
+    "y1": -11.71
    },
    "dagilim": [
     [
@@ -4534,780 +4260,118 @@
    "fkb": 3.1
   },
   {
-   "k": "DYN",
-   "ad": "DENİZ PORTFÖY ELEKTRİKLİ VE OTONOM ARAÇ TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "k": "YLC",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "ATA PORTFÖY TARIM VE GIDA DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 48288138.13,
-   "yatirimci": 1437.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.678,
-    "spx": 0.649,
-    "bist": 0.716
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -21.27,
-    "vol": 16.77
-   },
-   "fiyat": 4.030423,
-   "aylik": {
-    "2026-01": 8.42,
-    "2026-02": -0.26,
-    "2026-03": -4.41,
-    "2026-04": 15.67,
-    "2026-05": 8.84,
-    "2026-06": -3.18,
-    "2026-07": -4.34,
-    "2026-08": 3.92,
-    "2026-09": -3.04,
-    "2026-10": -4.84,
-    "2026-11": -4.78,
-    "2026-12": 1.09
-   },
-   "g": {
-    "a1": -3.74,
-    "a3": -10.3,
-    "a6": -14.41,
-    "y1": 15.21,
-    "y3": 98.48,
-    "d1": 1.09,
-    "w1": 1.58,
-    "ytd": 11.25
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
-   "celiski": [],
-   "gun": 1090,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-08-03",
-   "fark": {
-    "a1": -2.43,
-    "a3": -9.95,
-    "a6": -14.24,
-    "y1": -14.78
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     53.72
-    ],
-    [
-     "Reverse Repo",
-     16.48
-    ],
-    [
-     "Stocks",
-     13.9
-    ],
-    [
-     "Foreign ETFs",
-     12.84
-    ],
-    [
-     "TL Deposits",
-     2.05
-    ],
-    [
-     "FX Deposits",
-     1.01
-    ]
-   ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 66.6,
-   "yur": 13.9,
-   "fkb": 0
-  },
-  {
-   "k": "IVY",
-   "ad": "İSTANBUL PORTFÖY BLOCKCHAIN TEKNOLOJİLERİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 449745601.26,
-   "yatirimci": 10492.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.678,
-    "spx": 0.575,
-    "bist": 0.403
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -24.5,
-    "vol": 27.33
-   },
-   "fiyat": 5.40675,
-   "aylik": {
-    "2026-01": 4.99,
-    "2026-02": -5.08,
-    "2026-03": -5.24,
-    "2026-04": 17.34,
-    "2026-05": 15.54,
-    "2026-06": -0.19,
-    "2026-07": -4.32,
-    "2026-08": 8.79,
-    "2026-09": 6.15,
-    "2026-10": -7.85,
-    "2026-11": -11.0,
-    "2026-12": 0.38
-   },
-   "g": {
-    "a1": -10.66,
-    "a3": -10.72,
-    "a6": -9.31,
-    "y1": 14.8,
-    "y3": 232.16,
-    "d1": 0.38,
-    "w1": 0.1,
-    "ytd": 16.25
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
-   "celiski": [],
-   "gun": 1214,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-02-01",
-   "fark": {
-    "a1": -9.35,
-    "a3": -10.37,
-    "a6": -9.14,
-    "y1": -15.19
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     61.27
-    ],
-    [
-     "Commercial Paper",
-     13.22
-    ],
-    [
-     "Fund Shares",
-     9.97
-    ],
-    [
-     "Foreign ETFs",
-     9.14
-    ],
-    [
-     "Takasbank Money Market",
-     6.4
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 70.4,
-   "yur": 0,
-   "fkb": 10.0
-  },
-  {
-   "k": "TAR",
-   "ad": "AK PORTFÖY TARIM VE GIDA TEKNOLOJİLERİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 112584639.27,
-   "yatirimci": 6063.0,
+   "buyukluk": 60903160.03,
+   "yatirimci": 1092.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Tarım",
    "kor": {
-    "ndx": 0.191,
-    "spx": 0.316,
-    "bist": 0.742
+    "ndx": 0.205,
+    "spx": 0.294,
+    "bist": 0.642
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -13.28,
-    "vol": 14.23
+    "mdd": -19.24,
+    "vol": 12.66
    },
-   "fiyat": 2.309921,
+   "fiyat": 3.471368,
    "aylik": {
-    "2026-01": 8.4,
-    "2026-02": 2.47,
-    "2026-03": -7.14,
-    "2026-04": 4.43,
-    "2026-05": 3.13,
-    "2026-06": 6.33,
-    "2026-07": 3.34,
-    "2026-08": 0.84,
-    "2026-09": -5.23,
-    "2026-10": -3.91,
-    "2026-11": -0.93,
-    "2026-12": -0.14
+    "2026-01": 12.17,
+    "2026-02": 0.39,
+    "2026-03": 3.08,
+    "2026-04": 4.63,
+    "2026-05": 0.57,
+    "2026-06": -1.05,
+    "2026-07": 5.32,
+    "2026-08": 2.57,
+    "2026-09": -5.53,
+    "2026-10": -3.8,
+    "2026-11": -4.48,
+    "2026-12": 0.69
    },
    "g": {
-    "a1": -1.07,
-    "a3": -9.4,
-    "a6": 0.36,
-    "y1": 14.78,
-    "y3": 56.04,
-    "d1": -0.14,
-    "w1": 0.58,
-    "ytd": 10.9
+    "a1": -3.56,
+    "a3": -14.12,
+    "a6": -6.93,
+    "y1": 16.33,
+    "y3": 60.35,
+    "d1": 0.17,
+    "w1": 3.15,
+    "ytd": 14.11
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1036,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-10-19",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 0.24,
-    "a3": -9.05,
-    "a6": 0.53,
-    "y1": -15.21
+    "a1": -3.08,
+    "a3": -12.96,
+    "a6": -5.73,
+    "y1": -12.06
    },
    "dagilim": [
     [
      "Foreign Stocks",
-     67.33
+     69.48
     ],
     [
      "Stocks",
-     31.78
-    ],
-    [
-     "Reverse Repo",
-     0.89
-    ]
-   ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 67.3,
-   "yur": 31.8,
-   "fkb": 0
-  },
-  {
-   "k": "NTI",
-   "ad": "NEO PORTFÖY TEKNOLOJİ VE İNOVASYON DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 148488955.9,
-   "yatirimci": 922.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.702,
-    "spx": 0.57,
-    "bist": 0.373
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -34.43,
-    "vol": 33.54
-   },
-   "fiyat": 1.25492,
-   "aylik": {
-    "2026-01": 12.86,
-    "2026-02": -5.67,
-    "2026-03": -9.46,
-    "2026-04": 21.63,
-    "2026-05": 20.1,
-    "2026-06": 4.3,
-    "2026-07": -14.41,
-    "2026-08": 9.88,
-    "2026-09": 8.2,
-    "2026-10": -9.5,
-    "2026-11": -20.72,
-    "2026-12": 2.36
-   },
-   "g": {
-    "a1": -18.86,
-    "a3": -19.84,
-    "a6": -21.67,
-    "y1": 14.0,
-    "d1": 2.36,
-    "w1": 3.41,
-    "ytd": 9.73
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
-   "celiski": [],
-   "gun": 348,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2025-07-17",
-   "fark": {
-    "a1": -17.55,
-    "a3": -19.49,
-    "a6": -21.5,
-    "y1": -15.99
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     67.02
-    ],
-    [
-     "Fund Shares",
-     17.11
+     26.86
     ],
     [
      "Futures Margin",
-     11.79
-    ],
-    [
-     "TL Deposits",
-     2.14
-    ],
-    [
-     "Stocks",
-     1.94
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 67.0,
-   "yur": 1.9,
-   "fkb": 17.1
-  },
-  {
-   "k": "DTZ",
-   "ad": "AK PORTFÖY ROBOTİK TEKNOLOJİLER DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 402422505.2,
-   "yatirimci": 7033.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Robotik",
-   "kor": {
-    "ndx": 0.633,
-    "spx": 0.593,
-    "bist": 0.427
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -25.01,
-    "vol": 24.29
-   },
-   "fiyat": 4.464533,
-   "aylik": {
-    "2026-01": 2.66,
-    "2026-02": -5.07,
-    "2026-03": -2.88,
-    "2026-04": 19.81,
-    "2026-05": 10.75,
-    "2026-06": -3.51,
-    "2026-07": 1.02,
-    "2026-08": 10.9,
-    "2026-09": -6.1,
-    "2026-10": -4.48,
-    "2026-11": -9.96,
-    "2026-12": 0.84
-   },
-   "g": {
-    "a1": -9.2,
-    "a3": -18.2,
-    "a6": -12.12,
-    "y1": 13.52,
-    "y3": 121.26,
-    "y5": 279.03,
-    "d1": 0.84,
-    "w1": -1.23,
-    "ytd": 10.54
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": -7.89,
-    "a3": -17.85,
-    "a6": -11.95,
-    "y1": -16.47
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     64.78
-    ],
-    [
-     "Stocks",
-     24.02
+     3.18
     ],
     [
      "Fund Shares",
-     8.94
-    ],
-    [
-     "Reverse Repo",
-     1.98
-    ],
-    [
-     "TL Deposits",
-     0.28
+     0.48
     ]
    ],
    "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 64.8,
-   "yur": 24.0,
-   "fkb": 8.9
-  },
-  {
-   "k": "TMZ",
-   "ad": "İŞ PORTFÖY SÜRDÜRÜLEBİLİRLİK VE TARIM FON SEPETİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 39691330.99,
-   "yatirimci": 2231.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 5.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Tarım",
-   "kor": {
-    "ndx": 0.466,
-    "spx": 0.468,
-    "bist": 0.776
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -14.39,
-    "vol": 11.74
-   },
-   "fiyat": 1.806908,
-   "aylik": {
-    "2026-01": 5.56,
-    "2026-02": 0.89,
-    "2026-03": -1.52,
-    "2026-04": 8.35,
-    "2026-05": 2.16,
-    "2026-06": -1.71,
-    "2026-07": 3.51,
-    "2026-08": 6.04,
-    "2026-09": -3.59,
-    "2026-10": -5.61,
-    "2026-11": -3.15,
-    "2026-12": 0.79
-   },
-   "g": {
-    "a1": -2.38,
-    "a3": -10.26,
-    "a6": -3.57,
-    "y1": 12.64,
-    "d1": 0.79,
-    "w1": 0.78,
-    "ytd": 11.28
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
-   "celiski": [],
-   "gun": 671,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2024-03-25",
-   "fark": {
-    "a1": -1.07,
-    "a3": -9.91,
-    "a6": -3.4,
-    "y1": -17.35
-   },
-   "dagilim": [
-    [
-     "Fund Shares",
-     45.36
-    ],
-    [
-     "Foreign ETFs",
-     43.64
-    ],
-    [
-     "Stocks",
-     9.7
-    ],
-    [
-     "Reverse Repo",
-     1.28
-    ],
-    [
-     "Futures Margin",
-     0.02
-    ]
-   ],
-   "kap": "Diğer / karma dağılım",
-   "yab": 43.6,
-   "yur": 9.7,
-   "fkb": 45.4
-  },
-  {
-   "k": "PIL",
-   "ad": "ROTA PORTFÖY PİL TEKNOLOJİLERİ VE ENERJİ FON SEPETİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 222096721.15,
-   "yatirimci": 5139.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Enerji",
-   "kor": {
-    "ndx": 0.622,
-    "spx": 0.623,
-    "bist": 0.673
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -29.76,
-    "vol": 21.84
-   },
-   "fiyat": 3.275285,
-   "aylik": {
-    "2026-01": 21.87,
-    "2026-02": -2.35,
-    "2026-03": -7.37,
-    "2026-04": 14.82,
-    "2026-05": 7.04,
-    "2026-06": -7.98,
-    "2026-07": -5.07,
-    "2026-08": 7.45,
-    "2026-09": -4.81,
-    "2026-10": -5.92,
-    "2026-11": -9.12,
-    "2026-12": 0.83
-   },
-   "g": {
-    "a1": -8.37,
-    "a3": -16.75,
-    "a6": -22.92,
-    "y1": 12.61,
-    "y3": 148.69,
-    "d1": 0.83,
-    "w1": 0.9,
-    "ytd": 4.35
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
-   "celiski": [],
-   "gun": 890,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2023-05-15",
-   "fark": {
-    "a1": -7.06,
-    "a3": -16.4,
-    "a6": -22.75,
-    "y1": -17.38
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     42.44
-    ],
-    [
-     "Fund Shares",
-     41.46
-    ],
-    [
-     "ETF Shares",
-     16.1
-    ]
-   ],
-   "kap": "Fon sepeti (içeriği başka fonlar)",
-   "yab": 42.4,
-   "yur": 0,
-   "fkb": 57.6
-  },
-  {
-   "k": "ZFB",
-   "ad": "AK PORTFÖY FİNTEK VE BLOKZİNCİRİ TEKNOLOJİLERİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 704744030.07,
-   "yatirimci": 13093.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Blokzincir",
-   "kor": {
-    "ndx": 0.671,
-    "spx": 0.595,
-    "bist": 0.596
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -26.26,
-    "vol": 24.36
-   },
-   "fiyat": 5.890943,
-   "aylik": {
-    "2026-01": 10.63,
-    "2026-02": -4.13,
-    "2026-03": -5.16,
-    "2026-04": 18.59,
-    "2026-05": 7.84,
-    "2026-06": -2.77,
-    "2026-07": -0.87,
-    "2026-08": 6.42,
-    "2026-09": -2.86,
-    "2026-10": -7.83,
-    "2026-11": -10.79,
-    "2026-12": 1.04
-   },
-   "g": {
-    "a1": -9.86,
-    "a3": -18.18,
-    "a6": -17.08,
-    "y1": 12.4,
-    "y3": 189.31,
-    "y5": 373.14,
-    "d1": 1.04,
-    "w1": -0.1,
-    "ytd": 6.48
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": -8.55,
-    "a3": -17.83,
-    "a6": -16.91,
-    "y1": -17.59
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     65.87
-    ],
-    [
-     "Stocks",
-     20.49
-    ],
-    [
-     "Fund Shares",
-     13.36
-    ],
-    [
-     "Reverse Repo",
-     0.28
-    ]
-   ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 65.9,
-   "yur": 20.5,
-   "fkb": 13.4
+   "yab": 69.5,
+   "yur": 26.9,
+   "fkb": 0.5
   },
   {
    "k": "GZH",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY TEMİZ ENERJİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 273182147.88,
-   "yatirimci": 4586.0,
+   "buyukluk": 283778082.1,
+   "yatirimci": 4574.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Enerji",
    "kor": {
-    "ndx": 0.521,
-    "spx": 0.533,
-    "bist": 0.727
+    "ndx": 0.575,
+    "spx": 0.569,
+    "bist": 0.724
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -23.87,
-    "vol": 18.4
+    "vol": 19.37
    },
-   "fiyat": 4.269441,
+   "fiyat": 4.427398,
    "aylik": {
     "2026-01": 16.79,
-    "2026-02": 2.47,
-    "2026-03": -5.13,
+    "2026-02": -1.51,
+    "2026-03": -1.29,
     "2026-04": 13.6,
     "2026-05": 2.78,
     "2026-06": -3.05,
@@ -5316,36 +4380,29 @@
     "2026-09": -4.47,
     "2026-10": -4.11,
     "2026-11": -5.61,
-    "2026-12": 0.7
+    "2026-12": 4.42
    },
    "g": {
-    "a1": -4.95,
-    "a3": -10.76,
-    "a6": -18.1,
-    "y1": 11.72,
-    "y3": 77.31,
-    "y5": 203.96,
-    "d1": 0.7,
-    "w1": 0.26,
-    "ytd": 8.22
+    "a1": -0.05,
+    "a3": -6.38,
+    "a6": -16.69,
+    "y1": 15.7,
+    "y3": 83.87,
+    "d1": 0.74,
+    "w1": 8.82,
+    "ytd": 12.22
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -3.64,
-    "a3": -10.41,
-    "a6": -17.93,
-    "y1": -18.27
+    "a1": 0.43,
+    "a3": -5.22,
+    "a6": -15.49,
+    "y1": -12.69
    },
    "dagilim": [
     [
@@ -5383,214 +4440,206 @@
    "fkb": 0
   },
   {
-   "k": "MTS",
-   "ad": "AKTİF PORTFÖY TARIM VE SÜRDÜRÜLEBİLİRLİK FON SEPETİ FONU",
+   "k": "PIL",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "ROTA PORTFÖY PİL TEKNOLOJİLERİ VE ENERJİ FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 23421107.85,
-   "yatirimci": 517.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 5.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Tarım",
-   "kor": {
-    "ndx": 0.471,
-    "spx": 0.54,
-    "bist": 0.79
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -14.95,
-    "vol": 12.86
-   },
-   "fiyat": 2.571636,
-   "aylik": {
-    "2026-01": 7.7,
-    "2026-02": 2.2,
-    "2026-03": -3.55,
-    "2026-04": 6.85,
-    "2026-05": 0.94,
-    "2026-06": 0.1,
-    "2026-07": -0.67,
-    "2026-08": 4.04,
-    "2026-09": -2.6,
-    "2026-10": -3.01,
-    "2026-11": -3.66,
-    "2026-12": 1.08
-   },
-   "g": {
-    "a1": -2.61,
-    "a3": -7.65,
-    "a6": -4.48,
-    "y1": 11.02,
-    "y3": 96.53,
-    "d1": 1.08,
-    "w1": 1.68,
-    "ytd": 8.97
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
-   "celiski": [],
-   "gun": 937,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2023-03-07",
-   "fark": {
-    "a1": -1.3,
-    "a3": -7.3,
-    "a6": -4.31,
-    "y1": -18.97
-   },
-   "dagilim": [
-    [
-     "Foreign ETFs",
-     80.48
-    ],
-    [
-     "Fund Shares",
-     19.52
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 80.5,
-   "yur": 0,
-   "fkb": 19.5
-  },
-  {
-   "k": "IEV",
-   "ad": "İŞ PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 65143795.67,
-   "yatirimci": 3703.0,
+   "buyukluk": 228795751.28,
+   "yatirimci": 5111.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
+   "tema": "Enerji",
    "kor": {
-    "ndx": 0.331,
-    "spx": 0.45,
-    "bist": 0.438
+    "ndx": 0.686,
+    "spx": 0.683,
+    "bist": 0.66
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
-    "mdd": -20.66,
-    "vol": 18.3
+    "mdd": -29.76,
+    "vol": 21.72
    },
-   "fiyat": 4.54844,
+   "fiyat": 3.387615,
    "aylik": {
-    "2026-01": 4.85,
-    "2026-02": 5.03,
-    "2026-03": -6.43,
-    "2026-04": 10.07,
-    "2026-05": 1.41,
-    "2026-06": 7.66,
-    "2026-07": -2.21,
-    "2026-08": 4.23,
-    "2026-09": -11.53,
-    "2026-10": -3.51,
-    "2026-11": -0.11,
-    "2026-12": -0.05
+    "2026-01": 21.87,
+    "2026-02": -8.26,
+    "2026-03": -1.41,
+    "2026-04": 14.82,
+    "2026-05": 7.04,
+    "2026-06": -7.98,
+    "2026-07": -5.07,
+    "2026-08": 7.45,
+    "2026-09": -4.81,
+    "2026-10": -5.92,
+    "2026-11": -9.12,
+    "2026-12": 4.29
    },
    "g": {
-    "a1": -0.16,
-    "a3": -12.98,
-    "a6": -6.48,
-    "y1": 10.45,
-    "y3": 100.41,
-    "d1": -0.05,
-    "w1": 1.45,
-    "ytd": 7.56
+    "a1": -3.77,
+    "a3": -12.62,
+    "a6": -22.6,
+    "y1": 15.53,
+    "y3": 157.22,
+    "d1": 0.95,
+    "w1": 10.2,
+    "ytd": 7.93
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1171,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-04-01",
+   "gun": 850,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-05-15",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 1.15,
-    "a3": -12.63,
-    "a6": -6.31,
-    "y1": -19.54
+    "a1": -3.29,
+    "a3": -11.46,
+    "a6": -21.4,
+    "y1": -12.86
    },
    "dagilim": [
     [
      "Foreign Stocks",
-     72.52
-    ],
-    [
-     "Stocks",
-     21.76
+     42.44
     ],
     [
      "Fund Shares",
-     3.31
+     41.46
     ],
     [
-     "Futures Margin",
-     1.83
+     "ETF Shares",
+     16.1
+    ]
+   ],
+   "kap": "Fon sepeti (içeriği başka fonlar)",
+   "yab": 42.4,
+   "yur": 0,
+   "fkb": 57.6
+  },
+  {
+   "k": "DYN",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "DENİZ PORTFÖY ELEKTRİKLİ VE OTONOM ARAÇ TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 48892680.6,
+   "yatirimci": 1433.0,
+   "vb": 1.0,
+   "vs": 2.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.724,
+    "spx": 0.709,
+    "bist": 0.691
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -21.27,
+    "vol": 17.69
+   },
+   "fiyat": 4.081194,
+   "aylik": {
+    "2026-01": 8.42,
+    "2026-02": -3.37,
+    "2026-03": -1.33,
+    "2026-04": 15.67,
+    "2026-05": 8.84,
+    "2026-06": -3.18,
+    "2026-07": -4.34,
+    "2026-08": 3.92,
+    "2026-09": -3.04,
+    "2026-10": -4.84,
+    "2026-11": -4.78,
+    "2026-12": 2.37
+   },
+   "g": {
+    "a1": -0.7,
+    "a3": -8.56,
+    "a6": -15.56,
+    "y1": 15.2,
+    "y3": 100.98,
+    "d1": 0.41,
+    "w1": 6.61,
+    "ytd": 12.65
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -0.22,
+    "a3": -7.4,
+    "a6": -14.36,
+    "y1": -13.19
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     53.72
     ],
     [
      "Reverse Repo",
-     0.58
+     16.48
+    ],
+    [
+     "Stocks",
+     13.9
+    ],
+    [
+     "Foreign ETFs",
+     12.84
+    ],
+    [
+     "TL Deposits",
+     2.05
+    ],
+    [
+     "FX Deposits",
+     1.01
     ]
    ],
    "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 72.5,
-   "yur": 21.8,
-   "fkb": 3.3
+   "yab": 66.6,
+   "yur": 13.9,
+   "fkb": 0
   },
   {
    "k": "YJH",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY TEMİZ ENERJİ DEĞİŞKEN FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 133285716.14,
-   "yatirimci": 3418.0,
+   "buyukluk": 140225632.24,
+   "yatirimci": 3392.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 4.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Enerji",
    "kor": {
-    "ndx": 0.429,
-    "spx": 0.471,
-    "bist": 0.688
+    "ndx": 0.484,
+    "spx": 0.515,
+    "bist": 0.695
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -25.94,
-    "vol": 19.64
+    "vol": 20.47
    },
-   "fiyat": 3.31217,
+   "fiyat": 3.481751,
    "aylik": {
     "2026-01": 10.82,
-    "2026-02": 0.75,
-    "2026-03": -4.04,
+    "2026-02": -1.72,
+    "2026-03": -1.64,
     "2026-04": 11.98,
     "2026-05": 6.22,
     "2026-06": -2.42,
@@ -5599,36 +4648,29 @@
     "2026-09": -4.51,
     "2026-10": -4.32,
     "2026-11": -7.31,
-    "2026-12": 1.37
+    "2026-12": 6.56
    },
    "g": {
-    "a1": -6.04,
-    "a3": -12.32,
-    "a6": -17.25,
-    "y1": 9.61,
-    "y3": 68.37,
-    "y5": 163.86,
-    "d1": 1.37,
-    "w1": -0.82,
-    "ytd": 4.93
+    "a1": -2.17,
+    "a3": -6.7,
+    "a6": -16.92,
+    "y1": 14.96,
+    "y3": 77.0,
+    "d1": 1.35,
+    "w1": 12.06,
+    "ytd": 10.3
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -4.73,
-    "a3": -11.97,
-    "a6": -17.08,
-    "y1": -20.38
+    "a1": -1.69,
+    "a3": -5.54,
+    "a6": -15.72,
+    "y1": -13.43
    },
    "dagilim": [
     [
@@ -5662,36 +4704,198 @@
    "fkb": 9.7
   },
   {
+   "k": "TAR",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AK PORTFÖY TARIM VE GIDA TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 114016885.94,
+   "yatirimci": 6050.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 5.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Tarım",
+   "kor": {
+    "ndx": 0.259,
+    "spx": 0.37,
+    "bist": 0.794
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -13.28,
+    "vol": 13.6
+   },
+   "fiyat": 2.338946,
+   "aylik": {
+    "2026-01": 8.4,
+    "2026-02": 2.28,
+    "2026-03": -6.96,
+    "2026-04": 4.43,
+    "2026-05": 3.13,
+    "2026-06": 6.33,
+    "2026-07": 3.34,
+    "2026-08": 0.84,
+    "2026-09": -5.23,
+    "2026-10": -3.91,
+    "2026-11": -0.93,
+    "2026-12": 1.11
+   },
+   "g": {
+    "a1": -0.81,
+    "a3": -8.4,
+    "a6": -0.89,
+    "y1": 14.68,
+    "y3": 58.0,
+    "d1": 0.33,
+    "w1": 3.53,
+    "ytd": 12.29
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -0.33,
+    "a3": -7.24,
+    "a6": 0.31,
+    "y1": -13.71
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     67.33
+    ],
+    [
+     "Stocks",
+     31.78
+    ],
+    [
+     "Reverse Repo",
+     0.89
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 67.3,
+   "yur": 31.8,
+   "fkb": 0
+  },
+  {
+   "k": "ZFB",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AK PORTFÖY FİNTEK VE BLOKZİNCİRİ TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 721640432.3,
+   "yatirimci": 13040.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Blokzincir",
+   "kor": {
+    "ndx": 0.707,
+    "spx": 0.643,
+    "bist": 0.592
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -26.26,
+    "vol": 24.81
+   },
+   "fiyat": 6.049122,
+   "aylik": {
+    "2026-01": 10.63,
+    "2026-02": -7.63,
+    "2026-03": -1.56,
+    "2026-04": 18.59,
+    "2026-05": 7.84,
+    "2026-06": -2.77,
+    "2026-07": -0.87,
+    "2026-08": 6.42,
+    "2026-09": -2.86,
+    "2026-10": -7.83,
+    "2026-11": -10.79,
+    "2026-12": 3.76
+   },
+   "g": {
+    "a1": -4.28,
+    "a3": -14.58,
+    "a6": -19.55,
+    "y1": 14.51,
+    "y3": 197.08,
+    "d1": -0.2,
+    "w1": 8.93,
+    "ytd": 9.34
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -3.8,
+    "a3": -13.42,
+    "a6": -18.35,
+    "y1": -13.88
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     65.87
+    ],
+    [
+     "Stocks",
+     20.49
+    ],
+    [
+     "Fund Shares",
+     13.36
+    ],
+    [
+     "Reverse Repo",
+     0.28
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 65.9,
+   "yur": 20.5,
+   "fkb": 13.4
+  },
+  {
    "k": "AOY",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY ALTERNATİF ENERJİ YABANCI HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 748672626.25,
-   "yatirimci": 31638.0,
+   "buyukluk": 779977564.58,
+   "yatirimci": 31557.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 7.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Enerji",
    "kor": {
-    "ndx": 0.172,
-    "spx": 0.239,
-    "bist": 0.486
+    "ndx": 0.24,
+    "spx": 0.293,
+    "bist": 0.544
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -31.24,
-    "vol": 24.97
+    "vol": 26.68
    },
-   "fiyat": 0.314361,
+   "fiyat": 0.327859,
    "aylik": {
     "2026-01": 9.79,
-    "2026-02": -2.24,
-    "2026-03": 1.38,
+    "2026-02": -1.09,
+    "2026-03": 0.21,
     "2026-04": 6.54,
     "2026-05": 11.54,
     "2026-06": -6.54,
@@ -5700,36 +4904,29 @@
     "2026-09": -6.6,
     "2026-10": -1.54,
     "2026-11": -5.99,
-    "2026-12": 0.84
+    "2026-12": 5.17
    },
    "g": {
-    "a1": -5.2,
-    "a3": -10.29,
-    "a6": -20.87,
-    "y1": 9.54,
-    "y3": 66.93,
-    "y5": 90.49,
-    "d1": 0.84,
-    "w1": 0.67,
-    "ytd": 1.82
+    "a1": -2.79,
+    "a3": -5.15,
+    "a6": -23.62,
+    "y1": 14.34,
+    "y3": 74.1,
+    "d1": 2.51,
+    "w1": 10.07,
+    "ytd": 6.19
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -3.89,
-    "a3": -9.94,
-    "a6": -20.7,
-    "y1": -20.45
+    "a1": -2.31,
+    "a3": -3.99,
+    "a6": -22.42,
+    "y1": -14.05
    },
    "dagilim": [
     [
@@ -5747,36 +4944,373 @@
    "fkb": 0
   },
   {
-   "k": "OLD",
-   "ad": "QNB PORTFÖY TEMİZ ENERJİ VE SU FON SEPETİ FONU",
+   "k": "DTZ",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AK PORTFÖY ROBOTİK TEKNOLOJİLER DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 108735831.65,
-   "yatirimci": 4472.0,
+   "buyukluk": 407960655.88,
+   "yatirimci": 6989.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
+   "tema": "Robotik",
+   "kor": {
+    "ndx": 0.675,
+    "spx": 0.657,
+    "bist": 0.44
    },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -25.01,
+    "vol": 25.12
+   },
+   "fiyat": 4.526739,
+   "aylik": {
+    "2026-01": 2.66,
+    "2026-02": -5.94,
+    "2026-03": -1.98,
+    "2026-04": 19.81,
+    "2026-05": 10.75,
+    "2026-06": -3.51,
+    "2026-07": 1.02,
+    "2026-08": 10.9,
+    "2026-09": -6.1,
+    "2026-10": -4.48,
+    "2026-11": -9.96,
+    "2026-12": 2.25
+   },
+   "g": {
+    "a1": -4.36,
+    "a3": -15.29,
+    "a6": -18.57,
+    "y1": 13.97,
+    "y3": 124.34,
+    "d1": -0.12,
+    "w1": 6.25,
+    "ytd": 12.08
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -3.88,
+    "a3": -14.13,
+    "a6": -17.37,
+    "y1": -14.42
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     64.78
+    ],
+    [
+     "Stocks",
+     24.02
+    ],
+    [
+     "Fund Shares",
+     8.94
+    ],
+    [
+     "Reverse Repo",
+     1.98
+    ],
+    [
+     "TL Deposits",
+     0.28
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 64.8,
+   "yur": 24.0,
+   "fkb": 8.9
+  },
+  {
+   "k": "TMZ",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "İŞ PORTFÖY SÜRDÜRÜLEBİLİRLİK VE TARIM FON SEPETİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 40194806.17,
+   "yatirimci": 2222.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 5.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Tarım",
+   "kor": {
+    "ndx": 0.526,
+    "spx": 0.521,
+    "bist": 0.757
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -14.39,
+    "vol": 11.35
+   },
+   "fiyat": 1.832056,
+   "aylik": {
+    "2026-01": 5.56,
+    "2026-02": -1.47,
+    "2026-03": 0.84,
+    "2026-04": 8.35,
+    "2026-05": 2.16,
+    "2026-06": -1.71,
+    "2026-07": 3.51,
+    "2026-08": 6.04,
+    "2026-09": -3.59,
+    "2026-10": -5.61,
+    "2026-11": -3.15,
+    "2026-12": 2.19
+   },
+   "g": {
+    "a1": -0.49,
+    "a3": -8.95,
+    "a6": -3.1,
+    "y1": 13.7,
+    "d1": 0.47,
+    "w1": 4.93,
+    "ytd": 12.82
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 631,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2024-03-25",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -0.01,
+    "a3": -7.79,
+    "a6": -1.9,
+    "y1": -14.69
+   },
+   "dagilim": [
+    [
+     "Fund Shares",
+     45.36
+    ],
+    [
+     "Foreign ETFs",
+     43.64
+    ],
+    [
+     "Stocks",
+     9.7
+    ],
+    [
+     "Reverse Repo",
+     1.28
+    ],
+    [
+     "Futures Margin",
+     0.02
+    ]
+   ],
+   "kap": "Diğer / karma dağılım",
+   "yab": 43.6,
+   "yur": 9.7,
+   "fkb": 45.4
+  },
+  {
+   "k": "MTS",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AKTİF PORTFÖY TARIM VE SÜRDÜRÜLEBİLİRLİK FON SEPETİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 23735067.8,
+   "yatirimci": 515.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 5.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Tarım",
+   "kor": {
+    "ndx": 0.514,
+    "spx": 0.56,
+    "bist": 0.813
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -14.95,
+    "vol": 12.69
+   },
+   "fiyat": 2.6163,
+   "aylik": {
+    "2026-01": 7.7,
+    "2026-02": -0.39,
+    "2026-03": -1.04,
+    "2026-04": 6.85,
+    "2026-05": 0.94,
+    "2026-06": 0.1,
+    "2026-07": -0.67,
+    "2026-08": 4.04,
+    "2026-09": -2.6,
+    "2026-10": -3.01,
+    "2026-11": -3.66,
+    "2026-12": 2.84
+   },
+   "g": {
+    "a1": -1.05,
+    "a3": -6.76,
+    "a6": -5.53,
+    "y1": 12.48,
+    "y3": 99.94,
+    "d1": 0.26,
+    "w1": 6.73,
+    "ytd": 10.86
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -0.57,
+    "a3": -5.6,
+    "a6": -4.33,
+    "y1": -15.91
+   },
+   "dagilim": [
+    [
+     "Foreign ETFs",
+     80.48
+    ],
+    [
+     "Fund Shares",
+     19.52
+    ]
+   ],
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 80.5,
+   "yur": 0,
+   "fkb": 19.5
+  },
+  {
+   "k": "IEV",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "İŞ PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 66411580.15,
+   "yatirimci": 3685.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.364,
+    "spx": 0.456,
+    "bist": 0.51
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -20.66,
+    "vol": 17.94
+   },
+   "fiyat": 4.637756,
+   "aylik": {
+    "2026-01": 4.85,
+    "2026-02": 4.77,
+    "2026-03": -6.21,
+    "2026-04": 10.07,
+    "2026-05": 1.41,
+    "2026-06": 7.66,
+    "2026-07": -2.21,
+    "2026-08": 4.23,
+    "2026-09": -11.53,
+    "2026-10": -3.51,
+    "2026-11": -0.11,
+    "2026-12": 1.91
+   },
+   "g": {
+    "a1": 0.57,
+    "a3": -9.78,
+    "a6": -6.76,
+    "y1": 12.32,
+    "y3": 104.34,
+    "d1": 0.75,
+    "w1": 5.72,
+    "ytd": 9.67
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": 1.05,
+    "a3": -8.62,
+    "a6": -5.56,
+    "y1": -16.07
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     72.52
+    ],
+    [
+     "Stocks",
+     21.76
+    ],
+    [
+     "Fund Shares",
+     3.31
+    ],
+    [
+     "Futures Margin",
+     1.83
+    ],
+    [
+     "Reverse Repo",
+     0.58
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 72.5,
+   "yur": 21.8,
+   "fkb": 3.3
+  },
+  {
+   "k": "OLD",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "QNB PORTFÖY TEMİZ ENERJİ VE SU FON SEPETİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 110538928.67,
+   "yatirimci": 4461.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
    "tema": "Enerji",
    "kor": {
-    "ndx": 0.562,
-    "spx": 0.613,
-    "bist": 0.626
+    "ndx": 0.601,
+    "spx": 0.635,
+    "bist": 0.679
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -15.01,
-    "vol": 14.59
+    "vol": 14.71
    },
-   "fiyat": 3.005609,
+   "fiyat": 3.069579,
    "aylik": {
     "2026-01": 7.17,
-    "2026-02": -0.13,
-    "2026-03": -6.19,
+    "2026-02": -2.01,
+    "2026-03": -4.39,
     "2026-04": 10.6,
     "2026-05": 4.24,
     "2026-06": -0.28,
@@ -5785,35 +5319,29 @@
     "2026-09": -7.43,
     "2026-10": -1.14,
     "2026-11": 1.07,
-    "2026-12": 0.96
+    "2026-12": 3.11
    },
    "g": {
-    "a1": 2.04,
-    "a3": -5.35,
-    "a6": -6.62,
-    "y1": 9.29,
-    "y3": 69.14,
-    "y5": 202.42,
-    "d1": 0.96,
-    "w1": 2.7,
-    "ytd": 8.08
+    "a1": 3.2,
+    "a3": -1.97,
+    "a6": -8.25,
+    "y1": 12.04,
+    "y3": 72.74,
+    "d1": 1.05,
+    "w1": 7.55,
+    "ytd": 10.38
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1256,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-03",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 3.35,
-    "a3": -5.0,
-    "a6": -6.45,
-    "y1": -20.7
+    "a1": 3.68,
+    "a3": -0.81,
+    "a6": -7.05,
+    "y1": -16.35
    },
    "dagilim": [
     [
@@ -5840,35 +5368,33 @@
   },
   {
    "k": "GZZ",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY FİNANSAL TEKNOLOJİLER DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 51839057.16,
-   "yatirimci": 1099.0,
+   "buyukluk": 52289488.51,
+   "yatirimci": 1093.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.459,
-    "spx": 0.556,
-    "bist": 0.729
+    "ndx": 0.474,
+    "spx": 0.559,
+    "bist": 0.761
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -13.59,
-    "vol": 18.36
+    "vol": 19.74
    },
-   "fiyat": 6.475331,
+   "fiyat": 6.556279,
    "aylik": {
     "2026-01": 4.46,
-    "2026-02": 0.54,
-    "2026-03": -13.46,
+    "2026-02": -1.96,
+    "2026-03": -11.25,
     "2026-04": 9.72,
     "2026-05": -0.37,
     "2026-06": 5.59,
@@ -5877,36 +5403,29 @@
     "2026-09": -5.27,
     "2026-10": -3.33,
     "2026-11": -1.38,
-    "2026-12": 0.24
+    "2026-12": 1.5
    },
    "g": {
-    "a1": -1.14,
-    "a3": -7.96,
-    "a6": 0.54,
-    "y1": 5.41,
-    "y3": 123.67,
-    "y5": 409.03,
-    "d1": 0.24,
-    "w1": 0.2,
-    "ytd": -0.3
+    "a1": -1.84,
+    "a3": -6.35,
+    "a6": 0.78,
+    "y1": 5.77,
+    "y3": 126.47,
+    "d1": 0.56,
+    "w1": 4.81,
+    "ytd": 0.95
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 0.17,
-    "a3": -7.61,
-    "a6": 0.71,
-    "y1": -24.58
+    "a1": -1.36,
+    "a3": -5.19,
+    "a6": 1.98,
+    "y1": -22.62
    },
    "dagilim": [
     [
@@ -5940,36 +5459,113 @@
    "fkb": 1.5
   },
   {
+   "k": "FLY",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "AKTİF PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 62113964.53,
+   "yatirimci": 1612.0,
+   "vb": 1.0,
+   "vs": 3.0,
+   "risk": 5.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Teknoloji",
+   "kor": {
+    "ndx": 0.43,
+    "spx": 0.467,
+    "bist": 0.506
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -22.88,
+    "vol": 26.44
+   },
+   "fiyat": 1.424118,
+   "aylik": {
+    "2026-01": 16.55,
+    "2026-02": -4.38,
+    "2026-03": -5.34,
+    "2026-04": 3.41,
+    "2026-05": 3.7,
+    "2026-06": -1.98,
+    "2026-07": -3.56,
+    "2026-08": 7.7,
+    "2026-09": -10.37,
+    "2026-10": -2.31,
+    "2026-11": -4.13,
+    "2026-12": 1.39
+   },
+   "g": {
+    "a1": -3.24,
+    "a3": -10.43,
+    "a6": -19.25,
+    "y1": 3.69,
+    "d1": 0.36,
+    "w1": 4.71,
+    "ytd": -1.98
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 497,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2024-10-11",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -2.76,
+    "a3": -9.27,
+    "a6": -18.05,
+    "y1": -24.7
+   },
+   "dagilim": [
+    [
+     "Foreign Stocks",
+     58.76
+    ],
+    [
+     "Stocks",
+     35.7
+    ],
+    [
+     "Fund Shares",
+     5.54
+    ]
+   ],
+   "kap": "Karışık (yurt içi + yabancı)",
+   "yab": 58.8,
+   "yur": 35.7,
+   "fkb": 5.5
+  },
+  {
    "k": "DHT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 41737435.81,
-   "yatirimci": 631.0,
+   "buyukluk": 42670305.99,
+   "yatirimci": 634.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.514,
-    "spx": 0.59,
-    "bist": 0.367
+    "ndx": 0.497,
+    "spx": 0.555,
+    "bist": 0.434
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -14.69,
-    "vol": 20.16
+    "vol": 20.38
    },
-   "fiyat": 1.097384,
+   "fiyat": 1.122613,
    "aylik": {
     "2026-01": 11.08,
-    "2026-02": -2.7,
-    "2026-03": -7.61,
+    "2026-02": -5.99,
+    "2026-03": -4.38,
     "2026-04": 3.61,
     "2026-05": 3.3,
     "2026-06": 3.89,
@@ -5978,29 +5574,26 @@
     "2026-09": -5.09,
     "2026-10": -1.01,
     "2026-11": -2.34,
-    "2026-12": 0.88
+    "2026-12": 3.2
    },
    "g": {
-    "a1": -1.48,
-    "a3": -5.89,
-    "a6": 2.65,
-    "d1": 0.88,
-    "w1": 2.33,
-    "ytd": 9.67
+    "a1": -0.87,
+    "a3": -1.84,
+    "a6": 1.91,
+    "d1": 1.02,
+    "w1": 7.15,
+    "ytd": 12.19
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 230,
-   "son_tarih": "2026-12-01",
+   "gun": 212,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2025-12-31",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -0.17,
-    "a3": -5.54,
-    "a6": 2.82
+    "a1": -0.39,
+    "a3": -0.68,
+    "a6": 3.11
    },
    "dagilim": [
     [
@@ -6042,121 +5635,34 @@
    "fkb": 9.1
   },
   {
-   "k": "FLY",
-   "ad": "AKTİF PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 63932258.72,
-   "yatirimci": 1616.0,
-   "vb": 1.0,
-   "vs": 3.0,
-   "risk": 5.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Teknoloji",
-   "kor": {
-    "ndx": 0.425,
-    "spx": 0.46,
-    "bist": 0.517
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -22.88,
-    "vol": 25.81
-   },
-   "fiyat": 1.402493,
-   "aylik": {
-    "2026-01": 16.55,
-    "2026-02": -2.56,
-    "2026-03": -7.11,
-    "2026-04": 3.41,
-    "2026-05": 3.7,
-    "2026-06": -1.98,
-    "2026-07": -3.56,
-    "2026-08": 7.7,
-    "2026-09": -10.37,
-    "2026-10": -2.31,
-    "2026-11": -4.13,
-    "2026-12": -0.15
-   },
-   "g": {
-    "a1": -4.27,
-    "a3": -14.13,
-    "a6": -14.41,
-    "y1": 1.71,
-    "d1": -0.15,
-    "w1": 1.45,
-    "ytd": -3.47
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
-   "celiski": [],
-   "gun": 537,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2024-10-11",
-   "fark": {
-    "a1": -2.96,
-    "a3": -13.78,
-    "a6": -14.24,
-    "y1": -28.28
-   },
-   "dagilim": [
-    [
-     "Foreign Stocks",
-     58.76
-    ],
-    [
-     "Stocks",
-     35.7
-    ],
-    [
-     "Fund Shares",
-     5.54
-    ]
-   ],
-   "kap": "Karışık (yurt içi + yabancı)",
-   "yab": 58.8,
-   "yur": 35.7,
-   "fkb": 5.5
-  },
-  {
    "k": "AFT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY YENİ TEKNOLOJİLER YABANCI HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 13378629141.28,
-   "yatirimci": 123387.0,
+   "buyukluk": 13743626628.64,
+   "yatirimci": 122922.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.708,
-    "spx": 0.641,
-    "bist": 0.341
+    "ndx": 0.757,
+    "spx": 0.714,
+    "bist": 0.385
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -31.49,
-    "vol": 29.96
+    "vol": 31.17
    },
-   "fiyat": 0.820278,
+   "fiyat": 0.843111,
    "aylik": {
     "2026-01": 3.25,
-    "2026-02": -5.14,
-    "2026-03": -8.85,
+    "2026-02": -7.67,
+    "2026-03": -6.35,
     "2026-04": 18.19,
     "2026-05": 9.18,
     "2026-06": -5.28,
@@ -6165,36 +5671,29 @@
     "2026-09": 6.24,
     "2026-10": -8.62,
     "2026-11": -17.44,
-    "2026-12": 3.53
+    "2026-12": 6.41
    },
    "g": {
-    "a1": -14.53,
-    "a3": -16.49,
-    "a6": -17.27,
-    "y1": 0.65,
-    "y3": 152.15,
-    "y5": 414.09,
-    "d1": 3.53,
-    "w1": 0.07,
-    "ytd": -4.58
+    "a1": -8.45,
+    "a3": -13.12,
+    "a6": -21.8,
+    "y1": 1.83,
+    "y3": 159.17,
+    "d1": 0.54,
+    "w1": 13.75,
+    "ytd": -1.92
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -13.22,
-    "a3": -16.14,
-    "a6": -17.1,
-    "y1": -29.34
+    "a1": -7.97,
+    "a3": -11.96,
+    "a6": -20.6,
+    "y1": -26.56
    },
    "dagilim": [
     [
@@ -6217,35 +5716,33 @@
   },
   {
    "k": "MTD",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "BV PORTFÖY MALZEME TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 34307797.97,
-   "yatirimci": 930.0,
+   "buyukluk": 30347706.13,
+   "yatirimci": 929.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.617,
-    "spx": 0.601,
-    "bist": 0.662
+    "ndx": 0.65,
+    "spx": 0.646,
+    "bist": 0.691
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -35.15,
-    "vol": 31.91
+    "vol": 31.46
    },
-   "fiyat": 1.006356,
+   "fiyat": 1.024668,
    "aylik": {
     "2026-01": 21.13,
-    "2026-02": -0.98,
-    "2026-03": -12.42,
+    "2026-02": -8.75,
+    "2026-03": -4.97,
     "2026-04": 16.92,
     "2026-05": 0.12,
     "2026-06": -8.01,
@@ -6254,32 +5751,28 @@
     "2026-09": -12.66,
     "2026-10": -6.29,
     "2026-11": -11.9,
-    "2026-12": 1.36
+    "2026-12": 3.2
    },
    "g": {
-    "a1": -10.71,
-    "a3": -25.45,
-    "a6": -22.94,
-    "y1": -1.65,
-    "d1": 1.36,
-    "w1": 3.82,
-    "ytd": -5.81
+    "a1": -6.81,
+    "a3": -22.66,
+    "a6": -26.32,
+    "y1": -0.18,
+    "d1": 0.37,
+    "w1": 7.98,
+    "ytd": -4.09
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 258,
-   "son_tarih": "2026-12-01",
+   "gun": 240,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2025-11-21",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -9.4,
-    "a3": -25.1,
-    "a6": -22.77,
-    "y1": -31.64
+    "a1": -6.33,
+    "a3": -21.5,
+    "a6": -25.12,
+    "y1": -28.57
    },
    "dagilim": [
     [
@@ -6314,54 +5807,50 @@
   },
   {
    "k": "HTK",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "QNB PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 80341273.11,
-   "yatirimci": 641.0,
+   "buyukluk": 78504038.07,
+   "yatirimci": 638.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": null,
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -17.09,
     "vol": 18.04
    },
-   "fiyat": 0.966015,
+   "fiyat": 0.987644,
    "aylik": {
     "2026-07": -0.51,
     "2026-08": 5.05,
     "2026-09": -8.63,
     "2026-10": 0.22,
     "2026-11": -0.63,
-    "2026-12": 0.76
+    "2026-12": 3.02
    },
    "g": {
-    "a1": 0.13,
-    "a3": -6.67,
-    "a6": -2.76,
-    "d1": 0.76,
-    "w1": 3.3
+    "a1": 0.91,
+    "a3": -2.52,
+    "a6": -0.58,
+    "d1": 0.92,
+    "w1": 7.52
    },
-   "teyit": [
-    "a1",
-    "a3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 127,
-   "son_tarih": "2026-12-01",
+   "gun": 129,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2026-06-04",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 1.44,
-    "a3": -6.32,
-    "a6": -2.59
+    "a1": 1.39,
+    "a3": -1.36,
+    "a6": 0.62
    },
    "dagilim": [
     [
@@ -6391,36 +5880,114 @@
    "fkb": 17.8
   },
   {
+   "k": "YTD",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
+   "ad": "YAPI KREDİ PORTFÖY YABANCI FON SEPETİ FONU",
+   "tur": "YAT",
+   "et": "Tematik",
+   "buyukluk": 1298883838.33,
+   "yatirimci": 13494.0,
+   "vb": 1.0,
+   "vs": 2.0,
+   "risk": 6.0,
+   "ucret": null,
+   "kurucu": "",
+   "tema": "Genel yabancı hisse",
+   "kor": {
+    "ndx": 0.761,
+    "spx": 0.69,
+    "bist": 0.374
+   },
+   "d1_tarih": "2026-12-03",
+   "rk": {
+    "mdd": -36.56,
+    "vol": 33.55
+   },
+   "fiyat": 0.758895,
+   "aylik": {
+    "2026-01": 6.71,
+    "2026-02": -8.04,
+    "2026-03": -9.35,
+    "2026-04": 14.36,
+    "2026-05": 10.65,
+    "2026-06": 4.88,
+    "2026-07": -4.38,
+    "2026-08": 8.75,
+    "2026-09": 4.96,
+    "2026-10": -8.65,
+    "2026-11": -23.88,
+    "2026-12": 7.97
+   },
+   "g": {
+    "a1": -13.63,
+    "a3": -19.65,
+    "a6": -20.64,
+    "y1": -1.1,
+    "y3": 127.71,
+    "d1": 1.06,
+    "w1": 14.43,
+    "ytd": -3.27
+   },
+   "teyit": [],
+   "celiski": [],
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "fark": {
+    "a1": -13.15,
+    "a3": -18.49,
+    "a6": -19.44,
+    "y1": -29.49
+   },
+   "dagilim": [
+    [
+     "Foreign ETFs",
+     88.02
+    ],
+    [
+     "Foreign Stocks",
+     8.0
+    ],
+    [
+     "Fund Shares",
+     3.98
+    ]
+   ],
+   "kap": "Yalnızca yabancı hisse",
+   "yab": 96.0,
+   "yur": 0,
+   "fkb": 4.0
+  },
+  {
    "k": "ZMY",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ZİRAAT PORTFÖY METAVERSE VE YENİ TEKNOLOJİLER DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 148138793.38,
-   "yatirimci": 2489.0,
+   "buyukluk": 151485472.24,
+   "yatirimci": 2483.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": {
-    "ndx": 0.768,
-    "spx": 0.697,
-    "bist": 0.409
+    "ndx": 0.812,
+    "spx": 0.753,
+    "bist": 0.41
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -29.53,
-    "vol": 24.7
+    "vol": 25.17
    },
-   "fiyat": 5.325688,
+   "fiyat": 5.448843,
    "aylik": {
     "2026-01": 2.96,
-    "2026-02": -4.98,
-    "2026-03": -5.12,
+    "2026-02": -4.6,
+    "2026-03": -5.5,
     "2026-04": 18.15,
     "2026-05": 4.27,
     "2026-06": -4.08,
@@ -6429,34 +5996,29 @@
     "2026-09": 1.4,
     "2026-10": -6.99,
     "2026-11": -15.97,
-    "2026-12": 1.84
+    "2026-12": 4.2
    },
    "g": {
-    "a1": -14.42,
-    "a3": -18.15,
-    "a6": -17.71,
-    "y1": -2.8,
-    "y3": 93.18,
-    "d1": 1.84,
-    "w1": -0.39,
-    "ytd": -5.77
+    "a1": -9.02,
+    "a3": -14.45,
+    "a6": -18.94,
+    "y1": -1.33,
+    "y3": 97.65,
+    "d1": -0.45,
+    "w1": 9.85,
+    "ytd": -3.6
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 1147,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2022-05-10",
+   "gun": 883,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2023-03-27",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -13.11,
-    "a3": -17.8,
-    "a6": -17.54,
-    "y1": -32.79
+    "a1": -8.54,
+    "a3": -13.29,
+    "a6": -17.74,
+    "y1": -29.72
    },
    "dagilim": [
     [
@@ -6490,125 +6052,34 @@
    "fkb": 13.1
   },
   {
-   "k": "YTD",
-   "ad": "YAPI KREDİ PORTFÖY YABANCI FON SEPETİ FONU",
-   "tur": "YAT",
-   "et": "Tematik",
-   "buyukluk": 1263563210.29,
-   "yatirimci": 13557.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
-   "tema": "Genel yabancı hisse",
-   "kor": {
-    "ndx": 0.745,
-    "spx": 0.667,
-    "bist": 0.341
-   },
-   "d1_tarih": "2026-12-01",
-   "rk": {
-    "mdd": -36.56,
-    "vol": 31.77
-   },
-   "fiyat": 0.736772,
-   "aylik": {
-    "2026-01": 6.71,
-    "2026-02": -4.79,
-    "2026-03": -12.44,
-    "2026-04": 14.36,
-    "2026-05": 10.65,
-    "2026-06": 4.88,
-    "2026-07": -4.38,
-    "2026-08": 8.75,
-    "2026-09": 4.96,
-    "2026-10": -8.65,
-    "2026-11": -23.88,
-    "2026-12": 4.82
-   },
-   "g": {
-    "a1": -20.21,
-    "a3": -22.98,
-    "a6": -16.57,
-    "y1": -3.39,
-    "y3": 121.07,
-    "y5": 376.05,
-    "d1": 4.82,
-    "w1": -1.17,
-    "ytd": -6.09
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
-    "y3",
-    "y5"
-   ],
-   "celiski": [],
-   "gun": 1258,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2021-12-01",
-   "fark": {
-    "a1": -18.9,
-    "a3": -22.63,
-    "a6": -16.4,
-    "y1": -33.38
-   },
-   "dagilim": [
-    [
-     "Foreign ETFs",
-     88.02
-    ],
-    [
-     "Foreign Stocks",
-     8.0
-    ],
-    [
-     "Fund Shares",
-     3.98
-    ]
-   ],
-   "kap": "Yalnızca yabancı hisse",
-   "yab": 96.0,
-   "yur": 0,
-   "fkb": 4.0
-  },
-  {
    "k": "URA",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ATA PORTFÖY ENERJİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 314629805.91,
-   "yatirimci": 6246.0,
+   "buyukluk": 327597280.77,
+   "yatirimci": 6204.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Enerji",
    "kor": {
-    "ndx": 0.566,
-    "spx": 0.542,
-    "bist": 0.675
+    "ndx": 0.574,
+    "spx": 0.562,
+    "bist": 0.691
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -37.99,
-    "vol": 30.7
+    "vol": 31.56
    },
-   "fiyat": 1.422112,
+   "fiyat": 1.484488,
    "aylik": {
     "2026-01": 29.6,
-    "2026-02": -6.83,
-    "2026-03": -6.97,
+    "2026-02": -9.56,
+    "2026-03": -4.16,
     "2026-04": 12.59,
     "2026-05": -0.06,
     "2026-06": -7.33,
@@ -6617,32 +6088,28 @@
     "2026-09": -12.86,
     "2026-10": -7.73,
     "2026-11": -12.93,
-    "2026-12": 1.66
+    "2026-12": 6.12
    },
    "g": {
-    "a1": -11.49,
-    "a3": -27.15,
-    "a6": -26.35,
-    "y1": -6.21,
-    "d1": 1.66,
-    "w1": 1.85,
-    "ytd": -7.31
+    "a1": -4.84,
+    "a3": -22.59,
+    "a6": -30.12,
+    "y1": -3.47,
+    "d1": 1.04,
+    "w1": 12.69,
+    "ytd": -3.24
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 495,
-   "son_tarih": "2026-12-01",
+   "gun": 455,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2024-12-11",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -10.18,
-    "a3": -26.8,
-    "a6": -26.18,
-    "y1": -36.2
+    "a1": -4.36,
+    "a3": -21.43,
+    "a6": -28.92,
+    "y1": -31.86
    },
    "dagilim": [
     [
@@ -6673,33 +6140,31 @@
   },
   {
    "k": "EVM",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY ENERJİ VE MADENCİLİK SEKTÖRÜ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 49813955.71,
-   "yatirimci": 479.0,
+   "buyukluk": 52813250.78,
+   "yatirimci": 475.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Enerji",
    "kor": {
-    "ndx": 0.547,
-    "spx": 0.596,
-    "bist": 0.599
+    "ndx": 0.569,
+    "spx": 0.622,
+    "bist": 0.527
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -19.17,
-    "vol": 16.76
+    "vol": 16.29
    },
-   "fiyat": 1.006298,
+   "fiyat": 1.031146,
    "aylik": {
-    "2026-03": -2.37,
+    "2026-03": 3.42,
     "2026-04": 4.87,
     "2026-05": 1.58,
     "2026-06": -5.07,
@@ -6708,28 +6173,25 @@
     "2026-09": -4.85,
     "2026-10": -1.34,
     "2026-11": -9.56,
-    "2026-12": 0.5
+    "2026-12": 2.99
    },
    "g": {
-    "a1": -9.11,
-    "a3": -14.0,
-    "a6": -7.53,
-    "d1": 0.5,
-    "w1": 1.51
+    "a1": -5.79,
+    "a3": -10.98,
+    "a6": -7.84,
+    "d1": 0.66,
+    "w1": 6.46
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 208,
-   "son_tarih": "2026-12-01",
+   "gun": 190,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2026-02-02",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -7.8,
-    "a3": -13.65,
-    "a6": -7.36
+    "a1": -5.31,
+    "a3": -9.82,
+    "a6": -6.64
    },
    "dagilim": [
     [
@@ -6768,33 +6230,30 @@
   },
   {
    "k": "DRT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY ROBOTİK TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 17441029.0,
+   "buyukluk": 17786468.78,
    "yatirimci": 394.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Robotik",
    "kor": {
-    "ndx": 0.779,
-    "spx": 0.756,
-    "bist": 0.623
+    "ndx": 0.777,
+    "spx": 0.753,
+    "bist": 0.624
    },
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -23.04,
-    "vol": 21.37
+    "vol": 23.11
    },
-   "fiyat": 1.026424,
+   "fiyat": 1.046204,
    "aylik": {
-    "2026-03": -7.6,
     "2026-04": 17.87,
     "2026-05": 8.58,
     "2026-06": -0.47,
@@ -6803,28 +6262,25 @@
     "2026-09": -5.48,
     "2026-10": -3.99,
     "2026-11": -10.65,
-    "2026-12": 1.1
+    "2026-12": 3.05
    },
    "g": {
-    "a1": -9.67,
-    "a3": -17.07,
-    "a6": -14.22,
-    "d1": 1.1,
-    "w1": -0.62
+    "a1": -5.25,
+    "a3": -14.0,
+    "a6": -16.94,
+    "d1": 0.43,
+    "w1": 7.92
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 195,
-   "son_tarih": "2026-12-01",
-   "ilk_tarih": "2026-02-19",
+   "gun": 185,
+   "son_tarih": "2026-12-03",
+   "ilk_tarih": "2026-03-09",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -8.36,
-    "a3": -16.72,
-    "a6": -14.05
+    "a1": -4.77,
+    "a3": -12.84,
+    "a6": -15.74
    },
    "dagilim": [
     [
@@ -6859,51 +6315,47 @@
   },
   {
    "k": "RFM",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ROTA PORTFÖY ENERJİ VE METAL FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 57131843.39,
-   "yatirimci": 311.0,
+   "buyukluk": 59363847.46,
+   "yatirimci": 309.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Enerji",
    "kor": null,
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -12.58,
     "vol": 16.96
    },
-   "fiyat": 1.058581,
+   "fiyat": 1.081133,
    "aylik": {
     "2026-08": 7.23,
     "2026-09": 1.41,
     "2026-10": 3.27,
     "2026-11": -9.59,
-    "2026-12": -0.24
+    "2026-12": 1.88
    },
    "g": {
-    "a1": -9.81,
-    "a3": -4.6,
-    "d1": -0.24,
-    "w1": 0.87
+    "a1": -5.71,
+    "a3": -4.79,
+    "d1": 1.18,
+    "w1": 5.37
    },
-   "teyit": [
-    "a1",
-    "a3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 99,
-   "son_tarih": "2026-12-01",
+   "gun": 101,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2026-07-14",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -8.5,
-    "a3": -4.25
+    "a1": -5.23,
+    "a3": -3.63
    },
    "dagilim": [
     [
@@ -6926,47 +6378,43 @@
   },
   {
    "k": "SGK",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "EMAA BLUE PORTFÖY BİYOTEKNOLOJİ VE SAĞLIK SEKTÖRÜ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 223502986.01,
-   "yatirimci": 98.0,
+   "buyukluk": 222381772.44,
+   "yatirimci": 96.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Sağlık",
    "kor": null,
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": null,
-   "fiyat": 1.014652,
+   "fiyat": 1.009424,
    "aylik": {
     "2026-09": -5.8,
     "2026-10": 2.19,
     "2026-11": 5.07,
-    "2026-12": 0.16
+    "2026-12": -0.35
    },
    "g": {
-    "a1": 5.24,
-    "a3": 2.2,
-    "d1": 0.16,
-    "w1": 3.49
+    "a1": 4.01,
+    "a3": 0.76,
+    "d1": -0.19,
+    "w1": 0.94
    },
-   "teyit": [
-    "a1",
-    "a3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 74,
-   "son_tarih": "2026-12-01",
+   "gun": 76,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2026-08-19",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 6.55,
-    "a3": 2.55
+    "a1": 4.49,
+    "a3": 1.92
    },
    "dagilim": [
     [
@@ -6997,52 +6445,48 @@
   },
   {
    "k": "YZT",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 604480947.24,
-   "yatirimci": 8045.0,
+   "buyukluk": 628447865.71,
+   "yatirimci": 8028.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 4.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Yapay zekâ",
    "kor": null,
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": {
     "mdd": -28.62,
     "vol": 35.74
    },
-   "fiyat": 0.823915,
+   "fiyat": 0.850997,
    "aylik": {
     "2026-07": -7.15,
     "2026-08": 14.95,
     "2026-09": 1.79,
     "2026-10": -7.51,
     "2026-11": -14.76,
-    "2026-12": 2.1
+    "2026-12": 5.46
    },
    "g": {
-    "a1": -12.97,
-    "a3": -15.89,
-    "d1": 2.1,
-    "w1": -0.84
+    "a1": -7.18,
+    "a3": -12.65,
+    "d1": 0.19,
+    "w1": 11.86
    },
-   "teyit": [
-    "a1",
-    "a3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 116,
-   "son_tarih": "2026-12-01",
+   "gun": 118,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2026-06-19",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -11.66,
-    "a3": -15.54
+    "a1": -6.7,
+    "a3": -11.49
    },
    "dagilim": [
     [
@@ -7069,47 +6513,43 @@
   },
   {
    "k": "ZIH",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ZİRAAT PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 115282803.74,
-   "yatirimci": 5284.0,
+   "buyukluk": 116955853.87,
+   "yatirimci": 5259.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Teknoloji",
    "kor": null,
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": null,
-   "fiyat": 0.899564,
+   "fiyat": 0.913863,
    "aylik": {
     "2026-09": -8.7,
     "2026-10": 1.59,
     "2026-11": -1.12,
-    "2026-12": 0.56
+    "2026-12": 2.16
    },
    "g": {
-    "a1": -0.57,
-    "a3": -5.97,
-    "d1": 0.56,
-    "w1": 3.15
+    "a1": -0.38,
+    "a3": -2.29,
+    "d1": 0.65,
+    "w1": 6.14
    },
-   "teyit": [
-    "a1",
-    "a3"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 80,
-   "son_tarih": "2026-12-01",
+   "gun": 82,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2026-08-11",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": 0.74,
-    "a3": -5.62
+    "a1": 0.1,
+    "a3": -1.13
    },
    "dagilim": [
     [
@@ -7136,43 +6576,40 @@
   },
   {
    "k": "ZTS",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
-   "buyukluk": 50327990.37,
-   "yatirimci": 1048.0,
+   "buyukluk": 51972362.62,
+   "yatirimci": 1051.0,
    "vb": 1.0,
    "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "tefas": {
-    "tefas_status": "TEFAS'ta işlem görüyor"
-   },
    "tema": "Yapay zekâ",
    "kor": null,
-   "d1_tarih": "2026-12-01",
+   "d1_tarih": "2026-12-03",
    "rk": null,
-   "fiyat": 0.812543,
+   "fiyat": 0.834781,
    "aylik": {
     "2026-10": -7.88,
     "2026-11": -12.34,
-    "2026-12": 1.52
+    "2026-12": 4.29
    },
    "g": {
-    "a1": -11.01,
-    "d1": 1.52,
-    "w1": -0.32
+    "a1": -5.43,
+    "d1": -0.15,
+    "w1": 10.37
    },
-   "teyit": [
-    "a1"
-   ],
+   "teyit": [],
    "celiski": [],
-   "gun": 47,
-   "son_tarih": "2026-12-01",
+   "gun": 49,
+   "son_tarih": "2026-12-03",
    "ilk_tarih": "2026-09-25",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
-    "a1": -9.7
+    "a1": -4.95
    },
    "dagilim": [
     [

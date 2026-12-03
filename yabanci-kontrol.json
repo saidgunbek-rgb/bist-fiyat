@@ -1,182 +1,293 @@
 {
  "log": {
-  "surum": "0.11.0",
+  "surum": "0.6.0",
+  "tefas_saglik": {
+   "zaman": "2026-12-03 13:00",
+   "denemeler": [
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 2013 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44292 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42394 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40639 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44482 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42320 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42038 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 33741 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 39530 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 41323 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42881 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40572 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 39876 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 37260 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40338 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 39495 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 33443 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 37752 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 31858 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 31250 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 30730 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 34056 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 28744 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 32867 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 31236 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 30862 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 28970 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 31235 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 25094 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 27525 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 27076 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 25086 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 27343 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 26943 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 26398 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 27187 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 24241 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 26240 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 24795 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 24542 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 20771 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 25029 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 22441 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 20970 satir",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3"
+   ],
+   "calisan": [
+    "https://www.tefas.gov.tr",
+    "/api/funds/fonGnlBlgSiraliGetirDosya"
+   ],
+   "kutuphane": {
+    "once": "0.6.0",
+    "denemeler": [
+     "borsapy>=0.9.0 -> 0.6.0 pendencies.\nERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts\n",
+     "git+https://github.com/saidsurucu/borsapy -> 0.6.0 he requirement tradingview-screener>=3.0.0 (from borsapy) (from versions: none)\nERROR: No matching distribution found for tradingview-screener>=3.0.0\n"
+    ],
+    "durum": "guncellenemedi (yedek: TEFAS yeni API kullanilir)"
+   },
+   "kesif": {
+    "bulunan": [],
+    "notlar": []
+   },
+   "toplu_YAT": "2071 fon, 62 pencere"
+  },
   "notlar": [
    "USDTRY: yahoo 1561 gun, ecb 1541 gun",
-   "ndx y5 tutmadi: 552.61 / 556.43",
-   "spx y5 tutmadi: 517.65 / 522.01",
-   "Olcutler: {'ndx': {'a1': -1.31, 'a3': -0.35, 'a6': -0.17, 'y1': 29.99, 'y3': 202.75, 'y5': None, 'd1': 1.77, 'tarih': '2026-12-01', 'ad': 'Nasdaq-100'}, 'spx': {'a1': -0.59, 'a3': 2.14, 'a6': 7.83, 'y1': 30.08, 'y3': 183.56, 'y5': None, 'd1': 0.88, 'tarih': '2026-12-01', 'ad': 'S&P 500'}}",
-   "screen_funds(YAT): 2134 kayit, 2134 yeni fon",
-   "screen_funds(BYF): 38 kayit, 38 yeni fon",
-   "Toplam aday: 2172",
-   "Nasdaq/S&P adli aday: 103 | olasi (secilmeyen Amerika/ABD adli): 20",
+   "ndx y5 tutmadi: 547.44 / 544.37",
+   "Olcutler: {'ndx': {'a1': -0.48, 'a3': -1.16, 'a6': -1.2, 'y1': 28.39, 'y3': 201.18, 'y5': None, 'd1': -0.52, 'tarih': '2026-12-02', 'ad': 'Nasdaq-100'}, 'spx': {'a1': -0.11, 'a3': 1.61, 'a6': 7.65, 'y1': 29.93, 'y3': 183.6, 'y5': 511.72, 'd1': 0.01, 'tarih': '2026-12-02', 'ad': 'S&P 500'}}",
+   "screen_funds(YAT) HATA APIError(\"API Error: Failed to screen funds: Client error '404 Not Found' for url 'https://www.tefas.gov.tr/api/DB/BindComparisonFundReturns'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\")",
+   "screen_funds(BYF) HATA APIError(\"API Error: Failed to screen funds: Client error '404 Not Found' for url 'https://www.tefas.gov.tr/api/DB/BindComparisonFundReturns'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\")",
+   "TEFAS yeni(YAT): 2013 kayit, 2013 yeni fon",
+   "TEFAS yeni(BYF) HATA RuntimeError('TEFAS yeni API: hicbir adres onayli veri vermedi: www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 1 | www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (36 satir) deneme 2 | www.tefas.gov.tr/api/fund",
+   "kayitli(YAT): 77 kayit, 0 yeni fon",
+   "Toplam aday: 2013",
+   "Nasdaq/S&P adli aday: 94 | olasi (secilmeyen Amerika/ABD adli): 19",
    "Portfoy dagilimi alinamayan: 0",
-   "Listeye giren: 77 | Atlanan: {'işleme kapalı (fiyatı güncel değil)': 6, 'yerli hisse/endeks fonu (tematik yabancı fon değil)': 10, 'getirisi teyit edilemeyen': 3, '10 milyon TL altı küçük fon': 5, \"TEFAS'ta alınamıyor (özel fon / TEFAS'a kapalı)\": 2}"
+   "Listeye giren: 77 | Atlanan: {'yerli hisse/endeks fonu (tematik yabancı fon değil)': 8, '10 milyon TL altı küçük fon': 5, 'getirisi teyit edilemeyen': 4}"
   ]
  },
  "atlanan": {
-  "işleme kapalı (fiyatı güncel değil)": [
-   [
-    "BTT",
-    "BTCTURK PORTFÖY FİNTECH VE BLOCKCHAİN TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKE",
-    null,
-    0.0
-   ],
-   [
-    "BUH",
-    "BULLS PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
-    null,
-    0.0
-   ],
-   [
-    "HRT",
-    "HEDEF PORTFÖY ROBOTİK TEKNOLOJİLER DEĞİŞKEN FON",
-    null,
-    0.0
-   ],
-   [
-    "HTE",
-    "HEDEF PORTFÖY TEMİZ ENERJİ DEĞİŞKEN FON",
-    null,
-    0.0
-   ],
-   [
-    "HTR",
-    "HEDEF PORTFÖY TARIM VE GIDA DEĞİŞKEN FON",
-    null,
-    0.0
-   ],
-   [
-    "YZS",
-    "GARANTİ PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
-    null,
-    0.0
-   ]
-  ],
   "yerli hisse/endeks fonu (tematik yabancı fon değil)": [
    [
     "DHJ",
     "DENİZ PORTFÖY TEKNOLOJİ ŞİRKETLERİ HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞ",
     {
-     "ndx": 0.314,
-     "spx": 0.283,
-     "bist": 0.8
+     "ndx": 0.327,
+     "spx": 0.305,
+     "bist": 0.757
     },
-    131717883.45
-   ],
-   [
-    "DJA",
-    "QNB PORTFÖY QNB TEMİZ ENERJİ ENDEKSİ HİSSE SENEDİ YOĞUN BORSA YATIRIM ",
-    {
-     "ndx": 0.104,
-     "spx": 0.146,
-     "bist": 0.715
-    },
-    22174049.69
+    135064971.26
    ],
    [
     "DTH",
     "EMAA BLUE PORTFÖY DÖNÜŞÜM TEKNOLOJİLERİ HİSSE SENEDİ (TL) FONU (HİSSE ",
     {
-     "ndx": 0.303,
-     "spx": 0.295,
-     "bist": 0.827
+     "ndx": 0.345,
+     "spx": 0.329,
+     "bist": 0.839
     },
-    185265842.58
+    187231923.24
    ],
    [
     "EC2",
     "GLOBAL MD PORTFÖY BİRİNCİ HİSSE SENEDİ FONU(HİSSE SENEDİ YOĞUN FON)",
     {
-     "ndx": 0.196,
-     "spx": 0.183,
-     "bist": 0.877
+     "ndx": 0.236,
+     "spx": 0.205,
+     "bist": 0.883
     },
-    36569080.29
+    37873016.55
    ],
    [
     "ENJ",
     "AKTİF PORTFÖY ENERJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ Y",
     {
-     "ndx": 0.183,
-     "spx": 0.19,
-     "bist": 0.785
+     "ndx": 0.243,
+     "spx": 0.251,
+     "bist": 0.816
     },
-    46064197.38
+    44435966.08
    ],
    [
     "GNS",
     "GARANTİ PORTFÖY ENERJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ",
     {
-     "ndx": 0.233,
-     "spx": 0.229,
-     "bist": 0.796
+     "ndx": 0.29,
+     "spx": 0.285,
+     "bist": 0.803
     },
-    66668685.99
+    67753895.74
    ],
    [
     "GRT",
     "GARANTİ PORTFÖY TEKNOLOJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SEN",
     {
-     "ndx": 0.298,
-     "spx": 0.25,
-     "bist": 0.758
+     "ndx": 0.282,
+     "spx": 0.252,
+     "bist": 0.699
     },
-    94423745.71
+    96320848.77
    ],
    [
     "ICZ",
     "AK PORTFÖY TEKNOLOJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ Y",
     {
-     "ndx": 0.296,
-     "spx": 0.257,
-     "bist": 0.735
+     "ndx": 0.294,
+     "spx": 0.263,
+     "bist": 0.695
     },
-    576912642.7
+    582977809.52
    ],
    [
     "KVT",
     "AK PORTFÖY ENERJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞU",
     {
-     "ndx": 0.207,
-     "spx": 0.193,
-     "bist": 0.775
+     "ndx": 0.275,
+     "spx": 0.263,
+     "bist": 0.806
     },
-    53602158.57
-   ],
-   [
-    "ZPT",
-    "ZİRAAT PORTFÖY YILDIZ PAZAR TEKNOLOJİ VE İLETİŞİM 10 ENDEKSİ HİSSE SEN",
-    {
-     "ndx": 0.32,
-     "spx": 0.294,
-     "bist": 0.745
-    },
-    25963176.74
-   ]
-  ],
-  "getirisi teyit edilemeyen": [
-   [
-    "FUS",
-    "QNB PORTFÖY AMERİKAN DOLARI YABANCI BORSA YATIRIM FONU",
-    {
-     "ndx": -0.086,
-     "spx": -0.088,
-     "bist": -0.117
-    },
-    1605513300.19
-   ],
-   [
-    "NEE",
-    "NEO PORTFÖY ENERJİ VE EMTİA ŞİRKETLERİ DEĞİŞKEN FON",
-    null,
-    43474582.1
-   ],
-   [
-    "YZE",
-    "BTCTURK PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
-    null,
-    10376563.05
+    54084510.94
    ]
   ],
   "10 milyon TL altı küçük fon": [
@@ -184,51 +295,70 @@
     "GIH",
     "ALLBATROSS PORTFÖY GIDA VE İÇECEK SEKTÖRÜ HİSSE SENEDİ FONU (HİSSE SEN",
     null,
-    4333247.33
+    4358493.57
    ],
    [
     "GNH",
     "GLOBAL MD PORTFÖY ALGORİTMİK MODEL HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞ",
     null,
-    4895696.01
+    4931046.42
    ],
    [
     "IUH",
     "INVEO PORTFÖY DÖNÜŞTÜRÜCÜ TEKNOLOJİLER FON SEPETİ FONU",
     null,
-    7454572.39
+    7616419.33
    ],
    [
     "KIB",
     "TRIVE PORTFÖY ROBOTİK TEKNOLOJİLERİ DEĞİŞKEN FON",
     null,
-    7044378.11
+    7220268.52
    ],
    [
     "RTD",
     "RE-PIE PORTFÖY TEKNOLOJİ DEĞİŞKEN FON",
     null,
-    4350129.43
+    3473488.47
    ]
   ],
-  "TEFAS'ta alınamıyor (özel fon / TEFAS'a kapalı)": [
+  "getirisi teyit edilemeyen": [
    [
     "HTJ",
     "HEDEF PORTFÖY TEKNOLOJİ DEĞİŞKEN FON",
+    {
+     "ndx": 0.749,
+     "spx": 0.661,
+     "bist": 0.533
+    },
+    36685914.39
+   ],
+   [
+    "NEE",
+    "NEO PORTFÖY ENERJİ VE EMTİA ŞİRKETLERİ DEĞİŞKEN FON",
     null,
-    35787727.42
+    70214880.34
    ],
    [
     "SOS",
     "HEDEF PORTFÖY SAĞLIK SEKTÖRÜ DEĞİŞKEN FON",
+    {
+     "ndx": 0.185,
+     "spx": 0.317,
+     "bist": 0.476
+    },
+    23852573.94
+   ],
+   [
+    "YZE",
+    "BTCTURK PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
     null,
-    23638743.34
+    10855449.67
    ]
   ]
  },
  "olasi": {
   "AKE": "AK PORTFÖY EUROBOND (AMERİKAN DOLARI) BORÇLANMA ARAÇLARI FONU",
-  "BDE": "ALLBATROSS PORTFÖY SERBEST (DÖVİZ-ABD DOLARI) FON",
   "EBS": "EMAA BLUE PORTFÖY BİRİNCİ SERBEST (DÖVİZ-ABD DOLARI) FON",
   "EGP": "GARANTİ PORTFÖY EKİM 2028 SÜRDÜRÜLEBİLİRLİK SERBEST (DÖVİZ-ABD DOLARI) FON",
   "GMV": "GARANTİ PORTFÖY OCAK 2026 SERBEST (DÖVİZ-ABD DOLARI) FON",
@@ -258,14 +388,11 @@
   "ARE": "İSTANBUL PORTFÖY YABANCI HİSSE SENEDİ FONU",
   "BCK": "DENİZ PORTFÖY BLOCKCHAİN VE FINTECH TEKNOLOJİLERİ DEĞİŞKEN FON",
   "BTE": "BV PORTFÖY OYUN VE TEKNOLOJİ DEĞİŞKEN FON",
-  "BTT": "BTCTURK PORTFÖY FİNTECH VE BLOCKCHAİN TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
-  "BUH": "BULLS PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
   "BVV": "BV PORTFÖY TEKNOLOJİ DEĞİŞKEN FON",
   "CPT": "ROTA PORTFÖY ÇİP TEKNOLOJİLERİ DEĞİŞKEN FON",
   "DFC": "DENİZ PORTFÖY TARIM VE GIDA DEĞİŞKEN FON",
   "DHJ": "DENİZ PORTFÖY TEKNOLOJİ ŞİRKETLERİ HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)",
   "DHT": "DENİZ PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
-  "DJA": "QNB PORTFÖY QNB TEMİZ ENERJİ ENDEKSİ HİSSE SENEDİ YOĞUN BORSA YATIRIM FONU",
   "DRT": "DENİZ PORTFÖY ROBOTİK TEKNOLOJİLERİ DEĞİŞKEN FON",
   "DTH": "EMAA BLUE PORTFÖY DÖNÜŞÜM TEKNOLOJİLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
   "DTZ": "AK PORTFÖY ROBOTİK TEKNOLOJİLER DEĞİŞKEN FON",
@@ -277,7 +404,6 @@
   "ENJ": "AKTİF PORTFÖY ENERJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
   "EVM": "DENİZ PORTFÖY ENERJİ VE MADENCİLİK SEKTÖRÜ DEĞİŞKEN FON",
   "FLY": "AKTİF PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
-  "FUS": "QNB PORTFÖY AMERİKAN DOLARI YABANCI BORSA YATIRIM FONU",
   "GBC": "AZİMUT PORTFÖY YABANCI HİSSE SENEDİ FONU",
   "GBG": "INVEO PORTFÖY G-20 ÜLKELERİ YABANCI HİSSE SENEDİ FONU",
   "GBV": "GARANTİ PORTFÖY BLOCKCHAİN TEKNOLOJİLERİ DEĞİŞKEN FON",
@@ -294,11 +420,8 @@
   "GZZ": "GARANTİ PORTFÖY FİNANSAL TEKNOLOJİLER DEĞİŞKEN FON",
   "HOA": "HSBC PORTFÖY TEKNOLOJİ DEĞİŞKEN FON",
   "HOY": "HSBC PORTFÖY YABANCI BYF FON SEPETI",
-  "HRT": "HEDEF PORTFÖY ROBOTİK TEKNOLOJİLER DEĞİŞKEN FON",
-  "HTE": "HEDEF PORTFÖY TEMİZ ENERJİ DEĞİŞKEN FON",
   "HTJ": "HEDEF PORTFÖY TEKNOLOJİ DEĞİŞKEN FON",
   "HTK": "QNB PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ FON SEPETİ FONU",
-  "HTR": "HEDEF PORTFÖY TARIM VE GIDA DEĞİŞKEN FON",
   "ICZ": "AK PORTFÖY TEKNOLOJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
   "IEV": "İŞ PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
   "IJC": "İŞ PORTFÖY YARI İLETKEN TEKNOLOJİLERİ DEĞİŞKEN FON",
@@ -344,12 +467,10 @@
   "YTV": "YAPI KREDİ PORTFÖY TARIM DEĞİŞKEN FON",
   "YZC": "YAPI KREDİ PORTFÖY FİNTECH VE BLOCKCHAİN TEKNOLOJİLERİ DEĞİŞKEN FON",
   "YZE": "BTCTURK PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
-  "YZS": "GARANTİ PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
   "YZT": "AK PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON",
   "ZFB": "AK PORTFÖY FİNTEK VE BLOKZİNCİRİ TEKNOLOJİLERİ DEĞİŞKEN FON",
   "ZIH": "ZİRAAT PORTFÖY HAVACILIK VE SAVUNMA TEKNOLOJİLERİ DEĞİŞKEN FON",
   "ZMY": "ZİRAAT PORTFÖY METAVERSE VE YENİ TEKNOLOJİLER DEĞİŞKEN FON",
-  "ZPT": "ZİRAAT PORTFÖY YILDIZ PAZAR TEKNOLOJİ VE İLETİŞİM 10 ENDEKSİ HİSSE SENEDİ YOĞUN BORSA YATI",
   "ZTG": "ZİRAAT PORTFÖY TARIM VE GIDA FON SEPETİ FONU",
   "ZTS": "İŞ PORTFÖY YAPAY ZEKA TEKNOLOJİLERİ ŞİRKETLERİ DEĞİŞKEN FON"
  }
