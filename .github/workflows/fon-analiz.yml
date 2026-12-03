@@ -1,0 +1,36 @@
+name: Fon analiz verisi
+on:
+  workflow_run:                    # fon botlari bitince yeni gunun fiyati hemen gelsin
+    workflows: ["Yabanci fonlar", "Fon bulucu"]
+    types: [completed]
+  schedule:
+    - cron: "20 7 * * 1-5"         # 10:20
+    - cron: "20 10 * * 1-5"        # 13:20
+    - cron: "40 18 * * 1-5"        # 21:40
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fon-analiz
+  cancel-in-progress: false
+jobs:
+  analiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: tefas-crawler kur (yedek kaynak)
+        continue-on-error: true
+        run: pip install tefas-crawler 2>&1 | tail -1
+      - run: python3 fon_analiz.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add fon-analiz.json fon-analiz-kontrol.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Fon analiz verisi"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
