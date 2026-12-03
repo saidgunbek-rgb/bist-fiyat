@@ -214,6 +214,9 @@ try:
 except Exception as e:
     KUTUPHANE["durum"] = "kontrol hatasi %r" % e
 SAGLIK["kutuphane"] = KUTUPHANE
+# borsapy calismiyorsa (eski surum, guncellenemedi) her fonda bosuna denenip zaman kaybedilmez; botlar dogrudan yedege gecer
+_D = str(KUTUPHANE.get("durum", ""))
+BORSAPY_OK = _D == "guncel" or _D.startswith("guncellendi:")
 
 
 # ---------------------------------------------------------------------------------------------------------------
