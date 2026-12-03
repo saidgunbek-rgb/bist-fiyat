@@ -92,7 +92,7 @@ if(!KAY[TS]&&TS!=="tum")TS="tum";
 function G(a){return function(r){var g=r.f.g||{};return g[a]==null?null:g[a];};}
 function RK(a){return function(r){var k=r.f.rk||{};return k[a]==null?null:k[a];};}
 var COL=[
- {id:"d1",ad:"Günlük",gr:"Getiri",v:G("d1"),t:"p"},{id:"tah",ad:"Tahmini bugün*",gr:"Getiri",v:function(r){var t=TAH[r.k];if(!t||(r.tur!=="hisse"&&r.tur!=="tema"))return null;if((r.f.d1_tarih||"")>=t.t)return null;return t.g;},t:"p"},{id:"w1",ad:"1 Hafta",gr:"Getiri",v:G("w1"),t:"p"},
+ {id:"d1",ad:"Günlük",gr:"Getiri",v:G("d1"),t:"p"},{id:"w1",ad:"1 Hafta",gr:"Getiri",v:G("w1"),t:"p"},
  {id:"a1",ad:"1 Ay",gr:"Getiri",v:G("a1"),t:"p"},{id:"a3",ad:"3 Ay",gr:"Getiri",v:G("a3"),t:"p"},{id:"a6",ad:"6 Ay",gr:"Getiri",v:G("a6"),t:"p"},
  {id:"ytd",ad:"YBB",gr:"Getiri",v:G("ytd"),t:"p"},{id:"y1",ad:"1 Yıl",gr:"Getiri",v:G("y1"),t:"p"},{id:"y3",ad:"3 Yıl",gr:"Getiri",v:G("y3"),t:"p"},{id:"y5",ad:"5 Yıl",gr:"Getiri",v:G("y5"),t:"p"},
  {id:"tumg",ad:"Tüm zaman",gr:"Getiri",v:function(r){var t=tek(r);return t?t.tum:null;},t:"p",seri:1},
@@ -115,8 +115,8 @@ var COL=[
  {id:"s13y",ad:"Fiyat / SMA 13",gr:"Teknik",v:function(r){var t=tek(r);return t&&t.s13!=null?(t.s13>=0?1:-1):null;},t:"trend",seri:1}
 ];
 var CI={};COL.forEach(function(c){CI[c.id]=c;});
-var PRE=[["📈 Getiri",["d1","tah","w1","a1","a3","a6","y1"],"y1"],["📅 Uzun vade",["y1","y3","y5","tumg","gecm"],"y3"],["🎯 Dibe yakın bakış",["kon","zr","tr","reel","y1"],"kon"],["🛡️ Risk",["mdd","vol","gr","rsk","y1"],"mdd"],["💰 Büyüklük",["buy","yat","puan","y1"],"buy"],["🏅 Puan",["puan","y1","mdd","gr"],"puan"],["⏱️ Valör",["vb","vs","y1"],"vb"]];
-var SEL=sg("fonlar-sut","d1,tah,a1,a3,a6,y1,vb,vs").split(",").filter(function(c){return CI[c];});if(!SEL.length)SEL=["d1","tah","a1","a3","a6","y1","vb","vs"];
+var PRE=[["📈 Getiri",["d1","w1","a1","a3","a6","y1"],"y1"],["📅 Uzun vade",["y1","y3","y5","tumg","gecm"],"y3"],["🎯 Dibe yakın bakış",["kon","zr","tr","reel","y1"],"kon"],["🛡️ Risk",["mdd","vol","gr","rsk","y1"],"mdd"],["💰 Büyüklük",["buy","yat","puan","y1"],"buy"],["🏅 Puan",["puan","y1","mdd","gr"],"puan"],["⏱️ Valör",["vb","vs","y1"],"vb"]];
+var SEL=sg("fonlar-sut","d1,w1,a1,a3,a6,y1,vb,vs").split(",").filter(function(c){return CI[c];});if(!SEL.length)SEL=["d1","w1","a1","a3","a6","y1","vb","vs"];
 if(sg("fonlar-vb","")!=="1"){["vb","vs"].forEach(function(c){if(SEL.indexOf(c)<0)SEL.push(c);});ss("fonlar-vb","1");ss("fonlar-sut",SEL.join(","));}
 var SK=sg("fonlar-sk","y1"),SD=sg("fonlar-sd","desc");if(!CI[SK]){SK="y1";SD="desc";}
 
