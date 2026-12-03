@@ -43,12 +43,14 @@ def _cagir(host, yol, tip, kod, bas, bit):
     r = json.load(urllib.request.urlopen(rq, timeout=60))
     return r.get("resultList") or []
 
+_TIP = ["YAT"]
+
 def _gecerli(rows, kod):
     """Cevap gercekten fon fiyat verisi mi? (alan adlari + mantikli fiyat; tek fonda o fon, listede yeterli sayida fon)"""
     ok = [x for x in rows if isinstance(x, dict) and x.get("fonKodu") and float(x.get("fiyat") or 0) > 0]
     if kod:
         return bool([x for x in ok if str(x["fonKodu"]).upper() == kod.upper()])
-    return len(ok) >= 100
+    return len(ok) >= (20 if _TIP[0] == "BYF" else 100)   # BYF (borsa yatirim fonu) sayisi az: ~40
 
 def kesfet():
     """TEFAS sitesinin kendi kodunu (JavaScript dosyalari) okuyup /api/funds/... adreslerini bulur.
@@ -105,6 +107,7 @@ def sorgula(tip, kod, bas, bit, onay_kod=None):
 _CEVAP = []       # en az bir adres HTTP cevabi verdi mi (bos da olsa)
 
 def _sorgula(tip, kod, bas, bit, onay_kod=None):
+    _TIP[0] = tip
     """Adresleri sirayla dener; ilk onayli cevabi dondurur. Bos cevap hata degil, birkac kez tekrar denenir."""
     SAGLIK["zaman"] = (datetime.datetime.utcnow() + datetime.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
     for host, yol in _adaylar():
