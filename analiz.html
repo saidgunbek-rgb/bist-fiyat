@@ -450,12 +450,19 @@ function kararOzet(z,o){var n=D.length-1,c=z.c,E=IND.ema,i,HT=TEST?TEST.h[SEC]:n
   var q=function(p){return g.length?g[Math.floor(p*(g.length-1))]:null;},p10=q(0.1),p90=q(0.9);
   var dirYakin=ust.length&&ust[0].p/c-1<0.02,riskAlti=c<z.risk,durum,renk,ac;
   if(z.alim&&c>=z.alim[0]&&c<=z.alim[1]){durum="ALIM BÖLGESİNDE";renk="#34d399";ac="Fiyat alım bölgesinin içinde"+(z.kes&&c>=z.kes[0]&&c<=z.kes[1]?", hatta güçlü kısımda":"")+".";}
+  else if(z.alim&&c>z.alim[1]&&ALTN(SEC)){var sb=z.F(0.236),pA=(c/z.alim[1]-1)*100,pS=(sb/c-1)*100;
+    if(c>=sb){durum="SATIŞ BÖLGESİNDE";renk="#f87171";ac="Fiyat satış bölgesinde (Fib 0,236 üstü, "+f2(sb)+" – "+f2(z.hi)+"); 1 yıllık zirveye %"+f1(Math.max(0,(z.hi/c-1)*100))+".";}
+    else if(pS<=3){durum="SATIŞ BÖLGESİNE YAKIN · %"+f1(pS);renk="#fb923c";ac="Satış bölgesine (" +f2(sb)+") %"+f1(pS)+" kaldı. Alım bölgesinin %"+f1(pA)+" üstünde.";}
+    else if(pA<=3){durum="ALIM BÖLGESİNE YAKIN · %"+f1(pA);renk="#a3e635";ac="Alım bölgesine ("+f2(z.alim[1])+") %"+f1(pA)+" kaldı. Satış bölgesine %"+f1(pS)+".";}
+    else{durum="BEKLE";renk="#fbbf24";ac="Alım bölgesine %"+f1(pA)+", satış bölgesine %"+f1(pS)+" uzaklıkta.";}}
   else if(z.alim&&c>z.alim[1]){durum=dirYakin?"BEKLE · DİRENCE YAKIN":"BEKLE";renk="#fbbf24";ac="Alım bölgesinin %"+f1((c/z.alim[1]-1)*100)+" üstünde."+(dirYakin?" İlk direnç "+f2(ust[0].p)+" çok yakın.":"");}
   else if(c>z.lo*1.003){durum="DİBE YAKIN · DİKKAT";renk="#fb923c";ac="Fiyat son 1 yılın en alt bölgesinde (Fib 0,786 altı). 1 yıllık dip "+f2(z.lo)+", %"+f1((1-z.lo/c)*100)+" aşağıda.";}
   else{durum="ZAYIF · YENİ DİP";renk="#f87171";ac="Fiyat son 1 yılın dibinde ya da altında; yeni dip arayışı sürebilir.";}
   if(riskAlti&&durum.indexOf("ZAYIF")<0){ac+=" Risk seviyesi ("+f2(z.risk)+") altında kapandı.";}
   var yok,var_,onayH='';
   if(durum==="ALIM BÖLGESİNDE"){yok="Planına göre alınabilir bölge. Zarar kes "+f2(z.stopA)+" altı kapanış, ilk hedef "+(ust[0]?f2(ust[0].p):f2(z.h1))+".";}
+  else if(durum.indexOf("ALIM BÖLGESİNE YAKIN")===0){var rS=1-z.stopA/c,rB=1-z.stopA/z.alim[1];yok="Alım bölgesinin üst sınırı "+f2(z.alim[1])+". Zarar kes "+f2(z.stopA)+" altı kapanış: şimdiki fiyattan zarar kese kadar −%"+f1(rS*100)+", bölge sınırından −%"+f1(rB*100)+".";}
+  else if(durum.indexOf("SATIŞ")===0){yok="Fiyat 1 yıllık aralığın üst kısmında; alım bölgesi ("+f2(z.alim[0])+" – "+f2(z.alim[1])+") %"+f1((c/z.alim[1]-1)*100)+" aşağıda.";}
   else if(durum.indexOf("BEKLE")===0){yok="Alım için "+f2(z.alim[1])+" ve altına gelmesi beklenebilir"+(z.kes?" (en güçlü kısım "+f2(z.kes[0])+" – "+f2(z.kes[1])+")":"")+". Şimdi alınırsa risk/getiri daha zayıf.";}
   else if(durum.indexOf("DİBE")===0){yok="Erken. Dip ("+f2(z.lo)+") henüz tutunmadı; kademeli onay bekle:";
     var stp=z.lo-z.atr,y3=Math.max(D[n][4],D[n-1][4],D[n-2][4]),pcs=function(x){return(x<0?"−":"+")+"%"+f1(Math.abs(x)*100);},
@@ -490,6 +497,7 @@ function kararOzet(z,o){var n=D.length-1,c=z.c,E=IND.ema,i,HT=TEST?TEST.h[SEC]:n
     onayH+='<div style="font-size:10.5px;margin-top:8px;opacity:.85;line-height:1.45">Renkler: sarı ilk işaret · yeşil onay · mavi güçlü onay · kırmızı risk. Seviyeler fiyat hareketinden hesaplanır, yön tahmini değildir. Karar senin.</div></div>';}
   else{yok="Acele etme; fiyatın önce son 1 yılın dibi ("+f2(z.lo)+") üstüne çıkıp orada tutunması beklenebilir.";}
   if(riskAlti)var_="Risk seviyesi kırıldı: pozisyonunu gözden geçir. Geçmişte bu hissede kırılmalar "+(HT&&HT.risk&&HT.risk.n>=ESIK_OLAY?"sonrası 3 ayda %"+f1(HT.risk.yuk*100)+" oranında toparlanmış.":"için yeterli örnek yok.");
+  else if(durum.indexOf("SATIŞ")===0)var_="Fiyat satış bölgesi"+(durum==="SATIŞ BÖLGESİNDE"?"nde":"ne yakın")+" (Fib 0,236: "+f2(z.F(0.236))+"); bu seviye geçmişte direnç olmuş. "+f2(z.risk)+" altı kapanış risk.";
   else if(dirYakin)var_="Tut; dirence ("+f2(ust[0].p)+") çok yakın, kısmi kâr almak düşünülebilir. "+f2(z.risk)+" altı kapanış risk.";
   else var_="Tut. "+f2(z.risk)+" altı kapanış risk seviyesi"+(ust[0]?"; ilk direnç "+f2(ust[0].p):"")+".";
   var BG={"#34d399":["#145240","#0f3a2e","#2fae85"],"#fbbf24":["#5a4614","#3f3110","#c9962a"],"#fb923c":["#5c3415","#41250f","#d9782f"],"#f87171":["#5c1f24","#41161a","#d0545b"]}[renk]||["#2e2850","#231f3d","#5b4fa8"];
