@@ -34,6 +34,7 @@ jobs:
           import json, time, datetime, re, calendar, inspect, urllib.request
           from concurrent.futures import ThreadPoolExecutor
           import borsapy as bp
+          import tefas_yeni
 
           LOG = {"surum": getattr(bp, "__version__", "?"), "notlar": []}
           def not_(x):
@@ -240,7 +241,9 @@ jobs:
           # ---------------------------------------------------------------- 2) Aday fonlar (tum TEFAS fon listesi, ada gore secilir)
           aday = {}
           for ad, fn in (("screen_funds(YAT)", lambda: bp.screen_funds(fund_type="YAT", limit=5000)),
-                         ("screen_funds(BYF)", lambda: bp.screen_funds(fund_type="BYF", limit=5000))):
+                         ("screen_funds(BYF)", lambda: bp.screen_funds(fund_type="BYF", limit=5000)),
+                         ("TEFAS yeni(YAT)", lambda: tefas_yeni.liste("YAT")),
+                         ("TEFAS yeni(BYF)", lambda: tefas_yeni.liste("BYF"))):
               try:
                   rs = kayitlar(fn()); n0 = len(aday)
                   for r in rs:
