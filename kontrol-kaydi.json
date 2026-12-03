@@ -477,20 +477,13 @@
   }
  },
  "kap_ve_bilanco": {
-  "updatedAt": "2026-12-03 18:48",
+  "updatedAt": "2026-12-03 22:00",
   "hisseler": {
    "THYAO": {
-    "bilanco_yorum_hata": "<urlopen error timed out>",
+    "bilanco_yorum_hata": "<urlopen error [Errno -3] Temporary failure in name resolution>",
     "kap_kaynak": "borsapy",
     "kap_adet": 20,
     "kap_icerik": [
-     [
-      "2026-12-03 17:59",
-      "SPK İşlem Yasağı Nedeniyle Pay Duyurusu",
-      "pdf",
-      10641,
-      ""
-     ],
      [
       "2026-11-17 09:14",
       "Kamuyu Aydınlatma Platformu Duyurusu",
@@ -502,6 +495,7 @@
     "bilanco_kontrol": {
      "d": "2026/9",
      "kaynak": [],
+     "tv_onceki": "2026/6",
      "bizim": {
       "kar": 146218895515.0,
       "ozkaynak": 1135117000000.0
@@ -521,7 +515,10 @@
         23252000000.0
        ]
       },
-      "onceki_ceyrek_hata": "<urlopen error timed out>"
+      "onceki_ceyrek_ozkaynak": [
+       "2026/6",
+       1018517000000.0
+      ]
      }
     }
    }
