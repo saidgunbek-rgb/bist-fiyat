@@ -452,24 +452,30 @@ function kararOzet(z,o){var n=D.length-1,c=z.c,E=IND.ema,i,HT=TEST?TEST.h[SEC]:n
   /* Altin/gumus: bolgeler sabit Fibonacci araliklariyla (1 yillik zirve-dip): asil alim dip–0,786 · ust kisim 0,786–0,618 ·
      bekle 0,618–0,382 · satis alt kisim 0,382–0,236 · asil satis 0,236–zirve. Zarar kes: 1 yillik dip − 1 ATR. */
   var AZ=null;
-  if(ALTN(SEC)&&c>z.lo*1.003){var g7=z.F(0.786),g6=z.F(0.618),g3=z.F(0.382),g2=z.F(0.236),st=z.lo-z.atr,pK=(1-st/c)*100,pS=(g2/c-1)*100;
+  if(ALTN(SEC)&&c>z.lo*1.003){var g7=z.F(0.786),g6=z.F(0.618),g3=z.F(0.382),g2=z.F(0.236),st=z.lo-z.atr,
+      pc2=function(x){return"%"+f1(Math.abs(x)*100);},yA=c>g7?pc2(1-g7/c)+" aşağıda":null,
+      r10=n>=10?D[n][4]/D[n-10][4]-1:0,y3=Math.max(D[n-1][4],D[n-2][4],D[n-3][4]),a3=Math.min(D[n-1][4],D[n-2][4],D[n-3][4]),yon;
     AZ={g7:g7,g6:g6,g3:g3,g2:g2,st:st};
-    if(c<=g7){durum="ASIL ALIM BÖLGESİNDE";renk="#34d399";ac="Fiyat "+f2(c)+", asıl alım bölgesinde ("+f2(z.lo)+" – "+f2(g7)+"). 1 yıllık dibe %"+f1((1-z.lo/c)*100)+", satış bölgesine %"+f1(pS)+".";}
-    else if(c<=g6){durum="ALIM BÖLGESİ · ÜST KISIM";renk="#a3e635";ac="Fiyat "+f2(c)+", alım bölgesinin üst kısmında ("+f2(g7)+" – "+f2(g6)+"). Satış bölgesine %"+f1(pS)+".";}
-    else if(c<g3){durum="BEKLE";renk="#fbbf24";ac="Fiyat "+f2(c)+", iki bölgenin arasında: alım bölgesinin %"+f1((c/g6-1)*100)+" üstünde, satış bölgesinin %"+f1((g3/c-1)*100)+" altında.";}
-    else if(c<g2){durum="SATIŞ BÖLGESİ · ALT KISIM";renk="#fb923c";ac="Fiyat "+f2(c)+", satış bölgesinin alt kısmında ("+f2(g3)+" – "+f2(g2)+"). Asıl satış bölgesine %"+f1(pS)+".";}
-    else{durum="ASIL SATIŞ BÖLGESİNDE";renk="#f87171";ac="Fiyat "+f2(c)+", asıl satış bölgesinde ("+f2(g2)+" – "+f2(z.hi)+"). 1 yıllık zirveye %"+f1(Math.max(0,(z.hi/c-1)*100))+".";}}
+    if(c<g3){   /* alim tarafi: dusus suruyor mu? */
+      yon=c>y3?"✅ Düşüş yavaşladı: fiyat son 3 günün en yüksek kapanışının üstünde.":(r10<0?"⚠️ Düşüş sürüyor: son 10 günde −"+pc2(r10)+".":"↗ Son 10 günde +"+pc2(r10)+".");}
+    else{       /* satis tarafi: yukselis suruyor mu? */
+      yon=c<a3?"✅ Yükseliş yavaşladı: fiyat son 3 günün en düşük kapanışının altında.":(r10>0?"⚠️ Yükseliş sürüyor: son 10 günde +"+pc2(r10)+".":"↘ Son 10 günde −"+pc2(r10)+".");}
+    AZ.yon=yon;
+    if(c<=g7){durum="2. ALIM BÖLGESİNDE";renk="#34d399";ac="1 yıllık dibe "+pc2(1-z.lo/c)+" · satış bölgesine "+pc2(g3/c-1)+".";}
+    else if(c<=g6){durum="1. ALIM BÖLGESİNDE";renk="#a3e635";ac="2. alım bölgesine "+pc2(1-g7/c)+" · satış bölgesine "+pc2(g3/c-1)+".";}
+    else if(c<g3){durum="BEKLE";renk="#fbbf24";ac="Alım bölgesine "+pc2(1-g6/c)+" · satış bölgesine "+pc2(g3/c-1)+".";}
+    else if(c<g2){durum="1. SATIŞ BÖLGESİNDE";renk="#fb923c";ac="2. satış bölgesine "+pc2(g2/c-1)+" · alım bölgesine "+pc2(1-g6/c)+".";}
+    else{durum="2. SATIŞ BÖLGESİNDE";renk="#f87171";ac="1 yıllık zirveye "+pc2(Math.max(0,z.hi/c-1))+" · alım bölgesine "+pc2(1-g6/c)+".";}}
   else if(z.alim&&c>=z.alim[0]&&c<=z.alim[1]){durum="ALIM BÖLGESİNDE";renk="#34d399";ac="Fiyat alım bölgesinin içinde"+(z.kes&&c>=z.kes[0]&&c<=z.kes[1]?", hatta güçlü kısımda":"")+".";}
   else if(z.alim&&c>z.alim[1]){durum=dirYakin?"BEKLE · DİRENCE YAKIN":"BEKLE";renk="#fbbf24";ac="Alım bölgesinin %"+f1((c/z.alim[1]-1)*100)+" üstünde."+(dirYakin?" İlk direnç "+f2(ust[0].p)+" çok yakın.":"");}
   else if(c>z.lo*1.003){durum="DİBE YAKIN · DİKKAT";renk="#fb923c";ac="Fiyat son 1 yılın en alt bölgesinde (Fib 0,786 altı). 1 yıllık dip "+f2(z.lo)+", %"+f1((1-z.lo/c)*100)+" aşağıda.";}
   else{durum="ZAYIF · YENİ DİP";renk="#f87171";ac="Fiyat son 1 yılın dibinde ya da altında; yeni dip arayışı sürebilir.";}
-  if(riskAlti&&durum.indexOf("ZAYIF")<0){ac+=" Risk seviyesi ("+f2(z.risk)+") altında kapandı.";}
+  if(riskAlti&&!AZ&&durum.indexOf("ZAYIF")<0){ac+=" Risk seviyesi ("+f2(z.risk)+") altında kapandı.";}
   var yok,var_,onayH='';
   if(durum==="ALIM BÖLGESİNDE"&&!AZ){yok="Planına göre alınabilir bölge. Zarar kes "+f2(z.stopA)+" altı kapanış, ilk hedef "+(ust[0]?f2(ust[0].p):f2(z.h1))+".";}
-  else if(AZ&&durum==="ASIL ALIM BÖLGESİNDE"){yok="Fiyat asıl alım bölgesinde. Şimdiki fiyattan zarar kese ("+f2(AZ.st)+") kadar risk −%"+f1((1-AZ.st/c)*100)+". Parça parça almak için kademeler aşağıdaki Kademeli alım bölümünde.";}
-  else if(AZ&&durum.indexOf("ALIM BÖLGESİ · ")===0){yok="Fiyat alım bölgesinin içinde (üst kısım). Şimdiki fiyattan zarar kese ("+f2(AZ.st)+") kadar risk −%"+f1((1-AZ.st/c)*100)+". Parça parça almak için kademeler aşağıdaki Kademeli alım bölümünde.";}
-  else if(AZ&&durum==="BEKLE"){yok="Fiyat alım bölgesinin üstünde. Alım bölgesinin üst kısmı "+f2(AZ.g6)+" ve altı, şimdikinin %"+f1((1-AZ.g6/c)*100)+" aşağısı.";}
-  else if(AZ&&durum.indexOf("SATIŞ")>=0){yok="Fiyat 1 yıllık aralığın üst kısmında; alım bölgesi ("+f2(z.lo)+" – "+f2(AZ.g6)+") %"+f1((1-AZ.g6/c)*100)+" aşağıda.";}
+  else if(AZ&&durum.indexOf("ALIM BÖLGESİNDE")>0){yok="Zarar kes "+f2(AZ.st)+" altı kapanış (şimdiki fiyattan −%"+f1((1-AZ.st/c)*100)+"). Kademeler aşağıda.";}
+  else if(AZ&&durum==="BEKLE"){yok="1. alım bölgesi "+f2(AZ.g6)+" ve altı (şimdikinin −%"+f1((1-AZ.g6/c)*100)+").";}
+  else if(AZ&&durum.indexOf("SATIŞ")>=0){yok="1. alım bölgesi "+f2(AZ.g6)+" ve altı (şimdikinin −%"+f1((1-AZ.g6/c)*100)+").";}
   else if(durum.indexOf("BEKLE")===0){yok="Alım için "+f2(z.alim[1])+" ve altına gelmesi beklenebilir"+(z.kes?" (en güçlü kısım "+f2(z.kes[0])+" – "+f2(z.kes[1])+")":"")+". Şimdi alınırsa risk/getiri daha zayıf.";}
   else if(durum.indexOf("DİBE")===0){yok="Erken. Dip ("+f2(z.lo)+") henüz tutunmadı; kademeli onay bekle:";
     var stp=z.lo-z.atr,y3=Math.max(D[n][4],D[n-1][4],D[n-2][4]),pcs=function(x){return(x<0?"−":"+")+"%"+f1(Math.abs(x)*100);},
@@ -503,24 +509,23 @@ function kararOzet(z,o){var n=D.length-1,c=z.c,E=IND.ema,i,HT=TEST?TEST.h[SEC]:n
           +'<div class="onen"><div class="onet">⭐ En önemli not</div><div>Elinde nakit varsa acele etme: dip henüz tutunmadı ve geçmişte böyle düşüşlerde yolda ortanca %'+f1(Math.abs(mdo)*100)+' ek düşüş görülmüş. Tek seferde değil, küçük parçayla ve zarar kesi baştan koyarak, ancak '+f2(LV[0].p)+' üstü kapanışta başlamak veriye daha uygun.</div></div>';}}
     onayH+='<div style="font-size:10.5px;margin-top:8px;opacity:.85;line-height:1.45">Renkler: sarı ilk işaret · yeşil onay · mavi güçlü onay · kırmızı risk. Seviyeler fiyat hareketinden hesaplanır, yön tahmini değildir. Karar senin.</div></div>';}
   else{yok="Acele etme; fiyatın önce son 1 yılın dibi ("+f2(z.lo)+") üstüne çıkıp orada tutunması beklenebilir.";}
-  if(riskAlti)var_="Risk seviyesi kırıldı: pozisyonunu gözden geçir. Geçmişte bu hissede kırılmalar "+(HT&&HT.risk&&HT.risk.n>=ESIK_OLAY?"sonrası 3 ayda %"+f1(HT.risk.yuk*100)+" oranında toparlanmış.":"için yeterli örnek yok.");
-  else if(AZ&&durum.indexOf("SATIŞ")>=0)var_="Fiyat satış bölgesi"+(durum==="ASIL SATIŞ BÖLGESİNDE"?"nde":"nin alt kısmında")+" (Fib 0,236: "+f2(AZ.g2)+"); bu seviye geçmişte direnç olmuş.";
+  if(AZ&&durum.indexOf("SATIŞ")<0)var_="Zarar kes "+f2(AZ.st)+" altı kapanış"+(ust[0]?"; ilk direnç "+f2(ust[0].p):"")+".";
+  else if(riskAlti)var_="Risk seviyesi kırıldı: pozisyonunu gözden geçir. Geçmişte bu hissede kırılmalar "+(HT&&HT.risk&&HT.risk.n>=ESIK_OLAY?"sonrası 3 ayda %"+f1(HT.risk.yuk*100)+" oranında toparlanmış.":"için yeterli örnek yok.");
+  else if(AZ&&durum.indexOf("SATIŞ")>=0)var_="Fiyat "+(durum==="2. SATIŞ BÖLGESİNDE"?"2. satış bölgesinde (Fib 0,236 üstü: "+f2(AZ.g2)+")":"1. satış bölgesinde (Fib 0,382–0,236)")+"; bu bölge geçmişte direnç olmuş.";
   else if(dirYakin)var_="Tut; dirence ("+f2(ust[0].p)+") çok yakın, kısmi kâr almak düşünülebilir. "+f2(z.risk)+" altı kapanış risk.";
   else var_="Tut. "+f2(z.risk)+" altı kapanış risk seviyesi"+(ust[0]?"; ilk direnç "+f2(ust[0].p):"")+".";
   var BG={"#34d399":["#145240","#0f3a2e","#2fae85"],"#fbbf24":["#5a4614","#3f3110","#c9962a"],"#fb923c":["#5c3415","#41250f","#d9782f"],"#f87171":["#5c1f24","#41161a","#d0545b"]}[renk]||["#2e2850","#231f3d","#5b4fa8"];
   var m=maliyet(SEC),h='<div class="sec s0" style="background:#000;border-color:'+BG[2]+'"><div class="sh">🧭 Karar özeti <span>'+esc(SEC)+' · '+f2(c)+' TL</span></div>';
   h+='<div class="kd" style="color:#fff;border-color:'+renk+';background:'+renk+'55">'+durum+'</div><div class="ka">'+esc(ac)+'</div>';
   if(AZ){var bu=function(a){return a?' <b style="color:'+renk+'">◀ fiyat burada</b>':'';},
-      sat=function(bas,ara,acik,aktif){return'<div style="padding:7px 0;border-top:1px solid #2a2d45'+(aktif?';background:'+renk+'14':'')+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+bas+bu(aktif)+'</b><span style="white-space:nowrap">'+ara+'</span></div><div style="font-size:11.5px;color:#b8bad0">'+acik+'</div></div>';};
-    h+='<div style="font-size:12.5px;margin:2px 0 10px">';
-    if(c>=z.F(0.5))      /* fiyat 1 yillik araligin ust yarisinda: satis tarafi */
-      h+=sat("Asıl satış bölgesi",f2(AZ.g2)+" – "+f2(z.hi),"1 yıllık aralığın en üst kısmı (Fib 0,236 – zirve). Geçmişte bu bölge direnç olmuş.",c>=AZ.g2)
-        +sat("Alt kısım",f2(AZ.g3)+" – "+f2(AZ.g2),"Asıl bölgenin hemen altındaki Fibonacci aralığı (0,382–0,236). Satış bölgesine yaklaşılan kısım.",c>=AZ.g3&&c<AZ.g2)
-        +sat("Alt sınır",f2(AZ.g2),"Asıl satış bölgesinin başladığı fiyat. Üstündeki her fiyat asıl bölgede sayılır."+(c<AZ.g2?" Fiyat bunun "+f2(AZ.g2-c)+" (%"+f1((AZ.g2/c-1)*100)+") altında.":""),false);
+      sat=function(bas,ara,acik,aktif){return'<div style="padding:6px 0;border-top:1px solid #2a2d45'+(aktif?';background:'+renk+'14':'')+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+bas+bu(aktif)+'</b><span style="white-space:nowrap">'+ara+'</span></div>'+(acik?'<div style="font-size:11.5px;color:#b8bad0">'+acik+'</div>':'')+'</div>';};
+    h+='<div style="font-size:12.5px;margin:-2px 0 8px;color:#f4f4fa">'+AZ.yon+'</div><div style="font-size:12.5px;margin:2px 0 10px">';
+    if(c>=AZ.g3)
+      h+=sat("2. satış bölgesi",f2(AZ.g2)+" – "+f2(z.hi),"Fib 0,236 – 1 yıllık zirve",c>=AZ.g2)
+        +sat("1. satış bölgesi",f2(AZ.g3)+" – "+f2(AZ.g2),"Fib 0,382 – 0,236",c>=AZ.g3&&c<AZ.g2);
     else
-      h+=sat("Asıl alım bölgesi",f2(z.lo)+" – "+f2(AZ.g7),"1 yıllık aralığın en alt kısmı (dip – Fib 0,786). Zarar kes ve kademeli alım buna göre hesaplanır.",c<=AZ.g7)
-        +sat("Üst kısım",f2(AZ.g7)+" – "+f2(AZ.g6),"Asıl bölgenin hemen üstündeki Fibonacci aralığı (0,786–0,618). Hâlâ alım için kabul edilir, riski biraz daha yüksek.",c>AZ.g7&&c<=AZ.g6)
-        +sat("Üst sınır",f2(AZ.g7),"Asıl bölgenin bittiği fiyat. Altındaki her fiyat asıl bölgede sayılır."+(c>AZ.g7?" Fiyat bunun "+f2(c-AZ.g7)+" (%"+f1((c/AZ.g7-1)*100)+") üstünde.":""),false);
+      h+=sat("1. alım bölgesi",f2(AZ.g7)+" – "+f2(AZ.g6),"Fib 0,786 – 0,618",c>AZ.g7&&c<=AZ.g6)
+        +sat("2. alım bölgesi",f2(z.lo)+" – "+f2(AZ.g7),"1 yıllık dip – Fib 0,786",c<=AZ.g7);
     h+='</div>';}
   h+='<div class="kr"><b>Elinde yoksa</b>'+esc(yok)+'</div>';h+=onayH;h+='<div class="kr"><b>Elindeyse'+(m.q>0?' ('+m.q.toLocaleString("tr-TR")+' adet)':'')+'</b>'+esc(var_)+'</div>';
   h+='<div class="kg"><div><span>⬆️ Yukarıda</span>'+(ust.length?ust.slice(0,2).map(function(x){return'<b>'+f2(x.p)+'</b> <i>'+x.ad+'</i>';}).join("<br>"):'<b>zirve üstünde</b>')+'</div>'
@@ -553,10 +558,10 @@ function kademeli(z){var n=D.length-1,c=z.c,ev=[],last=-99,i,j,k;
      +'<div class="kds"><span class="kdn x">!</span><div><b>'+f2(z.lo-z.atr)+' altı kapanış</b><br><i>dip − 1 ATR; plan bozulur, yeni parça alma</i></div></div>';}
   else if(ALTN(SEC)&&!aktif&&c<=z.F(0.618)){var st=z.lo-z.atr,rk=function(p){return' · zarar kese <span class="dn">−%'+f1((1-st/p)*100)+'</span>';};
     uk=true;
-    h+='<div class="kdh"><b>Fiyat alım bölgesinin üst kısmında</b> (Fib 0,786–0,618). Kademeler şimdiki fiyattan dibe doğru:</div>'
-     +'<div class="kds"><span class="kdn">1</span><div><b>Şimdi · '+f2(c)+'</b><br><i>üst kısım; küçük ilk parça'+rk(c)+'</i></div></div>'
-     +'<div class="kds"><span class="kdn">2</span><div><b>Asıl bölge girişi · '+f2(giris)+'</b> <i>('+pc(giris/c-1)+')</i><br><i>Fib 0,786'+rk(giris)+'</i></div></div>'
-     +'<div class="kds"><span class="kdn">3</span><div><b>1 yıllık dip · '+f2(z.lo)+'</b> <i>('+pc(z.lo/c-1)+')</i><br><i>asıl bölgenin altı'+rk(z.lo)+'</i></div></div>'
+    h+='<div class="kdh"><b>Fiyat 1. alım bölgesinde</b> (Fib 0,786–0,618). Kademeler şimdiki fiyattan dibe doğru:</div>'
+     +'<div class="kds"><span class="kdn">1</span><div><b>Şimdi · '+f2(c)+'</b><br><i>1. alım bölgesi; küçük ilk parça'+rk(c)+'</i></div></div>'
+     +'<div class="kds"><span class="kdn">2</span><div><b>2. alım bölgesi girişi · '+f2(giris)+'</b> <i>('+pc(giris/c-1)+')</i><br><i>Fib 0,786'+rk(giris)+'</i></div></div>'
+     +'<div class="kds"><span class="kdn">3</span><div><b>1 yıllık dip · '+f2(z.lo)+'</b> <i>('+pc(z.lo/c-1)+')</i><br><i>2. alım bölgesinin alt ucu'+rk(z.lo)+'</i></div></div>'
      +'<div class="kds"><span class="kdn x">!</span><div><b>'+f2(st)+' altı kapanış</b><br><i>dip − 1 günlük ortalama oynaklık (ATR); plan bozulur, yeni parça alma</i></div></div>'
      +'<div class="kdh" style="font-size:11.5px">Uzun vade notu: zarar kes 1 yıllık dibe göre konuyor. Uzun vadeli tutuşta bu seviye dar kalabilir; dipten çok aşağı inerse kademeli planın da yeniden değerlendirilmesi gerekir.</div>';}
   else if(aktif){h+='<div class="kdh">Fiyat 1 yıllık dibin ya da altında; dayanak olacak bir dip seviyesi yok. Seviye vermiyorum, yeni dip arayışı sürüyor olabilir.</div>';}
