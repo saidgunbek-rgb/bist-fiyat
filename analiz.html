@@ -653,7 +653,9 @@ function butonlar(){
 
   if(FONMOD){var fl=FAV.filter(function(k){return H.stocks[k];}),fv=fl.indexOf(SEC)>=0;
     document.getElementById("altinlar").innerHTML=fl.map(function(k){return'<button data-k="'+esc(k)+'" class="'+(k===SEC?"on":"")+'">'+esc(k)+"</button>";}).join("")+'<button id="favtog" style="'+(fv?"":"border-color:#f59e0b;")+'">'+(fv?"★ Listemden çıkar":"☆ "+esc(SEC)+" listeme ekle")+'</button>'+(fl.length?"":'<span style="font-size:12px;color:var(--mut);align-self:center">Listen boş: aşağıdaki menüden fon seç, ☆ ile ekle.</span>');
-    var gl=document.querySelector("#altinkutu .gl");if(gl)gl.innerHTML="⭐ Seçtiğim fonlar <span>· hisse ve tematik fonlar, TEFAS günlük fiyatı</span>";}
+    var gl=document.querySelector("#altinkutu .gl");if(gl)gl.innerHTML="⭐ Seçtiğim fonlar <span>· hisse ve tematik fonlar, TEFAS günlük fiyatı</span>";
+    if(!document.getElementById("fonara")){var kt=document.getElementById("altinkutu"),w=document.createElement("div");w.style.marginTop="8px";
+      w.innerHTML='<input id="fonara" type="search" autocomplete="off" placeholder="🔎 Fon ara: kod ya da ad ('+Object.keys(H.stocks).length+' fon)" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid #4a4a66;background:rgba(255,255,255,.04);color:inherit;font-size:15px"><div class="row" id="fonsonuc" style="margin-top:6px"></div>';kt.appendChild(w);}}
   else document.getElementById("altinlar").innerHTML=alt.map(function(k){return'<button data-k="'+esc(k)+'" class="'+(k===SEC?"on":"")+'">'+esc(H.stocks[k].ad||k)+"</button>";}).join("");
   document.getElementById("donem").innerHTML=DONEM.map(function(d){return'<button data-d="'+d[1]+'" class="'+(d[1]===DON?"on":"")+'">'+d[0]+"</button>";}).join("");
   document.getElementById("mum").innerHTML=[["g","Günlük mum"],["h","Haftalık mum"]].map(function(m){return'<button data-m="'+m[0]+'" class="'+(MUM===m[0]?"on":"")+'">'+m[1]+"</button>";}).join("");
@@ -680,6 +682,11 @@ function fonEk(){if(!FONMOD)return;var el=document.getElementById("fonek");if(!e
     el.innerHTML=h;}
   if(FTAH!==null)return yaz();
   fetch(TAHMIN_URL+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch("fon-tahmin.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();});}).then(function(j){FTAH=j||{};yaz();}).catch(function(){FTAH={};yaz();});}
+function fonAra(){var el=document.getElementById("fonsonuc"),q=(document.getElementById("fonara").value||"").trim().toLocaleUpperCase("tr-TR");if(!el)return;if(!q){el.innerHTML="";return;}
+  var r=Object.keys(H.stocks).filter(function(k){return k.indexOf(q)===0||(H.stocks[k].ad||"").toLocaleUpperCase("tr-TR").indexOf(q)>=0;}).sort(function(a,b){return (b.indexOf(q)===0)-(a.indexOf(q)===0)||(a<b?-1:1);});
+  el.innerHTML=r.length?r.slice(0,20).map(function(k){var s=H.stocks[k];return'<button data-fk="'+esc(k)+'" style="text-align:left"><b>'+esc(k)+'</b> <span style="font-size:12px;opacity:.75">'+esc(s.tur||"")+' · '+esc((s.ad||"").slice(0,40))+'</span></button>';}).join("")+(r.length>20?'<span style="font-size:12px;color:var(--mut);align-self:center">+'+(r.length-20)+' fon daha, aramayı daralt</span>':""):'<span style="font-size:12px;color:var(--mut)">Eşleşen fon yok.</span>';}
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="fonara")fonAra();});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-fk]");if(!b||!FONMOD)return;var k=b.getAttribute("data-fk"),i=document.getElementById("fonara");if(i){i.value="";i.blur();}document.getElementById("fonsonuc").innerHTML="";sec(k);var c=document.getElementById("kart");if(c)setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"start"});},60);});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#favtog");if(!b||!FONMOD)return;var i=FAV.indexOf(SEC);if(i>=0)FAV.splice(i,1);else FAV.push(SEC);try{localStorage.setItem("fon-fav",JSON.stringify(FAV));}catch(x){}butonlar();});
 function ALTN(k){return !!(H&&H.stocks[k]&&H.stocks[k].grup==="altin");}
 /* Altin/gumus: hacim verisi guvenilir degil (vadeli kontrat), bu yuzden hacim profili fiyatta gecirilen gun sayisina gore (her gun 1) hesaplanir */
