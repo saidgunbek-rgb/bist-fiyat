@@ -1,5 +1,8 @@
 name: Fon tahmini fiyat
 on:
+  workflow_run:                    # fon fiyatlari guncellenince tahmin hemen yenilensin (gerceklesen sutunu dolsun, yeni gun tahmini yazilsin)
+    workflows: ["Yabanci fonlar", "Fon bulucu", "Borclanma fonlari", "Para piyasasi fonlari"]
+    types: [completed]
   schedule:
     - cron: "30 19 * * 1-5"
     - cron: "35 21 * * 1-5"
