@@ -1,10 +1,10 @@
 # Borclanma araclari fonlari tarayicisi (borclanma.yml tarafindan calistirilir).
 import json, time, datetime, re, inspect, urllib.request, traceback
 from concurrent.futures import ThreadPoolExecutor
+import tefas_yeni   # once: borsapy eskiyse gunceller; TEFAS yeni JSON adresi (eski /api/DB/* kapandi) yedek kaynak
 import borsapy as bp
-import tefas_yeni   # TEFAS yeni JSON adresi (eski /api/DB/* kapandi); fon listesi icin yedek/asil kaynak
 
-LOG = {"surum": getattr(bp, "__version__", "?"), "notlar": []}
+LOG = {"surum": getattr(bp, "__version__", "?"), "tefas_saglik": tefas_yeni.SAGLIK, "notlar": []}
 def not_(x):
     print(x); LOG["notlar"].append(str(x)[:300])
 for ad in ("screen_funds", "search_funds", "compare_funds"):
@@ -56,6 +56,7 @@ denemeler = [
     ("search_funds(BORÇLANMA ARAÇLARI)", lambda: bp.search_funds("BORÇLANMA ARAÇLARI", limit=1000)),
     ("search_funds(BORCLANMA)", lambda: bp.search_funds("BORCLANMA", limit=1000)),
     ("TEFAS yeni API (YAT)", lambda: tefas_yeni.liste("YAT")),
+    ("son onayli liste (yedek)", lambda: tefas_yeni.kayitli_liste("borclanma.json")),
 ]
 for ad, fn in denemeler:
     try:
@@ -217,7 +218,10 @@ not_("BIST100 (teyitli): %s" % BIST)
 def fon_isle(kod):
     out = {"k": kod}
     f = bp.Fund(kod)
-    info = dict(f.info)
+    try:
+        info = dict(f.info)
+    except Exception as e:          # borsapy veremezse TEFAS yeni API (getiri/valor/risk bos kalir)
+        info = tefas_yeni.bilgi_tam(kod, "borclanma.json"); out["yedek"] = "bilgi: " + info.get("_kaynak", "")
     ad = str(al(info, "name", "fund_name", "title") or al(aday.get(kod, {}), "name", "fund_name", "title") or "")
     kat = " ".join(str(al(info, x) or "") for x in ("category", "fund_type", "fund_class"))
     out.update(ad=ad, kat=kat.strip())
@@ -265,6 +269,13 @@ def fon_isle(kod):
             break
         except Exception as e:
             out["gecmis_hata"] = repr(e)[:150]
+    if not seri:                    # borsapy gecmisi veremezse TEFAS yeni API (tum fonlar tek seferde)
+        try:
+            seri, sk = tefas_yeni.seri_herhangi(kod)
+            if seri:
+                out["yedek"] = (out.get("yedek", "") + " gecmis: " + sk).strip()
+        except Exception as e:
+            out["gecmis_hata2"] = repr(e)[:150]
     seri.sort()
     # Pay bolunmesi / tasfiye gibi olagandisi fiyat sicramasi olan fon guvenilir karsilastirilamaz
     for (t0, v0), (t1, v1) in zip(seri, seri[1:]):
@@ -320,7 +331,9 @@ def fon_isle(kod):
     out["_seri"] = seri
     out.update(g=son, teyit=teyit, celiski=celiski, gun=len(seri),
                son_tarih=str(seri[-1][0]) if seri else None)
-    if celiski or not [k for k in teyit if k in DON]:
+    if not celiski and not [k for k in teyit if k in DON] and "bilgi" in out.get("yedek", "") and tefas_yeni.eski_tutuyor(kod, seri, "borclanma-seri.json"):
+        out["teyit_yolu"] = "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor"   # getiriler resmi fiyat gecmisinden
+    elif celiski or not [k for k in teyit if k in DON]:
         out["atla"] = "getirisi fiyat geçmişiyle tutmayan" if celiski else "getirisi teyit edilemeyen"
     return out
 

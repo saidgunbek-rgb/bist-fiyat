@@ -82,7 +82,11 @@ def ana():
         kaynaklar = [kay] if kay else []
         # Dosyadaki seri TEFAS fon botlarina bagli; onlar bozulursa fiyat gelmez. Bu yuzden canli kaynaklar da denenir
         # (ilk veri veren kullanilir): once TEFAS'in yeni JSON adresi, olmazsa borsapy.
-        for ad, fn in (("yeni_api", lambda: seri_yeni_api(k, kt)), ("borsapy", lambda: seri_tefas(k))):
+        def _ty():
+            import tefas_yeni           # adres kesfi + bagimsiz kutuphane (tefas-crawler) yedegi
+            s2, kk = tefas_yeni.seri_herhangi(k)
+            return {str(t): p for t, p in s2}, kk
+        for ad, fn in (("yeni_api", lambda: seri_yeni_api(k, kt)), ("borsapy", lambda: seri_tefas(k)), ("tefas_yeni", _ty)):
             try:
                 c, ck = fn()
             except Exception as e:
@@ -117,6 +121,12 @@ def ana():
         kt["durum"] = "ok"
     out = {"days": {d: days[d] for d in sorted(days)}, "kaynak": "TEFAS", "guncel": kontrol["zaman"]}
     json.dump(out, open("fon-fiyat.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    try:
+        import sys
+        if "tefas_yeni" in sys.modules:
+            kontrol["tefas_saglik"] = sys.modules["tefas_yeni"].SAGLIK
+    except Exception:
+        pass
     json.dump(kontrol, open("fon-fiyat-kontrol.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(kontrol["fonlar"])
 

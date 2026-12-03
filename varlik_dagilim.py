@@ -3,6 +3,10 @@
 # Dogrulanamayan fonda onceki dogrulanmis kayit (kendi tarihiyle) kalir.
 import json, time, datetime, traceback
 from concurrent.futures import ThreadPoolExecutor
+try:
+    import tefas_yeni   # borsapy eskiyse gunceller (TEFAS eski adresleri kapandi)
+except Exception:
+    pass
 import borsapy as bp
 
 BASLA = time.time(); SURE = 22 * 60

@@ -4,6 +4,10 @@
 # Ayni ay icin birden fazla kaynak varsa en guvenilir olan (q en yuksek) kalir. Dogrulanamayan yazilmaz ("—").
 # Ayrica: TEFAS fiyat gecmisi (grafik + buyume), son 12 ay toplami (kesin / en az), yillik tahmin, valor.
 import json, re, time, datetime, html
+try:
+    import tefas_yeni   # borsapy eskiyse gunceller (TEFAS eski adresleri kapandi)
+except Exception:
+    pass
 from datetime import date, timedelta
 
 BUGUN = (datetime.datetime.utcnow() + timedelta(hours=3)).date()
