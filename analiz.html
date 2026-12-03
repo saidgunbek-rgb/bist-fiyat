@@ -2,9 +2,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
 <title>Analiz</title>
-<script>if(/[?&]k=(altin|fon)/.test(location.search)){document.documentElement.className+=" altmod";document.title="Altın · Gümüş";}if(/[?&]k=fon/.test(location.search)){document.documentElement.className+=" fonmod";document.title="Fonlar";}</script>
+<script>if(/[?&]k=(altin|fon)/.test(location.search)){document.documentElement.className+=" altmod";document.title="Altın · Gümüş";}if(/[?&]k=fon/.test(location.search)){document.documentElement.className+=" fonmod fonyuk";document.title="Fonlar";}</script>
 <style>
 html.fonmod .t-ak,html:not(.fonmod) .t-fk{display:none!important}
+html.fonyuk .grp,html.fonyuk #kart,html.fonyuk #pmtop,html.fonyuk details.tum,html.fonyuk details.grp{display:none!important}
+html:not(.fonyuk) #fonyukle{display:none}
 html.altmod #hissekutu,html:not(.altmod) #altinkutu,html.altmod .t-bist,html:not(.altmod) .t-alt{display:none!important}
 :root{--bg:#12131c;--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--g:#26a69a;--r:#ef5350;--p:#8b7cf6;--ln:#2c2f44}
 *{box-sizing:border-box}body{margin:0 auto;max-width:560px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:14px 12px 30px}
@@ -104,8 +106,9 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 <div class="sub" id="sub"><span class="t-bist">Günlük mum grafiği · Fibonacci · EMA · Supertrend · WaveTrend</span><span class="t-alt"><span class="t-ak">Gram ve ons altın, gram ve ons gümüş · günlük mum grafiği · Fibonacci · EMA · Supertrend · WaveTrend</span><span class="t-fk">Seçtiğin hisse ve tematik fonlar · günlük fiyat · Fibonacci bölgeleri · durum · kademeli alım</span></span></div>
 <div id="uyari"></div>
 <details class="tum" id="panelk" open style="display:none"><summary id="panels">📣 Panel haberleri</summary><div id="panelhab" style="margin-top:8px"></div></details>
+<div id="fonyukle" style="margin:14px 0;padding:14px;border:1px solid #4a4a66;border-radius:12px;font-size:15px">⏳ Fon verisi yükleniyor… (144 fonun geçmişi, ilk açılışta birkaç saniye sürebilir)</div>
 <div class="grp g-h" id="hissekutu"><div class="gl">🏷️ Hisse</div><div class="row" id="hisseler"></div></div>
-<div class="grp g-a" id="altinkutu"><div class="gl">🥇 Altın · Gümüş <span>· uluslararası piyasa fiyatı, kuyumcu fiyatı değil</span></div><div class="row" id="altinlar"></div></div>
+<div class="grp g-a" id="altinkutu"><div class="gl"><span class="t-ak">🥇 Altın · Gümüş <span>· uluslararası piyasa fiyatı, kuyumcu fiyatı değil</span></span><span class="t-fk">⭐ Seçtiğim fonlar</span></div><div class="row" id="altinlar"></div></div>
 <details class="tum t-alt" id="orank" open style="display:none"><summary>⚖️ Altın / Gümüş Oranı</summary><div id="oran" style="margin-top:8px"></div></details>
 <div class="grp g-z"><div class="gl">🗓️ Dönem ve mum</div><div class="row sm" id="donem"></div><div class="row sm" id="mum"></div></div>
 <div class="grp g-g"><div class="gl">🧰 Göstergeler <span>· dokun: aç / kapat</span></div><div class="row sm" id="gost"></div></div>
@@ -671,6 +674,7 @@ function pembeBtn(){return;try{var O=olumluSet(),F={ema:["tr_yuk","tr_top","tr_z
    Fonun gunde tek fiyati var. Mum icin onceki fiyattan yeni fiyata cizilir (o = onceki fiyat, h/l = ikisinin yuksegi/dusugu);
    boylece Fibonacci bolgeleri ve zarar kes mesafesi (ATR) gunluk fiyat degisiminden hesaplanir. */
 function fonHazirla(j){Object.keys(j.stocks||{}).forEach(function(k){var s=j.stocks[k],a=s.s||[],d=[],i,p,c;for(i=0;i<a.length;i++){c=a[i][1];p=i?a[i-1][1]:c;d.push([a[i][0],p,Math.max(p,c),Math.min(p,c),c,1]);}s.d=d;s.son=a.length?a[a.length-1][0]:"";s.birim="TL";});
+  document.documentElement.classList.remove("fonyuk");
   if(!SEC||!j.stocks[SEC])SEC=FAV.filter(function(k){return j.stocks[k];})[0]||(j.stocks.IJC?"IJC":null);return j;}
 function fonEk(){if(!FONMOD)return;var el=document.getElementById("fonek");if(!el)return;var s=H.stocks[SEC];if(!s){el.innerHTML="";return;}
   function yaz(){var T=FTAH&&FTAH.fonlar&&FTAH.fonlar[SEC],n=D.length-1,c=D[n][4],ch=function(g){var i=Math.max(0,n-g);return(c/D[i][4]-1)*100;},pc=function(x){return'<span class="'+(x<0?"dn":"up")+'">'+(x<0?"−":"+")+"%"+f1(Math.abs(x))+"</span>";},h="";
@@ -902,6 +906,6 @@ if(PANEL){var pk0=document.getElementById("panelk");Array.prototype.forEach.call
   Promise.all([yukle(VERI_URL,"analiz.json"),yukle(ALTIN_URL,"altin.json")]).then(function(r){var st={};[r[0],r[1]].forEach(function(j){Object.keys((j&&j.stocks)||{}).forEach(function(k){if((j.stocks[k].d||[]).length>30)st[k]=j.stocks[k];});});H={stocks:st,updated:r[0]&&r[0].updated};panelHaber();setTimeout(ph_send,60);}).catch(function(){});
 }
 var ilk=PANEL?Promise.reject("panel"):FONMOD?yukle(FON_URL,"fon-analiz.json").then(fonHazirla):ALTMOD?(window.ALTIN?Promise.resolve(window.ALTIN):yukle(ALTIN_URL,"altin.json")):(window.VERI?Promise.resolve(window.VERI):yukle(VERI_URL,"analiz.json"));
-ilk.then(baslat).catch(function(er){if(er==="panel")return;document.getElementById("uyari").innerHTML='<div class="warn">'+(FONMOD?"Fon verisine":ALTMOD?"Altın verisine":"Analiz verisine")+' şu an ulaşılamadı. İnternet bağlantını kontrol edip sayfayı yenile.</div>';});
+ilk.then(baslat).catch(function(er){document.documentElement.classList.remove("fonyuk");if(er==="panel")return;document.getElementById("uyari").innerHTML='<div class="warn">'+(FONMOD?"Fon verisine":ALTMOD?"Altın verisine":"Analiz verisine")+' şu an ulaşılamadı. İnternet bağlantını kontrol edip sayfayı yenile.</div>';});
 })();
 </script></body></html>
