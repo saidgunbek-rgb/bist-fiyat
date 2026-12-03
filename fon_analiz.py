@@ -14,6 +14,7 @@ import tefas_yeni
 GUN = 1000            # kac takvim gunu geriye
 SAKLA = 650           # en fazla kac is gunu saklanir
 DOSYA = "fon-analiz.json"
+TATIL = []
 KONTROL = {"zaman": None, "durum": "", "fon_sayisi": 0, "yazilan": 0, "korunan": [], "eksik": [], "dogrulama_yok": [],
            "reddedilen": [], "tefas_saglik": None}
 
@@ -73,6 +74,53 @@ def temizle(seri):
     return {x: seri[x] for x in t if x not in atla and seri[x] > 0}
 
 
+def _CEVAP_VAR():
+    return bool(getattr(tefas_yeni, "_CEVAP", None)) and not getattr(tefas_yeni, "_OLU", None)
+
+
+def _gun(t):
+    return datetime.date.fromisoformat(t)
+
+
+def bosluk_doldur(T, eski_st, ilk, tatil):
+    """Tum fonlarin tarihlerinin birlesiminde 5 takvim gununden uzun bosluk (tatil degil, eksik pencere) varsa
+    o araligi 7 gunluk parcalarla, her parcayi 3 kez deneyerek yeniden ceker. Ilk tarihten oncesine bakilmaz."""
+    tum = set()
+    for v in T.values():
+        tum |= set(v)
+    for v in eski_st.values():
+        tum |= set(t for t, _ in (v.get("s") or []))
+    tum = sorted(t for t in tum if t >= ilk)
+    bos = [(a, b) for a, b in zip(tum, tum[1:]) if (_gun(b) - _gun(a)).days > 5 and a + ".." + b not in tatil]
+    dolan = []
+    for a, b in bos:
+        bas = _gun(a) + datetime.timedelta(days=1)
+        son = _gun(b) - datetime.timedelta(days=1)
+        while bas <= son:
+            bit = min(bas + datetime.timedelta(days=6), son)
+            for _ in range(3):
+                try:
+                    rows = tefas_yeni.sorgula("YAT", "", datetime.datetime.combine(bas, datetime.time()),
+                                              datetime.datetime.combine(bit, datetime.time()))
+                except Exception:
+                    rows = []
+                if rows:
+                    for x in rows:
+                        k = str(x.get("fonKodu") or "").upper().strip()
+                        t, p = tefas_yeni._tarih(x.get("tarih")), float(x.get("fiyat") or 0)
+                        if k and t and p > 0:
+                            T.setdefault(k, {})[t] = p
+                    break
+                time.sleep(3)
+            time.sleep(1)
+            bas = bit + datetime.timedelta(days=1)
+        yeni = sorted(t for v in T.values() for t in v if a < t < b)
+        if not yeni and _CEVAP_VAR():
+            tatil.append(a + ".." + b)          # TEFAS cevap verdi ama fiyat yok: resmi tatil; bir daha sorulmaz
+        dolan.append("%s..%s: %s" % (a, b, "dolduruldu" if yeni else "TEFAS'ta bu aralikta fiyat yok (tatil olabilir)"))
+    KONTROL["bosluk"] = dolan
+
+
 def main():
     simdi = datetime.datetime.utcnow() + datetime.timedelta(hours=3)
     KONTROL["zaman"] = simdi.strftime("%Y-%m-%d %H:%M")
@@ -83,19 +131,36 @@ def main():
         yaz_kontrol(); return 1
     eski = oku(DOSYA, {}) or {}
     eski_st = eski.get("stocks") or {}
+    global TATIL
+    TATIL = list(eski.get("tatil") or [])
 
+    # Ilk calismada ~3 yil cekilir; sonraki calismalarda sadece son 45 gun (eski kayit zaten var), eksik araliklar ayrica doldurulur.
+    gecmis_var = sum(1 for v in eski_st.values() if len(v.get("s") or []) >= 200) >= 0.5 * len(liste)
     try:
-        T = tefas_yeni.toplu("YAT", gun=GUN)["seri"]
+        T = tefas_yeni.toplu("YAT", gun=45 if gecmis_var else GUN)["seri"]
     except Exception as e:
         T = {}
         KONTROL["toplu_hata"] = repr(e)[:160]
+    T = {k: dict(v) for k, v in T.items()}
+    ilk = (simdi.date() - datetime.timedelta(days=GUN - 30)).isoformat()
+    try:
+        bosluk_doldur(T, eski_st, ilk, TATIL)
+    except Exception as e:
+        KONTROL["bosluk_hata"] = repr(e)[:160]
 
     yeni_st = {}
     for kod, (ad, tur) in sorted(liste.items()):
         eskis = ((eski_st.get(kod) or {}).get("s")) or []
         seri = dict(T.get(kod) or {})
         kaynak = "TEFAS yeni API"
-        if len(seri) < 20:                                # toplu veride yoksa tek tek yedek kaynaklari dene
+        if not eskis and len(seri) < 200:                 # yeni eklenen fon: gecmisini tek basina cek
+            try:
+                g = tefas_yeni.gecmis(kod, gun=GUN)
+                if len(g) > len(seri):
+                    seri = dict(g)
+            except Exception:
+                pass
+        if len(seri) < 20 and len(eskis) < 20:            # hic veri yoksa yedek kaynaklari dene
             try:
                 lst, kay = tefas_yeni.seri_herhangi(kod)
                 seri = {str(t): float(p) for t, p in lst}
@@ -132,7 +197,7 @@ def main():
         yaz_kontrol(); return 1
     son_gun = max((s["s"][-1][0] for s in yeni_st.values() if s.get("s")), default="")
     KONTROL["durum"] = "tamam: %d fon yazildi, %d eski kayit korundu, %d eksik" % (KONTROL["yazilan"], len(KONTROL["korunan"]), len(KONTROL["eksik"]))
-    json.dump({"updated": son_gun, "updatedAt": KONTROL["zaman"], "stocks": yeni_st}, open(DOSYA, "w", encoding="utf-8"),
+    json.dump({"updated": son_gun, "updatedAt": KONTROL["zaman"], "tatil": TATIL, "stocks": yeni_st}, open(DOSYA, "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     yaz_kontrol()
     return 0
