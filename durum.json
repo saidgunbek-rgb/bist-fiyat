@@ -1,7 +1,7 @@
 {
  "bist": {
-  "b": 11107.58,
-  "d": "2026-12-02",
+  "b": null,
+  "d": "2026-12-03",
   "gunler": {
    "2026-11-19": true,
    "2026-11-20": true,
@@ -14,11 +14,8 @@
    "2026-12-01": true,
    "2026-12-02": true
   },
-  "kaynaklar": [
-   "yahoo",
-   "borsapy"
-  ],
-  "teyit": true
+  "kaynaklar": [],
+  "teyit": false
  },
  "deneme": {
   "fiyat|2026-11-30": {
@@ -32,6 +29,10 @@
   "fiyat|2026-12-02": {
    "n": 2,
    "son": "2026-12-03T00:05"
+  },
+  "fiyat|2026-12-03": {
+   "n": 1,
+   "son": "2026-12-03T19:09"
   },
   "fon|2026-11-30": {
    "n": 1,
@@ -85,6 +86,10 @@
    "n": 1,
    "son": "2026-12-02T20:03"
   },
+  "karne|2026-12-03": {
+   "n": 0,
+   "son": null
+  },
   "kutuphane|2026-12-01": {
    "n": 1,
    "son": "2026-12-01T19:58"
@@ -95,25 +100,25 @@
   }
  },
  "enf": {
-  "k": "borsapy:latest",
+  "k": "onceki",
   "t": "2026-12-03",
   "y": 30.08
  },
- "islem_gunu": "2026-12-02",
+ "islem_gunu": "2026-12-03",
  "kaynaklar": {
   "fiyat": {
-   "deneme": 2,
-   "durum": "ok",
+   "deneme": 1,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "Teyit edilemeyen: THYAO, FROTO",
    "saat": "2026-12-02T21:05:49Z",
-   "veri": "2026-12-02"
+   "veri": "2026-12-03"
   },
   "fon": {
-   "deneme": 2,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
+   "not": "Bugünün fon taraması yok",
    "saat": "2026-12-03T11:53:40Z",
    "veri": "2026-12-03"
   },
@@ -122,25 +127,25 @@
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-12-03 14:42",
-   "veri": "2026-12-03 14:42"
+   "saat": "2026-12-03 18:48",
+   "veri": "2026-12-03 18:48"
   },
   "karne": {
-   "deneme": 1,
+   "deneme": 0,
    "durum": "deneniyor",
    "maks": 4,
-   "not": "THYAO fiyatı uyuşmuyor, FROTO fiyatı uyuşmuyor · seans kapanınca (18:15 sonrası) yeniden hesaplanacak",
+   "not": "bugünün hesabı yok",
    "saat": "2026-12-03T07:35:59Z",
    "veri": "2026-12-03"
   },
   "kutuphane": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
+   "not": "bugünün verisi yok",
    "saat": "2026-12-02T19:55:33Z",
    "veri": "2026-12-02"
   }
  },
- "kontrolAt": "2026-12-03T13:41:42Z"
+ "kontrolAt": "2026-12-03T16:09:04Z"
 }
