@@ -21,7 +21,7 @@ concurrency:
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -332,6 +332,8 @@ jobs:
               out = {"k": kod}
               f = bp.Fund(kod)
               try:
+                  if not tefas_yeni.BORSAPY_OK:
+                      raise RuntimeError("borsapy eski surum, yedege gec")
                   info = dict(f.info)
               except Exception as e:
                   info = tefas_yeni.bilgi_tam(kod, "yabanci.json", "BYF" if aday.get(kod, {}).get("_tur") == "BYF" else "YAT"); out["yedek"] = "bilgi: " + info.get("_kaynak", "")
@@ -363,7 +365,7 @@ jobs:
                   return dict(out, atla="TEFAS'ta alınamıyor (özel fon / TEFAS'a kapalı)")
               seri, bv = [], []
               bas5 = (datetime.date.today() - datetime.timedelta(days=5 * 366 + 20)).isoformat()
-              for donem in ("max", "bas5", "5y", "2y", "1y"):
+              for donem in (("max", "bas5", "5y", "2y", "1y") if tefas_yeni.BORSAPY_OK else ()):
                   try:
                       df = f.history(start=bas5) if donem == "bas5" else f.history(period=donem)
                       if df is None or len(df) == 0:
@@ -492,7 +494,10 @@ jobs:
               fonlar.append(r)
 
           # TEFAS portfoy dagilimi (varlik turu agirliklari) - kota asimina karsi tek tek, bekleyerek
+          ESKI_YAB = tefas_yeni.kayitli("yabanci.json")
           def dagilim_al(k):
+              if not tefas_yeni.BORSAPY_OK:          # kutuphane calismiyor: son onayli dagilim korunur
+                  return (ESKI_YAB.get(k) or {}).get("dagilim") or []
               hata = None
               for d in range(5):
                   try:
@@ -571,6 +576,7 @@ jobs:
           PY
 
       - name: Kaydet
+        if: always()
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
