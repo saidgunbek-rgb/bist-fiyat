@@ -2,6 +2,7 @@
 import json, time, datetime, re, inspect, urllib.request, traceback
 from concurrent.futures import ThreadPoolExecutor
 import borsapy as bp
+import tefas_yeni   # TEFAS yeni JSON adresi (eski /api/DB/* kapandi); fon listesi icin yedek/asil kaynak
 
 LOG = {"surum": getattr(bp, "__version__", "?"), "notlar": []}
 def not_(x):
@@ -54,6 +55,7 @@ denemeler = [
     ("search_funds(hisse)", lambda: bp.search_funds("hisse", limit=1000)),
     ("search_funds(HİSSE SENEDİ)", lambda: bp.search_funds("HİSSE SENEDİ", limit=1000)),
     ("search_funds(HISSE)", lambda: bp.search_funds("HISSE", limit=1000)),
+    ("TEFAS yeni API (YAT)", lambda: tefas_yeni.liste("YAT")),
 ]
 for ad, fn in denemeler:
     try:
