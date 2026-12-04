@@ -616,7 +616,9 @@ function kararOzet(z,o){KOARG=[z,o];KOMUM=MUM;var n=D.length-1,c=z.c,E=IND.ema,i
   else if(dirYakin)var_="Tut; dirence ("+f2(ust[0].p)+") çok yakın, kısmi kâr almak düşünülebilir. "+f2(z.risk)+" altı kapanış risk.";
   else var_="Tut. "+f2(z.risk)+" altı kapanış risk seviyesi"+(ust[0]?"; ilk direnç "+f2(ust[0].p):"")+".";
   var RZ=durum,RA="",TRY=trendYon();
-  if(TRY&&!/YENİ DİP|DİBE/.test(durum)){var kk=TRY.k,uu=TRY.uz,et=TRY.hw?" (haftalık)":" (günlük)";
+  if(TRY){var kk=TRY.k,uu=TRY.uz,et=TRY.hw?" (haftalık)":" (günlük)";
+    if(/YENİ DİP|DİBE/.test(durum)){RA=kk===1?"dönüş teyitli":kk===0?"dönüş başlıyor":"düşüş sürüyor";}
+    else 
     if(/ALIM/.test(durum)){if(kk===1){RA="dönüş teyitli";renk="#34d399";}else if(kk===0){RA="dönüş başlıyor";renk="#fbbf24";}else{RA="düşüş sürüyor";renk="#fbbf24";}}
     else if(/SATIŞ/.test(durum)){if(kk===1){RA="yükseliş sürüyor";renk="#fbbf24";}else if(kk===0){RA="yön belirsiz";renk="#fbbf24";}else{RA="düşüş başladı";renk="#f87171";}}
     else if(/BEKLE/.test(durum)){var dy=/DİRENCE/.test(durum)?" · dirence yakın":"";
