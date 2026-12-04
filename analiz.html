@@ -615,21 +615,18 @@ function kararOzet(z,o){KOARG=[z,o];KOMUM=MUM;var n=D.length-1,c=z.c,E=IND.ema,i
   else if(AZ&&durum.indexOf("SATIŞ")>=0)var_="Fiyat "+(durum==="2. SATIŞ BÖLGESİNDE"?"2. satış bölgesinde (Fib 0,236 üstü: "+f2(AZ.g2)+")":"1. satış bölgesinde (Fib 0,382–0,236)")+"; bu bölge geçmişte direnç olmuş.";
   else if(dirYakin)var_="Tut; dirence ("+f2(ust[0].p)+") çok yakın, kısmi kâr almak düşünülebilir. "+f2(z.risk)+" altı kapanış risk.";
   else var_="Tut. "+f2(z.risk)+" altı kapanış risk seviyesi"+(ust[0]?"; ilk direnç "+f2(ust[0].p):"")+".";
-  var RZ=durum,RA="",TRY=trendYon();
+  var RZ=durum,RA="",RO="",TRY=trendYon();
   if(TRY){var kk=TRY.k,uu=TRY.uz,et=TRY.hw?" (haftalık)":" (günlük)";
-    if(/YENİ DİP|DİBE/.test(durum)){RA=kk===1?"dönüş teyitli":kk===0?"dönüş başlıyor":"düşüş sürüyor";}
-    else 
-    if(/ALIM/.test(durum)){if(kk===1){RA="dönüş teyitli";renk="#34d399";}else if(kk===0){RA="dönüş başlıyor";renk="#fbbf24";}else{RA="düşüş sürüyor";renk="#fbbf24";}}
-    else if(/SATIŞ/.test(durum)){if(kk===1){RA="yükseliş sürüyor";renk="#fbbf24";}else if(kk===0){RA="yön belirsiz";renk="#fbbf24";}else{RA="düşüş başladı";renk="#f87171";}}
+    RO=kk===1?'<b style="color:#39ff88">▲</b> ':kk===0?'<b style="color:#fbbf24">◆</b> ':'<b style="color:#ff6b6b">▼</b> ';
+    if(/YENİ DİP|DİBE|ALIM/.test(durum)){RA=kk===1?"dönüş teyitli":kk===0?"dönüş başlıyor":"düşüş sürüyor";}
+    else if(/SATIŞ/.test(durum)){RA=kk===1?"yükseliş sürüyor":kk===0?"yön belirsiz":"düşüş başladı";}
     else if(/BEKLE/.test(durum)){var dy=/DİRENCE/.test(durum)?" · dirence yakın":"";
-      if(kk===1&&uu!==-1){RZ="YÜKSELİŞTE";RA="dipten dönüş teyitli"+dy;renk="#60a5fa";}
-      else if(kk===1){RZ="BEKLE";RA="tepki yükselişi"+dy;renk="#fbbf24";}
-      else if(kk===0){RZ="BEKLE";RA="yön belirsiz"+dy;renk="#fbbf24";}
-      else{RZ="BEKLE";RA="düşüşte"+dy;renk="#f87171";}}
+      if(kk===1&&uu!==-1){RZ="YÜKSELİŞTE";RA="dönüş teyitli"+dy;}else if(kk===1){RA="tepki yükselişi"+dy;}else if(kk===0){RA="yön belirsiz"+dy;}else{RA="düşüşte"+dy;}}
     if(RA)RA+=et;}
+  renk=/YENİ DİP/.test(durum)?"#f87171":/DİBE|ALIM/.test(durum)?"#34d399":/SATIŞ/.test(durum)?"#fb923c":"#60a5fa";
   var BG={"#60a5fa":["#1e3a5f","#1e3a5f","#60a5fa"],"#34d399":["#145240","#0f3a2e","#2fae85"],"#fbbf24":["#5a4614","#3f3110","#c9962a"],"#fb923c":["#5c3415","#41250f","#d9782f"],"#f87171":["#5c1f24","#41161a","#d0545b"]}[renk]||["#2e2850","#231f3d","#5b4fa8"];
   var m=maliyet(SEC),h='<div class="sec s0" style="background:linear-gradient(180deg,'+BG[1]+' 0%,#1b1d2a 60%);border-color:'+BG[2]+'"><div class="sh">🧭 Karar özeti <span>'+esc(SEC)+' · '+f2(c)+' TL</span></div>';
-  h+='<div class="kd" style="color:#fff;border-color:'+renk+';background:'+renk+'55">'+RZ+(RA?'<span style="display:block;font-size:12px;font-weight:600;opacity:.92;margin-top:1px">'+RA+'</span>':'')+'</div><div class="ka">'+esc(ac)+'</div>'+kararTrend(durum);
+  h+='<div class="kd" style="color:#fff;border-color:'+renk+';background:'+renk+'55">'+RZ+(RA?'<span style="display:block;font-size:12px;font-weight:600;margin-top:1px">'+RO+RA+'</span>':'')+'</div><div class="ka">'+esc(ac)+'</div>'+kararTrend(durum);
   if(AZ){var bu=function(a){return a?' <b style="color:'+renk+'">◀ fiyat burada</b>':'';},
       sat=function(bas,ara,acik,aktif){return'<div style="padding:6px 0;border-top:1px solid #2a2d45'+(aktif?';background:'+renk+'14':'')+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+bas+bu(aktif)+'</b><span style="white-space:nowrap">'+ara+'</span></div>'+(acik?'<div style="font-size:11.5px;color:#b8bad0">'+acik+'</div>':'')+'</div>';};
     h+='<div style="font-size:12.5px;margin:-2px 0 8px;color:#f4f4fa">'+AZ.yon+'</div><div style="font-size:12.5px;margin:2px 0 10px">';
