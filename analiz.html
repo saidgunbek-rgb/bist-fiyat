@@ -425,9 +425,8 @@ function teyitKart(){var el=document.getElementById("teyg");if(!el||!CD||!CI)ret
     return h+"</div>";};
   var aktif=function(n){var T=teyit(n);return T&&!T.ilk&&(!T.ok||T.gun-TEYK+1<=TEYTAZE);};
   var TUM=[5,13,39,20,50,100,200],AK=TUM.filter(aktif),DG=TUM.filter(function(n){return AK.indexOf(n)<0;});
-  if(AK.length&&AK.indexOf(TEYSEC)<0&&!TEYDIGER)TEYSEC=AK[0];
-  el.innerHTML=teyGenel()+(AK.length?'<div class="tey-g">Şu an aktif · teyit yeni geldi ya da bekleniyor</div>'+AK.map(row).join(""):'<div class="tey-n" style="margin-top:4px">Şu an yeni kırılım yok: son '+TEYTAZE+' '+br+' içinde teyit alan ya da teyit bekleyen EMA bulunmuyor.</div>')
-    +(DG.length?'<div class="tey-r" id="teydg" style="text-align:center;color:var(--mut);font-size:12px">'+(TEYDIGER?"▴ Diğer EMA'ları gizle":"▾ Diğer EMA'lar ("+DG.length+") · eski kırılımlar")+'</div>'+(TEYDIGER?DG.map(row).join(""):""):"")
+  if(AK.length&&AK.indexOf(TEYSEC)<0)TEYSEC=AK[0];
+  el.innerHTML=teyGenel()+(AK.length?'<div class="tey-g">Şu an aktif · teyit yeni geldi ya da bekleniyor</div>'+AK.map(row).join(""):'<div class="tey-g">Yeni kırılım yok · son '+TEYTAZE+' '+br+' içinde teyit alan ya da bekleyen EMA bulunmuyor. Seçili çizginin son durumu:</div>'+row(TEYSEC))
     +'<div class="tey-n">Kural: fiyatın çizginin aynı tarafında <b>'+TEYK+' '+(MUM==="h"?"haftalık":"günlük")+' kapanış</b> = teyit. Aktif = son '+TEYTAZE+' '+br+' içinde teyit almış ya da teyit bekleyen. Bir satıra dokununca grafikte o çizginin kırılımı (▲/▼) ve teyidi (✓) görünür. Teyit, hareketin süreceğinin garantisi değildir; bilgi amaçlıdır, al/sat önerisi değildir.'+(teySon().pv?'<br>'+(MUM==="h"?"Bu haftanın mumu":"Bugünkü mum")+' henüz kapanmadığı için sayılmadı; kapanış gelince güncellenir.':'')+'</div>';
   var S=teyit(TEYSEC),sm=document.getElementById("teys");
   if(sm)sm.innerHTML="⏱️ Kırılım teyidi"+(S?'<span class="tey-s">· EMA '+TEYSEC+': <span style="color:'+teyRenk(S)+'">'+teyAd(S)+"</span></span>":"");}
