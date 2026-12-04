@@ -108,13 +108,24 @@ for dosya in ("fonlar.json", "yabanci.json"):
 HOSTLAR = ["https://fonturkey.com.tr", "https://www.tefas.gov.tr"]
 YOLLAR = ["/api/funds/dagilimSiraliGetirDosya", "/api/funds/dagilimSiraliGetirT", "/api/funds/dagilimSiraliGetir"]
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-ETIKET = {"HS": "Hisse Senedi", "YHS": "Yabancı Hisse Senedi", "FKB": "Yatırım Fonları Katılma Payları", "TR": "Ters-Repo",
-          "VINT": "Vadeli İşlemler Nakit Teminatları", "VMTL": "Mevduat (TL)", "VMD": "Mevduat (Döviz)",
-          "YBYF": "Yabancı Borsa Yatırım Fonları", "TPP": "Takasbank Para Piyasası", "BYF": "Borsa Yatırım Fonları Katılma Payları",
-          "GSYKB": "Girişim Sermayesi Yatırım Fonları Katılma Payları", "FB": "Finansman Bonosu", "KHTL": "Katılma Hesabı (TL)",
-          "OST": "Özel Sektör Tahvili", "GYKB": "Gayrimenkul Yatırım Fonları Katılma Payları",
-          "OSKS": "Özel Sektör Kira Sertifikaları", "DT": "Devlet Tahvili", "KM": "Kıymetli Madenler", "R": "Repo",
-          "HB": "Hazine Bonosu", "BB": "Banka Bonosu"}          # kodu emin olunmayan kalemler "Diğer"e toplanir (toplam yine dogrulanir)
+ETIKET = {"HS": "Hisse Senedi", "YHS": "Yabancı Hisse Senedi", "DT": "Devlet Tahvili", "HB": "Hazine Bonosu",
+          "KBA": "Kamu Dış Borçlanma Araçları", "KIBD": "Döviz Cinsi Kamu İç Borçlanma Araçları", "YBKB": "Yabancı Kamu Borçlanma Araçları",
+          "KMKBA": "Kıymetli Madenler Cinsinden Kamu Borçlanma Araçları", "BB": "Banka Bonosu", "FB": "Finansman Bonosu",
+          "OST": "Özel Sektör Tahvili", "OSDB": "Özel Sektör Dış Borçlanma Araçları", "YBOSB": "Yabancı Özel Sektör Borçlanma Araçları",
+          "DB": "Döviz Ödemeli Bono", "DOT": "Dövize Ödemeli Tahvil", "VDM": "Varlığa Dayalı Menkul Kıymetler",
+          "YBA": "Yabancı Borçlanma Aracı", "YMK": "Yabancı Menkul Kıymet", "R": "Repo", "TR": "Ters-Repo",
+          "BPP": "Borsa İstanbul Para Piyasası", "TPP": "Takasbank Para Piyasası", "BTAA": "BİST Taahhütlü İşlem Pazarı Alım",
+          "BTAS": "BİST Taahhütlü İşlem Pazarı Satım", "VM": "Vadeli Mevduat", "VMTL": "Mevduat (TL)", "VMD": "Mevduat (Döviz)",
+          "VMAU": "Mevduat (Altın)", "KH": "Katılım Hesabı", "KHTL": "Katılma Hesabı (TL)", "KHD": "Katılma Hesabı (Döviz)",
+          "KHAU": "Katılma Hesabı (Altın)", "KKS": "Kamu Kira Sertifikaları", "KKSTL": "Kamu Kira Sertifikaları (TL)",
+          "KKSD": "Kamu Kira Sertifikaları (Döviz)", "KKSYD": "Kamu Yurt Dışı Kira Sertifikaları", "OSKS": "Özel Sektör Kira Sertifikaları",
+          "OKSYD": "Özel Sektör Yurt Dışı Kira Sertifikaları", "KM": "Kıymetli Madenler", "KMBYF": "Kıymetli Madenler Cinsinden BYF",
+          "KMKKS": "Kıymetli Madenler Cinsinden Kamu Kira Sertifikaları", "BYF": "Borsa Yatırım Fonları Katılma Payları",
+          "YYF": "Yatırım Fonları Katılma Payları", "YBYF": "Yabancı Borsa Yatırım Fonları", "FKB": "Yatırım Fonları Katılma Payları",
+          "GYY": "Gayrimenkul Yatırımları", "GAS": "Gayrimenkul Sertifikası", "GYKB": "Gayrimenkul Yatırım Fonları Katılma Payları",
+          "GSYY": "Girişim Sermayesi Yatırımları", "GSYKB": "Girişim Sermayesi Yatırım Fonları Katılma Payları",
+          "T": "Türev Araçları", "VINT": "Vadeli İşlemler Nakit Teminatları", "D": "Diğer", "EUT": "Eurobonds"}
+# (kod -> ad: TEFAS'in 54 kodunun tam listesi; listede olmayan yeni kod "Diğer"e toplanir, toplam yine dogrulanir)
 META = {"TARIH", "FONKODU", "FONUNVAN", "BILFIYAT", "FIYAT", "FONTIPI", "FONTURKOD", "FONTURACIKLAMA", "PORTFOYBUYUKLUK",
         "KISISAYISI", "TEDAVULDEKIPAYSAYISI", "FONGRUP", "KURUCUKOD", "UNVANTIP", "SFONTURKOD", "FONUNVANTIP", "FONKOD", "KOD", "AD", "ID"}
 
@@ -154,7 +165,10 @@ def satir_coz(r):
         else: return None, "toplam %%%.1f" % top
     liste = sorted(((k, round(v, 1)) for k, v in d.items() if v >= 0.05), key=lambda a: -a[1])
     kucuk = round(top - sum(v for _, v in liste), 1)
-    if kucuk >= 0.1: liste.append(("Diğer", kucuk))
+    if kucuk >= 0.1:
+        liste = [(a, round(b + kucuk, 1)) if a == "Diğer" else (a, b) for a, b in liste]
+        if not any(a == "Diğer" for a, _ in liste): liste.append(("Diğer", kucuk))
+        liste.sort(key=lambda a: -a[1])
     return [[a, b] for a, b in liste], None
 
 DOGRUDAN = {}
