@@ -428,6 +428,7 @@ function teyitKart(){var el=document.getElementById("teyg");if(!el||!CD||!CI)ret
   if(AK.length&&AK.indexOf(TEYSEC)<0)TEYSEC=AK[0];
   el.innerHTML=teyGenel()+(AK.length?'<div class="tey-g">Şu an aktif · teyit yeni geldi ya da bekleniyor</div>'+AK.map(row).join(""):'<div class="tey-g">Yeni kırılım yok · son '+TEYTAZE+' '+br+' içinde teyit alan ya da bekleyen EMA bulunmuyor. Seçili çizginin son durumu:</div>'+row(TEYSEC))
     +'<div class="tey-n">Kural: fiyatın çizginin aynı tarafında <b>'+TEYK+' '+(MUM==="h"?"haftalık":"günlük")+' kapanış</b> = teyit. Aktif = son '+TEYTAZE+' '+br+' içinde teyit almış ya da teyit bekleyen. Bir satıra dokununca grafikte o çizginin kırılımı (▲/▼) ve teyidi (✓) görünür. Teyit, hareketin süreceğinin garantisi değildir; bilgi amaçlıdır, al/sat önerisi değildir.'+(teySon().pv?'<br>'+(MUM==="h"?"Bu haftanın mumu":"Bugünkü mum")+' henüz kapanmadığı için sayılmadı; kapanış gelince güncellenir.':'')+'</div>';
+  try{var KT=document.getElementById("ktrend");if(KT)KT.outerHTML=kararTrend();}catch(_){}
   var S=teyit(TEYSEC),sm=document.getElementById("teys");
   if(sm)sm.innerHTML="⏱️ Kırılım teyidi"+(S?'<span class="tey-s">· EMA '+TEYSEC+': <span style="color:'+teyRenk(S)+'">'+teyAd(S)+"</span></span>":"");}
 function legend(){var i=CROSS>=0?CROSS:CD.length-1,r=CD[i],p=i>0?CD[i-1][4]:null,ch=p?(r[4]/p-1)*100:null;
@@ -523,6 +524,13 @@ function bolgeOran(kv){var t=kv.b+kv.f+kv.s;return t?{t:t,b:kv.b/t,f:kv.f/t}:nul
 /* Karar ozeti: fiyatin plan seviyelerine gore NEREDE oldugu (yon tahmini degil).
    Alim bolgesi / risk / direnc hisseye ozel seviyelerdir; "1 aylik olasi aralik" bu hissenin kendi gecmisindeki
    son 2 yilindaki 21 gunluk fiyat degisimlerinin %10 ve %90 dilimlerinden hesaplanir (gecmis oynakliga gore 10 aydan 8'inde bu aralikta kalmis). */
+function kararTrend(){try{if(!CD||!CI)return"";var L=teySon().i,hw=MUM==="h";
+  var u=0,d=0,b=0;[5,13,20].forEach(function(n){var e=CI.ema[n];if(e[L]==null||e[L-1]==null)return;var a1=CD[L][4]>e[L],a0=CD[L-1][4]>e[L-1];if(a1&&a0)u++;else if(!a1&&!a0)d++;else b++;});
+  if(u+d+b===0)return"";var r,t;
+  if(u===3){r="#39ff88";t="▲ yukarı · fiyat EMA 5·13·20'nin üstünde, dönüş teyitli.";}
+  else if(d===3){r="#ff6b6b";t="▼ aşağı · fiyat EMA 5·13·20'nin altında, düşüşün durduğuna dair teyit yok.";}
+  else{r="#fbbf24";t="◆ karışık · kısa ortalamaların bir kısmı döndü, teyit henüz tam değil.";}
+  return'<div id="ktrend" style="font-size:12.5px;margin:0 0 9px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.06);line-height:1.45"><span style="color:#c9cbe0">Kısa vade trend ('+(hw?"haftalık":"günlük")+' kapanış):</span> <b style="color:'+r+'">'+t+'</b></div>';}catch(e){return"";}}
 function kararOzet(z,o){var n=D.length-1,c=z.c,E=IND.ema,i,HT=TEST?TEST.h[SEC]:null;
   var ust=[0.236,0.382,0.5,0.618,0.786,0].map(function(r){return{p:z.F(r),ad:r===0?"1 yıllık zirve":"Fib "+String(r).replace(".",",")};}).filter(function(x){return x.p>c*1.003;}).sort(function(a,b){return a.p-b.p;});
   var alt=[0.236,0.382,0.5,0.618,0.786,1].map(function(r){return{p:z.F(r),ad:r===1?"1 yıllık dip":"Fib "+String(r).replace(".",",")};});
@@ -600,7 +608,7 @@ function kararOzet(z,o){var n=D.length-1,c=z.c,E=IND.ema,i,HT=TEST?TEST.h[SEC]:n
   else var_="Tut. "+f2(z.risk)+" altı kapanış risk seviyesi"+(ust[0]?"; ilk direnç "+f2(ust[0].p):"")+".";
   var BG={"#34d399":["#145240","#0f3a2e","#2fae85"],"#fbbf24":["#5a4614","#3f3110","#c9962a"],"#fb923c":["#5c3415","#41250f","#d9782f"],"#f87171":["#5c1f24","#41161a","#d0545b"]}[renk]||["#2e2850","#231f3d","#5b4fa8"];
   var m=maliyet(SEC),h='<div class="sec s0" style="background:#000;border-color:'+BG[2]+'"><div class="sh">🧭 Karar özeti <span>'+esc(SEC)+' · '+f2(c)+' TL</span></div>';
-  h+='<div class="kd" style="color:#fff;border-color:'+renk+';background:'+renk+'55">'+durum+'</div><div class="ka">'+esc(ac)+'</div>';
+  h+='<div class="kd" style="color:#fff;border-color:'+renk+';background:'+renk+'55">'+durum+'</div><div class="ka">'+esc(ac)+'</div>'+kararTrend();
   if(AZ){var bu=function(a){return a?' <b style="color:'+renk+'">◀ fiyat burada</b>':'';},
       sat=function(bas,ara,acik,aktif){return'<div style="padding:6px 0;border-top:1px solid #2a2d45'+(aktif?';background:'+renk+'14':'')+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+bas+bu(aktif)+'</b><span style="white-space:nowrap">'+ara+'</span></div>'+(acik?'<div style="font-size:11.5px;color:#b8bad0">'+acik+'</div>':'')+'</div>';};
     h+='<div style="font-size:12.5px;margin:-2px 0 8px;color:#f4f4fa">'+AZ.yon+'</div><div style="font-size:12.5px;margin:2px 0 10px">';
