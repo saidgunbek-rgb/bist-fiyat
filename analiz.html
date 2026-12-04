@@ -160,6 +160,7 @@ var FONMOD=/[?&]k=fon/.test(location.search),ALTMOD=/[?&]k=(altin|fon)/.test(loc
 var FON_URL="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/fon-analiz.json",TAHMIN_URL="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/fon-tahmin.json",FAV=[],FTAH=null;try{FAV=JSON.parse(localStorage.getItem("fon-fav")||"[]")||[];}catch(e){FAV=[];}
 var KUR=FONMOD?"fon":"ürün",KURDE=FONMOD?"fonda":"üründe",KURUN=FONMOD?"fonun":"ürünün";
 var DON=+(ls("analiz-donem")||250)||250,SEC=ls(SECK);
+(function(){var m=location.search.match(/[?&]s=([^&]+)/);if(m&&!ALTMOD){SEC=decodeURIComponent(m[1]).toUpperCase();try{localStorage.setItem(SECK,SEC);}catch(e){}}})();
 var D=null,H=null,IND=null,CD=null,CI=null,CROSS=-1,MUM=ls("analiz-mum")||"g";
 function haftalik(d){var o=[],k=null;d.forEach(function(r){var t=new Date(r[0]+"T12:00:00Z"),gn=(t.getUTCDay()+6)%7,pz=new Date(t.getTime()-gn*864e5).toISOString().slice(0,10);
   if(pz!==k){o.push([r[0],r[1],r[2],r[3],r[4],r[5]||0]);k=pz;}else{var w=o[o.length-1];w[2]=Math.max(w[2],r[2]);w[3]=Math.min(w[3],r[3]);w[4]=r[4];w[5]+=r[5]||0;}});return o;}

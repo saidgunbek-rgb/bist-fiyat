@@ -38,6 +38,7 @@ textarea{width:100%;min-height:78px;background:#12131c;color:var(--tx);border:1.
 .grh{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;margin-bottom:6px}
 .arb{background:var(--card2);color:var(--mut);border:1px solid transparent;border-radius:8px;padding:3px 9px;font:inherit;font-size:12px;margin-left:5px;cursor:pointer}
 .arb.on{border-color:var(--p);color:var(--p)}
+.tkoz{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:var(--tx);background:rgba(124,92,255,.10);border:1px solid rgba(124,92,255,.35);border-radius:12px;padding:10px 12px;margin-top:4px}.tkoz1{font-size:12px;color:var(--mut)}.tkoz2{font-size:16px;font-weight:800;margin-top:2px}.tkoz3{font-size:12px;color:var(--mut);margin-top:3px}.tkoz4{font-size:13px;font-weight:700;color:#a99bff;text-align:right;white-space:nowrap}
 .tk{margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)}
 .tkh{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .bd{font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--card2)}
@@ -206,7 +207,7 @@ function summary(code,s){
 var DUR={alim:["Alım bölgesi","var(--g)"],alim2:["2. alım bölgesi","var(--g)"],bekle:["Bekle / tut","var(--y)"],kar_al:["Kâr al bölgesi","var(--r)"],dikkat:["Dibe yakın · dikkat","var(--y)"],risk:["Risk: risk çizgisinin altında","var(--r)"]};
 var TRN={yukari:["Trend: yükseliş","var(--g)"],asagi:["Trend: düşüş","var(--r)"],yatay:["Trend: yatay","var(--y)"],toparlanma:["Trend: toparlanma","var(--y)"],zayiflama:["Trend: zayıflama","var(--y)"]};
 function lvl(ad,deger,alt,renk,simdi){return'<div class="lvl'+(simdi?' now':'')+'" style="border-left-color:'+renk+'"><div class="a"><span>'+ad+(simdi?' <span style="color:var(--mut);font-size:12px">· '+(simdi===2?'fiyat bunun altında':'fiyat burada')+'</span>':'')+'</span><b>'+deger+'</b></div><div class="s">'+alt+'</div></div>';}
-function tekHtml(k,t,fiyat){t=NS(t);if(!t||!(t.son>0))return"";
+function tekHtmlEski(k,t,fiyat){t=NS(t);if(!t||!(t.son>0))return"";
   var d=DUR[t.durum]||["",""],tr=TRN[t.trend]||["",""],p=t.son,h="";
   h+='<div class="tk"><div class="tkh"><span class="bd" style="color:'+tr[1]+'">'+tr[0]+'</span></div>';
   var L=[[t.h2,lvl("Satış hedefi 2",f2(t.h2)+" TL",esc(t.h2n),"var(--r)",false)],
@@ -226,6 +227,14 @@ function tekHtml(k,t,fiyat){t=NS(t);if(!t||!(t.son>0))return"";
     ms+='<br>Senin maliyetin: '+f2(m.c)+' TL ('+(kz>=0?"+":"")+f1(kz).replace("-","−")+'%)'+(uz>0?' · Kâr al hedefi 1\'e uzaklık: %'+f1(uz):'');}
   h+='<div class="mal">'+ms+'</div><div class="src">Seviyeler '+esc(trD(t.tarih))+' kapanışına göre, iki ya da daha fazla kaynakta doğrulanmış '+t.gun+' günlük fiyatla hesaplandı.'+(t._ns?' Analiz sayfasıyla aynı hesap.':(t.yontem==="gecici"?' Geçici hesap: bu hissenin mum verisi Analiz\'e eklenince seviyeler Analiz ile aynı olacak.':''))+'</div></div>';
   return h;}
+/* Sade teknik ozet: seviye listesi yerine tek satir durum + Analiz sayfasina baglanti (bolgeler, grafik ve kademeler orada). */
+function tekHtml(k,t,fiyat){t=NS(t);if(!t||!(t.son>0))return"";
+  var d=DUR[t.durum]||["",""],tr=TRN[t.trend]||["",""],p=fiyat>0?fiyat:t.son,h="";
+  var bt=t.bolge&&t.durum==="risk"?" · fiyat "+(t.bolge==="alim2"?"2. alım":"alım")+" bölgesinde":"";
+  h+='<div class="tk"><div class="tkh"><span class="bd" style="color:'+tr[1]+'">'+tr[0]+'</span></div>';
+  h+='<a class="tkoz" href="analiz.html?s='+encodeURIComponent(k)+'" target="_top"><div><div class="tkoz1">📊 Teknik görünüm</div><div class="tkoz2" style="color:'+d[1]+'">'+esc(d[0])+bt+'</div><div class="tkoz3">Fiyat '+f2(p)+' TL · 1 yıl dip '+f2(t.dip)+' / zirve '+f2(t.zirve)+'</div></div><span class="tkoz4">Grafik ve<br>bölgeler ›</span></a>';
+  var m=MAL[k];if(m&&m.q>0&&m.c>0){var kz=(p/m.c-1)*100;h+='<div class="mal">Senin maliyetin: <b style="color:var(--tx)">'+f2(m.c)+' TL</b> (<span style="color:'+(kz>=0?"var(--g)":"var(--r)")+'">'+(kz>=0?"+":"−")+f1(Math.abs(kz))+'%</span>)</div>';}
+  return h+'</div>';}
 var GOR={olumlu:["Olumlu","var(--g)"],notr:["Nötr","var(--y)"],olumsuz:["Olumsuz","var(--r)"]};
 function uzunHtml(u){if(!u||!u.gor)return"";var g=GOR[u.gor]||["",""],h='<div class="uz"><div class="uzh"><span>'+(u.tur==="kisa"?"Kısa vadeli işlem için":"Uzun vadeli yatırımcı için")+'</span><span style="color:'+g[1]+'">'+g[0]+'</span></div>';
   h+='<div class="uzo">'+esc(u.oneri)+'</div>';
