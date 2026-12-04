@@ -165,6 +165,38 @@ def ata():
     return {"AYA": out}
 
 # ------------------------------------------------------------ kaynak 2: KAP (kupon / kar payi odemesi bildirimleri)
+_SLUG = None
+def kap_kimlik(k, P, IDS):
+    """KAP fon kimligi (objId): kayitli dosya -> KAP'in kendi fon listesi sayfasi -> saglayicinin aramasi."""
+    if IDS.get(k):
+        return IDS[k], "kayit"
+    global _SLUG
+    if _SLUG is None:
+        _SLUG = {}
+        for kat in ("YF", "BYF", "YYF"):
+            try:
+                t = get("https://www.kap.org.tr/tr/YatirimFonlari/%s" % kat, 60)
+                for tam, kod in re.findall(r"fon-bilgileri/(?:ozet|genel)/(([a-z0-9]{2,4})-[a-z0-9-]+)", t):
+                    _SLUG.setdefault(kod.upper(), tam)
+            except Exception:
+                pass
+    yol = _SLUG.get(k)
+    if yol:
+        for tur_ in ("genel", "ozet"):
+            try:
+                m = re.search(r'objId[\\"\':]+([A-Fa-f0-9]{32})', get("https://www.kap.org.tr/tr/fon-bilgileri/%s/%s" % (tur_, yol)))
+                if m:
+                    return m.group(1), "kap-liste"
+            except Exception:
+                pass
+    try:
+        x = P.get_fund_id(k)
+        if x:
+            return x, "saglayici"
+    except Exception:
+        pass
+    return None, None
+
 def kap():
     out = {}
     try:
@@ -178,9 +210,13 @@ def kap():
     for k in FONLAR:
         o = {"durum": None}
         try:
-            fid = IDS.get(k) or P.get_fund_id(k)
+            fid, o["id_kaynak"] = kap_kimlik(k, P, IDS)
             if not fid:
                 o["durum"] = "KAP fon kimligi yok"; KONTROL["kaynaklar"]["kap_" + k] = o; continue
+            try:
+                P._fund_id_cache[k] = fid          # saglayici kimligi kendi aramadan degil buradan alsin
+            except Exception:
+                pass
             ds = P.get_disclosures(k, days=500) or []
             o["bildirim_sayisi"] = len(ds)
             kup = [x for x in ds if re.search(r"kupon|kar payı|kâr payı|temettü", " ".join(str(v) for v in x.values()), re.I)]
