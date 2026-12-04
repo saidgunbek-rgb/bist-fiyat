@@ -138,7 +138,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
   <div class="wtt" id="rsit"></div>
   <canvas id="rsi" height="110"></canvas>
 </div>
-<details class="tum" id="teyit" open><summary id="teys">⏱️ Kırılım teyidi</summary><div id="teyg" style="margin-top:6px"></div></details>
+<div id="teyit" style="display:none"><span id="teys"></span></div>
 <div id="karar"></div>
 <div id="oneri"></div>
 <details class="tum" id="haberk" style="display:none"><summary>📰 Haber akışı</summary><div id="haber" style="margin-top:8px"></div></details>
@@ -407,7 +407,7 @@ function teyGenel(){var GR=[["Kısa",[5,13,20]],["Orta",[39,50]],["Uzun",[100,20
   else c="Vadeler karışık → net bir yön yok, sinyaller zayıf.";
   return'<div style="padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.05);margin:2px 0 4px"><div style="font-size:11px;color:var(--mut);font-weight:700;margin-bottom:5px">Genel görünüm</div><div style="display:flex;gap:12px;font-size:12.5px;flex-wrap:wrap">'
     +R.map(function(r){return'<span><span style="color:var(--mut)">'+r.ad+'</span> '+Y(r)+'</span>';}).join("")+'</div><div style="font-size:12.5px;margin-top:6px;line-height:1.45">'+c+'</div></div>';}
-function teyitKart(){var el=document.getElementById("teyg");if(!el||!CD||!CI)return;
+function teyitKart(){var el=document.getElementById("kteyit");if(!el||!CD||!CI)return;
   var key=SEC+"|"+MUM+"|"+CD.length+"|"+CD[CD.length-1][4]+"|"+TEYSEC+"|"+(GI?1:0);if(key===TEYKEY)return;TEYKEY=key;
   var br=MUM==="h"?"hafta":"gün",bd=MUM==="h"?"haftadır":"gündür",fm=function(i){return trD(CD[i][0]);};
   var row=function(n){var T=teyit(n),sel=n===TEYSEC,c=EMA_RENK[n];
@@ -524,13 +524,23 @@ function bolgeOran(kv){var t=kv.b+kv.f+kv.s;return t?{t:t,b:kv.b/t,f:kv.f/t}:nul
 /* Karar ozeti: fiyatin plan seviyelerine gore NEREDE oldugu (yon tahmini degil).
    Alim bolgesi / risk / direnc hisseye ozel seviyelerdir; "1 aylik olasi aralik" bu hissenin kendi gecmisindeki
    son 2 yilindaki 21 gunluk fiyat degisimlerinin %10 ve %90 dilimlerinden hesaplanir (gecmis oynakliga gore 10 aydan 8'inde bu aralikta kalmis). */
-function kararTrend(){try{if(!CD||!CI)return"";var L=teySon().i,hw=MUM==="h";
-  var u=0,d=0,b=0;[5,13,20].forEach(function(n){var e=CI.ema[n];if(e[L]==null||e[L-1]==null)return;var a1=CD[L][4]>e[L],a0=CD[L-1][4]>e[L-1];if(a1&&a0)u++;else if(!a1&&!a0)d++;else b++;});
-  if(u+d+b===0)return"";var r,t;
-  if(u===3){r="#39ff88";t="▲ yukarı · fiyat EMA 5·13·20'nin üstünde, dönüş teyitli.";}
-  else if(d===3){r="#ff6b6b";t="▼ aşağı · fiyat EMA 5·13·20'nin altında, düşüşün durduğuna dair teyit yok.";}
-  else{r="#fbbf24";t="◆ karışık · kısa ortalamaların bir kısmı döndü, teyit henüz tam değil.";}
-  return'<div id="ktrend" style="font-size:12.5px;margin:0 0 9px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.06);line-height:1.45"><span style="color:#c9cbe0">Kısa vade trend ('+(hw?"haftalık":"günlük")+' kapanış):</span> <b style="color:'+r+'">'+t+'</b></div>';}catch(e){return"";}}
+function kararTrend(DUR){try{DUR=String(DUR||"");if(!CD||!CI)return"";var L=teySon().i,hw=MUM==="h";
+  var yon=function(L2){var u=0,d=0,b=0;L2.forEach(function(n){var e=CI.ema[n];if(e[L]==null||e[L-1]==null)return;var a1=CD[L][4]>e[L],a0=CD[L-1][4]>e[L-1];if(a1&&a0)u++;else if(!a1&&!a0)d++;else b++;});var t=u+d+b;return t===0?null:u===t?1:d===t?-1:0;};
+  var k=yon([5,13,20]),uz=yon([100,200]);if(k==null)return"";var r,t;
+  if(k===1){r="#39ff88";t="▲ yukarı · fiyat EMA 5·13·20'nin üstünde, dönüş teyitli";}
+  else if(k===-1){r="#ff6b6b";t="▼ aşağı · düşüşün durduğuna dair teyit yok";}
+  else{r="#fbbf24";t="◆ karışık · kısa ortalamaların bir kısmı döndü, teyit tam değil";}
+  var uzH="";if(uz!=null){var ur=uz===1?"#39ff88":uz===-1?"#ff6b6b":"#fbbf24",ut=uz===1?"▲ yukarı":uz===-1?"▼ aşağı":"◆ karışık",son=(k===-1&&uz===1)?" → yükseliş trendi içinde düzeltme":(k===1&&uz===-1)?" → düşüş trendi içinde tepki":(k===uz&&k!==0)?" → kısa ve uzun vade aynı yönde":"";
+    uzH='<br><span style="color:#9a9ab0">Uzun vade (EMA 100·200):</span> <b style="color:'+ur+'">'+ut.slice(0,1)+'</b><span style="color:#e6e6ee">'+ut.slice(1)+son+'</span>';}
+  var bol=/ALIM|DİBE/.test(DUR)?"a":/SATIŞ/.test(DUR)?"s":"o",oz,oc;
+  if(bol==="a"){if(k===-1){oz="Fiyat ucuz bölgede, ama düşüş henüz durmadı.";oc="#fbbf24";}else if(k===1){oz="Fiyat ucuz bölgede ve kısa vadede dönüş teyitli.";oc="#39ff88";}else{oz="Fiyat ucuz bölgede; kısa vadede dönüş başlıyor ama teyit tam değil.";oc="#fbbf24";}}
+  else if(bol==="s"){if(k===1){oz="Fiyat pahalı bölgede, ama yükseliş henüz durmadı.";oc="#fbbf24";}else if(k===-1){oz="Fiyat pahalı bölgede ve kısa vadede düşüş teyitli.";oc="#ff6b6b";}else{oz="Fiyat pahalı bölgede; kısa vadede yön karışık.";oc="#fbbf24";}}
+  else{oz="Fiyat orta bölgede; kısa vade "+(k===1?"yukarı":k===-1?"aşağı":"karışık")+".";oc="#e6e6ee";}
+  var ozet='<div style="font-weight:700;color:'+oc+';margin-bottom:5px;font-size:13px">📌 '+oz+'</div>';
+  var kh="";try{var B=null;[5,13,20,39,50,100,200].forEach(function(n){var T=teyit(n);if(T&&!T.ilk&&(!B||T.k>B.k))B=T;});
+    if(B){TEYSEC=B.n;var fm=function(i){return trD(CD[i][0]).slice(0,5);},kr=teyRenk(B),ok=B.ok;
+      kh='<br><span style="color:#9a9ab0">Son kırılım:</span> <span style="color:#e6e6ee">EMA '+B.n+' <b style="color:'+(B.up?"#39ff88":"#ff6b6b")+'">'+(B.up?"▲":"▼")+'</b> '+(B.up?"yukarı":"aşağı")+' · '+fm(B.k)+(hw?" haftası":"")+(ok?(TEYK>1?" kırıldı, "+fm(B.t)+" teyit ✓":" · teyitli ✓"):' · teyit için '+(TEYK-B.gun)+' kapanış daha')+'</span>';}}catch(_){}
+  return'<div style="font-size:12.5px;margin:0 0 9px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.06);line-height:1.55">'+ozet+'<span style="color:#9a9ab0">Kısa vade ('+(hw?"haftalık":"günlük")+'):</span> <span style="color:#e6e6ee">'+t.replace(/^(▲|▼|◆)/,'<b style="color:'+r+'">$1</b>')+'</span>'+uzH+kh+'</div>';}catch(e){return"";}}
 function kararOzet(z,o){var n=D.length-1,c=z.c,E=IND.ema,i,HT=TEST?TEST.h[SEC]:null;
   var ust=[0.236,0.382,0.5,0.618,0.786,0].map(function(r){return{p:z.F(r),ad:r===0?"1 yıllık zirve":"Fib "+String(r).replace(".",",")};}).filter(function(x){return x.p>c*1.003;}).sort(function(a,b){return a.p-b.p;});
   var alt=[0.236,0.382,0.5,0.618,0.786,1].map(function(r){return{p:z.F(r),ad:r===1?"1 yıllık dip":"Fib "+String(r).replace(".",",")};});
@@ -607,8 +617,8 @@ function kararOzet(z,o){var n=D.length-1,c=z.c,E=IND.ema,i,HT=TEST?TEST.h[SEC]:n
   else if(dirYakin)var_="Tut; dirence ("+f2(ust[0].p)+") çok yakın, kısmi kâr almak düşünülebilir. "+f2(z.risk)+" altı kapanış risk.";
   else var_="Tut. "+f2(z.risk)+" altı kapanış risk seviyesi"+(ust[0]?"; ilk direnç "+f2(ust[0].p):"")+".";
   var BG={"#34d399":["#145240","#0f3a2e","#2fae85"],"#fbbf24":["#5a4614","#3f3110","#c9962a"],"#fb923c":["#5c3415","#41250f","#d9782f"],"#f87171":["#5c1f24","#41161a","#d0545b"]}[renk]||["#2e2850","#231f3d","#5b4fa8"];
-  var m=maliyet(SEC),h='<div class="sec s0" style="background:#000;border-color:'+BG[2]+'"><div class="sh">🧭 Karar özeti <span>'+esc(SEC)+' · '+f2(c)+' TL</span></div>';
-  h+='<div class="kd" style="color:#fff;border-color:'+renk+';background:'+renk+'55">'+durum+'</div><div class="ka">'+esc(ac)+'</div>'+kararTrend();
+  var m=maliyet(SEC),h='<div class="sec s0" style="background:linear-gradient(180deg,'+BG[1]+' 0%,#1b1d2a 60%);border-color:'+BG[2]+'"><div class="sh">🧭 Karar özeti <span>'+esc(SEC)+' · '+f2(c)+' TL</span></div>';
+  h+='<div class="kd" style="color:#fff;border-color:'+renk+';background:'+renk+'55">'+durum+'</div><div class="ka">'+esc(ac)+'</div>'+kararTrend(durum);
   if(AZ){var bu=function(a){return a?' <b style="color:'+renk+'">◀ fiyat burada</b>':'';},
       sat=function(bas,ara,acik,aktif){return'<div style="padding:6px 0;border-top:1px solid #2a2d45'+(aktif?';background:'+renk+'14':'')+'"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+bas+bu(aktif)+'</b><span style="white-space:nowrap">'+ara+'</span></div>'+(acik?'<div style="font-size:11.5px;color:#b8bad0">'+acik+'</div>':'')+'</div>';};
     h+='<div style="font-size:12.5px;margin:-2px 0 8px;color:#f4f4fa">'+AZ.yon+'</div><div style="font-size:12.5px;margin:2px 0 10px">';
@@ -624,7 +634,7 @@ function kararOzet(z,o){var n=D.length-1,c=z.c,E=IND.ema,i,HT=TEST?TEST.h[SEC]:n
     +'<div><span>⬇️ İnebileceği destekler</span>'+(alt2.length?alt2.map(function(x){return'<b>'+f2(x.p)+'</b> <i>'+x.ad+'</i>';}).join("<br>"):'<b>1 yıllık dibin altında</b>')+'</div></div>';
   if(p10!=null)h+='<div class="kx">📏 <b>1 aylık olası aralık: '+f2(c*(1+p10))+' – '+f2(c*(1+p90))+'</b><br>Bu hissenin son 2 yılında 1 aylık fiyat değişimleri 10 seferden 8\'inde %'+f1(p10*100).replace("-","−")+' ile %+'+f1(p90*100)+' arasında kalmış. Tahmin değil, geçmiş oynaklığın bugünkü fiyata uygulanmışı.</div>';
   h+='<div class="lj2" style="margin-top:6px">Bu özet fiyatın plan seviyelerine göre yerini gösterir, yükselecek ya da düşecek demez. Karar senin.</div></div>';
-  document.getElementById("karar").innerHTML=h+(durum.indexOf("DİBE")===0?"":kademeli(z));kararGizle();}
+  document.getElementById("karar").innerHTML=h+(durum.indexOf("DİBE")===0?"":kademeli(z));kararGizle();TEYKEY="";try{teyitKart();}catch(_){}}
 /* Karar ozetinde en onemli kisim (durum, seviyeler, en onemli not) acik kalir; gerisi dokununca acilir */
 function kararGizle(){try{var K=document.getElementById("karar");if(!K)return;
   function sar(list,baslik){list=list.filter(function(e){return e&&e.parentNode;});if(!list.length)return;var d=document.createElement("details");d.className="gz";var sm=document.createElement("summary");sm.textContent=baslik;d.appendChild(sm);list[0].parentNode.insertBefore(d,list[0]);list.forEach(function(e){d.appendChild(e);});}
