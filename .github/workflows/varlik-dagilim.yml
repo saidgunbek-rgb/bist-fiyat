@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Gerekli paketler
-        run: pip install borsapy 2>&1 | tail -1
+        run: pip install -U borsapy 2>&1 | tail -1
       - name: TEFAS varlik dagilimini oku
         timeout-minutes: 30
         run: python3 varlik_dagilim.py
