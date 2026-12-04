@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-04 12:48",
+ "zaman": "2026-12-04 21:16",
  "kaynaklar": {
   "kuveyt": {
    "durum": "ok",
@@ -11,9 +11,27 @@
    "durum": "ok",
    "bulunan": 8
   },
-  "kap": {
-   "durum": "HATA",
-   "hata": "saglayici: ModuleNotFoundError(\"No module named 'borsapy._providers.kap_holdings'\")"
+  "kap_saglayici": {
+   "kurulu": "ModuleNotFoundError(\"No module named 'borsapy._providers.kap_holdings'\")",
+   "kaynak": "PyPI borsapy 0.11.0 (bagimliliksiz)"
+  },
+  "kap_KPA": {
+   "durum": "KAP fon kimligi yok"
+  },
+  "kap_KPD": {
+   "durum": "KAP fon kimligi yok"
+  },
+  "kap_GSP": {
+   "durum": "KAP fon kimligi yok"
+  },
+  "kap_KPH": {
+   "durum": "HATA: DataNotAvailableError('Fund not found in KAP: KPH')"
+  },
+  "kap_AYA": {
+   "durum": "KAP fon kimligi yok"
+  },
+  "kap_FBC": {
+   "durum": "KAP fon kimligi yok"
   },
   "yedek": {
    "durum": "ok",
@@ -24,42 +42,42 @@
    "gun": 519,
    "ilk": "2024-09-11",
    "son": "2026-12-04",
-   "onay": "471/471 ortak gun tutuyor"
+   "onay": "472/472 ortak gun tutuyor"
   },
   "fiyat_KPD": {
    "donem": "TEFAS yeni API",
    "gun": 470,
    "ilk": "2024-11-20",
    "son": "2026-12-04",
-   "onay": "461/461 ortak gun tutuyor"
+   "onay": "462/462 ortak gun tutuyor"
   },
   "fiyat_GSP": {
    "donem": "TEFAS yeni API",
    "gun": 883,
    "ilk": "2023-03-27",
    "son": "2026-12-04",
-   "onay": "544/544 ortak gun tutuyor"
+   "onay": "545/545 ortak gun tutuyor"
   },
   "fiyat_KPH": {
    "donem": "TEFAS yeni API",
    "gun": 566,
    "ilk": "2024-07-04",
    "son": "2026-12-04",
-   "onay": "480/480 ortak gun tutuyor"
+   "onay": "482/482 ortak gun tutuyor"
   },
   "fiyat_AYA": {
    "donem": "TEFAS yeni API",
    "gun": 883,
    "ilk": "2023-03-27",
    "son": "2026-12-04",
-   "onay": "544/544 ortak gun tutuyor"
+   "onay": "545/545 ortak gun tutuyor"
   },
   "fiyat_FBC": {
    "donem": "TEFAS yeni API",
    "gun": 826,
    "ilk": "2023-06-19",
    "son": "2026-12-04",
-   "onay": "kayitli seri yok (TEFAS resmi fiyat)"
+   "onay": "534/534 ortak gun tutuyor"
   }
  }
 }
