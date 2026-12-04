@@ -8,6 +8,7 @@ try:
 except Exception:
     pass
 import borsapy as bp
+import urllib.request
 
 BASLA = time.time(); SURE = 22 * 60
 SIMDI = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=3)
@@ -101,6 +102,101 @@ fonlar = []
 for dosya in ("fonlar.json", "yabanci.json"):
     for r in oku(dosya, {}).get("fonlar", []):
         if r.get("k") and r["k"] not in fonlar: fonlar.append(r["k"])
+
+# ---- 1) DOGRUDAN TEFAS (tek istekte tum fonlar): borsapy eski/bozuk olsa da calisir -------------------------------
+# TEFAS yeni adresi: /api/funds/dagilimSiraliGetirDosya (eski BindHistoryAllocation kapandi). Cevap: fon basina gun basina kisa kodlu yuzdeler.
+HOSTLAR = ["https://fonturkey.com.tr", "https://www.tefas.gov.tr"]
+YOLLAR = ["/api/funds/dagilimSiraliGetirDosya", "/api/funds/dagilimSiraliGetirT", "/api/funds/dagilimSiraliGetir"]
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+ETIKET = {"HS": "Hisse Senedi", "YHS": "Yabancı Hisse Senedi", "FKB": "Yatırım Fonları Katılma Payları", "TR": "Ters-Repo",
+          "VINT": "Vadeli İşlemler Nakit Teminatları", "VMTL": "Mevduat (TL)", "VMD": "Mevduat (Döviz)",
+          "YBYF": "Yabancı Borsa Yatırım Fonları", "TPP": "Takasbank Para Piyasası", "BYF": "Borsa Yatırım Fonları Katılma Payları",
+          "GSYKB": "Girişim Sermayesi Yatırım Fonları Katılma Payları", "FB": "Finansman Bonosu", "KHTL": "Katılma Hesabı (TL)",
+          "OST": "Özel Sektör Tahvili", "GYKB": "Gayrimenkul Yatırım Fonları Katılma Payları",
+          "OSKS": "Özel Sektör Kira Sertifikaları", "DT": "Devlet Tahvili", "KM": "Kıymetli Madenler", "R": "Repo",
+          "HB": "Hazine Bonosu", "BB": "Banka Bonosu"}          # kodu emin olunmayan kalemler "Diğer"e toplanir (toplam yine dogrulanir)
+META = {"TARIH", "FONKODU", "FONUNVAN", "BILFIYAT", "FIYAT", "FONTIPI", "FONTURKOD", "FONTURACIKLAMA", "PORTFOYBUYUKLUK",
+        "KISISAYISI", "TEDAVULDEKIPAYSAYISI", "FONGRUP", "KURUCUKOD", "UNVANTIP", "SFONTURKOD", "FONUNVANTIP", "FONKOD", "KOD", "AD", "ID"}
+
+def _istek(host, yol, tip, bas, bit):
+    govde = json.dumps({"dil": "TR", "fonTipi": tip, "sfonTurKod": None, "fonKod": None, "fonGrup": None, "fonTurKod": None,
+                        "fonUnvanTip": None, "kurucuKod": None, "basTarih": bas.strftime("%Y%m%d"), "bitTarih": bit.strftime("%Y%m%d"),
+                        "fonTurAciklama": None}).encode()
+    rq = urllib.request.Request(host + yol, data=govde, method="POST", headers={
+        "Accept": "application/json, text/javascript, */*; q=0.01", "Content-Type": "application/json", "User-Agent": UA,
+        "Referer": "https://fonturkey.com.tr/"})
+    return json.load(urllib.request.urlopen(rq, timeout=60)).get("resultList") or []
+
+def _tarih(t):
+    t = str(t or "")
+    if len(t) >= 10 and t[4] == "-": return t[:10]
+    if len(t) == 8 and t.isdigit(): return t[:4] + "-" + t[4:6] + "-" + t[6:]
+    if len(t) >= 10 and t[2] == ".": return t[6:10] + "-" + t[3:5] + "-" + t[:2]
+    if t.isdigit() and len(t) >= 12:   # milisaniye
+        return (datetime.datetime(1970, 1, 1) + datetime.timedelta(milliseconds=int(t), hours=3)).strftime("%Y-%m-%d")
+    return ""
+
+def satir_coz(r):
+    """Tek fonun bir gunluk satirini dogrular: yuzdeler 0-100, toplam 98,5-101,5; degilse None."""
+    d = {}
+    for k, v in r.items():
+        if str(k).upper() in META: continue
+        w = sayi(v)
+        if w is None or isinstance(v, (dict, list)): continue
+        if abs(w) < 1e-9: continue
+        ad = ETIKET.get(str(k).upper(), "Diğer")
+        d[ad] = d.get(ad, 0) + w
+    if not d: return None, "satir yok"
+    top = sum(d.values())
+    if any(v < -0.01 or v > 100.01 for v in d.values()): return None, "yuzde aralik disi"
+    if not (98.5 <= top <= 101.5):
+        if 0.985 <= top <= 1.015: d = {k: v * 100 for k, v in d.items()}; top = sum(d.values())
+        else: return None, "toplam %%%.1f" % top
+    liste = sorted(((k, round(v, 1)) for k, v in d.items() if v >= 0.05), key=lambda a: -a[1])
+    kucuk = round(top - sum(v for _, v in liste), 1)
+    if kucuk >= 0.1: liste.append(("Diğer", kucuk))
+    return [[a, b] for a, b in liste], None
+
+DOGRUDAN = {}
+def dogrudan(tipler=("YAT",)):
+    KONTROL["dogrudan"] = {"denemeler": [], "satir": 0, "fon": 0}
+    bit = SIMDI.date(); bas = bit - datetime.timedelta(days=12)
+    for tip in tipler:
+        rows = []
+        for host in HOSTLAR:
+            for yol in YOLLAR:
+                for deneme in range(3):
+                    try:
+                        rows = _istek(host, yol, tip, bas, bit)
+                        KONTROL["dogrudan"]["denemeler"].append("%s%s %s: %d satir" % (host.split("//")[1], yol, tip, len(rows)))
+                        if rows and any(isinstance(x, dict) and x.get("fonKodu") for x in rows): break
+                        rows = []; time.sleep(8)
+                    except Exception as e:
+                        KONTROL["dogrudan"]["denemeler"].append("%s%s HATA %s" % (host.split("//")[1], yol, repr(e)[:100]))
+                        if "404" in repr(e) or "403" in repr(e): break
+                        time.sleep(8)
+                if rows: break
+            if rows: break
+        KONTROL["dogrudan"]["satir"] += len(rows)
+        if rows and "ornek" not in KONTROL["dogrudan"]: KONTROL["dogrudan"]["ornek"] = [rows[0]]
+        son = {}
+        for x in rows:
+            if not isinstance(x, dict) or not x.get("fonKodu"): continue
+            t = _tarih(x.get("tarih"))
+            if not t: continue
+            k = str(x["fonKodu"]).upper()
+            if k not in son or t > son[k][0]: son[k] = (t, x)
+        for k, (t, x) in son.items():
+            d, h = satir_coz(x)
+            if d: DOGRUDAN[k] = {"v": 2, "tarih": t, "d": d}
+            else: KONTROL["fonlar"].setdefault("d_" + k, h)
+    KONTROL["dogrudan"]["fon"] = len(DOGRUDAN)
+
+try:
+    dogrudan()
+except Exception:
+    KONTROL["dogrudan"] = {"hata": traceback.format_exc()[-200:]}
+
 fonlar.sort(key=lambda k: (k in ESKI, ESKI.get(k, {}).get("tarih", "")))
 SONUC = {k: v for k, v in ESKI.items() if k in fonlar}
 
@@ -108,7 +204,9 @@ def kaydet():
     json.dump({"guncel": SIMDI.strftime("%Y-%m-%d %H:%M"), "kaynak": "TEFAS", "fonlar": SONUC},
               open("varlik-dagilim.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     ok = sum(1 for k in fonlar if k in SONUC)
-    KONTROL["ozet"] = {"fon": len(fonlar), "dogrulanmis": ok}
+    bugun = SIMDI.strftime("%Y-%m-%d")
+    eski = sum(1 for k in fonlar if k in SONUC and (datetime.date.fromisoformat(bugun) - datetime.date.fromisoformat(SONUC[k]["tarih"])).days > 5)
+    KONTROL["ozet"] = {"fon": len(fonlar), "dogrulanmis": ok, "bes_gunden_eski": eski}
     json.dump(KONTROL, open("varlik-dagilim-kontrol.json", "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
 
 def is_(k):
@@ -117,8 +215,14 @@ def is_(k):
     except Exception: s, h = None, traceback.format_exc()[-120:]
     return k, s, h
 
+for k in fonlar:   # dogrudan alinan, dogrulanmis kayit eskisinden yeni ya da ayni tarihliyse yazilir
+    n = DOGRUDAN.get(k)
+    if n and n["tarih"] >= SONUC.get(k, {}).get("tarih", ""):
+        SONUC[k] = n; KONTROL["fonlar"][k] = "ok (dogrudan)"
+eksik = [k for k in fonlar if KONTROL["fonlar"].get(k) != "ok (dogrudan)"]
+KONTROL["borsapy_denenen"] = len(eksik)
 with ThreadPoolExecutor(4) as ex:
-    for k, s, h in ex.map(is_, fonlar):
+    for k, s, h in ex.map(is_, eksik):
         if s: SONUC[k] = s; KONTROL["fonlar"][k] = "ok"
         else: KONTROL["fonlar"][k] = h
 kaydet()

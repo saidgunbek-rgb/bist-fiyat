@@ -266,6 +266,25 @@ def fiyatlar(k):
                 return s
         except Exception as e:
             son_hata = repr(e)[:120]
+    # borsapy veremezse: TEFAS yeni API (tum fonlar tek seferde), olmazsa tefas-crawler. Kayitli seri varsa onunla
+    # ortak gunlerde birebir tutmasi sart (yanlis kaynak kabul edilmez).
+    try:
+        import tefas_yeni
+        sl, kk = tefas_yeni.seri_herhangi(k)
+        s = {str(t): float(p) for t, p in sl if p and p > 0}
+        if len(s) > 20:
+            es = {d: v for d, v in (oku("nakit-fon-seri.json", {}).get("seri", {}).get(k) or [])}
+            ortak = [d for d in s if d in es and es[d]]
+            tutan = sum(1 for d in ortak if abs(s[d] / es[d] - 1) <= 0.005)
+            if len(ortak) < 5 or tutan >= 0.95 * len(ortak):
+                KONTROL["kaynaklar"]["fiyat_" + k] = {"donem": kk, "gun": len(s), "ilk": min(s), "son": max(s),
+                                                     "onay": ("%d/%d ortak gun tutuyor" % (tutan, len(ortak))) if ortak else "kayitli seri yok (TEFAS resmi fiyat)"}
+                return s
+            son_hata = "yedek kaynak kayitli fiyatlarla tutmadi (%d/%d)" % (tutan, len(ortak))
+        else:
+            son_hata = (son_hata or "") + " | yedek: veri yok"
+    except Exception as e:
+        son_hata = (son_hata or "") + " | yedek: " + repr(e)[:100]
     KONTROL["kaynaklar"]["fiyat_" + k] = {"durum": "HATA", "hata": son_hata}
     return {}
 
