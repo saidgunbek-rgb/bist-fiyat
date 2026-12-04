@@ -168,8 +168,9 @@ def ata():
 def kap():
     out = {}
     try:
-        from borsapy._providers.kap_holdings import get_kap_holdings_provider
-        P = get_kap_holdings_provider()
+        from kap_yukle import kap_saglayici, DURUM as KAP_DURUM
+        P = kap_saglayici()
+        KONTROL["kaynaklar"]["kap_saglayici"] = KAP_DURUM
     except Exception as e:
         KONTROL["kaynaklar"]["kap"] = {"durum": "HATA", "hata": "saglayici: " + repr(e)[:150]}
         return out

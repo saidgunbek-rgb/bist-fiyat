@@ -5,12 +5,12 @@
 # Dogrulanamayan rapor kullanilmaz; fonun bir onceki dogrulanmis raporu (kendi tarihiyle) kalir.
 # Fon kimlikleri (KAP objId) degismez: bir kez bulunca kap-fon-id.json'a yazilir, TEFAS'a bir daha sorulmaz.
 import json, io, re, time, datetime, traceback
-from borsapy._providers.kap_holdings import get_kap_holdings_provider
+from kap_yukle import kap_saglayici, DURUM as KAP_DURUM   # borsapy bagimlilik sorunu olsa da KAP saglayicisini bulur
 
 BASLA = time.time()
 SURE = 34 * 60
 FON_SURE = 240          # tek fona en fazla ~2,5 dk (takilan fon tum isi durdurmasin)
-P = get_kap_holdings_provider()
+P = kap_saglayici()
 C = P._client
 SIMDI = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=3)
 
@@ -22,7 +22,7 @@ def oku_json(ad, vars_):
 
 IDS = oku_json("kap-fon-id.json", {})
 ESKI = oku_json("fon-icerik.json", {}).get("fonlar", {})
-KONTROL = {"zaman": SIMDI.strftime("%Y-%m-%d %H:%M"), "fonlar": {}}
+KONTROL = {"zaman": SIMDI.strftime("%Y-%m-%d %H:%M"), "fonlar": {}, "kap_kaynak": KAP_DURUM}
 
 # ---------------------------------------------------------------- yardimcilar
 import unicodedata, subprocess, sys
