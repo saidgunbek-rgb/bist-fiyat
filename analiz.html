@@ -100,6 +100,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 .onrol{font-size:11px;font-weight:700;border:1px solid;border-radius:999px;padding:0 7px;margin-left:4px}.ong3{background:#111;border:1px solid #333;border-radius:12px;padding:8px 10px;margin-top:10px}.onyani{font-size:12.5px;line-height:1.5;margin-top:10px;padding:8px 10px;border-left:3px solid #c4b5fd;background:#111;border-radius:0 10px 10px 0}
 .onen{margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#1e4d36,#2a6b49);border:1px solid #3f8f66;color:#f0fdf4}.onet{font-weight:800;font-size:14.5px;color:#bbf7d0;margin-bottom:4px}.onen div:last-child{font-size:13px;line-height:1.5;font-weight:500}
 .pmk{color:#fff;font-size:14px;line-height:1.5;margin:6px 0}.pmr{border-left:3px solid #39ff88;background:#14101a;border-radius:8px;padding:5px 9px;margin:5px 0}.pm1{color:#fff;font-size:12.5px}.pm2{color:#d6d8ea;font-size:12px;margin-top:3px;line-height:1.45}.pmn{background:#39ff88;color:#000;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:4px}.row button.pk,#ta button.pk{border-color:#ff3df2!important;color:#ff3df2!important;box-shadow:0 0 0 1px #ff3df2 inset}.row button.pk::after,#ta button.pk::after{content:" ●";font-size:9px;color:#ff3df2}.gz,.sec>summary.sh{margin:8px 0}.gz>summary,.sec>summary.sh{cursor:pointer;list-style:none;font-weight:700}.gz>summary{font-size:13.5px;color:#e6e7f2;background:#14151f;border:1px solid #2a2c3d;border-radius:10px;padding:8px 10px}.gz[open]>summary{margin-bottom:6px}.gz>summary::after,.sec>summary.sh::after{content:" ▾";color:#9a9cb4;font-weight:400}.gz[open]>summary::after,.sec[open]>summary.sh::after{content:" ▴"}
+.tey-s{font-size:11px;color:var(--mut);font-weight:400;margin-left:4px}.tey-r{padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.05);margin-top:6px;cursor:pointer;border:1px solid transparent;-webkit-tap-highlight-color:transparent}.tey-r.on{background:rgba(255,255,255,.09)}.tey-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px}.tey-h .n{color:var(--mut);font-size:11.5px}.tey-h b{font-size:13.5px}.tey-d{font-size:12.5px;line-height:1.55;margin-top:5px}.tey-g{font-size:10.5px;color:var(--mut);margin:10px 0 0;font-weight:700}.tey-n{font-size:11px;color:var(--mut);line-height:1.5;margin-top:10px}
 .emabilgi{margin:10px 0;border-radius:14px;background:linear-gradient(180deg,rgba(94,234,212,.13),rgba(129,140,248,.10));border:1px solid rgba(94,234,212,.35)}
 .emabilgi summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:15px;color:#99f6e4;list-style:none}.emabilgi summary::-webkit-details-marker{display:none}.emabilgi summary:after{content:"▾";float:right;opacity:.7}.emabilgi[open] summary:after{content:"▴"}
 .emabilgi .eb{padding:0 12px 12px}.eb-k{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px;margin-top:8px}.eb-b{font-weight:700;color:#c7d2fe;font-size:13.5px;margin-bottom:6px}
@@ -137,6 +138,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
   <div class="wtt" id="rsit"></div>
   <canvas id="rsi" height="110"></canvas>
 </div>
+<details class="tum" id="teyit"><summary id="teys">⏱️ Kırılım teyidi</summary><div id="teyg" style="margin-top:6px"></div></details>
 <div id="karar"></div>
 <div id="oneri"></div>
 <details class="tum" id="haberk" style="display:none"><summary>📰 Haber akışı</summary><div id="haber" style="margin-top:8px"></div></details>
@@ -310,6 +312,13 @@ function ciz(){
   /* mumlar */
   for(i=a;i<=b;i++){var r=CD[i],up=r[4]>=r[1],cx=X(i);x.strokeStyle=x.fillStyle=up?"#26a69a":"#ef5350";x.lineWidth=1;
     x.beginPath();x.moveTo(cx,Y(r[2]));x.lineTo(cx,Y(r[3]));x.stroke();var y1=Y(Math.max(r[1],r[4])),y2=Y(Math.min(r[1],r[4]));x.fillRect(cx-bw*0.35,y1,Math.max(1,bw*0.7),Math.max(1,y2-y1));}
+  /* kirilim teyidi: secili EMA'nin kirilim (▲/▼) ve teyit (✓) isaretleri */
+  try{var TY=teyit(TEYSEC);if(TY){var rk=teyRenk(TY),s0=TY.ok?TY.t:TY.k,ev=CI.ema[TEYSEC];
+    x.strokeStyle=rk;x.lineWidth=4;x.lineJoin="round";x.lineCap="round";x.beginPath();var bs=false;for(var j=Math.max(a,s0);j<=b;j++){var vv=ev[j];if(vv==null)continue;if(!bs){x.moveTo(X(j),Y(vv));bs=true;}else x.lineTo(X(j),Y(vv));}x.stroke();x.lineCap="butt";
+    if(!TY.ilk){var sz=Math.max(9,Math.min(13,bw*1.1));
+      var tri=function(ix){if(ix<a||ix>b)return;var cx=X(ix),r2=CD[ix];x.fillStyle=rk;x.beginPath();if(TY.up){var y0=Y(r2[3])+4;x.moveTo(cx,y0);x.lineTo(cx-sz*0.7,y0+sz);x.lineTo(cx+sz*0.7,y0+sz);}else{var y1=Y(r2[2])-4;x.moveTo(cx,y1);x.lineTo(cx-sz*0.7,y1-sz);x.lineTo(cx+sz*0.7,y1-sz);}x.closePath();x.fill();};
+      var tik=function(ix){if(ix<a||ix>b)return;var cx=X(ix),r2=CD[ix],cy=TY.up?Y(r2[3])+sz+17:Y(r2[2])-sz-17;x.fillStyle=rk;x.beginPath();x.arc(cx,cy,9,0,6.2832);x.fill();x.fillStyle="#0b0d14";x.font="bold 12px Roboto,Arial";x.textAlign="center";x.textBaseline="middle";x.fillText("✓",cx,cy+0.5);x.textAlign="left";x.font="bold 9.5px Roboto,Arial";};
+      tri(TY.k);if(TY.ok)tik(TY.t);}}}catch(e){}
   var HDR=function(){
   /* halkalar (yesil: sonrasi sik yukselmis, kirmizi: seyrek yukselmis, sari: karisik). Secim tum gecmisin basindan yapilir, kaydirinca yer degistirmez. */
   HK=[];TTP=null;try{document.getElementById("pmtop").style.display=ACIK.hk?"":"none";}catch(e){}var RG=ACIK.hk?halkaIdx():[];if(RG.length){var sonH=-99,gap=Math.max(8,Math.ceil(62/bw)),rr=Math.max(4.5,Math.min(5.5,bw*0.8));
@@ -346,7 +355,7 @@ function ciz(){
     x.fillStyle="#e6e6ee";x.fillRect(W,CPY-10,EKS,20);x.fillStyle="#12131c";x.font="bold 11px Roboto,Arial";x.textBaseline="middle";x.fillText(f2(fy),W+4,CPY);
     var son_c=CD[CD.length-1][4],fk=(fy/son_c-1)*100;x.font="10px Roboto,Arial";var tt=(fk>=0?"+":"")+f1(fk)+"% son fiyata göre",tw=x.measureText(tt).width;x.fillStyle="rgba(18,19,28,.85)";x.fillRect(W-tw-8,CPY-17,tw+6,14);x.fillStyle=fk>=0?"#34d399":"#f87171";x.textBaseline="bottom";x.fillText(tt,W-tw-5,CPY-4);}
   else CPF=null;
-  cizWT(a,b,bw);cizRSI(a,b,bw);legend();gorKaydet();}
+  cizWT(a,b,bw);cizRSI(a,b,bw);legend();teyitKart();gorKaydet();}
 function halkaCiz(x,X,Y,a,b,bw,arr,r){var RG=halkaIdx(),son=-99,gap=Math.max(8,Math.ceil(24/bw));RG.forEach(function(o){var i=o.i;if(i-son<gap)return;son=i;if(i<a||i>b||arr[i]==null)return;x.strokeStyle=HCR[o.k];x.lineWidth=1.8;x.beginPath();x.arc(X(i),Y(arr[i]),r,0,6.2832);x.stroke();});}
 function cizWT(a,b,bw){var OLU2=MUM==='h'?{}:olumluSet();var cv=document.getElementById("wt");cv.style.display=ACIK.wt?"block":"none";document.getElementById("wtt").style.display=ACIK.wt?"block":"none";if(!ACIK.wt)return;
   var C=hazirla(cv,TAM?96:150),x=C.x,W=C.w-EKS,HH=C.h-4,mx=70,mn=-70,i;
@@ -369,6 +378,30 @@ function cizRSI(a,b,bw){var cv=document.getElementById("rsi");cv.style.display=A
   if(CROSS>=a&&CROSS<=b){x.strokeStyle="rgba(220,220,240,.5)";x.setLineDash([3,3]);x.beginPath();x.moveTo(X(CROSS),0);x.lineTo(X(CROSS),HH);x.stroke();x.setLineDash([]);}}
 
 /* ---------- Yazilar ---------- */
+/* ---------- Kirilim teyidi (kapanis bazli, EMA) ---------- */
+var TEYK=2,TEYSEC=+(ls("analiz-teyit")||20)||20,TEYKEY="";
+function teySon(){var L=CD.length-1,ld=D[D.length-1][0],bg=new Date(Date.now()+10800000).toISOString().slice(0,10),pv=false;
+  if(GI)pv=true;else if(!FONMOD&&ld>=bg)pv=true;else if(MUM==="h"){var wd=new Date(ld+"T12:00:00Z").getUTCDay();if(wd>=1&&wd<5)pv=true;}
+  return{i:pv?L-1:L,pv:pv};}
+function teyit(n){var e=CI&&CI.ema?CI.ema[n]:null;if(!e)return null;var L=teySon().i;while(L>=0&&e[L]==null)L--;if(L<0)return null;
+  var up=CD[L][4]>e[L],g=0,i=L;while(i>=0&&e[i]!=null&&((CD[i][4]>e[i])===up)){g++;i--;}
+  var bas=i+1;return{n:n,up:up,gun:g,k:bas,t:g>=TEYK?bas+TEYK-1:-1,ok:g>=TEYK,ilk:(i<0||e[i]==null),v:e[L]};}
+function teyRenk(T){return T.ok?(T.up?"#39ff88":"#ff6b6b"):"#fbbf24";}
+function teyAd(T){return T.ok?(T.up?"Teyitli yukarı":"Teyitli aşağı"):(T.up?"Yukarı · teyit bekliyor":"Aşağı · teyit bekliyor");}
+function teyitKart(){var el=document.getElementById("teyg");if(!el||!CD||!CI)return;
+  var key=SEC+"|"+MUM+"|"+CD.length+"|"+CD[CD.length-1][4]+"|"+TEYSEC+"|"+(GI?1:0);if(key===TEYKEY)return;TEYKEY=key;
+  var br=MUM==="h"?"hafta":"gün",bd=MUM==="h"?"haftadır":"gündür",fm=function(i){return trD(CD[i][0]);};
+  var row=function(n){var T=teyit(n),sel=n===TEYSEC,c=EMA_RENK[n];
+    if(!T)return'<div class="tey-r" data-te="'+n+'"><div class="tey-h"><span><b style="color:'+c+'">EMA '+n+'</b> <span class="n">veri yetmiyor ('+n+" "+br+')</span></span></div></div>';
+    var rk=teyRenk(T),h='<div class="tey-r'+(sel?" on":"")+'" data-te="'+n+'" style="'+(sel?"border-color:"+rk+";":"")+'"><div class="tey-h"><span><b style="color:'+c+'">EMA '+n+'</b> <span class="n">'+f2(T.v)+(sel?" · grafikte seçili":"")+'</span></span><b style="color:'+rk+'">'+teyAd(T)+'</b></div>';
+    if(sel){var yon=T.up?"üstünde":"altında";
+      if(T.ilk)h+='<div class="tey-d" style="color:'+rk+'">Veri başından beri '+yon+' ('+T.gun+" "+br+'). Kırılım tarihi bu veride yok.</div>';
+      else{h+='<div class="tey-d" style="color:'+rk+'">① Kırılım '+fm(T.k)+" · ② "+(T.ok?"Teyit "+fm(T.t):"Teyit için "+(TEYK-T.gun)+" kapanış daha lazım")+"<br>"+(T.ok?"Teyitten bu yana "+(T.gun-TEYK+1)+" "+br+", hep "+yon:T.gun+" "+bd+" "+yon)+"</div>";}}
+    return h+"</div>";};
+  el.innerHTML='<div class="tey-g">Kısa ortalamalar</div>'+[5,13,39].map(row).join("")+'<div class="tey-g">Uzun ortalamalar</div>'+[20,50,100,200].map(row).join("")
+    +'<div class="tey-n">Kural: fiyatın çizginin aynı tarafında <b>'+TEYK+' '+(MUM==="h"?"haftalık":"günlük")+' kapanış</b> = teyit. Bir satıra dokununca grafikte o çizginin kırılımı (▲/▼) ve teyidi (✓) görünür. Teyit, hareketin süreceğinin garantisi değildir; bilgi amaçlıdır, al/sat önerisi değildir.'+(teySon().pv?'<br>Bugünkü mum henüz kapanmadığı için sayılmadı; kapanış gelince güncellenir.':'')+'</div>';
+  var S=teyit(TEYSEC),sm=document.getElementById("teys");
+  if(sm)sm.innerHTML="⏱️ Kırılım teyidi"+(S?'<span class="tey-s">· EMA '+TEYSEC+': <span style="color:'+teyRenk(S)+'">'+teyAd(S)+"</span></span>":"");}
 function legend(){var i=CROSS>=0?CROSS:CD.length-1,r=CD[i],p=i>0?CD[i-1][4]:null,ch=p?(r[4]/p-1)*100:null;
   document.getElementById("lg").innerHTML=(MUM==="h"?"Hafta "+trD(r[0])+" (haftalık mum)":trD(r[0]))+" · A <i>"+f2(r[1])+"</i> Y <i>"+f2(r[2])+"</i> D <i>"+f2(r[3])+"</i> K <i>"+f2(r[4])+"</i>"+(ch!=null?' <span class="'+(ch>=0?"up":"dn")+'">'+(ch>=0?"+":"")+f2(ch)+"%</span>":"")
    +"<br>"+(function(){var K=[],U=[];if(ACIK.e5)K.push(5);if(ACIK.e13)K.push(13);if(ACIK.e39)K.push(39);if(ACIK.ema)U=[20,50,100,200];
@@ -780,6 +813,7 @@ function phCiz(){var kt=document.getElementById("panelk"),el=document.getElement
   var son=H.stocks[Object.keys(H.stocks)[0]].son;
   el.innerHTML=h+'<div style="margin-top:6px;font-size:11px;line-height:1.45;color:var(--mut)">Satıra dokununca tam liste açılır. Bu notlar panelin kendi günlük verisinden otomatik hesaplanır'+(son?" ("+trD(son)+" kapanışı)":"")+'. Ölçülen durumu yazar; al-sat önerisi ya da tahmin değildir. 30↑ RSI 30\'un üstüne çıktı, 30↓ RSI 30\'un altında, 70↑ RSI 70\'in üstünde.</div>';
   document.getElementById("panels").textContent="📣 Panel haberleri";kt.style.display="";}
+document.addEventListener("click",function(e){var r=e.target.closest&&e.target.closest(".tey-r");if(!r)return;var n=+r.getAttribute("data-te");if(!n||!CD)return;TEYSEC=n;ls("analiz-teyit",n);TEYKEY="";ciz();});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.phs");if(b){var i=b.getAttribute("data-ph");PHA[i]=!PHA[i];phCiz();}});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.phr");if(b){setTimeout(function(){var c=document.getElementById("kart");if(c)c.scrollIntoView({behavior:"smooth",block:"start"});},50);}});
 
