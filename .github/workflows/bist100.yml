@@ -1,0 +1,67 @@
+# Hisse analizi listesi icin BIST 100 verisi: bist100.json (+ bist100-kontrol.json)
+# BIST 100 listesi en az iki sitede ayni gorunen hisselerden olusur; liste degisince kendiliginden guncellenir.
+# Her hissenin gunluk mumu: kapanis en az iki kaynakta ayni olmali (analiz_veri.py kurali).
+name: BIST 100 verisi
+
+on:
+  schedule:
+    - cron: "17 16 * * 1-5"   # hafta ici 19:17 (Turkiye saati), kapanis kesinlestikten sonra
+    - cron: "47 18 * * 1-5"   # hafta ici 21:47: yedek calisma
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bist100
+  cancel-in-progress: false
+
+jobs:
+  bist100:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baglanti kopmalarina karsi tekrar deneme
+        run: |
+          mkdir -p /tmp/ag
+          cat > /tmp/ag/sitecustomize.py <<'PY'
+          import time, socket, http.client, urllib.request, urllib.error
+          _asil = urllib.request.urlopen
+          def _tekrarli(*a, **k):
+              for i in range(4):
+                  try:
+                      return _asil(*a, **k)
+                  except urllib.error.HTTPError as e:
+                      if e.code in (429, 500, 502, 503, 504) and i < 3:
+                          time.sleep(5 * (i + 1)); continue
+                      raise
+                  except (urllib.error.URLError, ConnectionError, http.client.HTTPException, socket.timeout, TimeoutError, OSError):
+                      if i == 3:
+                          raise
+                      time.sleep(3 * (i + 1))
+          urllib.request.urlopen = _tekrarli
+          PY
+          echo "PYTHONPATH=/tmp/ag" >> "$GITHUB_ENV"
+
+      - name: borsapy kur
+        continue-on-error: true
+        run: pip install borsapy 2>&1 | tail -1
+
+      - name: BIST 100 listesini ve mum verisini al, dogrula
+        run: python3 bist100_veri.py
+
+      - name: Kaydet
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add bist100-kontrol.json
+          [ -f bist100.json ] && git add bist100.json
+          git diff --cached --quiet && exit 0
+          git commit -m "BIST 100 verisi"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
