@@ -6,17 +6,19 @@ import json, re, sys, time, datetime, urllib.request
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 BUGUN = datetime.date.today()
 OZEL = ["THYAO", "AKBNK", "KCHOL", "EREGL"]  # ham tablo ornekleri (kendi gozumle bakmak icin)
-SONUC = {"updatedAt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "ham": {}, "hisseler": {}, "ozet": {}}
+BASLA = time.time()
+SURE = 25 * 60  # en fazla 25 dakika; dolarsa o ana kadarki sonuc kaydedilir
+SONUC = {"updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ham": {}, "hisseler": {}, "ozet": {}}
 
 
 def get(url):
-    for i in range(4):
+    for i in range(2):
         try:
-            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40))
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20))
         except Exception:
-            if i == 3:
+            if i == 1:
                 raise
-            time.sleep(3 * (i + 1))
+            time.sleep(2)
 
 
 def sayi(x):
@@ -54,7 +56,7 @@ def isy_temel(kod):
                 t = isy_tablo(kod, grup, y, p, y - 1, 12, y - 1, p)
             except Exception as e:
                 hata.append("%s %s/%s: %s" % (grup, y, p, str(e)[:80]))
-                continue
+                break
             if not t:
                 continue
             kar = satir_bul(t, [r"ana ortakl.*d[öo]nem k[âa]r", r"ana ortakl.*pay", r"^net d[öo]nem k[âa]r[ıi]"])
@@ -156,6 +158,20 @@ def aday_kaynaklar(kod):
     return r
 
 
+def kaydet():
+    H = list(SONUC["hisseler"].values())
+    SONUC["ozet"] = {
+        "hisse": len(H), "sure_sn": int(time.time() - BASLA),
+        "isyatirim_veri_var": sum(1 for k in H if k["isyatirim"]),
+        "borsapy_veri_var": sum(1 for k in H if k.get("borsapy") and k["borsapy"].get("kar_ttm") is not None),
+        "kar_iki_kaynak_tutuyor": sum(1 for k in H if k["kar_tutuyor"]),
+        "ozkaynak_iki_kaynak_tutuyor": sum(1 for k in H if k["ozkaynak_tutuyor"]),
+        "fk_hazir_ile_tutuyor": sum(1 for k in H if k["fk_hazir_ile_tutuyor"]),
+        "tutmayan_kar": [k["kod"] for k in H if k["isyatirim"] and k.get("borsapy") and k["kar_tutuyor"] is False][:40],
+    }
+    json.dump(SONUC, open("temel-test.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
+
+
 def main():
     try:
         liste = json.load(open("bist100.json", encoding="utf-8")).get("liste") or []
@@ -169,7 +185,19 @@ def main():
     except Exception as e:
         bp = None
         print("borsapy yok:", e)
+    # Once ham ornekler ve 3. kaynak adaylari (kisa); boylece sure dolsa bile en onemli bilgi kaydedilir
+    SONUC["aday_kaynaklar"] = {}
+    for kod in OZEL:
+        try:
+            SONUC["aday_kaynaklar"][kod] = aday_kaynaklar(kod)
+        except Exception as e:
+            SONUC["aday_kaynaklar"][kod] = "hata: %s" % e
+        print("aday", kod, flush=True)
+    kaydet()
     for i, kod in enumerate(liste):
+        if time.time() - BASLA > SURE:
+            SONUC["ozet_not"] = "sure doldu; %d hisse denendi" % i
+            break
         k = {"kod": kod}
         try:
             isy, h1 = isy_temel(kod)
@@ -199,8 +227,10 @@ def main():
         SONUC["hisseler"][kod] = k
         if kod in OZEL and isy is None:
             SONUC["ham"][kod + "_isy_yok"] = h1
-        print(i + 1, kod, "isy:", bool(isy), "bp:", bool(bpv), "kar:", k["kar_tutuyor"], "oz:", k["ozkaynak_tutuyor"], "fk:", k["fk_isy_ile"], "pddd:", k["pddd_isy_ile"])
-        time.sleep(1)
+        print(i + 1, kod, "isy:", bool(isy), "bp:", bool(bpv), "kar:", k["kar_tutuyor"], "oz:", k["ozkaynak_tutuyor"], "fk:", k["fk_isy_ile"], "pddd:", k["pddd_isy_ile"], flush=True)
+        if i % 5 == 4:
+            kaydet()
+        time.sleep(0.5)
     # Ham tablo ornegi: Is Yatirim satir aciklamalari (esleme dogru mu diye gozle bakmak icin)
     for kod in OZEL:
         try:
@@ -213,13 +243,11 @@ def main():
                     break
         except Exception as e:
             SONUC["ham"][kod + "_isy_satirlar"] = "hata: %s" % e
-    SONUC["aday_kaynaklar"] = {}
-    for kod in OZEL:
-        try:
-            SONUC["aday_kaynaklar"][kod] = aday_kaynaklar(kod)
-        except Exception as e:
-            SONUC["aday_kaynaklar"][kod] = "hata: %s" % e
-        time.sleep(1)
+    kaydet()
+    print("Ozet:", SONUC["ozet"], flush=True)
+
+
+def _eski_ozet():
     H = list(SONUC["hisseler"].values())
     SONUC["ozet"] = {
         "hisse": len(H),
