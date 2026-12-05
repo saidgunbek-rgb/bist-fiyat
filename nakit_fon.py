@@ -235,7 +235,7 @@ def kap_dogrudan(k, fid, o):
                 continue                      # filtre kabul edilmediyse baska fonlari ele
             ds.append({"disclosure_index": _alan(x, "disclosureIndex", "index"),
                        "publish_date": _alan(x, "publishDate", "date"),
-                       "baslik": " ".join(str(_alan(x, a) or "") for a in ("subject", "title", "summary", "kapTitle"))})
+                       "baslik": " ".join(str(_alan(x, a) or "") for a in ("subject", "title", "summary"))})
     gor = set(); tek = []
     for x in ds:
         if x["disclosure_index"] in gor: continue
@@ -280,10 +280,14 @@ def kap():
                         o.setdefault("saglayici_hata", repr(e)[:150]); ds = []
                     if ds: break
             o["bildirim_sayisi"] = len(ds)
-            kup = [x for x in ds if re.search(r"kupon|kar payı|kâr payı|temettü", " ".join(str(v) for v in x.values()), re.I)]
+            ds = sorted(ds, key=lambda x: tarih_iso(x.get("publish_date")), reverse=True)   # en yeni once
+            KAL = r"kupon|kar payı|kâr payı|kar payi|temettü"
+            kup = [x for x in ds if re.search(KAL, str(x.get("baslik", "")), re.I)]
+            if not kup:                    # konu/ozet bos ya da genelse: hepsine bak (en yeni 40)
+                kup = [x for x in ds if re.search(KAL, " ".join(str(v) for v in x.values()), re.I)]
             o["kupon_bildirimi"] = len(kup)
             res = []
-            for x in kup[:30]:
+            for x in kup[:40]:
                 idx = x.get("disclosure_index")
                 try:
                     tx = metin(get("https://www.kap.org.tr/tr/Bildirim/%s" % idx))
