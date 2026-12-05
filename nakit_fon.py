@@ -197,6 +197,60 @@ def kap_kimlik(k, P, IDS):
         pass
     return None, None
 
+def kap_post(url, veri, tm=40):
+    import urllib.request
+    rq = urllib.request.Request(url, data=json.dumps(veri).encode(), method="POST", headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+        "Accept-Language": "tr-TR,tr;q=0.9", "Content-Type": "application/json",
+        "Accept": "application/json", "Referer": "https://www.kap.org.tr/tr/bildirim-sorgu"})
+    with urllib.request.urlopen(rq, timeout=tm) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+def _alan(x, *adlar):
+    for a in adlar:
+        if isinstance(x, dict) and x.get(a) not in (None, ""):
+            return x.get(a)
+    if isinstance(x, dict) and isinstance(x.get("basic"), dict):
+        return _alan(x["basic"], *adlar)
+    return None
+
+def kap_dogrudan(k, fid, o):
+    """KAP'in kendi bildirim-sorgu API'si: tum konular (kupon/kar payi dahil). Yil yil sorar."""
+    bugun = date.today(); ds = []
+    for y in (bugun.year - 1, bugun.year):
+        bas = "%d-01-01" % y
+        son = ("%d-12-31" % y) if y < bugun.year else bugun.isoformat()
+        govde = {"fromDate": bas, "toDate": son, "fundTypeList": ["YF", "BYF", "EYF", "OKS", "GMF", "GSYF", "VFF"],
+                 "fundOidList": [fid], "subjectList": [], "discClass": "", "mkkMemberOidList": []}
+        try:
+            r = kap_post("https://www.kap.org.tr/tr/api/disclosure/funds/byCriteria", govde)
+        except Exception as e:
+            o.setdefault("dogrudan_hata", repr(e)[:150]); continue
+        lst = r if isinstance(r, list) else (r.get("data") or r.get("content") or []) if isinstance(r, dict) else []
+        if lst and "ornek_alanlar" not in o:
+            o["ornek_alanlar"] = sorted(list(lst[0].keys()))[:25] if isinstance(lst[0], dict) else str(type(lst[0]))
+        for x in lst:
+            tx = json.dumps(x, ensure_ascii=False)
+            if fid not in tx and ('"%s"' % k) not in tx and (k + ",") not in tx:
+                continue                      # filtre kabul edilmediyse baska fonlari ele
+            ds.append({"disclosure_index": _alan(x, "disclosureIndex", "index"),
+                       "publish_date": _alan(x, "publishDate", "date"),
+                       "baslik": " ".join(str(_alan(x, a) or "") for a in ("subject", "title", "summary", "kapTitle"))})
+    gor = set(); tek = []
+    for x in ds:
+        if x["disclosure_index"] in gor: continue
+        gor.add(x["disclosure_index"]); tek.append(x)
+    o["dogrudan_sayi"] = len(tek)
+    return tek
+
+def tarih_iso(s):
+    s = str(s or "")
+    m = re.match(r"(20\d\d)-(\d\d)-(\d\d)", s)
+    if m: return m.group(0)
+    m = re.match(r"(\d\d)[./](\d\d)[./](20\d\d)", s)
+    if m: return "%s-%s-%s" % (m.group(3), m.group(2), m.group(1))
+    return ""
+
 def kap():
     out = {}
     try:
@@ -217,7 +271,14 @@ def kap():
                 P._fund_id_cache[k] = fid          # saglayici kimligi kendi aramadan degil buradan alsin
             except Exception:
                 pass
-            ds = P.get_disclosures(k, days=500) or []
+            ds = kap_dogrudan(k, fid, o)
+            if not ds:                     # yedek: saglayici (en fazla 365 gun destekliyor)
+                for gun in (365, 200):
+                    try:
+                        ds = P.get_disclosures(k, days=gun) or []
+                    except Exception as e:
+                        o.setdefault("saglayici_hata", repr(e)[:150]); ds = []
+                    if ds: break
             o["bildirim_sayisi"] = len(ds)
             kup = [x for x in ds if re.search(r"kupon|kar payı|kâr payı|temettü", " ".join(str(v) for v in x.values()), re.I)]
             o["kupon_bildirimi"] = len(kup)
@@ -227,7 +288,7 @@ def kap():
                 try:
                     tx = metin(get("https://www.kap.org.tr/tr/Bildirim/%s" % idx))
                     m = re.search(r"pay başına[^0-9]{0,40}([0-9]+[.,][0-9]+)\s*(?:TL|TRY)?", tx, re.I)
-                    tr = str(x.get("publish_date") or "")[:10] or tarih_tr(tx)
+                    tr = tarih_iso(x.get("publish_date")) or tarih_tr(tx)
                     if m and tr and re.match(r"20\d\d-\d\d-\d\d", tr):
                         ham = m.group(1)
                         kesir = len(re.split(r"[.,]", ham)[-1])
