@@ -70,6 +70,8 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 .sec{border-radius:14px;padding:10px 12px 6px;margin-bottom:10px}
 .sec .sh{font-size:14.5px;font-weight:700;margin-bottom:4px;color:#f1f1f7}.sec .sh span{font-weight:400;font-size:12px;color:#b8bad0;margin-left:4px}
 .s0{background:linear-gradient(180deg,#2e2850,#231f3d);border:1px solid #5b4fa8}
+#kkutu{border:1px solid #5b4fa8;border-radius:14px;padding:10px 12px 6px;margin-bottom:10px;background:linear-gradient(180deg,#2e2850 0px,#1b1d2a 600px)}#kkutu #karar>.sec.s0{background:none!important;border:0!important;padding:0!important;margin:0 0 10px!important;border-radius:0}#kkutu>details.tum{margin-bottom:6px}
+
 .kd{display:inline-block;font-weight:800;font-size:15px;letter-spacing:.3px;padding:5px 12px;border-radius:10px;border:1.5px solid;margin:4px 0 6px}
 .ka{font-size:12.5px;color:#f4f4fa;margin-bottom:8px;line-height:1.45}
 .kr{font-size:13px;line-height:1.5;color:#ecebf7;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}.kr b{display:block;font-size:12px;color:#fff;opacity:.85;margin-bottom:1px}
@@ -139,11 +141,11 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
   <canvas id="rsi" height="110"></canvas>
 </div>
 <div id="teyit" style="display:none"><span id="teys"></span></div>
-<div id="karar"></div>
+<div id="kkutu"><div id="karar"></div>
 <div id="oneri"></div>
+<details class="tum"><summary>📋 Tüm gösterge değerleri</summary><div id="ozet"></div></details></div>
 <details class="tum" id="haberk" style="display:none"><summary>📰 Haber akışı</summary><div id="haber" style="margin-top:8px"></div></details>
 <div class="bx" id="yorum"></div>
-<details class="tum"><summary>📋 Tüm gösterge değerleri</summary><div id="ozet"></div></details>
 <div class="src" id="kaynak"></div>
 <script>
 (function(){
@@ -658,7 +660,7 @@ function kararOzet(z,o){KOARG=[z,o];KOMUM=MUM;var n=D.length-1,c=z.c,E=IND.ema,i
     +'<div><span>⬇️ İnebileceği destekler</span>'+(alt2.length?alt2.map(function(x){return'<b>'+f2(x.p)+'</b> <i>'+x.ad+'</i>';}).join("<br>"):'<b>1 yıllık dibin altında</b>')+'</div></div>';
   if(p10!=null)h+='<div class="kx">📏 <b>1 aylık olası aralık: '+f2(c*(1+p10))+' – '+f2(c*(1+p90))+'</b><br>Bu hissenin son 2 yılında 1 aylık fiyat değişimleri 10 seferden 8\'inde %'+f1(p10*100).replace("-","−")+' ile %+'+f1(p90*100)+' arasında kalmış. Tahmin değil, geçmiş oynaklığın bugünkü fiyata uygulanmışı.</div>';
   h+='<div class="lj2" style="margin-top:6px">Bu özet fiyatın plan seviyelerine göre yerini gösterir, yükselecek ya da düşecek demez. Karar senin.</div></div>';
-  document.getElementById("karar").innerHTML=h+(durum.indexOf("DİBE")===0?"":kademeli(z));kararGizle();TEYKEY="";try{teyitKart();}catch(_){}}
+  var KK=document.getElementById("kkutu");if(KK){KK.style.background="linear-gradient(180deg,"+BG[1]+" 0px,#1b1d2a 600px)";KK.style.borderColor=BG[2];}document.getElementById("karar").innerHTML=h+(durum.indexOf("DİBE")===0?"":kademeli(z));kararGizle();TEYKEY="";try{teyitKart();}catch(_){}}
 /* Karar ozetinde en onemli kisim (durum, seviyeler, en onemli not) acik kalir; gerisi dokununca acilir */
 function kararGizle(){try{var K=document.getElementById("karar");if(!K)return;
   function sar(list,baslik){list=list.filter(function(e){return e&&e.parentNode;});if(!list.length)return;var d=document.createElement("details");d.className="gz";var sm=document.createElement("summary");sm.textContent=baslik;d.appendChild(sm);list[0].parentNode.insertBefore(d,list[0]);list.forEach(function(e){d.appendChild(e);});}
@@ -748,8 +750,7 @@ function degerlendir0(){var n=D.length-1,o=durumlar(D,IND,n),z=seviyeler(D,IND,n
   var TON={up:"#34d399",dn:"#f87171",uy:"#fbbf24",nt:"#c4b5fd"};
   function satirlar(L){return L.map(function(r){var so=r.dot||(r.ad?sonuc(r.ad):null),dot=so?so.renk:null,bos=so&&so.bos;
     return'<details class="rw"><summary><span class="ik">'+r.ik+'</span><span class="lb">'+esc(r.lb)+'</span><span class="vl" style="color:'+TON[r.ton]+'">'+esc(r.vl)+'</span>'+(dot?'<span class="dt" style="'+(bos?'background:transparent;border:1.5px solid '+dot:'background:'+dot)+'"></span>':'<span class="dt" style="background:transparent"></span>')+'</summary><div class="ds">'+esc(r.ds)+(r.ad?gecmisSatir(r.ad):"")+(r.gec||"")+'</div></details>';}).join("");}
-  var h='<details class="sec s1"><summary class="sh">📍 Durum <span>'+esc(K)+' · '+trD(D[n][0])+'</span></summary>'+satirlar(R1)+'</details>';
-  h+='<details class="sec s2"><summary class="sh">🎯 Seviyeler</summary>'+satirlar(R2)+'</details>';
+  var h='';
   var oz3="Hesaplanıyor…";
   if(HT&&HT.taban){var iy=[],ko=[],AD={tr_yuk:"Trend yükseliş",tr_top:"Trend toparlanma",tr_zay:"Trend zayıflama",tr_dus:"Trend düşüş",st_yuk:"Supertrend yükseliş",st_dus:"Supertrend düşüş",rsi70:"RSI aşırı alım",rsi30:"RSI aşırı satım",rsi_n:"RSI nötr",wt_dipyuk:"WaveTrend dipten yukarı",wt_yuk:"WaveTrend yukarı",wt_tepeas:"WaveTrend tepeden aşağı",wt_as:"WaveTrend aşağı",uy_poz:"Pozitif uyumsuzluk",uy_neg:"Negatif uyumsuzluk",poc_ust:"Hacim yoğunluğu üstü",poc_alt:"Hacim yoğunluğu altı"};
     for(var a in HT.d){var x=HT.d[a];if(!yeterli(x)||!AD[a])continue;var df=(x.yuk-HT.taban.yuk)*100;if(df>=5)iy.push(AD[a]);else if(df<=-5)ko.push(AD[a]);}
@@ -763,7 +764,7 @@ function degerlendir0(){var n=D.length-1,o=durumlar(D,IND,n),z=seviyeler(D,IND,n
     for(var pa in PA){var px=HT.d[pa];if(px&&yeterli(px)&&(px.yuk-HT.taban.yuk)*100>=5)pr.push('<div class="pmr"><div class="pm1"><b>'+PA[pa][1]+'</b>'+(o&&o[pa]?' <span class="pmn">ŞU AN</span>':'')+'</div><div class="pm2">3 ay sonra yükselme: <b>100 günden '+Math.round(px.yuk*100)+'</b> · normalde 100 günden '+Math.round(HT.taban.yuk*100)+' <span style="color:#9a9cb4">('+px.olay+' dönem)</span></div></div>');}
     document.getElementById("pmtop").innerHTML='<details style="background:#000;border:1px solid #1f3a2c;border-radius:12px;padding:7px 11px;margin:8px 0"><summary style="cursor:pointer;font-size:12.5px;color:#39ff88;font-weight:700;list-style:none">◯ Yeşil halka = bu üründe geçmişte olumlu çalışan sinyalin başladığı gün <span style="color:#9a9cb4;font-weight:400">· ayrıntı ▾</span></summary><div class="pmk" style="font-size:12.5px;margin:6px 0 4px">Böyle günlerden 3 ay sonra fiyat normalden daha sık yükselmiş. <b>✓</b> etiketi, RSI/Supertrend/EMA ayarını değiştirince de tuttuğunu gösterir; <b>~</b> tutmadığını (soluk halka, zayıf sinyal).</div>'+(pr.length?pr.join(''):'<div class="pmk" style="font-size:12.5px">Bu üründe yeşil halka işaretlenecek kadar güvenilir durum yok.</div>')+'<div style="background:#2a2208;border:1px solid #6b5a14;border-radius:8px;padding:6px 9px;margin-top:6px;font-size:12px;line-height:1.45;color:#f3e3a0">⚠️ <b>Önemli not:</b> Halka al sinyali değildir, garanti de vermez. Geçmişte olanın özetidir; örnek sayısı az olabilir. Karar senin.</div></details>';}
   h+='<details class="sec s3"><summary class="sh">🧪 Geçmiş test <span>'+esc(SEC)+'</span></summary><div class="tzk">'+oz3+'</div>'
-    +'<div class="lj"><span><i style="background:#34d399"></i>olumlu çalışmış</span><span><i style="background:#9a9cb4"></i>fark yok</span><span><i style="background:#f87171"></i>olumsuz çalışmış</span><span><i style="border:1.5px solid #9a9cb4;background:transparent;box-sizing:border-box"></i>örnek az</span></div><div class="lj2">Sonuçlar bu hissenin kendi geçmişinden. Ayrıntı için satıra dokun.</div></details>';
+    +'<div class="lj2">Sonuçlar bu ürünün kendi geçmişinden.</div></details>';
   document.getElementById("oneri").innerHTML=h;document.getElementById("yorum").style.display="none";kararOzet(z,o);}
 var RN_={up:"#26a69a",dn:"#ef5350",uy:"#f5b942",nt:"#8b7cf6"};
 
