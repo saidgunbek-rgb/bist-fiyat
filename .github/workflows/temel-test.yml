@@ -1,4 +1,4 @@
-# F/K ve PD/DD kaynak testi (sadece elle calistirilir). Panele veri yazmaz, sadece temel-test.json uretir.
+# F/K ve PD/DD kaynak testi (sadece elle calistirilir). Panele veri yazmaz.
 name: Temel veri testi
 
 on:
@@ -10,25 +10,21 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
-      - name: borsapy kur
-        continue-on-error: true
-        run: pip install borsapy 2>&1 | tail -1
-
       - name: Kaynaklari dene
-        run: python3 -u temel_test.py
+        run: python3 -u temel_test2.py
 
       - name: Kaydet
         if: always()
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
-          [ -f temel-test.json ] && git add temel-test.json
+          [ -f temel-test2.json ] && git add temel-test2.json
           git diff --cached --quiet && exit 0
-          git commit -m "Temel veri testi"
+          git commit -m "Temel veri testi 2"
           for i in 1 2 3; do
             git pull --rebase origin main && git push && exit 0
             sleep 5
