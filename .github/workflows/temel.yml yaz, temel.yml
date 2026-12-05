@@ -1,0 +1,40 @@
+# Hisse analizi icin F/K ve PD/DD verisi: temel.json (+ temel-kontrol.json)
+# Resmi mali tablodan hesaplanir, Is Yatirim sirket kartindaki oranlarla karsilastirilir; tutmayan hisse kontrol dosyasina yazilir.
+name: Temel veri
+
+on:
+  schedule:
+    - cron: "7 17 * * 1-5"    # hafta ici 20:07 (Turkiye saati), BIST 100 verisinden sonra
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: temel
+  cancel-in-progress: false
+
+jobs:
+  temel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: F/K ve PD/DD hesapla, dogrula
+        run: python3 -u temel_veri.py
+
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          [ -f temel.json ] && git add temel.json
+          [ -f temel-kontrol.json ] && git add temel-kontrol.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Temel veri"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
