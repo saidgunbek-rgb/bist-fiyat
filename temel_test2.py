@@ -3,10 +3,10 @@
 # (kumulatif donemleri topluyor); Yahoo PD/DD tutarsiz; Is Yatirim sirket kartinda F/K ve PD/DD var.
 # Bu test: secili hisselerde Is Yatirim ham mali tablosunu (8 ceyrek) ve sirket kartindaki oran bolumlerini
 # genis baglamla kaydeder. Boylece hesap yontemi ve dogrulama kaynagi kesinlestirilir.
-import json, re, time, datetime, urllib.request
+import json, re, time, datetime, urllib.request, traceback
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
-HISSE = ["THYAO", "KCHOL", "EREGL", "ASELS", "AKBNK", "ANSGR", "VESTL", "PETKM"]
+HISSE = ["KCHOL", "AKBNK", "GARAN", "ANSGR", "TURSG", "VESTL", "PETKM", "EREGL", "ASELS", "ISMEN"]
 OUT = {"updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "hisse": {}}
 
 
@@ -33,7 +33,7 @@ def kart(kod):
     parca = []
     for x in re.finditer(r"F/K|PD/DD|Piyasa De[ğg]eri|Halka A[çc][ıi]kl[ıi]k|Sermaye", temiz):
         s = temiz[max(0, x.start() - 700):x.end() + 700]
-        parca.append({"etiket": x.group(0), "html": re.sub(r"\s+", " ", s)})
+        parca.append({"etiket": x.group(0), "html": re.sub(r"\s+", " ", s)[:2500], "metin": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))})
     # ayni bolgeyi tekrar etmemek icin seyrelt
     sec, son = [], -10 ** 9
     for x, p in zip(re.finditer(r"F/K|PD/DD|Piyasa De[ğg]eri|Halka A[çc][ıi]kl[ıi]k|Sermaye", temiz), parca):
@@ -49,7 +49,20 @@ def main():
     d2 = [(y - 1, 9), (y - 1, 6), (y - 1, 3), (y - 2, 12)]
     for kod in HISSE:
         r = {}
-        for grup in ("XI_29", "UFRS"):
+        try:
+            isle(kod, r, d1, d2)
+        except BaseException:
+            r["COKME"] = traceback.format_exc()[-1500:]
+        OUT["hisse"][kod] = r
+        print(kod, sorted(r.keys()), flush=True)
+        json.dump(OUT, open("temel-test2.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        time.sleep(1)
+    print("Tamam", flush=True)
+
+
+def isle(kod, r, d1, d2):
+    if True:
+        for grup in ("XI_29", "XI_29K", "UFRS", "UFRS_K"):
             for ad, dl in (("son4", d1), ("onceki4", d2)):
                 try:
                     j, hata = malitablo(kod, grup, dl)
@@ -67,11 +80,6 @@ def main():
             r["kart"] = kart(kod)
         except Exception as e:
             r["kart"] = "hata: %s" % str(e)[:200]
-        OUT["hisse"][kod] = r
-        print(kod, {k: (v.get("satir_sayisi") if isinstance(v, dict) else v) for k, v in r.items() if k != "kart"}, flush=True)
-        json.dump(OUT, open("temel-test2.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        time.sleep(1)
-    print("Tamam", flush=True)
 
 
 if __name__ == "__main__":
