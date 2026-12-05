@@ -10,7 +10,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
 
@@ -19,7 +19,7 @@ jobs:
         run: pip install borsapy 2>&1 | tail -1
 
       - name: Kaynaklari dene
-        run: python3 temel_test.py
+        run: python3 -u temel_test.py
 
       - name: Kaydet
         if: always()
