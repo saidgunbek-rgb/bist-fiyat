@@ -12,12 +12,13 @@
    "2026-12-01": true,
    "2026-12-02": true,
    "2026-12-03": true,
-   "2026-12-04": false
+   "2026-12-04": true
   },
   "kaynaklar": [
+   "yahoo",
    "borsapy"
   ],
-  "teyit": false
+  "teyit": true
  },
  "deneme": {
   "fiyat|2026-12-02": {
@@ -99,17 +100,17 @@
  },
  "enf": {
   "k": "borsapy:latest",
-  "t": "2026-12-04",
+  "t": "2026-12-05",
   "y": 30.08
  },
  "islem_gunu": "2026-12-04",
  "kaynaklar": {
   "fiyat": {
    "deneme": 2,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "BIST 100 kapanışı iki kaynakla teyit edilemedi",
-   "saat": "2026-12-04T16:26:55Z",
+   "not": "",
+   "saat": "2026-12-04T21:35:23Z",
    "veri": "2026-12-04"
   },
   "fon": {
@@ -125,15 +126,15 @@
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-12-04 21:16",
-   "veri": "2026-12-04 21:16"
+   "saat": "2026-12-05 13:05",
+   "veri": "2026-12-05 13:05"
   },
   "karne": {
    "deneme": 0,
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-12-04T16:39:10Z",
+   "saat": "2026-12-05T06:10:52Z",
    "veri": "2026-12-04"
   },
   "kutuphane": {
@@ -145,5 +146,5 @@
    "veri": "2026-12-04"
   }
  },
- "kontrolAt": "2026-12-04T21:35:00Z"
+ "kontrolAt": "2026-12-05T10:41:47Z"
 }
