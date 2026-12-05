@@ -770,8 +770,8 @@ var RN_={up:"#26a69a",dn:"#ef5350",uy:"#f5b942",nt:"#8b7cf6"};
 /* ---------- Arayuz ---------- */
 function butonlar(){
   var ks=Object.keys(H.stocks).sort(function(a,b){return (ENDK(b)?1:0)-(ENDK(a)?1:0);});if(ks.indexOf(SEC)<0)SEC=ks.filter(function(k){return !ENDK(k);})[0]||ks[0];
-  var bist=ks.filter(function(k){return !ALTN(k)&&(!HISMOD||ENDK(k)||SECILI.indexOf(k)>=0||HFAV.indexOf(k)>=0||k===SEC);}),alt=ks.filter(ALTN);
-  document.getElementById("hisseler").innerHTML=bist.map(function(k){return'<button data-k="'+esc(k)+'" class="'+(k===SEC?"on":"")+'">'+esc(ENDK(k)?"BIST 100":k)+(HFAV.indexOf(k)>=0&&SECILI.indexOf(k)<0?" ★":"")+"</button>";}).join("");
+  var bist=ks.filter(function(k){return !ALTN(k)&&(!HISMOD||ENDK(k)||k===SEC);}),alt=ks.filter(ALTN);
+  document.getElementById("hisseler").innerHTML=bist.map(function(k){return'<button data-k="'+esc(k)+'" class="'+(k===SEC?"on":"")+'">'+esc(ENDK(k)?"BIST 100":k)+"</button>";}).join("");
   if(HISMOD)hisEk();
 
   if(FONMOD){var fl=FAV.filter(function(k){return H.stocks[k];}),fv=fl.indexOf(SEC)>=0;
@@ -843,9 +843,7 @@ function hisBirles(r){var j=r[0]||{stocks:{}},b=r[1];j.stocks=j.stocks||{};SECIL
     B100.forEach(function(k){if(!j.stocks[k])j.stocks[k]=b.stocks[k];else if(!j.stocks[k].ad&&b.stocks[k].ad)j.stocks[k].ad=b.stocks[k].ad;});}
   return j;}
 function hisGrup(z){return /YENİ DİP/.test(z)?"dip":/DİBE|ALIM/.test(z)?"alim":/SATIŞ/.test(z)?"satis":"bekle";}
-function hisEk(){var gl=document.querySelector("#hissekutu .gl");if(gl)gl.innerHTML="⭐ Seçtiğin hisseler <span>· portföy, kütüphane ve ★ listen</span>";
-  var hs=document.getElementById("hisseler"),fv=HFAV.indexOf(SEC)>=0;
-  if(!ENDK(SEC)&&SECILI.indexOf(SEC)<0)hs.insertAdjacentHTML("beforeend",'<button id="hfavtog" style="'+(fv?"":"border-color:#f59e0b;")+'">'+(fv?"★ "+esc(SEC)+" listemden çıkar":"☆ "+esc(SEC)+" listeme ekle")+'</button>');
+function hisEk(){var gl=document.querySelector("#hissekutu .gl");if(gl)gl.innerHTML="🏷️ Seçili hisse <span>· listeden ya da aramadan seç</span>";
   if(document.getElementById("hisara"))return;var kt=document.getElementById("hissekutu"),w=document.createElement("div");w.style.marginTop="8px";
   w.innerHTML='<input id="hisara" type="search" autocomplete="off" placeholder="🔎 Hisse ara: kod ya da ad ('+Object.keys(H.stocks).filter(function(k){return !ENDK(k);}).length+' hisse)" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid #4a4a66;background:rgba(255,255,255,.04);color:inherit;font-size:15px"><div class="row" id="hissonuc" style="margin-top:6px"></div><details id="hislk" style="margin-top:8px"'+(ls("his-liste-kapali")==="1"?"":" open")+'><summary style="cursor:pointer;font-weight:700;font-size:14px">📋 Hisse listesi · süz ve sırala</summary><div id="hisliste" style="margin-top:8px"><div style="color:var(--mut);font-size:13px">⏳ Hisselerin durumu hesaplanıyor…</div></div></details>';kt.appendChild(w);
   document.getElementById("hislk").addEventListener("toggle",function(){ls("his-liste-kapali",this.open?"0":"1");});setTimeout(hisHazirla,80);}
@@ -862,11 +860,11 @@ function hisRozet(){if(HROZ)return HROZ;var anah=(H.updatedAt||"")+"|"+B100U+"|"
   sec(S0);return HROZ;}
 function hisListe(){var el=document.getElementById("hisliste");if(!el||!H)return;if(!HROZ){el.innerHTML='<div style="color:var(--mut);font-size:13px">⏳ Hisselerin durumu hesaplanıyor…</div>';return;}
   var R=HROZ,m=HL.m,ks=Object.keys(R).filter(function(k){return R[k]&&R[k][m];});
-  var tf=function(k){return HL.t==="tum"||(HL.t==="b100"?B100.indexOf(k)>=0:HL.t==="sec"?SECILI.indexOf(k)>=0:HFAV.indexOf(k)>=0);};
+  var tf=function(k){return true;};
   var gr=function(k){return hisGrup(R[k][m].z);},don=function(k){var g=gr(k);return (g==="alim"||g==="dip")&&R[k][m].k!=null&&R[k][m].k>=0;};
   var df=function(k){return HL.d==="tum"||(HL.d==="don"?don(k):gr(k)===HL.d);},say=function(f){return ks.filter(f).length;};
   var cip=function(grp,v,ad,n){var on=HL[grp]===v;return'<button data-hl="'+grp+':'+v+'" class="'+(on?"on":"")+'">'+ad+(n!=null?' <span style="opacity:.7">'+n+'</span>':'')+'</button>';};
-  var h='<div class="row sm">'+cip("t","tum","Tümü",ks.length)+cip("t","b100","BIST 100",say(function(k){return B100.indexOf(k)>=0;}))+cip("t","sec","Seçtiğin",say(function(k){return SECILI.indexOf(k)>=0;}))+cip("t","fav","★ Listem",say(function(k){return HFAV.indexOf(k)>=0;}))+'</div>';
+  var h='';
   h+='<div class="row sm" style="margin-top:6px"><span style="font-size:12px;color:var(--mut);align-self:center">Grafik:</span>'+cip("m","g","Günlük",null)+cip("m","h","Haftalık",null)+'</div>';
   h+='<div class="row sm" style="margin-top:6px">'+cip("d","tum","Her durum",null)+cip("d","don","↗ Dipten dönüş",say(function(k){return tf(k)&&don(k);}))+cip("d","alim","Alım bölgesinde",say(function(k){return tf(k)&&gr(k)==="alim";}))+cip("d","dip","Yeni dip",say(function(k){return tf(k)&&gr(k)==="dip";}))+cip("d","bekle","Bekle / Yükselişte",say(function(k){return tf(k)&&gr(k)==="bekle";}))+cip("d","satis","Satış bölgesinde",say(function(k){return tf(k)&&gr(k)==="satis";}))+'</div>';
   h+='<div class="row sm" style="margin-top:6px"><span style="font-size:12px;color:var(--mut);align-self:center">Sırala:</span>'+cip("s","yak",HL.d==="satis"?"Zirveye yakınlık":"Dibe yakınlık",null)+cip("s","y1","1 yıl getiri",null)+cip("s","a3","3 ay getiri",null)+'</div>';
@@ -875,8 +873,8 @@ function hisListe(){var el=document.getElementById("hisliste");if(!el||!H)return
   L.sort(function(a,b){var A=R[a],B=R[b];if(HL.d==="don"&&A[m].k!==B[m].k)return B[m].k-A[m].k;if(HL.s==="y1")return v(B.y1)-v(A.y1);if(HL.s==="a3")return v(B.a3)-v(A.a3);return HL.d==="satis"?B.p-A.p:A.p-B.p;});
   var pg=function(x){return x==null?'<span style="color:var(--mut)">–</span>':'<span class="'+(x<0?"dn":"up")+'">'+(x<0?"−":"+")+"%"+f1(Math.abs(x)*100)+'</span>';};
   h+='<div style="margin-top:8px;font-size:13px">'+(L.length?'':'<div style="color:var(--mut)">Bu süzgeçte hisse yok.</div>');
-  L.slice(0,HL.n).forEach(function(k){var o=R[k],r=o[m],s=H.stocks[k],fv=HFAV.indexOf(k)>=0,ok=r.k===1?'<b style="color:#39ff88">▲</b> ':r.k===0?'<b style="color:#fbbf24">◆</b> ':r.k===-1?'<b style="color:#ff6b6b">▼</b> ':"";
-    h+='<div data-hr="'+esc(k)+'" style="display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.08);cursor:pointer'+(k===SEC?';background:rgba(139,124,246,.12)':'')+'"><div style="width:62px"><b>'+esc(k)+'</b><div style="font-size:11px;color:var(--mut)">'+f2(o.f)+'</div></div><div style="flex:1;min-width:0"><b style="color:'+r.c+'">'+esc(r.z)+'</b>'+(r.a?'<div style="font-size:11.5px;color:#cfd0dc">'+ok+esc(r.a)+'</div>':'')+'<div style="font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(s.ad||"")+'</div></div><div style="width:62px;text-align:right">'+pg(HL.s==="a3"?o.a3:o.y1)+'<div style="font-size:10px;color:var(--mut)">'+(HL.s==="a3"?"3 ay":"1 yıl")+'</div></div><button data-hs="'+esc(k)+'" aria-label="Listeme ekle" style="min-width:34px;font-size:17px;padding:2px 6px;'+(fv?"color:#fbbf24":"")+'">'+(fv?"★":"☆")+'</button></div>';});
+  L.slice(0,HL.n).forEach(function(k){var o=R[k],r=o[m],s=H.stocks[k],ok=r.k===1?'<b style="color:#39ff88">▲</b> ':r.k===0?'<b style="color:#fbbf24">◆</b> ':r.k===-1?'<b style="color:#ff6b6b">▼</b> ':"";
+    h+='<div data-hr="'+esc(k)+'" style="display:flex;align-items:center;gap:8px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.08);cursor:pointer'+(k===SEC?';background:rgba(139,124,246,.12)':'')+'"><div style="width:62px"><b>'+esc(k)+'</b><div style="font-size:11px;color:var(--mut)">'+f2(o.f)+'</div></div><div style="flex:1;min-width:0"><b style="color:'+r.c+'">'+esc(r.z)+'</b>'+(r.a?'<div style="font-size:11.5px;color:#cfd0dc">'+ok+esc(r.a)+'</div>':'')+'<div style="font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(s.ad||"")+'</div></div><div style="width:62px;text-align:right">'+pg(HL.s==="a3"?o.a3:o.y1)+'<div style="font-size:10px;color:var(--mut)">'+(HL.s==="a3"?"3 ay":"1 yıl")+'</div></div></div>';});
   if(L.length>HL.n)h+='<button data-hl="n:+" style="margin-top:6px;width:100%;font:inherit;font-size:13px;padding:8px;border-radius:10px;background:var(--card2);color:var(--tx);border:1px solid #4a4a66">Daha fazla göster ('+(L.length-HL.n)+' hisse daha)</button>';
   h+='</div><div style="margin-top:6px;font-size:11px;color:var(--mut);line-height:1.45">Durum ve trend, her hissenin Karar özetindeki aynı hesaptan gelir (hisseye dokununca açılan ekranla aynı). BIST 100 listesi en az iki kaynakta aynı görünen hisselerden oluşur'+(B100U?" · veri: "+trD(B100U.slice(0,10)):"")+'. Dibe yakınlık: fiyatın 1 yıllık aralıktaki yeri. Öneri değildir, seçim senin.</div>';el.innerHTML=h;}
 function hisAra(){var el=document.getElementById("hissonuc"),q=(document.getElementById("hisara").value||"").trim().toLocaleUpperCase("tr-TR");if(!el)return;if(!q){el.innerHTML="";return;}
