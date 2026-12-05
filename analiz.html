@@ -570,7 +570,7 @@ function kararOzet(z,o){KOARG=[z,o];KOMUM=MUM;var n=D.length-1,c=z.c,E=IND.ema,i
     else if(c<g2){durum="1. SATIŞ BÖLGESİNDE";renk="#fb923c";ac="2. satış bölgesine "+pc2(g2/c-1)+" · alım bölgesine "+pc2(1-g6/c)+".";}
     else{durum="2. SATIŞ BÖLGESİNDE";renk="#f87171";ac="1 yıllık zirveye "+pc2(Math.max(0,z.hi/c-1))+" · alım bölgesine "+pc2(1-g6/c)+".";}}
   else if(z.alim&&c>=z.alim[0]&&c<=z.alim[1]){durum="ALIM BÖLGESİNDE";renk="#34d399";ac="Fiyat alım bölgesinin içinde"+(z.kes&&c>=z.kes[0]&&c<=z.kes[1]?", hatta güçlü kısımda":"")+".";}
-  else if(z.alim&&c>z.alim[1]){durum=dirYakin?"BEKLE · DİRENCE YAKIN":"BEKLE";renk="#fbbf24";ac="Fiyat alım bölgesinde değil. Alım bölgesi "+f2(z.alim[1])+" ve altı, fiyat bunun %"+f1((c/z.alim[1]-1)*100)+" yukarısında."+(dirYakin?" İlk direnç "+f2(ust[0].p)+" çok yakın.":"");}
+  else if(z.alim&&c>z.alim[1]){durum=dirYakin?"BEKLE · DİRENCE YAKIN":"BEKLE";renk="#fbbf24";ac="Fiyat alım bölgesinin üstünde. Bölge "+f2(z.alim[1])+" ve altı, fiyat bunun %"+f1((c/z.alim[1]-1)*100)+" yukarısında."+(dirYakin?" İlk direnç "+f2(ust[0].p)+" çok yakın.":"");}
   else if(c>z.lo*1.003){durum="DİBE YAKIN · DİKKAT";renk="#fb923c";ac="Fiyat son 1 yılın en alt bölgesinde (Fib 0,786 altı). 1 yıllık dip "+f2(z.lo)+", %"+f1((1-z.lo/c)*100)+" aşağıda.";}
   else{durum="ZAYIF · YENİ DİP";renk="#f87171";ac="Fiyat son 1 yılın dibinde ya da altında; yeni dip arayışı sürebilir.";}
   if(riskAlti&&!AZ&&durum.indexOf("ZAYIF")<0){ac+=" Risk seviyesi ("+f2(z.risk)+") altında kapandı.";}
@@ -579,7 +579,7 @@ function kararOzet(z,o){KOARG=[z,o];KOMUM=MUM;var n=D.length-1,c=z.c,E=IND.ema,i
   else if(AZ&&durum.indexOf("ALIM BÖLGESİNDE")>0){yok="Zarar kes "+f2(AZ.st)+" altı kapanış (şimdiki fiyattan −%"+f1((1-AZ.st/c)*100)+"). Kademeler aşağıda.";}
   else if(AZ&&durum==="BEKLE"){yok="1. alım bölgesi "+f2(AZ.g6)+" ve altı (şimdikinin −%"+f1((1-AZ.g6/c)*100)+").";}
   else if(AZ&&durum.indexOf("SATIŞ")>=0){yok="1. alım bölgesi "+f2(AZ.g6)+" ve altı (şimdikinin −%"+f1((1-AZ.g6/c)*100)+").";}
-  else if(durum.indexOf("BEKLE")===0){yok="Alım için "+f2(z.alim[1])+" ve altına gelmesi beklenebilir"+(z.kes?" (en güçlü kısım "+f2(z.kes[0])+" – "+f2(z.kes[1])+")":"")+". Şimdi alınırsa risk/getiri daha zayıf.";}
+  else if(durum.indexOf("BEKLE")===0){var TYk=(trendYon()||{}).k;yok="Bölgeden alım için "+f2(z.alim[1])+" ve altına gelmesi beklenebilir"+(z.kes?" (en güçlü kısım "+f2(z.kes[0])+" – "+f2(z.kes[1])+")":"")+"."+(TYk===1?" Fiyat yükselişte olduğu için bölgeye gelmeyebilir; bu durumda yukarıdaki teyitle kademe geçerli.":" Şimdiki fiyattan alımda risk sınırı daha uzakta kalır, risk/getiri daha zayıf.");}
   else if(durum.indexOf("DİBE")===0){yok="Erken. Dip ("+f2(z.lo)+") henüz tutunmadı; kademeli onay bekle:";
     var stp=z.lo-z.atr,y3=Math.max(D[n][4],D[n-1][4],D[n-2][4]),pcs=function(x){return(x<0?"−":"+")+"%"+f1(Math.abs(x)*100);},
     LV=[{p:z.F(0.786),a:"Fib 0,786"},{p:y3,a:"son 3 gün tepesi"},{p:z.F(0.618),a:"Fib 0,618"}].filter(function(x){return x.p>c*1.003;}).sort(function(a,b){return a.p-b.p;}),
