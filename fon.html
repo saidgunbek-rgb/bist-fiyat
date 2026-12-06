@@ -284,7 +284,7 @@ function varlikHtml(k){var x=VDG&&VDG[k];if(!x||!x.d||!x.d.length)return"";
   return h+'<div class="ics2">Kaynak: TEFAS. Bilgi amaçlıdır, al/sat önerisi değildir.</div></div>';}
 function pencere(k){var f=D.fonlar.filter(function(x){return x.k===k;})[0];if(!f)return;
   var o=document.getElementById("pop");if(!o){o=document.createElement("div");o.id="pop";document.body.appendChild(o);}
-  o.innerHTML='<div class="pk"><button class="px" aria-label="Kapat">✕</button>'+grafikFon(f)+kart(f,0,D.bist||{},true).replace(/<span class="pn">[^]*?<\/span><\/div>/,'<span class="pn">'+(f.her_yonu?'⭐ ':'')+(f.puan!=null?f.puan+'/100':'')+'</span></div>')+(SERI?analizHtml(f,D.bist||{}):'')+icerikHtml(k)+varlikHtml(k)+'<button class="pfa" data-k="'+esc(k)+'">📊 Fon analizi\'ne git</button><button class="pkap">Kapat</button></div>';
+  o.innerHTML='<div class="pk"><button class="px" aria-label="Kapat">✕</button>'+kart(f,0,D.bist||{},true).replace(/<span class="pn">[^]*?<\/span><\/div>/,'<span class="pn">'+(f.her_yonu?'⭐ ':'')+(f.puan!=null?f.puan+'/100':'')+'</span></div>')+(SERI?analizHtml(f,D.bist||{}):'')+icerikHtml(k)+varlikHtml(k)+'<button class="pfa" data-k="'+esc(k)+'">📊 Fon analizi\'ne git</button><button class="pkap">Kapat</button></div>';
   o.className="on";document.body.style.overflow="hidden";
   function kapat(){o.className="";document.body.style.overflow="";try{if(window.parent!==window)parent.postMessage({fonKapat:1},location.origin);}catch(e){}}
   o.onclick=function(e){if(e.target===o)kapat();};
