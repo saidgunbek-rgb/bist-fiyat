@@ -439,6 +439,8 @@ function ozet(){var n=D.length-1,c=D[n][4],g={a:Math.max(0,n-249),b:n},hi=-1e9,l
   function kar(v,ad){if(v==null)return"<tr><td>"+ad+"</td><td class='mt'>yeterli veri yok</td></tr>";var u=c>=v;return"<tr><td>"+ad+" <span class='mt'>("+f2(v)+")</span></td><td class='"+(u?"up":"dn")+"'>fiyat "+(u?"üstünde":"altında")+" (%"+f1(Math.abs(c/v-1)*100)+")</td></tr>";}
   var h='<h3>Son kapanışa göre ('+trD(D[n][0])+')</h3><table class="tb">';
   [20,50,100,200].forEach(function(k){h+=kar(IND.ema[k][n],"EMA "+k);});
+  if(FONMOD){try{var W=[],kw=null;for(var q=0;q<D.length;q++){var dd=new Date(D[q][0]+"T00:00:00Z");dd.setUTCDate(dd.getUTCDate()-((dd.getUTCDay()+6)%7));var kk=dd.getTime();if(kk!==kw){W.push(D[q][4]);kw=kk;}else W[W.length-1]=D[q][4];}
+    [13,26,52].forEach(function(N){var m=null;if(W.length>=N){m=0;for(var z=W.length-N;z<W.length;z++)m+=W[z];m/=N;}h+=kar(m,"SMA "+N+" <span class='mt'>(haftalık)</span>");});}catch(_){}}
   var sy=IND.styon[n],sb=null;for(i=n;i>0;i--){if(IND.styon[i-1]!==sy){sb=D[i][0];break;}}
   h+="<tr><td>Supertrend 10/3 <span class='mt'>("+f2(IND.st[n])+")</span></td><td class='"+(sy===1?"up":"dn")+"'>"+(sy===1?"yükseliş yönünde":"düşüş yönünde")+(sb?" · "+trD(sb)+"'den beri":"")+"</td></tr>";
   var w1=IND.wt1[n],bol=w1==null?"–":w1>=60?"aşırı alım (+60 üstü)":w1>=53?"aşırı alım bölgesine yakın (+53 üstü)":w1<=-60?"aşırı satım (−60 altı)":w1<=-53?"aşırı satım bölgesine yakın (−53 altı)":"nötr bölge";

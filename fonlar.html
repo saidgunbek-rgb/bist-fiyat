@@ -17,7 +17,8 @@ h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f09
 .pre button,.flt button{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:20px;background:var(--card2);color:var(--mut);border:1px solid transparent}
 .pre button.on,.flt button.on{background:rgba(139,124,246,.2);color:var(--p);border-color:var(--p);font-weight:700}
 details.sut{background:var(--card);border-radius:12px;padding:9px 12px;margin-bottom:10px}
-details.sut summary{font-size:13.5px;font-weight:700;cursor:pointer}
+details.sut summary{font-size:13.5px;font-weight:700;cursor:default}
+details.sut summary::-webkit-details-marker{display:none}
 .sg{font-size:11.5px;color:var(--mut);margin:10px 0 4px}
 .ch{display:inline-block;font:inherit;font-size:12.5px;padding:5px 10px;border-radius:14px;background:var(--card2);color:var(--mut);border:1px solid transparent;margin:0 5px 6px 0}
 .ch.on{background:rgba(139,124,246,.22);color:var(--p);border-color:var(--p)}
@@ -69,7 +70,7 @@ canvas{width:100%;height:150px;display:block}
 <div id="tahd" style="display:none"></div>
 <input class="ara" id="ara" type="search" placeholder="🔎 Fon kodu veya adı ara (örn. AES)" autocomplete="off">
 <div class="pre" id="pre"></div>
-<details class="sut" id="sutk"><summary>⚙️ Sütunları seç</summary><div id="sut"></div></details>
+<details class="sut" id="sutk" open><summary onclick="return false" style="cursor:default;list-style:none">⚙️ Sütunları seç</summary><div id="sut"></div></details>
 <div class="flt" id="flt"></div>
 <div class="nt" id="bilgi"></div>
 <div class="tw" id="tw"><table id="tb"></table></div>
@@ -115,8 +116,9 @@ var COL=[
  {id:"s13y",ad:"Fiyat / SMA 13",gr:"Teknik",v:function(r){var t=tek(r);return t&&t.s13!=null?(t.s13>=0?1:-1):null;},t:"trend",seri:1}
 ];
 var CI={};COL.forEach(function(c){CI[c.id]=c;});
-var PRE=[["📈 Getiri",["d1","w1","a1","a3","a6","y1"],"y1"],["📅 Uzun vade",["y1","y3","y5","tumg","gecm"],"y3"],["🎯 Dibe yakın bakış",["kon","zr","tr","reel","y1"],"kon"],["🛡️ Risk",["mdd","vol","gr","rsk","y1"],"mdd"],["💰 Büyüklük",["buy","yat","puan","y1"],"buy"],["🏅 Puan",["puan","y1","mdd","gr"],"puan"],["⏱️ Valör",["vb","vs","y1"],"vb"]];
-var SEL=sg("fonlar-sut","d1,w1,a1,a3,a6,y1,vb,vs").split(",").filter(function(c){return CI[c];});if(!SEL.length)SEL=["d1","w1","a1","a3","a6","y1","vb","vs"];
+var PRE=[["📈 Getiri",["d1","w1","a1","a3","a6","y1"],"y1"],["📅 Uzun vade",["y1","y3","y5","tumg","gecm"],"y3"],["🎯 Dibe yakın bakış",["kon","zr","reel","y1"],"kon"],["🛡️ Risk",["mdd","vol","gr","rsk","y1"],"mdd"],["💰 Büyüklük",["buy","yat","puan","y1"],"buy"],["🏅 Puan",["puan","y1","mdd","gr"],"puan"]];
+var GIZLI={rsi:1,tr:1,s13:1,s26:1,s52:1,s13y:1};
+var SEL=sg("fonlar-sut","d1,w1,a1,a3,a6,y1,vb,vs").split(",").filter(function(c){return CI[c]&&!GIZLI[c];});if(!SEL.length)SEL=["d1","w1","a1","a3","a6","y1","vb","vs"];
 if(sg("fonlar-vb","")!=="1"){["vb","vs"].forEach(function(c){if(SEL.indexOf(c)<0)SEL.push(c);});ss("fonlar-vb","1");ss("fonlar-sut",SEL.join(","));}
 var SK=sg("fonlar-sk","y1"),SD=sg("fonlar-sd","desc");if(!CI[SK]){SK="y1";SD="desc";}
 
@@ -189,7 +191,7 @@ function ciz(){
   var up=[];Object.keys(KAY).forEach(function(t){var d=DATA[t];if(d&&(d.updated||d.updatedAt))up.push(d.updated||String(d.updatedAt).slice(0,10));});
   document.getElementById("sub").textContent="Hisse, tematik, borçlanma ve para piyasası fonları tek yerde · yalnızca banka portföy şirketlerinin fonları"+(up.length?" · son tarama "+trD(up.sort().slice(-1)[0]):"");
   var p="";PRE.forEach(function(x,i){p+='<button data-p="'+i+'">'+x[0]+'</button>';});document.getElementById("pre").innerHTML=p;
-  var s="",grs=["Getiri","Risk","Büyüklük","Likidite","Puan","Teknik"];grs.forEach(function(g,gi){s+='<div class="gb gb'+gi+'"><div class="sg">'+(g==="Teknik"?"Teknik (fiyat geçmişinden)":g)+'</div>';COL.filter(function(c){return c.gr===g;}).forEach(function(c){s+='<button class="ch'+(SEL.indexOf(c.id)>=0?" on":"")+'" data-c="'+c.id+'">'+c.ad+'</button>';});s+='</div>';});
+  var s="",grs=["Getiri","Risk","Büyüklük","Likidite","Puan","Teknik"];grs.forEach(function(g,gi){if(g==="Likidite"||g==="Büyüklük"||g==="Puan")return;s+='<div class="gb gb'+gi+'"><div class="sg">'+(g==="Teknik"?"Teknik (fiyat geçmişinden)":g)+'</div>';COL.filter(function(c){return c.gr===g&&!GIZLI[c.id];}).forEach(function(c){s+='<button class="ch'+(SEL.indexOf(c.id)>=0?" on":"")+'" data-c="'+c.id+'">'+c.ad+'</button>';});s+='</div>';});
   document.getElementById("sut").innerHTML=s;
   var F=filtreler();if(F.indexOf(FIL)<0)FIL="Hepsi";var f="";if(F.length>1)F.forEach(function(x){f+='<button data-f="'+esc(x)+'" class="'+(FIL===x?"on":"")+'">'+esc(x)+'</button>';});document.getElementById("flt").innerHTML=f;
   fdCiz();tablo();karCiz();sekCiz();}
@@ -223,7 +225,7 @@ function tahHtml(){
   h+='<div class="nt">'+(n?"Son "+ds.length+" gün: ortalama fark <b>"+vir(fk/n,2)+" puan</b> · yönü doğru bilinen <b>%"+Math.round(yd/n*100)+"</b> ("+n+" tahmin). ":"Doğruluk özeti, ilk tahminler gerçekleştikçe burada birikir. ")+'Tahmin TEFAS fiyatı değildir; geçmiş testi tutmayan fonlar listede yer almaz. Al/sat önerisi değildir.</div>';
   return h;}
 function tablo(){
-  var msg=document.getElementById("msg"),cols=COL.filter(function(c){return SEL.indexOf(c.id)>=0;});
+  var msg=document.getElementById("msg"),cols=COL.filter(function(c){return SEL.indexOf(c.id)>=0||c.id==="vb"||c.id==="vs";});
   var needS=cols.some(function(c){return c.seri;})||(CI[SK]&&CI[SK].seri);
   if(needS&&!Object.keys(SER).length&&Object.keys(SERY).length<1){seriYukle(function(){tablo();});}
   var uyr="";if(TS==="borc"&&!DATA.borc)uyr='<div class="warn">Borçlanma fonları verisi henüz hazır değil. GitHub’da Actions → “Borçlanma fonlari” → Run workflow ile ilk kez çalıştırılınca burada görünecek.</div>';
