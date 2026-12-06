@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-06 11:01",
+ "zaman": "2026-12-06 12:09",
  "fonlar": {
   "YHK": {
    "id_kaynak": "kayit",
@@ -7,78 +7,7 @@
    "sorun": [
     [
      "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        49,
-        28,
-        177.9
-       ]
-      ],
-      "satir": 53,
-      "ornek": [
-       [
-        "TREALBK00011",
-        [
-         "ALBRK"
-        ],
-        [
-         3250000.0,
-         25480000.0,
-         2.65
-        ]
-       ],
-       [
-        "TREARDY00023",
-        [
-         "ARDYZ"
-        ],
-        [
-         200000.0,
-         10100000.0,
-         1.05,
-         1.0,
-         9.0
-        ]
-       ],
-       [
-        "TRAASELS91H2",
-        [
-         "ASELS"
-        ],
-        [
-         260000.0,
-         90220000.0,
-         9.4
-        ]
-       ],
-       [
-        "TREAVRK00024",
-        [
-         "AVPGY"
-        ],
-        [
-         375000.0,
-         17062500.0,
-         1.78
-        ]
-       ],
-       [
-        "TREBIMM00018",
-        [
-         "BIMAS"
-        ],
-        [
-         260000.0,
-         90350000.0,
-         9.41
-        ]
-       ]
-      ]
-     }
+     "satirlarin bir kismi tutarsiz (0.56)"
     ],
     [
      "2026-09",
@@ -88,7 +17,7 @@
        [
         -1,
         -2,
-        49,
+        30,
         29,
         167.3
        ],
@@ -100,7 +29,7 @@
         5.7
        ]
       ],
-      "satir": 53,
+      "satir": 33,
       "ornek": [
        [
         "TREALBK00011",
@@ -163,7 +92,7 @@
      }
     ]
    ],
-   "sn": 8.0
+   "sn": 6.6
   },
   "YHZ": {
    "id_kaynak": "kayit",
@@ -171,78 +100,7 @@
    "sorun": [
     [
      "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        39,
-        38,
-        161.8
-       ]
-      ],
-      "satir": 40,
-      "ornek": [
-       [
-        "TRAALCTL91H9",
-        [
-         "ALCTL"
-        ],
-        [
-         77500.0,
-         4878625.0,
-         0.54,
-         1.0,
-         6.0
-        ]
-       ],
-       [
-        "TREALTA00014",
-        [
-         "ALTNY"
-        ],
-        [
-         1000000.96,
-         10070009.69,
-         1.11
-        ]
-       ],
-       [
-        "TREARDY00023",
-        [
-         "ARDYZ"
-        ],
-        [
-         1600000.25,
-         80800012.57,
-         8.9
-        ]
-       ],
-       [
-        "TRAARENA91U1",
-        [
-         "ARENA"
-        ],
-        [
-         150000.5,
-         1605005.35,
-         0.18
-        ]
-       ],
-       [
-        "TRAASELS91H2",
-        [
-         "ASELS"
-        ],
-        [
-         800000.0,
-         277600000.0,
-         30.56
-        ]
-       ]
-      ]
-     }
+     "eksik okuma: hisse/fon toplami %20.3, en az %75 bekleniyor"
     ],
     [
      "2026-09",
@@ -318,7 +176,7 @@
      }
     ]
    ],
-   "sn": 6.7
+   "sn": 6.2
   },
   "KH1": {
    "id_kaynak": "kayit",
@@ -326,127 +184,7 @@
    "sorun": [
     [
      "2026-11",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        18,
-        18,
-        156.6
-       ],
-       [
-        -1,
-        -3,
-        18,
-        15,
-        139.0
-       ],
-       [
-        -1,
-        -4,
-        18,
-        18,
-        156.6
-       ],
-       [
-        -2,
-        -3,
-        18,
-        15,
-        138.7
-       ],
-       [
-        -2,
-        -4,
-        18,
-        18,
-        156.2
-       ],
-       [
-        -3,
-        -4,
-        18,
-        15,
-        170.5
-       ]
-      ],
-      "satir": 24,
-      "ornek": [
-       [
-        "TREALBK00011",
-        [
-         "KATILIM"
-        ],
-        []
-       ],
-       [
-        "TREALTA00014",
-        [
-         "ALTNY",
-         "TL",
-         "YTFYO"
-        ],
-        [
-         80100511.0,
-         9.98,
-         755486.0,
-         1.25,
-         1.02,
-         1.02
-        ]
-       ],
-       [
-        "TRAASELS91H2",
-        [
-         "ASELS",
-         "TL",
-         "ASELS"
-        ],
-        [
-         80100511.0,
-         330.5,
-         7177468.5,
-         11.85,
-         9.63,
-         9.67
-        ]
-       ],
-       [
-        "TREBIMM00018",
-        [
-         "BIMAS",
-         "TL",
-         "BIMAS"
-        ],
-        [
-         80100511.0,
-         370.75,
-         7044250.0,
-         11.64,
-         9.47,
-         9.49
-        ]
-       ],
-       [
-        "TRACIMSA91F9",
-        [
-         "CIMSA",
-         "TL",
-         "CIMSA"
-        ],
-        [
-         80100511.0,
-         38.0,
-         3274156.0,
-         5.41,
-         4.4,
-         4.41
-        ]
-       ]
-      ]
-     }
+     "satirlarin bir kismi tutarsiz (0.12)"
     ],
     [
      "2026-10",
@@ -456,44 +194,44 @@
        [
         -1,
         -2,
-        21,
-        21,
-        166.1
+        27,
+        27,
+        181.3
        ],
        [
         -1,
         -3,
-        21,
-        18,
-        148.1
-       ],
-       [
-        -1,
-        -4,
-        21,
-        21,
-        166.1
-       ],
-       [
-        -2,
-        -3,
-        21,
-        18,
-        145.7
-       ],
-       [
-        -2,
-        -4,
-        21,
-        21,
+        27,
+        24,
         163.4
        ],
        [
+        -1,
+        -4,
+        27,
+        27,
+        181.3
+       ],
+       [
+        -2,
+        -3,
+        27,
+        24,
+        160.7
+       ],
+       [
+        -2,
+        -4,
+        27,
+        27,
+        178.4
+       ],
+       [
         -3,
         -4,
-        21,
-        18,
-        178.7
+        27,
+        24,
+        197.1
        ]
       ],
       "satir": 29,
@@ -503,7 +241,14 @@
         [
          "KATILIM"
         ],
-        []
+        [
+         80100511.0,
+         7.84,
+         3244090.08,
+         5.39,
+         4.4,
+         4.47
+        ]
        ],
        [
         "TREALTA00014",
@@ -573,7 +318,7 @@
      }
     ]
    ],
-   "sn": 4.9
+   "sn": 6.5
   },
   "GTM": {
    "id_kaynak": "kayit",
@@ -581,83 +326,20 @@
    "sorun": [
     [
      "2026-10",
-     "satirlarin bir kismi tutarsiz (0.19)"
+     "eksik okuma: hisse/fon toplami %29.4, en az %75 bekleniyor"
     ],
     [
      "2026-09",
      "satirlarin bir kismi tutarsiz (0.18)"
     ]
    ],
-   "sn": 6.9
+   "sn": 6.1
   },
   "DLD": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 22,
-      "ornek": [
-       [
-        "TRAAEFES91A9",
-        [],
-        []
-       ],
-       [
-        "TRAAKBNK91N6",
-        [
-         "AKBNK",
-         "TL",
-         "AKBANK"
-        ],
-        [
-         80100511.0,
-         60.9,
-         3045000.0,
-         6.41,
-         6.14,
-         6.04
-        ]
-       ],
-       [
-        "TRAALARK91Q0",
-        [
-         "HOLDİNG"
-        ],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREBIMM00018",
-        [],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK EKGYO EMLAK KONUT 26/10/26 16,910 845.500,00 50.000,00 GAYRIMENKUL YATIRIM ORTAKLIGI A.S. TOASO TOFAS TURK 26/10/26 217,900 87.160,00 400,00 OTOMOBIL FABRIKA"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %9.2, en az %75 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK QUICK QUICK FINANSMAN 04/09/26 60,100 430.376,10 7.161,00 A.S. QUICK QUICK FINANSMAN 04/09/26 59,800 478.400,00 8.000,00 A.S. QUICK QUICK FINANSMAN 04/09/26 "
-    ]
-   ],
-   "sn": 7.7
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 3.4
   },
   "YEF": {
    "id_kaynak": "kayit",
@@ -812,7 +494,7 @@
      }
     ]
    ],
-   "sn": 8.5
+   "sn": 5.8
   },
   "AK3": {
    "id_kaynak": "kayit",
@@ -820,14 +502,286 @@
    "sorun": [
     [
      "2026-11",
-     "satirlarin bir kismi tutarsiz (0.37)"
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     {
+      "aday": [
+       [
+        -1,
+        -2,
+        34,
+        34,
+        102.0
+       ],
+       [
+        -1,
+        -3,
+        34,
+        24,
+        81.7
+       ],
+       [
+        -1,
+        -4,
+        34,
+        34,
+        102.0
+       ],
+       [
+        -1,
+        -5,
+        34,
+        3,
+        11.4
+       ],
+       [
+        -2,
+        -3,
+        34,
+        24,
+        83.2
+       ],
+       [
+        -2,
+        -4,
+        34,
+        34,
+        103.9
+       ],
+       [
+        -2,
+        -5,
+        34,
+        3,
+        11.6
+       ],
+       [
+        -3,
+        -4,
+        35,
+        24,
+        98.0
+       ]
+      ],
+      "satir": 90,
+      "ornek": [
+       [
+        "TRAAEFES91A9",
+        [
+         "AEFES",
+         "TL",
+         "AEFES"
+        ],
+        [
+         80100511.0,
+         14.97,
+         10.18,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       [
+        "TRECUHE00018",
+        [
+         "AGESA",
+         "TL",
+         "AGESA"
+        ],
+        [
+         80100511.0,
+         200.3,
+         252978.9,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       [
+        "TRAYAZIC91Q6",
+        [
+         "AGHOL",
+         "TL",
+         "YAZIC"
+        ],
+        [
+         80100511.0,
+         23.96,
+         19.17,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       [
+        "TRAAKBNK91N6",
+        [
+         "AKBNK",
+         "TL",
+         "AKBANK"
+        ],
+        [
+         80100511.0,
+         59.45,
+         601504542.04,
+         10.25,
+         8.7,
+         8.54
+        ]
+       ],
+       [
+        "TRAAKCNS91F3",
+        [
+         "AKCNS",
+         "TL",
+         "AKCNS"
+        ],
+        [
+         80100511.0,
+         164.5,
+         8.23,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     }
     ],
     [
      "2026-10",
-     "satirlarin bir kismi tutarsiz (0.41)"
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     {
+      "aday": [
+       [
+        -1,
+        -2,
+        36,
+        36,
+        93.6
+       ],
+       [
+        -1,
+        -3,
+        36,
+        22,
+        72.7
+       ],
+       [
+        -1,
+        -4,
+        36,
+        36,
+        93.6
+       ],
+       [
+        -2,
+        -3,
+        36,
+        22,
+        72.0
+       ],
+       [
+        -2,
+        -4,
+        36,
+        36,
+        92.7
+       ],
+       [
+        -3,
+        -4,
+        37,
+        22,
+        88.9
+       ]
+      ],
+      "satir": 95,
+      "ornek": [
+       [
+        "TRAAEFES91A9",
+        [
+         "AEFES",
+         "TL",
+         "AEFES"
+        ],
+        [
+         80100511.0,
+         15.43,
+         10.49,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       [
+        "TRECUHE00018",
+        [
+         "AGESA",
+         "TL",
+         "AGESA"
+        ],
+        [
+         80100511.0,
+         199.5,
+         251968.5,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       [
+        "TRAYAZIC91Q6",
+        [
+         "AGHOL",
+         "TL",
+         "YAZIC"
+        ],
+        [
+         80100511.0,
+         25.02,
+         20.02,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       [
+        "TRAAKBNK91N6",
+        [
+         "AKBNK",
+         "TL",
+         "AKBANK"
+        ],
+        [
+         80100511.0,
+         60.9,
+         616175384.53,
+         10.74,
+         8.7,
+         8.79
+        ]
+       ],
+       [
+        "TRAAKCNS91F3",
+        [
+         "AKCNS",
+         "TL",
+         "AKCNS"
+        ],
+        [
+         80100511.0,
+         176.1,
+         8.81,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     }
     ]
    ],
-   "sn": 7.1
+   "sn": 7.4
   },
   "DPT": {
    "id_kaynak": "kayit",
@@ -1110,7 +1064,7 @@
      "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK AEFES ANADOLU EFES 02/09/26 18,000 396.000,00 22.000,00 BIRACILIK VE MALT SANAYII A.S. AKBNK AKBANK T.A.S. 02/09/26 71,150 2.505.191,50 35.210,00 AKSA AKSA A"
     ]
    ],
-   "sn": 12.9
+   "sn": 11.2
   },
   "GIE": {
    "id_kaynak": "kayit",
@@ -1254,7 +1208,7 @@
      "eksik okuma: hisse/fon toplami %71.8, en az %75 bekleniyor"
     ]
    ],
-   "sn": 8.3
+   "sn": 7.2
   },
   "YLE": {
    "id_kaynak": "kayit",
@@ -1411,7 +1365,7 @@
      }
     ]
    ],
-   "sn": 6.6
+   "sn": 5.0
   },
   "ALC": {
    "id_kaynak": "kayit",
@@ -1425,44 +1379,51 @@
        [
         -1,
         -2,
-        29,
-        29,
-        167.4
+        37,
+        37,
+        185.9
        ],
        [
         -1,
         -3,
-        29,
-        24,
-        162.0
+        37,
+        30,
+        178.0
        ],
        [
         -1,
         -4,
-        29,
-        29,
-        167.4
+        37,
+        37,
+        185.9
        ],
        [
         -2,
         -3,
-        29,
-        24,
-        168.1
+        37,
+        30,
+        184.7
        ],
        [
         -2,
         -4,
-        29,
-        29,
-        173.7
+        37,
+        37,
+        192.8
        ],
        [
         -3,
         -4,
-        29,
-        24,
-        185.2
+        37,
+        30,
+        203.5
+       ],
+       [
+        -4,
+        -6,
+        52,
+        4,
+        86524200.0
        ]
       ],
       "satir": 56,
@@ -1558,44 +1519,44 @@
        [
         -1,
         -2,
-        32,
-        32,
-        174.5
+        37,
+        37,
+        188.0
        ],
        [
         -1,
         -3,
-        32,
-        26,
-        159.1
+        37,
+        29,
+        170.1
        ],
        [
         -1,
         -4,
-        32,
-        32,
-        174.5
+        37,
+        37,
+        188.0
        ],
        [
         -2,
         -3,
-        32,
-        26,
-        160.3
+        37,
+        29,
+        171.4
        ],
        [
         -2,
         -4,
-        32,
-        32,
-        175.9
+        37,
+        37,
+        189.4
        ],
        [
         -3,
         -4,
-        32,
-        26,
-        186.7
+        37,
+        29,
+        199.7
        ]
       ],
       "satir": 56,
@@ -1684,7 +1645,7 @@
      }
     ]
    ],
-   "sn": 7.4
+   "sn": 7.1
   },
   "ZHH": {
    "id_kaynak": "kayit",
@@ -1692,134 +1653,20 @@
    "sorun": [
     [
      "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 3,
-      "ornek": [
-       [
-        "TRT180237T13",
-        [],
-        [
-         10.19,
-         0.0,
-         26.0,
-         5.0,
-         0.0,
-         2.33
-        ]
-       ],
-       [
-        "TRT230233T10",
-        [],
-        [
-         0.0,
-         0.0,
-         26.0,
-         0.0,
-         0.0,
-         20.0
-        ]
-       ],
-       [
-        "TRT230233T10",
-        [],
-        [
-         0.0,
-         3.0,
-         8775134.0,
-         877513.0,
-         100.01,
-         11.15
-        ]
-       ]
-      ]
-     }
+     "hisse/fon pozisyonu yok"
     ],
     [
      "2026-09",
      "hisse/fon pozisyonu yok"
     ]
    ],
-   "sn": 5.3
+   "sn": 7.6
   },
   "DXP": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 27,
-      "ornek": [
-       [
-        "TRAANHYT91O3",
-        [],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREASTR00013",
-        [
-         "TL",
-         "Astor",
-         "Enerji"
-        ],
-        [
-         80100511.0,
-         158.9,
-         635600.0,
-         1.89,
-         1.77,
-         1.82
-        ]
-       ],
-       [
-        "TRAAYGAZ91E0",
-        [
-         "TL",
-         "AYGAZ",
-         "A.Ş."
-        ],
-        [
-         80100511.0,
-         639.5,
-         1758625.0,
-         5.24,
-         4.9,
-         5.04
-        ]
-       ],
-       [
-        "TRABRSAN91G8",
-        [],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK YKBNK YAPI VE KREDI 01/10/26 35,180 1.055.400,00 30.000,00 BANKASI A.S. ASTOR ASTOR ENERJI A.S 02/10/26 220,900 233.049,50 1.055,00 ASTOR ASTOR ENERJI A.S 02"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %7.0, en az %75 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK SASA SASA POLYESTER 10/09/26 2,870 143.500,00 50.000,00 SANAYI A.S. SASA SASA POLYESTER 10/09/26 2,880 144.000,00 50.000,00 SANAYI A.S. SASA SASA POLYESTER 1"
-    ]
-   ],
-   "sn": 8.6
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.9
   },
   "TIE": {
    "id_kaynak": "kayit",
@@ -1827,7 +1674,7 @@
    "sorun": [
     [
      "2026-11",
-     "eksik okuma: hisse/fon toplami %5.8, en az %75 bekleniyor"
+     "satirlarin bir kismi tutarsiz (0.34)"
     ],
     [
      "2026-10",
@@ -1960,7 +1807,7 @@
      }
     ]
    ],
-   "sn": 8.6
+   "sn": 9.0
   },
   "FUA": {
    "id_kaynak": "kayit",
@@ -1968,79 +1815,20 @@
    "sorun": [
     [
      "2026-11",
-     "satirlarin bir kismi tutarsiz (0.15)"
+     "satirlarin bir kismi tutarsiz (0.14)"
     ],
     [
      "2026-10",
-     "satirlarin bir kismi tutarsiz (0.12)"
+     "satirlarin bir kismi tutarsiz (0.11)"
     ]
    ],
-   "sn": 6.1
+   "sn": 5.7
   },
   "DKH": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 38,
-      "ornek": [
-       [
-        "TRAAKCNS91F3",
-        [
-         "SANAYİ",
-         "VE"
-        ],
-        []
-       ],
-       [
-        "TREALBK00011",
-        [
-         "KATILIM"
-        ],
-        []
-       ],
-       [
-        "TREARAS00039",
-        [
-         "ENERJİ"
-        ],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREAVRK00024",
-        [
-         "KUL"
-        ],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK MPARK MLP SAGLIK 01/10/26 425,000 780.725,00 1.837,00 HIZMETLERI A.S. MPARK MLP SAGLIK 01/10/26 425,250 281.940,75 663,00 HIZMETLERI A.S. MPARK MLP SAGLIK 01"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %5.5, en az %75 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK EKGYO EMLAK KONUT 04/09/26 19,500 141.628,50 7.263,00 GAYRIMENKUL YATIRIM ORTAKLIGI A.S. GLRMK GULERMAK AGIR 04/09/26 158,200 105.519,40 667,00 SANAYI INSAAT"
-    ]
-   ],
-   "sn": 9.2
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 3.2
   },
   "ZPE": {
    "id_kaynak": "kayit",
@@ -2083,73 +1871,19 @@
      }
     ]
    ],
-   "sn": 5.5
+   "sn": 6.5
   },
   "HVI": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %15.4, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "portfoy tablosunda yeterli satir yok (1)",
-     {
-      "bolum": false,
-      "ornek": [
-       "VII-PORTFÖYDEN SATIŞLAR",
-       "A) HİSSE SENETLERİ(SATIŞLAR)",
-       "NOMINAL",
-       "KIYMET İHRAÇÇI KURUM BANKA VADE IŞLEM TARIHI FIYAT İŞLEM DEĞERI",
-       "DEĞERI",
-       "HISSE TÜRK",
-       "AYGAZ AYGAZ A.Ş. 01/10/26 289,500 72.375,00 250,00",
-       "KCHOL KOÇ HOLDİNG A.Ş. 01/10/26 209,900 73.465,00 350,00"
-      ],
-      "ilk": "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK AYGAZ AYGAZ A.S. 01/10/26 289,500 72.375,00 250,00 KCHOL KOC HOLDING A.S. 01/10/26 209,900 73.465,00 350,00 TOASO TOFAS TURK 01/10/26 264,000 79.200,00 300,0"
-     }
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %10.7, en az %75 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "portfoy tablosunda yeterli satir yok (1)",
-     {
-      "bolum": false,
-      "ornek": [
-       "VII-PORTFÖYDEN SATIŞLAR",
-       "A) HİSSE SENETLERİ(SATIŞLAR)",
-       "NOMINAL",
-       "KIYMET İHRAÇÇI KURUM BANKA VADE IŞLEM TARIHI FIYAT İŞLEM DEĞERI",
-       "DEĞERI",
-       "HISSE TÜRK",
-       "FROTO FORD OTOMOTİV 08/09/26 80,750 444.125,00 5.500,00",
-       "SANAYİ A.Ş."
-      ],
-      "ilk": "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK FROTO FORD OTOMOTIV 08/09/26 80,750 444.125,00 5.500,00 SANAYI A.S. AAGYO AGAOGLU 21/09/26 8,480 30.002,24 3.538,00 AVRASYA GAYRIMENKUL YATIRIM ORTAKLIGI A.S"
-     }
-    ]
-   ],
-   "sn": 7.5
+   "durum": "ok",
+   "donem": "2026-09",
+   "sn": 6.1
   },
   "GZR": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "satirlarin bir kismi tutarsiz (0.55)"
-    ],
-    [
-     "2026-09",
-     "satirlarin bir kismi tutarsiz (0.58)"
-    ]
-   ],
-   "sn": 13.4
+   "durum": "ok",
+   "donem": "2026-09",
+   "sn": 12.4
   },
   "YDI": {
    "id_kaynak": "kayit",
@@ -2157,78 +1891,7 @@
    "sorun": [
     [
      "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        25,
-        24,
-        161.8
-       ]
-      ],
-      "satir": 41,
-      "ornek": [
-       [
-        "TRAYAZIC91Q6",
-        [
-         "AGHOL"
-        ],
-        [
-         800000.0,
-         20016000.0,
-         2.13
-        ]
-       ],
-       [
-        "TRAAKBNK91N6",
-        [
-         "AKBNK"
-        ],
-        [
-         600000.0,
-         36540000.0,
-         3.89
-        ]
-       ],
-       [
-        "TRAALKIM91E0",
-        [
-         "ALKIM"
-        ],
-        [
-         1.12,
-         10.18,
-         0.0
-        ]
-       ],
-       [
-        "TREARDY00023",
-        [
-         "ARDYZ"
-        ],
-        [
-         0.09,
-         4.75,
-         0.0,
-         1.0,
-         6.0
-        ]
-       ],
-       [
-        "TRAARSAN91B1",
-        [
-         "ARSAN"
-        ],
-        [
-         0.38,
-         1.09,
-         0.0
-        ]
-       ]
-      ]
-     }
+     "satirlarin bir kismi tutarsiz (0.37)"
     ],
     [
      "2026-09",
@@ -2306,117 +1969,19 @@
      }
     ]
    ],
-   "sn": 5.1
+   "sn": 4.8
   },
   "IHT": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %12.5, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %10.9, en az %75 bekleniyor"
-    ]
-   ],
-   "sn": 189.0
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 2.6
   },
   "TIL": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 29,
-      "ornek": [
-       [
-        "TRAAKCNS91F3",
-        [
-         "SANAYİ",
-         "VE"
-        ],
-        []
-       ],
-       [
-        "TREALBK00011",
-        [
-         "KATILIM"
-        ],
-        []
-       ],
-       [
-        "TREARAS00039",
-        [
-         "ENERJİ"
-        ],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREAVRK00024",
-        [
-         "KUL"
-        ],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 27,
-      "ornek": [
-       [
-        "TRAAKCNS91F3",
-        [
-         "SANAYİ",
-         "VE"
-        ],
-        []
-       ],
-       [
-        "TREALBK00011",
-        [
-         "KATILIM"
-        ],
-        []
-       ],
-       [
-        "TREARAS00039",
-        [
-         "ENERJİ"
-        ],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREAVRK00024",
-        [
-         "KUL"
-        ],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 6.5
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 3.3
   },
   "TZD": {
    "id_kaynak": "kayit",
@@ -2445,22 +2010,13 @@
      "hisse/fon pozisyonu yok"
     ]
    ],
-   "sn": 5.5
+   "sn": 5.2
   },
   "IML": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %4.0, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "hisse/fon pozisyonu yok"
-    ]
-   ],
-   "sn": 6.0
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 2.6
   },
   "BIG": {
    "id_kaynak": "kayit",
@@ -2468,78 +2024,7 @@
    "sorun": [
     [
      "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        27,
-        26,
-        166.3
-       ]
-      ],
-      "satir": 27,
-      "ornek": [
-       [
-        "TRAAEFES91A9",
-        [
-         "AEFES"
-        ],
-        [
-         600200.0,
-         9261086.0,
-         2.51
-        ]
-       ],
-       [
-        "TRAYAZIC91Q6",
-        [
-         "AGHOL"
-        ],
-        [
-         381204.0,
-         9537724.08,
-         2.58
-        ]
-       ],
-       [
-        "TRAAKBNK91N6",
-        [
-         "AKBNK"
-        ],
-        [
-         200000.0,
-         12180000.0,
-         3.3
-        ]
-       ],
-       [
-        "TRAAKGRT91O5",
-        [
-         "AKGRT"
-        ],
-        [
-         300000.0,
-         1371000.0,
-         0.37
-        ]
-       ],
-       [
-        "TRAALARK91Q0",
-        [
-         "ALARK"
-        ],
-        [
-         370000.0,
-         33966000.0,
-         9.2,
-         1.0,
-         4.0
-        ]
-       ]
-      ]
-     }
+     "satirlarin bir kismi tutarsiz (0.15)"
     ],
     [
      "2026-09",
@@ -2617,7 +2102,7 @@
      }
     ]
    ],
-   "sn": 6.1
+   "sn": 4.8
   },
   "BUY": {
    "id_kaynak": "kayit",
@@ -2625,14 +2110,272 @@
    "sorun": [
     [
      "2026-11",
-     "eksik okuma: hisse/fon toplami %72.3, en az %75 bekleniyor"
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     {
+      "aday": [
+       [
+        -1,
+        -2,
+        28,
+        28,
+        94.3
+       ],
+       [
+        -1,
+        -3,
+        28,
+        24,
+        75.9
+       ],
+       [
+        -1,
+        -4,
+        28,
+        28,
+        94.3
+       ],
+       [
+        -2,
+        -3,
+        28,
+        24,
+        75.6
+       ],
+       [
+        -2,
+        -4,
+        28,
+        28,
+        93.9
+       ],
+       [
+        -3,
+        -4,
+        28,
+        24,
+        91.1
+       ]
+      ],
+      "satir": 35,
+      "ornek": [
+       [
+        "TREARDY00023",
+        [
+         "ARDYZ",
+         "TL",
+         "ARDYZ"
+        ],
+        [
+         80100511.0,
+         44.1,
+         2540160.0,
+         1.2,
+         1.0,
+         1.0
+        ]
+       ],
+       [
+        "TRAASELS91H2",
+        [
+         "ASELS",
+         "TL",
+         "ASELS"
+        ],
+        [
+         80100511.0,
+         330.5,
+         23796000.0,
+         11.26,
+         9.34,
+         9.38
+        ]
+       ],
+       [
+        "TRABRSAN91G8",
+        [
+         "BRSAN",
+         "TL",
+         "BRSAN"
+        ],
+        [
+         80100511.0,
+         673.5,
+         9698400.0,
+         4.59,
+         3.81,
+         3.82
+        ]
+       ],
+       [
+        "TRACIMSA91F9",
+        [
+         "CIMSA",
+         "TL",
+         "CIMSA"
+        ],
+        [
+         80100511.0,
+         38.0,
+         5289600.0,
+         2.5,
+         2.08,
+         2.08
+        ]
+       ],
+       [
+        "TREDGTE00010",
+        [
+         "DGATE",
+         "TL",
+         "DGATE"
+        ],
+        [
+         80100511.0,
+         36.66,
+         4575168.0,
+         2.16,
+         1.8,
+         1.8
+        ]
+       ]
+      ]
+     }
     ],
     [
      "2026-10",
-     "eksik okuma: hisse/fon toplami %74.6, en az %75 bekleniyor"
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     {
+      "aday": [
+       [
+        -1,
+        -2,
+        29,
+        29,
+        93.2
+       ],
+       [
+        -1,
+        -3,
+        29,
+        25,
+        78.6
+       ],
+       [
+        -1,
+        -4,
+        29,
+        29,
+        93.2
+       ],
+       [
+        -2,
+        -3,
+        29,
+        25,
+        78.7
+       ],
+       [
+        -2,
+        -4,
+        29,
+        29,
+        93.4
+       ],
+       [
+        -3,
+        -4,
+        29,
+        25,
+        95.3
+       ]
+      ],
+      "satir": 37,
+      "ornek": [
+       [
+        "TREARDY00023",
+        [
+         "ARDYZ",
+         "TL",
+         "ARDYZ"
+        ],
+        [
+         80100511.0,
+         50.5,
+         3030000.0,
+         1.52,
+         1.26,
+         1.25
+        ]
+       ],
+       [
+        "TRAASELS91H2",
+        [
+         "ASELS",
+         "TL",
+         "ASELS"
+        ],
+        [
+         80100511.0,
+         347.0,
+         24290000.0,
+         12.15,
+         10.07,
+         10.04
+        ]
+       ],
+       [
+        "TRAASELS91H2",
+        [
+         "ASELS",
+         "TL",
+         "ASELS"
+        ],
+        [
+         80100511.0,
+         347.0,
+         -1735000.0,
+         -0.87,
+         -0.72,
+         -0.72
+        ]
+       ],
+       [
+        "TRABRSAN91G8",
+        [
+         "BRSAN",
+         "TL",
+         "BRSAN"
+        ],
+        [
+         80100511.0,
+         639.5,
+         9592500.0,
+         4.81,
+         3.97,
+         3.96
+        ]
+       ],
+       [
+        "TRACIMSA91F9",
+        [
+         "CIMSA",
+         "TL",
+         "CIMSA"
+        ],
+        [
+         80100511.0,
+         38.96,
+         5844000.0,
+         2.93,
+         2.42,
+         2.42
+        ]
+       ]
+      ]
+     }
     ]
    ],
-   "sn": 5.6
+   "sn": 5.8
   },
   "SSS": {
    "id_kaynak": "kayit",
@@ -2789,7 +2532,7 @@
      }
     ]
    ],
-   "sn": 5.2
+   "sn": 90.8
   },
   "DZE": {
    "id_kaynak": "kayit",
@@ -2828,47 +2571,19 @@
      "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK DAPGM DAP GAYRIMENKUL 22/09/26 4,840 164.027,60 33.890,00 GELISTIRME A.S IZENR IZDEMIR ENERJI 22/09/26 4,210 888,31 211,00 ELEKTRIK URETIM A.S. IZENR IZDEMIR"
     ]
    ],
-   "sn": 14.2
+   "sn": 13.5
   },
   "DAH": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %15.5, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK ASTOR ASTOR ENERJI A.S 02/10/26 220,800 1.288.368,00 5.835,00 ASTOR ASTOR ENERJI A.S 02/10/26 220,900 920.048,50 4.165,00 ASTOR ASTOR ENERJI A.S 02/10/26 220"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %16.4, en az %75 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK YKBNK YAPI VE KREDI 04/09/26 35,940 5.031.600,00 140.000,00 BANKASI A.S. QUICK QUICK FINANSMAN 07/09/26 60,250 602.500,00 10.000,00 A.S. QUICK QUICK FINANSMA"
-    ]
-   ],
-   "sn": 10.8
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.8
   },
   "VAY": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %55.1, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %57.3, en az %75 bekleniyor"
-    ]
-   ],
-   "sn": 5.2
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 3.5
   },
   "ICZ": {
    "id_kaynak": "kayit",
@@ -2882,44 +2597,44 @@
        [
         -1,
         -2,
-        18,
-        18,
-        164.4
+        23,
+        23,
+        185.1
        ],
        [
         -1,
         -3,
-        18,
-        15,
-        153.0
+        23,
+        19,
+        173.0
        ],
        [
         -1,
         -4,
-        18,
-        18,
-        164.4
+        23,
+        23,
+        185.1
        ],
        [
         -2,
         -3,
-        18,
-        15,
-        154.2
+        23,
+        19,
+        174.4
        ],
        [
         -2,
         -4,
-        18,
-        18,
-        165.8
+        23,
+        23,
+        186.6
        ],
        [
         -3,
         -4,
-        18,
-        15,
-        175.6
+        23,
+        19,
+        198.6
        ]
       ],
       "satir": 27,
@@ -3015,44 +2730,44 @@
        [
         -1,
         -2,
-        19,
-        19,
-        167.8
+        24,
+        24,
+        186.2
        ],
        [
         -1,
         -3,
-        19,
-        16,
-        156.7
+        24,
+        20,
+        174.4
        ],
        [
         -1,
         -4,
-        19,
-        19,
-        167.8
+        24,
+        24,
+        186.2
        ],
        [
         -2,
         -3,
-        19,
-        16,
-        160.2
+        24,
+        20,
+        178.4
        ],
        [
         -2,
         -4,
-        19,
-        19,
-        171.6
+        24,
+        24,
+        190.5
        ],
        [
         -3,
         -4,
-        19,
-        16,
-        183.7
+        24,
+        20,
+        204.6
        ]
       ],
       "satir": 39,
@@ -3141,7 +2856,7 @@
      }
     ]
    ],
-   "sn": 6.7
+   "sn": 7.9
   },
   "GNS": {
    "id_kaynak": "kayit",
@@ -3156,7 +2871,7 @@
      "satirlarin bir kismi tutarsiz (0.10)"
     ]
    ],
-   "sn": 5.9
+   "sn": 6.8
   },
   "YAS": {
    "id_kaynak": "kayit",
@@ -3252,7 +2967,7 @@
        [
         -1,
         -2,
-        16,
+        15,
         14,
         166.5
        ],
@@ -3264,7 +2979,7 @@
         11.8
        ]
       ],
-      "satir": 22,
+      "satir": 20,
       "ornek": [
        [
         "TRAARCLK91H5",
@@ -3327,37 +3042,19 @@
      }
     ]
    ],
-   "sn": 5.2
+   "sn": 5.9
   },
   "BIO": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %10.9, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %9.3, en az %75 bekleniyor"
-    ]
-   ],
-   "sn": 5.2
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 5.4
   },
   "KPH": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %13.8, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %13.3, en az %75 bekleniyor"
-    ]
-   ],
-   "sn": 5.3
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 3.0
   },
   "IHK": {
    "id_kaynak": "kayit",
@@ -3365,11 +3062,11 @@
    "sorun": [
     [
      "2026-11",
-     "eksik okuma: hisse/fon toplami %11.1, en az %75 bekleniyor"
+     "satirlarin bir kismi tutarsiz (0.39)"
     ],
     [
      "2026-10",
-     "eksik okuma: hisse/fon toplami %15.6, en az %75 bekleniyor"
+     "satirlarin bir kismi tutarsiz (0.57)"
     ]
    ],
    "sn": 5.5
@@ -3529,7 +3226,7 @@
      }
     ]
    ],
-   "sn": 4.8
+   "sn": 5.0
   },
   "BDY": {
    "id_kaynak": "kayit",
@@ -3543,44 +3240,58 @@
        [
         -1,
         -2,
-        28,
-        28,
-        162.4
+        36,
+        36,
+        179.6
        ],
        [
         -1,
         -3,
-        28,
-        28,
-        162.4
+        36,
+        36,
+        179.6
        ],
        [
         -1,
         -4,
-        28,
-        28,
-        162.4
+        36,
+        36,
+        179.6
        ],
        [
         -2,
         -3,
-        28,
-        28,
-        163.1
+        36,
+        36,
+        180.3
        ],
        [
         -2,
         -4,
-        29,
-        29,
-        163.1
+        37,
+        37,
+        180.3
        ],
        [
         -3,
         -4,
-        28,
-        28,
-        176.1
+        36,
+        36,
+        194.6
+       ],
+       [
+        -4,
+        -5,
+        42,
+        3,
+        3106648.0
+       ],
+       [
+        -4,
+        -6,
+        41,
+        4,
+        4724418.0
        ]
       ],
       "satir": 43,
@@ -3670,139 +3381,10 @@
     ],
     [
      "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        27,
-        27,
-        154.9
-       ],
-       [
-        -1,
-        -3,
-        27,
-        27,
-        154.9
-       ],
-       [
-        -1,
-        -4,
-        27,
-        27,
-        154.9
-       ],
-       [
-        -2,
-        -3,
-        27,
-        27,
-        156.4
-       ],
-       [
-        -2,
-        -4,
-        27,
-        27,
-        156.4
-       ],
-       [
-        -3,
-        -4,
-        27,
-        27,
-        175.4
-       ]
-      ],
-      "satir": 40,
-      "ornek": [
-       [
-        "TRECUHE00018",
-        [
-         "AGESA",
-         "TL",
-         "AGESA"
-        ],
-        [
-         80100511.0,
-         199.5,
-         4528650.0,
-         6.83,
-         6.1,
-         6.03
-        ]
-       ],
-       [
-        "TREAKFG00012",
-        [
-         "AKFGY",
-         "TL",
-         "AKFEN"
-        ],
-        [
-         80100511.0,
-         2.15,
-         1161645.0,
-         1.75,
-         1.56,
-         1.55
-        ]
-       ],
-       [
-        "TREAIGY00017",
-        [
-         "AKSGY",
-         "TL",
-         "AKSGY"
-        ],
-        [
-         80100511.0,
-         8.73,
-         3530412.0,
-         5.32,
-         4.75,
-         4.7
-        ]
-       ],
-       [
-        "TREBSGZ00037",
-        [
-         "BASGZ",
-         "TL",
-         "BASGZ"
-        ],
-        [
-         80100511.0,
-         31.0,
-         840100.0,
-         1.27,
-         1.13,
-         1.12
-        ]
-       ],
-       [
-        "TREBSGZ00037",
-        [
-         "BASGZ",
-         "TL",
-         "BASGZ"
-        ],
-        [
-         80100511.0,
-         31.0,
-         -837000.0,
-         -1.26,
-         -1.13,
-         -1.11
-        ]
-       ]
-      ]
-     }
+     "satirlarin bir kismi tutarsiz (0.12)"
     ]
    ],
-   "sn": 5.5
+   "sn": 5.7
   },
   "YHB": {
    "id_kaynak": "kayit",
@@ -3885,106 +3467,16 @@
     ],
     [
      "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        25,
-        24,
-        160.0
-       ]
-      ],
-      "satir": 31,
-      "ornek": [
-       [
-        "TRAAFYON91F6",
-        [
-         "AFYON"
-        ],
-        [
-         650000.0,
-         6942000.0,
-         3.42
-        ]
-       ],
-       [
-        "TRECUHE00018",
-        [
-         "AGESA"
-        ],
-        [
-         40000.0,
-         9132000.0,
-         4.5
-        ]
-       ],
-       [
-        "TRAYAZIC91Q6",
-        [
-         "AGHOL"
-        ],
-        [
-         280000.0,
-         8814400.0,
-         4.34,
-         1.0,
-         13.0
-        ]
-       ],
-       [
-        "TREAIGY00017",
-        [
-         "AKSGY"
-        ],
-        [
-         1000000.0,
-         9450000.0,
-         4.65
-        ]
-       ],
-       [
-        "TREAVRK00024",
-        [
-         "AVPGY"
-        ],
-        [
-         200000.0,
-         9636000.0,
-         4.75
-        ]
-       ]
-      ]
-     }
+     "satirlarin bir kismi tutarsiz (0.16)"
     ]
    ],
-   "sn": 6.6
+   "sn": 5.7
   },
   "DTL": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %17.1, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK ANHYT ANADOLU HAYAT 02/10/26 98,350 49.175,00 500,00 EMEKLILIK A.S. ANHYT ANADOLU HAYAT 02/10/26 98,250 40.282,50 410,00 EMEKLILIK A.S. ANHYT ANADOLU HAYAT 0"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %16.4, en az %75 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK BNTAS BANTAS 01/09/26 6,380 43.511,60 6.820,00 BANDIRMA AMBALAJ SANAYI TIC. A.S. BNTAS BANTAS 01/09/26 6,370 335.934,69 52.737,00 BANDIRMA AMBALAJ SANAYI TIC"
-    ]
-   ],
-   "sn": 8.2
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 3.1
   },
   "ADP": {
    "id_kaynak": "kayit",
@@ -3992,14 +3484,153 @@
    "sorun": [
     [
      "2026-11",
-     "eksik okuma: hisse/fon toplami %52.9, en az %75 bekleniyor"
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     {
+      "aday": [
+       [
+        -1,
+        -2,
+        16,
+        16,
+        113.8
+       ],
+       [
+        -1,
+        -3,
+        16,
+        10,
+        100.8
+       ],
+       [
+        -1,
+        -4,
+        16,
+        16,
+        113.8
+       ],
+       [
+        -1,
+        -5,
+        16,
+        3,
+        33.7
+       ],
+       [
+        -2,
+        -3,
+        16,
+        10,
+        100.6
+       ],
+       [
+        -2,
+        -4,
+        16,
+        16,
+        113.5
+       ],
+       [
+        -2,
+        -5,
+        16,
+        3,
+        33.6
+       ],
+       [
+        -3,
+        -4,
+        16,
+        10,
+        115.3
+       ]
+      ],
+      "satir": 23,
+      "ornek": [
+       [
+        "TRAAKBNK91N6",
+        [
+         "AKBNK",
+         "TL",
+         "AKBANK"
+        ],
+        [
+         80100511.0,
+         59.45,
+         843463937.15,
+         26.85,
+         23.43,
+         23.47
+        ]
+       ],
+       [
+        "TREALBK00011",
+        [
+         "KATILIM"
+        ],
+        [
+         80100511.0,
+         7.67,
+         48390428.84,
+         1.54,
+         1.34,
+         1.35
+        ]
+       ],
+       [
+        "TREENKA00011",
+        [
+         "ENKAI",
+         "TL",
+         "ENKAI"
+        ],
+        [
+         170911.0,
+         78.45,
+         59.15,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ],
+       [
+        "TRAEREGL91G3",
+        [
+         "EREGL",
+         "TL",
+         "EREGL"
+        ],
+        [
+         80100517.0,
+         140.2,
+         547478196.0,
+         17.42,
+         15.19,
+         15.23
+        ]
+       ],
+       [
+        "TRAGARAN91N1",
+        [
+         "BANKASI"
+        ],
+        [
+         80100517.0,
+         140.2,
+         547478196.0,
+         17.42,
+         15.19,
+         15.23
+        ]
+       ]
+      ]
+     }
     ],
     [
      "2026-10",
-     "satirlarin bir kismi tutarsiz (0.53)"
+     "satirlarin bir kismi tutarsiz (0.12)"
     ]
    ],
-   "sn": 4.9
+   "sn": 5.0
   },
   "ZJV": {
    "id_kaynak": "kayit",
@@ -4106,7 +3737,7 @@
      }
     ]
    ],
-   "sn": 5.4
+   "sn": 5.2
   },
   "ZJL": {
    "id_kaynak": "kayit",
@@ -4149,7 +3780,7 @@
      }
     ]
    ],
-   "sn": 191.2
+   "sn": 5.7
   },
   "ZLH": {
    "id_kaynak": "kayit",
@@ -4192,7 +3823,7 @@
      }
     ]
    ],
-   "sn": 5.7
+   "sn": 5.0
   },
   "KVT": {
    "id_kaynak": "kayit",
@@ -4206,44 +3837,44 @@
        [
         -1,
         -2,
-        18,
-        18,
-        148.9
+        26,
+        26,
+        183.4
        ],
        [
         -1,
         -3,
-        18,
-        15,
-        139.5
+        26,
+        22,
+        164.6
        ],
        [
         -1,
         -4,
-        18,
-        18,
-        148.9
+        26,
+        26,
+        183.4
        ],
        [
         -2,
         -3,
-        18,
-        15,
-        139.8
+        26,
+        22,
+        164.9
        ],
        [
         -2,
         -4,
-        18,
-        18,
-        149.2
+        26,
+        26,
+        183.7
        ],
        [
         -3,
         -4,
-        18,
-        15,
-        167.9
+        26,
+        22,
+        197.9
        ]
       ],
       "satir": 29,
@@ -4283,12 +3914,26 @@
        [
         "TREAKSN00011",
         [],
-        []
+        [
+         80100511.0,
+         64.7,
+         5143650.0,
+         11.53,
+         9.6,
+         9.6
+        ]
        ],
        [
         "TREAKSN00011",
         [],
-        []
+        [
+         80100511.0,
+         64.7,
+         194100.0,
+         0.44,
+         0.36,
+         0.36
+        ]
        ],
        [
         "TRAAKSUE91L2",
@@ -4317,44 +3962,44 @@
        [
         -1,
         -2,
-        18,
-        18,
-        152.9
+        24,
+        24,
+        184.3
        ],
        [
         -1,
         -3,
-        18,
-        15,
-        145.3
+        24,
+        20,
+        166.8
        ],
        [
         -1,
         -4,
-        18,
-        18,
-        152.9
+        24,
+        24,
+        184.3
        ],
        [
         -2,
         -3,
-        18,
-        15,
-        145.4
+        24,
+        20,
+        166.8
        ],
        [
         -2,
         -4,
-        18,
-        18,
-        152.9
+        24,
+        24,
+        184.4
        ],
        [
         -3,
         -4,
-        18,
-        15,
-        172.7
+        24,
+        20,
+        198.2
        ]
       ],
       "satir": 28,
@@ -4410,7 +4055,14 @@
        [
         "TREAKSN00011",
         [],
-        []
+        [
+         80100511.0,
+         60.6,
+         5605500.0,
+         10.04,
+         8.45,
+         8.45
+        ]
        ],
        [
         "TRAAKSUE91L2",
@@ -4432,45 +4084,159 @@
      }
     ]
    ],
-   "sn": 5.4
+   "sn": 4.9
   },
   "DHJ": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.8
+  },
+  "NST": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 2.7
+  },
+  "IDH": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 2.7
+  },
+  "BGR": {
    "id_kaynak": "kayit",
    "durum": "dogrulanamadi",
    "sorun": [
     [
-     "2026-10",
+     "2026-11",
      "deger/yuzde sutunlari tutarli bulunamadi",
      {
-      "aday": [],
-      "satir": 36,
+      "aday": [
+       [
+        -1,
+        -2,
+        33,
+        33,
+        115.5
+       ],
+       [
+        -1,
+        -3,
+        33,
+        30,
+        100.7
+       ],
+       [
+        -1,
+        -4,
+        33,
+        33,
+        115.5
+       ],
+       [
+        -2,
+        -3,
+        33,
+        30,
+        102.3
+       ],
+       [
+        -2,
+        -4,
+        33,
+        33,
+        117.4
+       ],
+       [
+        -3,
+        -4,
+        33,
+        30,
+        115.1
+       ]
+      ],
+      "satir": 33,
       "ornek": [
        [
-        "TREALTA00014",
-        [],
-        []
-       ],
-       [
-        "TREARDY00023",
-        [],
-        []
-       ],
-       [
-        "TRAARENA91U1",
-        [],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREATTP00023",
+        "TREAHES00016",
         [
-         "KAYNAKLA"
+         "AHSGY",
+         "TL",
+         "AHSGY"
         ],
-        []
+        [
+         80100511.0,
+         7.73,
+         127344.02,
+         0.56,
+         0.5,
+         0.49
+        ]
+       ],
+       [
+        "TREAKFG00012",
+        [
+         "AKFGY",
+         "TL",
+         "AKFEN"
+        ],
+        [
+         80100511.0,
+         2.0,
+         800000.0,
+         3.53,
+         3.14,
+         3.09
+        ]
+       ],
+       [
+        "TREAIGY00017",
+        [
+         "AKSGY",
+         "TL",
+         "AKSGY"
+        ],
+        [
+         80100511.0,
+         8.28,
+         1242000.0,
+         5.49,
+         4.88,
+         4.8
+        ]
+       ],
+       [
+        "TRAALGYO91Q5",
+        [
+         "ALGYO",
+         "TL",
+         "ALGYO"
+        ],
+        [
+         80100511.0,
+         2.51,
+         218621.0,
+         0.97,
+         0.86,
+         0.85
+        ]
+       ],
+       [
+        "TREASCE00033",
+        [
+         "ASGYO",
+         "TL",
+         "ASGYO"
+        ],
+        [
+         80100511.0,
+         8.83,
+         185765.54,
+         0.82,
+         0.73,
+         0.72
+        ]
        ]
       ]
      }
@@ -4483,451 +4249,151 @@
        [
         -1,
         -2,
-        20,
-        3,
-        7941880.0
+        33,
+        33,
+        115.4
+       ],
+       [
+        -1,
+        -3,
+        33,
+        30,
+        102.1
+       ],
+       [
+        -1,
+        -4,
+        33,
+        33,
+        115.4
+       ],
+       [
+        -2,
+        -3,
+        33,
+        30,
+        104.3
+       ],
+       [
+        -2,
+        -4,
+        33,
+        33,
+        117.8
+       ],
+       [
+        -3,
+        -4,
+        33,
+        30,
+        115.4
        ]
       ],
-      "satir": 20,
+      "satir": 33,
       "ornek": [
        [
-        "TRT210235T10",
-        [],
+        "TREAHES00016",
         [
-         22000000.0,
-         3809250.0
+         "AHSGY",
+         "TL",
+         "AHSGY"
+        ],
+        [
+         80100511.0,
+         5.15,
+         84841.1,
+         0.36,
+         0.33,
+         0.32
         ]
        ],
        [
-        "TRT040832T18",
-        [],
+        "TREAKFG00012",
         [
-         10000000.0,
-         2970915.0
+         "AKFGY",
+         "TL",
+         "AKFEN"
+        ],
+        [
+         80100511.0,
+         2.15,
+         860000.0,
+         3.66,
+         3.31,
+         3.24
         ]
        ],
-       [
-        "TRT040832T18",
-        [],
-        [
-         9000000.0,
-         2673820.0
-        ]
-       ],
-       [
-        "TRT090130T12",
-        [],
-        [
-         12000000.0,
-         11504290.0
-        ]
-       ],
-       [
-        "TRT210235T10",
-        [],
-        [
-         11000000.0,
-         1898980.0
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 36,
-      "ornek": [
-       [
-        "TREALTA00014",
-        [],
-        []
-       ],
-       [
-        "TREARDY00023",
-        [],
-        []
-       ],
-       [
-        "TRAARENA91U1",
-        [],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK ASELS ASELSAN 14/09/26 376,500 1.882.500,00 5.000,00 ELEKTRONIK SANAYI VE TICARET A.S. PATEK PASIFIK DONANIM 14/09/26 25,600 730.496,00 28.535,00 VE YAZILIM "
-    ]
-   ],
-   "sn": 8.3
-  },
-  "NST": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %27.4, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %27.3, en az %75 bekleniyor"
-    ]
-   ],
-   "sn": 4.9
-  },
-  "IDH": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %12.6, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %21.4, en az %75 bekleniyor"
-    ]
-   ],
-   "sn": 5.2
-  },
-  "BGR": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %74.0, en az %75 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %73.1, en az %75 bekleniyor"
-    ]
-   ],
-   "sn": 5.7
-  },
-  "PSH": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 22,
-      "ornek": [
        [
         "TREAIGY00017",
         [
+         "AKSGY",
          "TL",
-         "AKİŞ",
-         "GYO"
+         "AKSGY"
         ],
         [
          80100511.0,
          8.73,
-         492633.9,
-         3.87,
-         3.46,
-         3.48
+         1309500.0,
+         5.58,
+         5.04,
+         4.93
         ]
        ],
        [
-        "TREBIMM00018",
-        [],
-        []
-       ],
-       [
-        "TREBZMT00017",
+        "TRAALGYO91Q5",
         [
-         "SATIŞ"
-        ],
-        []
-       ],
-       [
-        "TRECTLK00027",
-        [],
-        []
-       ],
-       [
-        "TREDCTT00025",
-        [
-         "DIŞ"
-        ],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK SANKO SANKO 07/10/26 22,380 111.340,50 4.975,00 PAZARLAMA ITHALAT IHRACAT A.S. SANKO SANKO 07/10/26 22,400 112.560,00 5.025,00 PAZARLAMA ITHALAT IHRACAT A.S."
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 24,
-      "ornek": [
-       [
-        "TREAIGY00017",
-        [
+         "ALGYO",
          "TL",
-         "AKİŞ",
-         "GYO"
+         "ALGYO"
         ],
         [
          80100511.0,
-         9.45,
-         504913.5,
-         3.63,
-         3.39,
-         3.37
+         2.41,
+         209911.0,
+         0.89,
+         0.81,
+         0.79
         ]
        ],
        [
-        "TREBIMM00018",
-        [],
-        []
-       ],
-       [
-        "TREBIMM00018",
-        [],
-        []
-       ],
-       [
-        "TREBZMT00017",
+        "TREASCE00033",
         [
-         "SATIŞ"
+         "ASGYO",
+         "TL",
+         "ASGYO"
         ],
-        []
-       ],
-       [
-        "TREDCTT00025",
         [
-         "DIŞ"
-        ],
-        []
+         80100511.0,
+         8.46,
+         177981.48,
+         0.76,
+         0.69,
+         0.67
+        ]
        ]
       ]
      }
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK SELEC SELCUK ECZA 04/09/26 362,750 94.677,75 261,00 DEPOSU TICARET VE SANAYI A.S. SELEC SELCUK ECZA 04/09/26 362,500 119.262,50 329,00 DEPOSU TICARET VE SANA"
     ]
    ],
-   "sn": 8.8
+   "sn": 5.1
+  },
+  "PSH": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 3.1
   },
   "VHK": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 28,
-      "ornek": [
-       [
-        "TREALBK00011",
-        [
-         "KATILIM"
-        ],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREAYDM00024",
-        [
-         "BİLİR"
-        ],
-        []
-       ],
-       [
-        "TREBIMM00018",
-        [],
-        []
-       ],
-       [
-        "TRACIMSA91F9",
-        [
-         "SANAYİ",
-         "VE"
-        ],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 31,
-      "ornek": [
-       [
-        "TREALBK00011",
-        [
-         "KATILIM"
-        ],
-        []
-       ],
-       [
-        "TREALBK00011",
-        [
-         "KATILIM"
-        ],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREBIMM00018",
-        [],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 6.3
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.7
   },
   "VPH": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 28,
-      "ornek": [
-       [
-        "TRAAKBNK91N6",
-        [
-         "AKBNK",
-         "TL",
-         "AKBANK"
-        ],
-        [
-         80100511.0,
-         60.9,
-         852600.0,
-         4.58,
-         4.39,
-         4.49
-        ]
-       ],
-       [
-        "TRAALARK91Q0",
-        [
-         "HOLDİNG"
-        ],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREBIMM00018",
-        [],
-        []
-       ],
-       [
-        "TRECOLA00011",
-        [],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 27,
-      "ornek": [
-       [
-        "TRAAKBNK91N6",
-        [
-         "AKBNK",
-         "TL",
-         "AKBANK"
-        ],
-        [
-         80100511.0,
-         67.0,
-         938000.0,
-         4.84,
-         4.59,
-         4.71
-        ]
-       ],
-       [
-        "TRAALARK91Q0",
-        [
-         "HOLDİNG"
-        ],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREBIMM00018",
-        [],
-        []
-       ],
-       [
-        "TRECOLA00011",
-        [],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 5.5
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.6
   },
   "ZTV": {
    "id_kaynak": "kayit",
@@ -4935,49 +4401,7 @@
    "sorun": [
     [
      "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 3,
-      "ornek": [
-       [
-        "TRT070727T13",
-        [],
-        [
-         1.36,
-         0.0,
-         26.0,
-         0.0,
-         3600.0,
-         9.04
-        ]
-       ],
-       [
-        "TRT230233T10",
-        [],
-        [
-         10.0,
-         0.0,
-         26.0,
-         0.0,
-         0.0,
-         91.0
-        ]
-       ],
-       [
-        "TRT230233T10",
-        [],
-        [
-         0.0,
-         62.0,
-         7882417.0,
-         788241.0,
-         8.25,
-         1.52
-        ]
-       ]
-      ]
-     }
+     "hisse/fon pozisyonu yok"
     ],
     [
      "2026-09",
@@ -4998,22 +4422,13 @@
      }
     ]
    ],
-   "sn": 5.6
+   "sn": 5.0
   },
   "AES": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %68.4, en az %76 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %64.1, en az %76 bekleniyor"
-    ]
-   ],
-   "sn": 5.1
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 2.7
   },
   "IJZ": {
    "id_kaynak": "kayit",
@@ -5153,7 +4568,7 @@
      "satirlarin bir kismi tutarsiz (0.10)"
     ]
    ],
-   "sn": 12.1
+   "sn": 11.0
   },
   "CPT": {
    "id_kaynak": "kayit",
@@ -5182,100 +4597,186 @@
      "eksik okuma: hisse/fon toplami %61.3, en az %76 bekleniyor"
     ]
    ],
-   "sn": 12.9
+   "sn": 13.1
   },
   "ECA": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "satirlarin bir kismi tutarsiz (0.38)"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %25.2, en az %69 bekleniyor"
-    ]
-   ],
-   "sn": 18.2
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 95.7
   },
   "EBD": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %44.9, en az %63 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %24.9, en az %63 bekleniyor"
-    ]
-   ],
-   "sn": 6.5
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 4.3
   },
   "GBG": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %45.5, en az %84 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %44.9, en az %84 bekleniyor"
-    ]
-   ],
-   "sn": 5.2
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 3.2
   },
   "TGE": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 3.3
+  },
+  "DVT": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 3.0
+  },
+  "SSK": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 3.0
+  },
+  "TEJ": {
+   "id_kaynak": "kayit",
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.6
+  },
+  "AFS": {
    "id_kaynak": "kayit",
    "durum": "dogrulanamadi",
    "sorun": [
     [
      "2026-11",
-     "eksik okuma: hisse/fon toplami %38.4, en az %81 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %39.0, en az %81 bekleniyor"
-    ]
-   ],
-   "sn": 4.9
-  },
-  "DVT": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %38.4, en az %68 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI TEM US TEMPUS AI INC-CL 08/10/26 68,452 205.355,00 3.000,00 A HPE US HEWLETT 13/10/26 67,804 271.214,82 4.000,00 PACKARD ENTERPRISE WYFI US WHITEFIBER INC"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %39.1, en az %68 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK MIATK MIA TEKNOLOJI 01/09/26 27,480 2.198.400,00 80.000,00 A.S. MIATK MIA TEKNOLOJI 01/09/26 27,520 2.752.000,00 100.000,00 A.S. MIATK MIA TEKNOLOJI 01/09/26"
-    ]
-   ],
-   "sn": 7.5
-  },
-  "SSK": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %12.8, en az %61 bekleniyor"
+     "deger/yuzde sutunlari tutarli bulunamadi",
+     {
+      "aday": [
+       [
+        -1,
+        -2,
+        33,
+        33,
+        191.2
+       ],
+       [
+        -1,
+        -3,
+        33,
+        28,
+        177.1
+       ],
+       [
+        -1,
+        -4,
+        33,
+        33,
+        191.2
+       ],
+       [
+        -2,
+        -3,
+        33,
+        28,
+        175.8
+       ],
+       [
+        -2,
+        -4,
+        33,
+        33,
+        189.9
+       ],
+       [
+        -3,
+        -4,
+        33,
+        28,
+        203.0
+       ]
+      ],
+      "satir": 33,
+      "ornek": [
+       [
+        "CH0012005267",
+        [
+         "SW",
+         "CHF",
+         "NOVARTIS"
+        ],
+        [
+         90.533224,
+         125.95,
+         22073300.09,
+         2.11,
+         1.82,
+         1.84
+        ]
+       ],
+       [
+        "CH1499059983",
+        [
+         "SW",
+         "CHF",
+         "ROCHE"
+        ],
+        [
+         289.581243,
+         405.61,
+         29329274.66,
+         2.8,
+         2.42,
+         2.44
+        ]
+       ],
+       [
+        "DK0010272202",
+        [
+         "DC",
+         "DKK",
+         "GMAB"
+        ],
+        [
+         1545.311544,
+         3955.78,
+         17048268.18,
+         1.63,
+         1.41,
+         1.42
+        ]
+       ],
+       [
+        "FR0000121667",
+        [
+         "EUR",
+         "EL",
+         "FP"
+        ],
+        [
+         205.293597,
+         171.68,
+         20177668.93,
+         1.93,
+         1.67,
+         1.68
+        ]
+       ],
+       [
+        "FR0000120578",
+        [
+         "FP",
+         "EUR",
+         "SANOFI"
+        ],
+        [
+         86.674946,
+         98.66,
+         29545794.57,
+         2.82,
+         2.44,
+         2.46
+        ]
+       ]
+      ]
+     }
     ],
     [
      "2026-10",
@@ -5285,220 +4786,133 @@
        [
         -1,
         -2,
-        19,
-        3,
-        4008180.0
+        33,
+        33,
+        119.1
+       ],
+       [
+        -1,
+        -3,
+        33,
+        29,
+        101.1
+       ],
+       [
+        -1,
+        -4,
+        33,
+        33,
+        119.1
+       ],
+       [
+        -2,
+        -3,
+        33,
+        29,
+        101.1
+       ],
+       [
+        -2,
+        -4,
+        33,
+        33,
+        119.0
+       ],
+       [
+        -3,
+        -4,
+        33,
+        29,
+        112.2
        ]
       ],
-      "satir": 19,
+      "satir": 33,
       "ornek": [
        [
-        "TRT180237T13",
-        [],
+        "CH0012005267",
         [
-         4000000.0,
-         692595.0
+         "SW",
+         "CHF",
+         "NOVARTIS"
+        ],
+        [
+         90.533224,
+         134.12,
+         23556225.67,
+         2.51,
+         2.26,
+         2.26
         ]
        ],
        [
-        "TRT080530T19",
-        [],
+        "CH1499059983",
         [
-         4000000.0,
-         474155.0
+         "SW",
+         "CHF",
+         "ROCHE"
+        ],
+        [
+         289.581243,
+         403.91,
+         29269839.44,
+         3.11,
+         2.81,
+         2.81
         ]
        ],
        [
-        "TRT090130T12",
-        [],
+        "DK0010272202",
         [
-         4000000.0,
-         3834765.0
+         "DC",
+         "DKK",
+         "GMAB"
+        ],
+        [
+         1545.311544,
+         3835.95,
+         16645889.83,
+         1.77,
+         1.6,
+         1.6
         ]
        ],
        [
-        "TRT120133T14",
-        [],
+        "FR0000121667",
         [
-         3000000.0,
-         1074640.0
+         "EUR",
+         "EL",
+         "FP"
+        ],
+        [
+         205.293597,
+         183.2,
+         21679603.6,
+         2.31,
+         2.08,
+         2.08
         ]
        ],
        [
-        "TRT180827T19",
-        [],
+        "FR0000120578",
         [
-         2000000.0,
-         1149395.0
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %23.9, en az %61 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 19,
-      "ornek": [
-       [
-        "TRT021030T18",
-        [],
+         "FP",
+         "EUR",
+         "SANOFI"
+        ],
         [
-         9000000.0,
-         8322035.0
-        ]
-       ],
-       [
-        "TRT280531T14",
-        [],
-        [
-         8000000.0,
-         1059110.0
-        ]
-       ],
-       [
-        "TRT181028T14",
-        [],
-        [
-         5000000.0,
-         2327100.0
-        ]
-       ],
-       [
-        "TRT080530T19",
-        [],
-        [
-         5000000.0,
-         603455.0
-        ]
-       ],
-       [
-        "TRT150927T11",
-        [],
-        [
-         5000000.0,
-         6112975.0
+         86.674946,
+         80.28,
+         24206751.23,
+         2.58,
+         2.32,
+         2.32
         ]
        ]
       ]
      }
     ]
    ],
-   "sn": 7.5
-  },
-  "TEJ": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 12,
-      "ornek": [
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREATTP00023",
-        [
-         "Kaynakları"
-        ],
-        []
-       ],
-       [
-        "US37954Y6326",
-        [
-         "ART",
-         "INTEL"
-        ],
-        []
-       ],
-       [
-        "US3160928087",
-        [
-         "MSCI",
-         "INFO"
-        ],
-        []
-       ],
-       [
-        "US4642875490",
-        [],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 12,
-      "ornek": [
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ],
-       [
-        "TREATTP00023",
-        [
-         "Kaynakları"
-        ],
-        []
-       ],
-       [
-        "US37954Y6326",
-        [
-         "ART",
-         "INTEL"
-        ],
-        []
-       ],
-       [
-        "US3160928087",
-        [
-         "MSCI",
-         "INFO"
-        ],
-        []
-       ],
-       [
-        "US4642875490",
-        [],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 4.6
-  },
-  "AFS": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "satirlarin bir kismi tutarsiz (0.19)"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %74.8, en az %80 bekleniyor"
-    ]
-   ],
-   "sn": 188.9
+   "sn": 6.3
   },
   "IJC": {
    "id_kaynak": "kayit",
@@ -5513,22 +4927,13 @@
      "satirlarin bir kismi tutarsiz (0.11)"
     ]
    ],
-   "sn": 12.2
+   "sn": 11.5
   },
   "BVV": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %24.9, en az %55 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %22.5, en az %55 bekleniyor"
-    ]
-   ],
-   "sn": 5.9
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 3.3
   },
   "RPM": {
    "id_kaynak": "kayit",
@@ -5801,213 +5206,25 @@
      }
     ]
    ],
-   "sn": 13.9
+   "sn": 12.4
   },
   "ARE": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI IT US EQUITY GARTNER INC 04/11/26 193,267 28.990,00 150,00 LDOS US EQUITY LEIDOS HOLDINGS 04/11/26 135,446 25.734,82 190,00 INC CRM US EQUITY SALESFORCE.C"
-    ],
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %57.2, en az %79 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "portfoy tablosunda yeterli satir yok (0)",
-     {
-      "bolum": false,
-      "ornek": [
-       "VII-PORTFÖYDEN SATIŞLAR",
-       "A) HİSSE SENETLERİ(SATIŞLAR)",
-       "NOMINAL",
-       "KIYMET İHRAÇÇI KURUM BANKA VADE IŞLEM TARIHI FIYAT İŞLEM DEĞERI",
-       "DEĞERI",
-       "HISSE YABANCI",
-       "CHKP US EQUITY CHECK POINT 02/10/26 129,550 19.432,50 150,00",
-       "SOFTWARE TECH."
-      ],
-      "ilk": "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI CHKP US EQUITY CHECK POINT 02/10/26 129,550 19.432,50 150,00 SOFTWARE TECH. LTD RELX US EQUITY RELX PLC 07/10/26 34,080 22.152,00 650,00 NICE US EQUITY NI"
-     }
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %41.3, en az %79 bekleniyor"
-    ]
-   ],
-   "sn": 7.3
+   "durum": "ok",
+   "donem": "2026-11",
+   "sn": 5.3
   },
   "OJT": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 24,
-      "ornek": [
-       [
-        "TRAALCTL91H9",
-        [],
-        []
-       ],
-       [
-        "TREALTA00014",
-        [],
-        []
-       ],
-       [
-        "TREARDY00023",
-        [],
-        []
-       ],
-       [
-        "TRAARENA91U1",
-        [],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 24,
-      "ornek": [
-       [
-        "TRAALCTL91H9",
-        [],
-        []
-       ],
-       [
-        "TREALTA00014",
-        [],
-        []
-       ],
-       [
-        "TREARDY00023",
-        [],
-        []
-       ],
-       [
-        "TRAARENA91U1",
-        [],
-        []
-       ],
-       [
-        "TRAASELS91H2",
-        [],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 5.8
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.9
   },
   "TFF": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 8,
-      "ornek": [
-       [
-        "IE00B53SZB19",
-        [],
-        []
-       ],
-       [
-        "IE00B3WJKG14",
-        [
-         "CORE",
-         "S&P"
-        ],
-        []
-       ],
-       [
-        "US4642877215",
-        [
-         "USTECHN"
-        ],
-        []
-       ],
-       [
-        "LU1829221024",
-        [
-         "ASSET"
-        ],
-        []
-       ],
-       [
-        "US46090E1038",
-        [],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 9,
-      "ornek": [
-       [
-        "IE00B53SZB19",
-        [],
-        []
-       ],
-       [
-        "IE00B3WJKG14",
-        [
-         "CORE",
-         "S&P"
-        ],
-        []
-       ],
-       [
-        "US4642877215",
-        [
-         "USTECHN"
-        ],
-        []
-       ],
-       [
-        "LU1829221024",
-        [
-         "ASSET"
-        ],
-        []
-       ],
-       [
-        "US46090E1038",
-        [],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 5.2
+   "durum": "ok",
+   "donem": "2026-10",
+   "sn": 2.6
   },
   "YTV": {
    "id_kaynak": "kayit",
@@ -6021,26 +5238,26 @@
        [
         -1,
         -2,
-        68,
+        47,
         46,
         153.9
        ],
        [
         -1,
         -3,
-        49,
+        47,
         3,
         0.8
        ],
        [
         -4,
         -5,
-        5,
+        4,
         3,
         12.4
        ]
       ],
-      "satir": 68,
+      "satir": 47,
       "ornek": [
        [
         "TRAAEFES91A9",
@@ -6108,7 +5325,7 @@
        [
         -1,
         -2,
-        70,
+        50,
         50,
         161.5
        ],
@@ -6120,7 +5337,7 @@
         5.9
        ]
       ],
-      "satir": 71,
+      "satir": 50,
       "ornek": [
        [
         "TRAAEFES91A9",
@@ -6181,3333 +5398,13 @@
      }
     ]
    ],
-   "sn": 5.4
+   "sn": 4.9
   },
   "BTE": {
    "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %17.0, en az %61 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %17.0, en az %61 bekleniyor"
-    ]
-   ],
-   "sn": 5.1
-  },
-  "YZC": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        30,
-        29,
-        156.1
-       ]
-      ],
-      "satir": 31,
-      "ornek": [
-       [
-        "TREARDY00023",
-        [
-         "ARDYZ"
-        ],
-        [
-         250000.0,
-         12625000.0,
-         2.12
-        ]
-       ],
-       [
-        "TRAASELS91H2",
-        [
-         "ASELS"
-        ],
-        [
-         110000.0,
-         38170000.0,
-         6.4,
-         1.0,
-         4.0
-        ]
-       ],
-       [
-        "TREDSPC00017",
-        [
-         "DESPC"
-        ],
-        [
-         50000.0,
-         1045000.0,
-         0.18
-        ]
-       ],
-       [
-        "TREEDTA00021",
-        [
-         "EDATA"
-        ],
-        [
-         0.22,
-         0.58,
-         0.0
-        ]
-       ],
-       [
-        "TREFONT00010",
-        [
-         "FONET"
-        ],
-        [
-         400000.0,
-         1388000.0,
-         0.23
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        30,
-        29,
-        158.6
-       ]
-      ],
-      "satir": 31,
-      "ornek": [
-       [
-        "TREARDY00023",
-        [
-         "ARDYZ"
-        ],
-        [
-         250000.0,
-         14050000.0,
-         2.18
-        ]
-       ],
-       [
-        "TRAASELS91H2",
-        [
-         "ASELS"
-        ],
-        [
-         110000.0,
-         37015000.0,
-         5.75,
-         1.0,
-         5.0
-        ]
-       ],
-       [
-        "TREDSPC00017",
-        [
-         "DESPC"
-        ],
-        [
-         50000.0,
-         1457000.0,
-         0.23
-        ]
-       ],
-       [
-        "TREEDTA00021",
-        [
-         "EDATA"
-        ],
-        [
-         0.22,
-         1.19,
-         0.0
-        ]
-       ],
-       [
-        "TREFONT00010",
-        [
-         "FONET"
-        ],
-        [
-         400000.0,
-         1628000.0,
-         0.25
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 5.1
-  },
-  "IRT": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %33.2, en az %81 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %35.3, en az %81 bekleniyor"
-    ]
-   ],
-   "sn": 4.9
-  },
-  "YAY": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        28,
-        27,
-        187.1
-       ]
-      ],
-      "satir": 28,
-      "ornek": [
-       [
-        "US0378331005",
-        [
-         "AAPL.O"
-        ],
-        [
-         13647.0,
-         235000055.65,
-         2.02
-        ]
-       ],
-       [
-        "US0326541051",
-        [
-         "ADI"
-        ],
-        [
-         19938.0,
-         418607605.24,
-         3.6
-        ]
-       ],
-       [
-        "US04626A1034",
-        [
-         "ALAB.O"
-        ],
-        [
-         29996.0,
-         396640018.43,
-         3.41,
-         1.0,
-         9.0
-        ]
-       ],
-       [
-        "US0079031078",
-        [
-         "AMD"
-        ],
-        [
-         15149.0,
-         387047156.32,
-         3.32
-        ]
-       ],
-       [
-        "US0231351067",
-        [
-         "AMZN"
-        ],
-        [
-         33496.0,
-         394313753.83,
-         3.39
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        27,
-        27,
-        187.9
-       ]
-      ],
-      "satir": 27,
-      "ornek": [
-       [
-        "US0378331005",
-        [
-         "AAPL.O"
-        ],
-        [
-         24247.0,
-         398638321.9,
-         2.9
-        ]
-       ],
-       [
-        "US0326541051",
-        [
-         "ADI"
-        ],
-        [
-         21812.0,
-         423197258.9,
-         3.08
-        ]
-       ],
-       [
-        "US04626A1034",
-        [
-         "ALAB.O"
-        ],
-        [
-         20542.0,
-         359818100.55,
-         2.62
-        ]
-       ],
-       [
-        "US02043Q1076",
-        [
-         "ALNY.O"
-        ],
-        [
-         9972.0,
-         123272844.69,
-         0.9
-        ]
-       ],
-       [
-        "US0079031078",
-        [
-         "AMD"
-        ],
-        [
-         17748.0,
-         526924674.29,
-         3.84
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 5.6
-  },
-  "HOY": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %50.1, en az %78 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %49.5, en az %78 bekleniyor"
-    ]
-   ],
-   "sn": 5.0
-  },
-  "TMG": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %59.1, en az %76 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %60.9, en az %76 bekleniyor"
-    ]
-   ],
-   "sn": 5.9
-  },
-  "RUT": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %26.9, en az %56 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %28.4, en az %56 bekleniyor"
-    ]
-   ],
-   "sn": 6.3
-  },
-  "RTG": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "portfoy tablosunda yeterli satir yok (0)",
-     {
-      "bolum": true,
-      "ornek": [
-       "DÖV NOMİ FAİZ BİRİM TOPLA",
-       "MENKUL İZ NAL ÖDEM NOMİNAL ALIŞ SATIN ALIM İSKO İÇ N TO TE R M E İ P N O A T S B Ö O Z R LE S Ş A M N D E Ö T N G Ü E Ş R İ GÜNLÜK TOPLAM M G Ö (F R T E D",
-       "KIYMET CİN İHRAÇCI KURUM VADE TARİHİ VKG ISIN KODU FAİZ E DEĞER FİYATI TARİHİ ORANI (%) TUTARI E NO TUTARI BR DEĞER DEĞER GRUP (%) TOPLAM (%))",
-       "A) HİSSE",
-       "TRYALTINAY SAVUNMA 0 ALTNY 0.00 0 400,670.00 16.99 9.10.2026 0.00 0.00 1 0.07 4,034,746.90 11.10% 2.19% 2.20",
-       "TEKNOLOJİLERİ A.Ş.",
-       "TRYARD GRUP BİLİŞİM 0 ARDYZ 0.00 0 37,778.00 34.34 5.10.2026 0.00 0.00 5 0.50 1,907,789.00 5.25% 1.03% 1.04",
-       "TEKNOLOJİLERİ A.Ş."
-      ],
-      "ilk": "RTG FON EKIM 2026 AYLIK PORTFOY DAGILIM RAPORU 1- FONU TANITICI BILGILER A. FONUN ADI : RTG-ATA PORTFOY ROBOTIK TEKNOLOJILERI DEGISKEN FONU B. KURUCUNUN : ATA PORTFOY YONETIMI A.S. C. YONETICI UNVANI : ATA PORTFOY YONETIMI A.S. D. FON TUTAR : 1,000,000,000.00 E. TOPLAM DEGER/NET VARLIK : 183,016,227"
-     }
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %67.8, en az %71 bekleniyor"
-    ]
-   ],
-   "sn": 6.1
-  },
-  "JET": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "portfoy tablosunda yeterli satir yok (1)",
-     {
-      "bolum": true,
-      "ornek": [
-       "DÖV NOMİ",
-       "İZ NAL FAİZ BİRİM İÇ TOPLA",
-       "MENKUL CİN VADE FAİZ ÖDEME NOMİNAL ALIŞ SATIN ALIM İS O K R O A N N T I O TE R M E İ P N O A T S B Ö O Z R LE S Ş A M N D E Ö T N G Ü E Ş R İ GÜNLÜK TOPLAM GRUP",
-       "KIYMET Sİ İHRAÇCI KURUM TARİHİ VKG ISIN KODU ORAN SAYISI DEĞER FİYATI TARİHİ (%) TUTARI E NO TUTARI BR DEĞER DEĞER (%) M (%))",
-       "A) HİSSE",
-       "TRY ALTINAY SAVUNMA 0 ALTNY 0.00 0 1,051,696.00 19.36 6.10.2026 0.00 0.00 10.07 10,590,578.72 14.19% 2.99% 3.02",
-       "TEKNOLOJİLERİ A.Ş.",
-       "TRY ASELSAN 0 ASELS 0.00 0 80,394.00 159.79 6.10.2026 0.00 0.00 3 47.00 27,896,718.00 37.37% 7.87% 7.94"
-      ],
-      "ilk": "JET FON EKIM 2026 AYLIK PORTFOY DAGILIM RAPORU 1- FONU TANITICI BILGILER A. FONUN ADI : JET- ATA PORTFOY HAVACILIK VE SAVUNMA TEKNOLOJILERI DEGISKEN FONU B. KURUCUNUN : ATA PORTFOY YONETIMI A.S. C. YONETICI UNVANI : ATA PORTFOY YONETIMI A.S. D. FON TUTAR : 1,000,000,000.00 E. TOPLAM DEGER/NET VARLIK"
-     }
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %67.4, en az %77 bekleniyor"
-    ]
-   ],
-   "sn": 6.1
-  },
-  "GBC": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %43.8, en az %84 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %45.2, en az %84 bekleniyor"
-    ]
-   ],
-   "sn": 5.1
-  },
-  "ZTG": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 4,
-      "ornek": [
-       [
-        "TRT230233T10",
-        [],
-        [
-         0.0,
-         0.0,
-         26.0,
-         0.0,
-         0.0,
-         6.0
-        ]
-       ],
-       [
-        "TRT230233T10",
-        [],
-        [
-         3.26,
-         0.0,
-         26.0,
-         0.0,
-         0.0,
-         7.4
-        ]
-       ],
-       [
-        "TRT230233T10",
-        [],
-        [
-         10.0,
-         0.0,
-         26.0,
-         0.0,
-         0.0,
-         91.0
-        ]
-       ],
-       [
-        "TRT280531T14",
-        [],
-        [
-         26.0,
-         0.0,
-         0.0,
-         9.86,
-         2.0,
-         6.0
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "portfoy tablosunda yeterli satir yok (2)",
-     {
-      "bolum": true,
-      "ornek": [
-       "A - HİSSE SENETLERİ İhraçcı Nominal Rayiç Değer Oran (%) Birim Alış Fiyatı",
-       "1. Banka İştirak ve Hissedarları",
-       "2. Diğer Ortaklıklar",
-       "1 YYLGD.E Yayla Agro Gida Sana 40.000,000 280.000,00 0,776105 10,580",
-       "3. Yabancı Hisse Senetleri",
-       "1 AIGA LN USD UK-WisdomTree Commod 13.685,000 4.649.578,98 12,887714 276,895",
-       "2 AIGG LN USD UK-WisdomTree Commod 13.860,000 2.638.571,42 7,313599 149,959",
-       "3 AIGL LN USD UK-WisdomTree Commod 17.450,000 2.824.396,61 7,828669 155,314"
-      ],
-      "ilk": "ZTG-GIDA FON SEPETI EYLUL-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZTG-ZIRAAT PORTFOY TARIM VE GIDA FON SEPETI FONU B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 1.000.000.000,000 E - FON TOPLAM DEGERI :"
-     }
-    ]
-   ],
-   "sn": 5.0
-  },
-  "GPT": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %70.2, en az %79 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %76.1, en az %79 bekleniyor"
-    ]
-   ],
-   "sn": 4.9
-  },
-  "NTI": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %30.8, en az %54 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %26.8, en az %54 bekleniyor"
-    ]
-   ],
-   "sn": 6.6
-  },
-  "GMD": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 14,
-      "ornek": [
-       [
-        "TRYGMDP00175",
-        [
-         "PORTFÖY",
-         "BĠRĠNCĠ",
-         "MENKUL"
-        ],
-        []
-       ],
-       [
-        "TRYGMDP00191",
-        [
-         "PORTFÖY",
-         "BERRAK",
-         "MENKUL"
-        ],
-        []
-       ],
-       [
-        "TRYECZM00023",
-        [
-         "PORTFÖY",
-         "ĠKĠNCĠ",
-         "MENKUL"
-        ],
-        []
-       ],
-       [
-        "TRYECZM00015",
-        [
-         "KISA",
-         "VAD.",
-         "MENKUL"
-        ],
-        []
-       ],
-       [
-        "TRYGMDP00142",
-        [
-         "PORTFÖY",
-         "BĠRĠNCĠ",
-         "MENKUL"
-        ],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 14,
-      "ornek": [
-       [
-        "TRYGMDP00175",
-        [
-         "PORTFÖY",
-         "BĠRĠNCĠ",
-         "MENKUL"
-        ],
-        []
-       ],
-       [
-        "TRYGMDP00191",
-        [
-         "PORTFÖY",
-         "BERRAK",
-         "MENKUL"
-        ],
-        []
-       ],
-       [
-        "TRYECZM00023",
-        [
-         "PORTFÖY",
-         "ĠKĠNCĠ",
-         "MENKUL"
-        ],
-        []
-       ],
-       [
-        "TRYECZM00015",
-        [
-         "ARAÇ.",
-         "FONU",
-         "MENKUL"
-        ],
-        []
-       ],
-       [
-        "TRYGMDP00142",
-        [
-         "G.S.Y.F.",
-         "MENKUL"
-        ],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 6.6
-  },
-  "VCY": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        33,
-        33,
-        188.3
-       ],
-       [
-        -1,
-        -3,
-        33,
-        30,
-        181.3
-       ],
-       [
-        -1,
-        -4,
-        33,
-        33,
-        188.3
-       ],
-       [
-        -2,
-        -3,
-        33,
-        30,
-        181.3
-       ],
-       [
-        -2,
-        -4,
-        33,
-        33,
-        188.3
-       ],
-       [
-        -3,
-        -4,
-        33,
-        30,
-        210.0
-       ]
-      ],
-      "satir": 40,
-      "ornek": [
-       [
-        "TRAASELS91H2",
-        [
-         "ASELS",
-         "TL",
-         "ASELS"
-        ],
-        [
-         80100511.0,
-         330.5,
-         6829782.5,
-         6.11,
-         5.27,
-         5.27
-        ]
-       ],
-       [
-        "TREENSA00014",
-        [
-         "ENJSA",
-         "TL",
-         "ENERJISA"
-        ],
-        [
-         80100517.0,
-         105.8,
-         3056562.0,
-         2.73,
-         2.36,
-         2.36
-        ]
-       ],
-       [
-        "TRAOTOSN91H6",
-        [
-         "FROTO",
-         "TL",
-         "FROTO"
-        ],
-        [
-         80100517.0,
-         68.35,
-         2831740.5,
-         2.53,
-         2.19,
-         2.19
-        ]
-       ],
-       [
-        "TRAKCHOL91Q8",
-        [
-         "KCHOL",
-         "TL",
-         "KCHOL"
-        ],
-        [
-         80100511.0,
-         191.0,
-         4190540.0,
-         3.75,
-         3.24,
-         3.24
-        ]
-       ],
-       [
-        "TRAOTKAR91H3",
-        [
-         "OTKAR",
-         "TL",
-         "OTKAR"
-        ],
-        [
-         80100511.0,
-         309.0,
-         3077640.0,
-         2.75,
-         2.38,
-         2.38
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        33,
-        33,
-        186.9
-       ],
-       [
-        -1,
-        -3,
-        33,
-        30,
-        181.8
-       ],
-       [
-        -1,
-        -4,
-        33,
-        33,
-        186.9
-       ],
-       [
-        -2,
-        -3,
-        33,
-        30,
-        185.6
-       ],
-       [
-        -2,
-        -4,
-        33,
-        33,
-        190.8
-       ],
-       [
-        -3,
-        -4,
-        33,
-        30,
-        206.4
-       ]
-      ],
-      "satir": 40,
-      "ornek": [
-       [
-        "TRAASELS91H2",
-        [
-         "ASELS",
-         "TL",
-         "ASELS"
-        ],
-        [
-         80100511.0,
-         347.0,
-         7170755.0,
-         5.91,
-         5.32,
-         5.21
-        ]
-       ],
-       [
-        "TREENSA00014",
-        [
-         "ENJSA",
-         "TL",
-         "ENERJISA"
-        ],
-        [
-         80100517.0,
-         105.5,
-         3047895.0,
-         2.51,
-         2.26,
-         2.22
-        ]
-       ],
-       [
-        "TRAOTOSN91H6",
-        [
-         "FROTO",
-         "TL",
-         "FROTO"
-        ],
-        [
-         80100517.0,
-         65.45,
-         2711593.5,
-         2.24,
-         2.01,
-         1.97
-        ]
-       ],
-       [
-        "TRAKCHOL91Q8",
-        [
-         "KCHOL",
-         "TL",
-         "KCHOL"
-        ],
-        [
-         80100511.0,
-         192.8,
-         4230032.0,
-         3.49,
-         3.14,
-         3.07
-        ]
-       ],
-       [
-        "TRAOTKAR91H3",
-        [
-         "OTKAR",
-         "TL",
-         "OTKAR"
-        ],
-        [
-         80100511.0,
-         300.0,
-         2988000.0,
-         2.46,
-         2.21,
-         2.17
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 6.6
-  },
-  "BCK": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %34.6, en az %69 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 20,
-      "ornek": [
-       [
-        "TRT181028T14",
-        [],
-        [
-         16000000.0,
-         7155790.0
-        ]
-       ],
-       [
-        "TRT080530T19",
-        [],
-        [
-         15000000.0,
-         1778055.0
-        ]
-       ],
-       [
-        "TRT130733T17",
-        [],
-        [
-         14000000.0,
-         22892515.0
-        ]
-       ],
-       [
-        "TRT151227T16",
-        [],
-        [
-         13000000.0,
-         8457970.0
-        ]
-       ],
-       [
-        "TRT070933T13",
-        [],
-        [
-         15000000.0,
-         6777760.0
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %31.1, en az %69 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK ALTNY ALTINAY SAVUNMA 04/09/26 16,130 403.250,00 25.000,00 TEKNOLOJILERI A.S. INDES INDEKS 04/09/26 11,380 227.600,00 20.000,00 BILGISAYAR SISTEMLERI MUHENDI"
-    ]
-   ],
-   "sn": 191.6
-  },
-  "YJH": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        29,
-        28,
-        177.3
-       ],
-       [
-        -4,
-        -5,
-        5,
-        4,
-        8.9
-       ]
-      ],
-      "satir": 31,
-      "ornek": [
-       [
-        "TREAKSN00011",
-        [
-         "AKSEN"
-        ],
-        [
-         25000.0,
-         1515000.0,
-         1.09
-        ]
-       ],
-       [
-        "TREASTR00013",
-        [
-         "ASTOR"
-        ],
-        [
-         10000.0,
-         1589000.0,
-         1.15
-        ]
-       ],
-       [
-        "TRECWEN00012",
-        [
-         "CWENE"
-        ],
-        [
-         0.08,
-         1.02,
-         0.0
-        ]
-       ],
-       [
-        "TREEUPW00019",
-        [
-         "EUPWR"
-        ],
-        [
-         35344.0,
-         1393967.36,
-         1.01
-        ]
-       ],
-       [
-        "TRAOTOSN91H6",
-        [
-         "FROTO"
-        ],
-        [
-         50000.0,
-         3272500.0,
-         2.36
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        28,
-        28,
-        180.3
-       ],
-       [
-        -4,
-        -5,
-        4,
-        4,
-        7.8
-       ]
-      ],
-      "satir": 30,
-      "ornek": [
-       [
-        "TREASTR00013",
-        [
-         "ASTOR"
-        ],
-        [
-         20000.0,
-         3812000.0,
-         2.31
-        ]
-       ],
-       [
-        "TRECWEN00012",
-        [
-         "CWENE"
-        ],
-        [
-         0.08,
-         1.36,
-         0.0
-        ]
-       ],
-       [
-        "TREEUPW00019",
-        [
-         "EUPWR"
-        ],
-        [
-         35344.0,
-         1770734.4,
-         1.07
-        ]
-       ],
-       [
-        "TRAOTOSN91H6",
-        [
-         "FROTO"
-        ],
-        [
-         50000.0,
-         3677500.0,
-         2.23
-        ]
-       ],
-       [
-        "TREGWIN00014",
-        [
-         "GWIND"
-        ],
-        [
-         100000.14,
-         1976002.85,
-         1.2
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 5.3
-  },
-  "IVY": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR C) YATIRIM FONU (SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI Y.FONU TURK IBM ISTANBUL 04/11/26 04/11/26 3,986 2.999.997,11 752.652,00 PORTFOY YONETIMI AS IBM ISTANBUL 11/11/26 11/11/26 4,009 2.999.996,11 748.373,00 PORTFOY YONETIMI"
-    ],
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %23.6, en az %55 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "portfoy tablosunda yeterli satir yok (0)",
-     {
-      "bolum": false,
-      "ornek": [
-       "VII-PORTFÖYDEN SATIŞLAR",
-       "A) HİSSE SENETLERİ(SATIŞLAR)",
-       "NOMINAL",
-       "KIYMET İHRAÇÇI KURUM BANKA VADE IŞLEM TARIHI FIYAT İŞLEM DEĞERI",
-       "DEĞERI",
-       "HISSE TÜRK",
-       "NETGL NET GLOBAL 02/10/26 14,430 14,43 1,00",
-       "ENDÜSTRİYEL"
-      ],
-      "ilk": "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE TURK NETGL NET GLOBAL 02/10/26 14,430 14,43 1,00 ENDUSTRIYEL YATIRIMLAR A.S. CME US EQUITY CME GROUP INC. 05/10/26 260,720 7.560,88 29,00 CMN CLASS A GOOG US EQUI"
-     }
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %23.8, en az %55 bekleniyor"
-    ]
-   ],
-   "sn": 7.0
-  },
-  "YLC": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "portfoy tablosunda yeterli satir yok (0)",
-     {
-      "bolum": true,
-      "ornek": [
-       "DÖV VADE NOMİ FAİZ BİRİM TOPLA",
-       "MENKUL İZ TARİH NAL ÖDEM NOMİNAL ALIŞ SATIN ALIM İÇ İSKONTO TE R M E İ P N O A T S B Ö O Z R L S EŞ A M N D E Ö T N G Ü E Ş R İ GÜNLÜK TOPLAM M G Ö (F R T E D",
-       "KIYMET CİN İHRAÇCI KURUM İ VKG ISIN KODU FAİZ E DEĞER FİYATI TARİHİ ORANI (%) TUTARI E NO TUTARI BR DEĞER DEĞER GRUP (%)TOPLAM (%))",
-       "A) HİSSE",
-       "TRY ANADOLU EFES 0 AEFES 0.00 0 47,800.00 24.79 24.08.2026 0.00 0.00 1 5 .43 737,554.00 4.33% 1.13% 1.15",
-       "BİRACILIK VE MALT",
-       "SANAYİİ A.Ş",
-       "TRY AKİŞ 0 AKSGY 0.00 0 379,930.00 9.47 24.08.2026 0.00 0.00 8 .73 3,316,788.90 19.48% 5.10% 5.16"
-      ],
-      "ilk": "YLC FON EKIM 2026 AYLIK PORTFOY DAGILIM RAPORU 1- FONU TANITICI BILGILER A. FONUN ADI : YLC-ATA PORTFOY TARIM VE GIDA DEGISKEN FONU B. KURUCUNUN : ATA PORTFOY YONETIMI A.S. C. YONETICI UNVANI : ATA PORTFOY YONETIMI A.S. D. FON TUTAR : 1,000,000,000.00 E. TOPLAM DEGER/NET VARLIK : 64,325,340.15 F. KA"
-     }
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %67.1, en az %81 bekleniyor"
-    ]
-   ],
-   "sn": 6.9
-  },
-  "ZFB": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        29,
-        29,
-        169.8
-       ],
-       [
-        -1,
-        -3,
-        29,
-        27,
-        169.4
-       ],
-       [
-        -1,
-        -4,
-        29,
-        29,
-        169.8
-       ],
-       [
-        -2,
-        -3,
-        29,
-        27,
-        168.5
-       ],
-       [
-        -2,
-        -4,
-        29,
-        29,
-        168.9
-       ],
-       [
-        -3,
-        -4,
-        29,
-        27,
-        195.2
-       ]
-      ],
-      "satir": 40,
-      "ornek": [
-       [
-        "TREALTA00014",
-        [
-         "ALTNY",
-         "TL",
-         "YTFYO"
-        ],
-        [
-         80100511.0,
-         9.98,
-         14080133.12,
-         2.3,
-         1.99,
-         2.0
-        ]
-       ],
-       [
-        "TRAASELS91H2",
-        [
-         "ASELS",
-         "TL",
-         "ASELS"
-        ],
-        [
-         80100511.0,
-         330.5,
-         46656685.0,
-         7.63,
-         6.59,
-         6.62
-        ]
-       ],
-       [
-        "TREFONT00010",
-        [
-         "FONET",
-         "TL",
-         "FONET"
-        ],
-        [
-         80100517.0,
-         82.4,
-         10712494.4,
-         1.75,
-         1.51,
-         1.52
-        ]
-       ],
-       [
-        "TREFRTE00012",
-        [],
-        []
-       ],
-       [
-        "TREHTTB00036",
-        [
-         "BILGISAYA"
-        ],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        30,
-        30,
-        166.0
-       ],
-       [
-        -1,
-        -3,
-        30,
-        27,
-        162.7
-       ],
-       [
-        -1,
-        -4,
-        30,
-        30,
-        166.0
-       ],
-       [
-        -2,
-        -3,
-        30,
-        27,
-        162.6
-       ],
-       [
-        -2,
-        -4,
-        30,
-        30,
-        165.9
-       ],
-       [
-        -3,
-        -4,
-        30,
-        27,
-        195.4
-       ]
-      ],
-      "satir": 41,
-      "ornek": [
-       [
-        "TREALTA00014",
-        [
-         "ALTNY",
-         "TL",
-         "YTFYO"
-        ],
-        [
-         80100511.0,
-         10.07,
-         14207108.27,
-         2.13,
-         1.78,
-         1.78
-        ]
-       ],
-       [
-        "TRAASELS91H2",
-        [
-         "ASELS",
-         "TL",
-         "ASELS"
-        ],
-        [
-         80100511.0,
-         347.0,
-         48985990.0,
-         7.36,
-         6.12,
-         6.13
-        ]
-       ],
-       [
-        "TREFONT00010",
-        [
-         "FONET",
-         "TL",
-         "FONET"
-        ],
-        [
-         80100517.0,
-         73.0,
-         9490438.0,
-         1.43,
-         1.19,
-         1.19
-        ]
-       ],
-       [
-        "TREFRTE00012",
-        [],
-        []
-       ],
-       [
-        "TREHTTB00036",
-        [
-         "BILGISAYA"
-        ],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 6.5
-  },
-  "TAR": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        26,
-        26,
-        208.8
-       ],
-       [
-        -1,
-        -3,
-        26,
-        25,
-        207.9
-       ],
-       [
-        -1,
-        -4,
-        26,
-        26,
-        208.8
-       ],
-       [
-        -2,
-        -3,
-        26,
-        25,
-        207.4
-       ],
-       [
-        -2,
-        -4,
-        26,
-        26,
-        208.3
-       ],
-       [
-        -3,
-        -4,
-        26,
-        25,
-        209.3
-       ]
-      ],
-      "satir": 33,
-      "ornek": [
-       [
-        "TRAAEFES91A9",
-        [
-         "AEFES",
-         "TL",
-         "AEFES"
-        ],
-        [
-         80100511.0,
-         14.97,
-         4865100.3,
-         4.35,
-         4.31,
-         4.32
-        ]
-       ],
-       [
-        "TRABANVT92A9",
-        [
-         "BANVT",
-         "TL",
-         "BANVT"
-        ],
-        [
-         80100511.0,
-         98.0,
-         1890420.0,
-         1.69,
-         1.68,
-         1.68
-        ]
-       ],
-       [
-        "TREBIMM00018",
-        [
-         "BIMAS",
-         "TL",
-         "BIMAS"
-        ],
-        [
-         80100511.0,
-         370.75,
-         5231282.5,
-         4.68,
-         4.64,
-         4.65
-        ]
-       ],
-       [
-        "TRECOLA00011",
-        [
-         "CCOLA",
-         "TL",
-         "CCOLA"
-        ],
-        [
-         80100511.0,
-         407.25,
-         4691520.0,
-         4.2,
-         4.16,
-         4.17
-        ]
-       ],
-       [
-        "TREMGTI00012",
-        [
-         "TİCARET"
-        ],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        25,
-        25,
-        202.8
-       ],
-       [
-        -1,
-        -3,
-        25,
-        25,
-        202.8
-       ],
-       [
-        -1,
-        -4,
-        25,
-        25,
-        202.8
-       ],
-       [
-        -2,
-        -3,
-        25,
-        25,
-        202.6
-       ],
-       [
-        -2,
-        -4,
-        25,
-        25,
-        202.6
-       ],
-       [
-        -3,
-        -4,
-        25,
-        25,
-        204.1
-       ]
-      ],
-      "satir": 32,
-      "ornek": [
-       [
-        "TRAAEFES91A9",
-        [
-         "AEFES",
-         "TL",
-         "AEFES"
-        ],
-        [
-         80100511.0,
-         15.43,
-         5014595.7,
-         4.22,
-         4.18,
-         4.19
-        ]
-       ],
-       [
-        "TRABANVT92A9",
-        [
-         "BANVT",
-         "TL",
-         "BANVT"
-        ],
-        [
-         80100511.0,
-         108.8,
-         1009664.0,
-         0.85,
-         0.84,
-         0.84
-        ]
-       ],
-       [
-        "TREBIMM00018",
-        [
-         "BIMAS",
-         "TL",
-         "BIMAS"
-        ],
-        [
-         80100511.0,
-         347.5,
-         4903225.0,
-         4.12,
-         4.09,
-         4.1
-        ]
-       ],
-       [
-        "TRECOLA00011",
-        [
-         "CCOLA",
-         "TL",
-         "CCOLA"
-        ],
-        [
-         80100511.0,
-         413.5,
-         4763520.0,
-         4.01,
-         3.98,
-         3.98
-        ]
-       ],
-       [
-        "TREMGTI00012",
-        [
-         "TİCARET"
-        ],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 6.8
-  },
-  "AOY": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        23,
-        23,
-        199.0
-       ],
-       [
-        -1,
-        -3,
-        23,
-        20,
-        195.2
-       ],
-       [
-        -1,
-        -4,
-        23,
-        23,
-        199.0
-       ],
-       [
-        -2,
-        -3,
-        23,
-        20,
-        194.9
-       ],
-       [
-        -2,
-        -4,
-        23,
-        23,
-        198.7
-       ],
-       [
-        -3,
-        -4,
-        23,
-        20,
-        198.9
-       ]
-      ],
-      "satir": 23,
-      "ornek": [
-       [
-        "CA6665111002",
-        [
-         "CAD",
-         "NPI",
-         "CN"
-        ],
-        [
-         22.698026,
-         23.93,
-         47435720.46,
-         6.46,
-         6.33,
-         6.34
-        ]
-       ],
-       [
-        "DK0060094928",
-        [
-         "DC",
-         "DKK",
-         "ORSTED"
-        ],
-        [
-         134.705348,
-         140.5,
-         70633304.53,
-         9.61,
-         9.42,
-         9.43
-        ]
-       ],
-       [
-        "DK0061539921",
-        [
-         "DKK",
-         "VWS",
-         "DC"
-        ],
-        [
-         160.361087,
-         172.13,
-         134959715.44,
-         18.38,
-         18.0,
-         18.03
-        ]
-       ],
-       [
-        "PTEDP0AM0009",
-        [
-         "EUR",
-         "EDP",
-         "PL"
-        ],
-        [
-         4.173421,
-         5.04,
-         42072799.89,
-         5.73,
-         5.61,
-         5.62
-        ]
-       ],
-       [
-        "ES0144580Y14",
-        [
-         "SM",
-         "EUR",
-         "IBERDROL"
-        ],
-        [
-         18.454837,
-         23.33,
-         15960091.72,
-         2.17,
-         2.13,
-         2.13
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        23,
-        23,
-        195.3
-       ],
-       [
-        -1,
-        -3,
-        23,
-        20,
-        191.4
-       ],
-       [
-        -1,
-        -4,
-        23,
-        23,
-        195.3
-       ],
-       [
-        -2,
-        -3,
-        23,
-        20,
-        192.0
-       ],
-       [
-        -2,
-        -4,
-        23,
-        23,
-        195.9
-       ],
-       [
-        -3,
-        -4,
-        23,
-        20,
-        199.0
-       ]
-      ],
-      "satir": 23,
-      "ornek": [
-       [
-        "CA6665111002",
-        [
-         "CAD",
-         "NPI",
-         "CN"
-        ],
-        [
-         22.698026,
-         21.64,
-         43029888.59,
-         5.46,
-         5.26,
-         5.25
-        ]
-       ],
-       [
-        "DK0060094928",
-        [
-         "DC",
-         "DKK",
-         "ORSTED"
-        ],
-        [
-         134.705348,
-         132.43,
-         67035602.91,
-         8.5,
-         8.2,
-         8.17
-        ]
-       ],
-       [
-        "DK0061539921",
-        [
-         "DKK",
-         "VWS",
-         "DC"
-        ],
-        [
-         160.361087,
-         188.81,
-         160390601.85,
-         20.32,
-         19.61,
-         19.56
-        ]
-       ],
-       [
-        "PTEDP0AM0009",
-        [
-         "EUR",
-         "EDP",
-         "PL"
-        ],
-        [
-         4.173421,
-         4.86,
-         40849028.1,
-         5.18,
-         5.0,
-         4.98
-        ]
-       ],
-       [
-        "ES0144580Y14",
-        [
-         "SM",
-         "EUR",
-         "IBERDROL"
-        ],
-        [
-         18.454837,
-         22.14,
-         15250105.25,
-         1.93,
-         1.87,
-         1.86
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 6.2
-  },
-  "TMZ": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        13,
-        13,
-        173.4
-       ],
-       [
-        -1,
-        -3,
-        13,
-        10,
-        158.1
-       ],
-       [
-        -1,
-        -4,
-        13,
-        13,
-        173.4
-       ],
-       [
-        -2,
-        -3,
-        13,
-        10,
-        157.0
-       ],
-       [
-        -2,
-        -4,
-        13,
-        13,
-        172.3
-       ],
-       [
-        -3,
-        -4,
-        13,
-        10,
-        176.4
-       ]
-      ],
-      "satir": 13,
-      "ornek": [
-       [
-        "TRAAEFES91A9",
-        [
-         "AEFES",
-         "TL"
-        ],
-        [
-         8.010051112385888e+21,
-         14.97,
-         1708675.8,
-         44.07,
-         4.28,
-         4.3
-        ]
-       ],
-       [
-        "TRECOLA00011",
-        [
-         "COCA-COLA",
-         "İÇECEK",
-         "A.Ş."
-        ],
-        [
-         9.76,
-         142118.0,
-         3876970.8,
-         100.0,
-         9.7,
-         9.76
-        ]
-       ],
-       [
-        "TRT080131T12",
-        [],
-        [
-         1.29,
-         510000.0,
-         510461.79,
-         100.0,
-         1.28,
-         1.29
-        ]
-       ],
-       [
-        "GB00B15KYH63",
-        [
-         "USD",
-         "WT",
-         "AGRICULTURE"
-        ],
-        [
-         6.279091,
-         6.4475,
-         6814971.27,
-         19.16,
-         17.05,
-         17.17
-        ]
-       ],
-       [
-        "JE00BN7KB557",
-        [
-         "USD",
-         "WisdomTree",
-         "Coffee"
-        ],
-        [
-         36.760353,
-         62.8637,
-         813045.94,
-         2.29,
-         2.03,
-         2.05
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        14,
-        14,
-        172.6
-       ],
-       [
-        -1,
-        -3,
-        14,
-        11,
-        158.9
-       ],
-       [
-        -1,
-        -4,
-        14,
-        14,
-        172.6
-       ],
-       [
-        -2,
-        -3,
-        14,
-        11,
-        160.0
-       ],
-       [
-        -2,
-        -4,
-        14,
-        14,
-        173.8
-       ],
-       [
-        -3,
-        -4,
-        14,
-        11,
-        176.9
-       ]
-      ],
-      "satir": 14,
-      "ornek": [
-       [
-        "TRAAEFES91A9",
-        [
-         "AEFES",
-         "TL"
-        ],
-        [
-         8.010051112385888e+21,
-         15.43,
-         1761180.2,
-         46.27,
-         4.23,
-         4.2
-        ]
-       ],
-       [
-        "TRECOLA00011",
-        [
-         "COCA-COLA",
-         "İÇECEK",
-         "A.Ş."
-        ],
-        [
-         9.08,
-         142118.0,
-         3806372.0,
-         100.0,
-         9.14,
-         9.08
-        ]
-       ],
-       [
-        "TRT050630T11",
-        [],
-        [
-         0.41,
-         170000.0,
-         170419.18,
-         100.0,
-         0.41,
-         0.41
-        ]
-       ],
-       [
-        "GB00B15KYH63",
-        [
-         "USD",
-         "WT",
-         "AGRICULTURE"
-        ],
-        [
-         6.279091,
-         6.4813,
-         7045688.03,
-         18.72,
-         16.94,
-         16.81
-        ]
-       ],
-       [
-        "JE00BN7KB557",
-        [
-         "USD",
-         "WisdomTree",
-         "Coffee"
-        ],
-        [
-         36.760353,
-         64.7166,
-         821418.58,
-         2.18,
-         1.97,
-         1.96
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 9.2
-  },
-  "MTS": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        7,
-        7,
-        143.9
-       ],
-       [
-        -1,
-        -3,
-        7,
-        7,
-        143.9
-       ],
-       [
-        -1,
-        -4,
-        7,
-        7,
-        143.9
-       ],
-       [
-        -2,
-        -3,
-        7,
-        7,
-        143.4
-       ],
-       [
-        -2,
-        -4,
-        7,
-        7,
-        143.4
-       ],
-       [
-        -3,
-        -4,
-        7,
-        7,
-        143.4
-       ]
-      ],
-      "satir": 13,
-      "ornek": [
-       [
-        "US46434G8630",
-        [
-         "ESGE"
-        ],
-        [
-         54.633889,
-         49.7277,
-         2227663.21,
-         9.04,
-         9.04,
-         9.07
-        ]
-       ],
-       [
-        "US33734X8121",
-        [
-         "FTAG"
-        ],
-        [
-         28.846954,
-         28.4227,
-         2893125.64,
-         11.73,
-         11.73,
-         11.78
-        ]
-       ],
-       [
-        "US4642882249",
-        [
-         "ICLN"
-        ],
-        [
-         18.159864,
-         15.3372,
-         4650660.39,
-         18.85,
-         18.85,
-         18.93
-        ]
-       ],
-       [
-        "US92189F7006",
-        [
-         "MOO"
-        ],
-        [
-         83.112113,
-         81.4923,
-         3224722.55,
-         13.08,
-         13.08,
-         13.13
-        ]
-       ],
-       [
-        "US92189F7006",
-        [
-         "ASSOCİAT"
-        ],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        7,
-        7,
-        166.2
-       ],
-       [
-        -1,
-        -3,
-        7,
-        7,
-        166.2
-       ],
-       [
-        -1,
-        -4,
-        7,
-        7,
-        166.2
-       ],
-       [
-        -2,
-        -3,
-        7,
-        7,
-        181.9
-       ],
-       [
-        -2,
-        -4,
-        7,
-        7,
-        181.9
-       ],
-       [
-        -3,
-        -4,
-        7,
-        7,
-        181.9
-       ]
-      ],
-      "satir": 13,
-      "ornek": [
-       [
-        "US46434G8630",
-        [
-         "ESGE"
-        ],
-        [
-         54.633889,
-         54.3319,
-         2392628.55,
-         10.14,
-         10.14,
-         9.26
-        ]
-       ],
-       [
-        "US33734X8121",
-        [
-         "FTAG"
-        ],
-        [
-         28.846954,
-         29.1971,
-         3714419.44,
-         15.74,
-         15.74,
-         14.38
-        ]
-       ],
-       [
-        "US33734X8121",
-        [
-         "FTAG"
-        ],
-        [
-         28.846954,
-         29.1971,
-         -792885.69,
-         -3.36,
-         -3.36,
-         -3.07
-        ]
-       ],
-       [
-        "US4642882249",
-        [
-         "ICLN"
-        ],
-        [
-         18.159864,
-         17.1478,
-         5111474.31,
-         21.66,
-         21.66,
-         19.79
-        ]
-       ],
-       [
-        "US92189F7006",
-        [
-         "MOO"
-        ],
-        [
-         83.112111,
-         82.19,
-         4001473.45,
-         16.96,
-         16.96,
-         15.49
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 5.4
-  },
-  "IEV": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "satirlarin bir kismi tutarsiz (0.18)"
-    ],
-    [
-     "2026-10",
-     "satirlarin bir kismi tutarsiz (0.11)"
-    ]
-   ],
-   "sn": 11.2
-  },
-  "OLD": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 10,
-      "ornek": [
-       [
-        "US00162Q4608",
-        [],
-        []
-       ],
-       [
-        "US00162Q4608",
-        [],
-        []
-       ],
-       [
-        "US33733B1008",
-        [
-         "WATER"
-        ],
-        []
-       ],
-       [
-        "US46137V1347",
-        [
-         "L",
-         "CLEAN"
-        ],
-        []
-       ],
-       [
-        "US46137V1347",
-        [
-         "L",
-         "CLEAN"
-        ],
-        []
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 7,
-      "ornek": [
-       [
-        "US00162Q4608",
-        [],
-        []
-       ],
-       [
-        "US33733B1008",
-        [
-         "WATER"
-        ],
-        []
-       ],
-       [
-        "US46137V1347",
-        [
-         "L",
-         "CLEAN"
-        ],
-        []
-       ],
-       [
-        "US46137V1420",
-        [],
-        []
-       ],
-       [
-        "US46138E6510",
-        [],
-        []
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 5.2
-  },
-  "FLY": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %75.5, en az %80 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %71.1, en az %80 bekleniyor"
-    ]
-   ],
-   "sn": 5.0
-  },
-  "DHT": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %16.8, en az %65 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 17,
-      "ornek": [
-       [
-        "TRT280531T14",
-        [],
-        [
-         1000000.0,
-         134540.0
-        ]
-       ],
-       [
-        "TRT120133T14",
-        [],
-        [
-         3000000.0,
-         1074640.0
-        ]
-       ],
-       [
-        "TRT181028T14",
-        [],
-        [
-         3000000.0,
-         1335425.0
-        ]
-       ],
-       [
-        "TRT280531T14",
-        [],
-        [
-         3000000.0,
-         401600.0
-        ]
-       ],
-       [
-        "TRT080530T19",
-        [],
-        [
-         4000000.0,
-         472010.0
-        ]
-       ]
-      ]
-     }
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %23.8, en az %65 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        18,
-        5,
-        3495615.0
-       ]
-      ],
-      "satir": 18,
-      "ornek": [
-       [
-        "TRT070727T13",
-        [],
-        [
-         7000000.0,
-         549130.0
-        ]
-       ],
-       [
-        "TRT120929T12",
-        [],
-        [
-         7000000.0,
-         6955000.0
-        ]
-       ],
-       [
-        "TRT181028T14",
-        [],
-        [
-         5000000.0,
-         2327100.0
-        ]
-       ],
-       [
-        "TRT080530T19",
-        [],
-        [
-         5000000.0,
-         603455.0
-        ]
-       ],
-       [
-        "TRT131032T13",
-        [],
-        [
-         5000000.0,
-         10801895.0
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 7.5
-  },
-  "AFT": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %71.5, en az %84 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %69.9, en az %84 bekleniyor"
-    ]
-   ],
-   "sn": 4.9
-  },
-  "MTD": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %12.5, en az %71 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %14.7, en az %71 bekleniyor"
-    ]
-   ],
-   "sn": 5.2
-  },
-  "HTK": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %10.2, en az %60 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %11.4, en az %60 bekleniyor"
-    ]
-   ],
-   "sn": 5.3
-  },
-  "ZMY": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "portfoy tablosunda yeterli satir yok (2)",
-     {
-      "bolum": true,
-      "ornek": [
-       "A.PAY Isin Kodu İhraçcı Vade Nominal Faiz Nominal Birim Satın İç Borsa Repo Günlük Toplam Grup (%) Toplam",
-       "Faiz Ödeme Değer Alış Alış İskont Sözle Teminat Birim Değer / (%)",
-       "Oranı Sayısı Fiyatı Tarihi o şme Tutarı Değer Net",
-       "Oranı No Varlık",
-       "Değeri",
-       "ARDYZ.E ARD BILISIM 40.000,00 60,779000 50,50000 2.020.00 1,51 1,17",
-       "0 0 0,00",
-       "ASELS.E ASELSAN 16.823,00 324,64100 347,0000 5.837.58 4,37 3,39"
-      ],
-      "ilk": "ZMY-METAVERSE YENI EKIM-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZMY-ZIRAAT PORTFOY METAVERSE VE YENI TEKNOLOJILER DEGISKEN FON B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 3.000.000.000,000 E - FON TOP"
-     }
-    ],
-    [
-     "2026-09",
-     "portfoy tablosunda yeterli satir yok (2)",
-     {
-      "bolum": true,
-      "ornek": [
-       "A - HİSSE SENETLERİ İhraçcı Nominal Rayiç Değer Oran (%) Birim Alış Fiyatı",
-       "1. Banka İştirak ve Hissedarları",
-       "2. Diğer Ortaklıklar",
-       "1 ARDYZ.E ARD BILISIM 20.000,000 1.124.000,00 0,580622 56,276",
-       "2 ASELS.E ASELSAN 10.823,000 3.641.939,50 1,881308 314,740",
-       "3 DOFRB.E DOF ROBOTİK SANAYİ A 7.500,000 539.250,00 0,278559 130,100",
-       "4 EMPAE.E EMPA ELEKTRONİK SANA 25.000,000 1.044.000,00 0,539297 74,487",
-       "5 ESCOM.E ESCORT TEKNOLOJİ 981,426 4.102,36 0,002119 4,866"
-      ],
-      "ilk": "ZMY-METAVERSE YENI EYLUL-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZMY-ZIRAAT PORTFOY METAVERSE VE YENI TEKNOLOJILER DEGISKEN FON B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 3.000.000.000,000 E - FON TO"
-     }
-    ]
-   ],
-   "sn": 5.7
-  },
-  "URA": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %30.0, en az %69 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %67.3, en az %69 bekleniyor"
-    ]
-   ],
-   "sn": 6.4
-  },
-  "EVM": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %6.5, en az %63 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI VLO US VALERO ENERGY 27/10/26 406,075 38.577,13 95,00 CORP HISSE YABANCI TOPLAMI: 38577,13 95,00 IX-PORTFOYE ALISLAR A) HISSE SENETLERI(ALISLAR) NOMINAL K"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %6.8, en az %63 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "rapordaki fon adi eslesmedi",
-     "VII-PORTFOYDEN SATISLAR A) HISSE SENETLERI(SATISLAR) NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI HISSE YABANCI EQT US EQT CORP 08/09/26 54,799 19.179,78 350,00 FNV US FRANCO-NEVADA 09/09/26 267,855 16.071,30 60,00 CORP SMERY US SIEMENS ENERGY 09/09/26 33,950 14.938"
-    ]
-   ],
-   "sn": 7.3
-  },
-  "DRT": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %33.4, en az %74 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     "IX-PORTFOYE ALISLAR G) TERS REPO NOMINAL KIYMET IHRACCI KURUM BANKA VADE ISLEM TARIHI FIYAT ISLEM DEGERI DEGERI T.REPO TRT180237T13 HAZINE 02/10/26 01/10/26 3.000.000,00 519.445,00 TRT080530T19 HAZINE 05/10/26 02/10/26 2.000.000,00 237.080,00 TRT230233T10 HAZINE 06/10/26 05/10/26 2.000.000,00 345.47"
-    ],
-    [
-     "2026-09",
-     "eksik okuma: hisse/fon toplami %30.9, en az %74 bekleniyor"
-    ],
-    [
-     "2026-09",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [],
-      "satir": 6,
-      "ornek": [
-       [
-        "TRT210427T18",
-        [],
-        [
-         12000000.0,
-         3186410.0
-        ]
-       ],
-       [
-        "TRT060127T10",
-        [],
-        [
-         7000000.0,
-         8048115.0
-        ]
-       ],
-       [
-        "TRT280628T18",
-        [],
-        [
-         1000000.0,
-         89095.0
-        ]
-       ],
-       [
-        "TRT160431T19",
-        [],
-        [
-         1000000.0,
-         958150.0
-        ]
-       ],
-       [
-        "TRT030730T12",
-        [],
-        [
-         1000000.0,
-         963940.0
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 7.5
-  },
-  "SGK": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "rapordaki fon adi eslesmedi",
-     ""
-    ],
-    [
-     "2026-10",
-     "rapordaki fon adi eslesmedi",
-     ""
-    ]
-   ],
-   "sn": 13.7
-  },
-  "YZT": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-11",
-     "eksik okuma: hisse/fon toplami %71.5, en az %78 bekleniyor"
-    ],
-    [
-     "2026-10",
-     "eksik okuma: hisse/fon toplami %68.7, en az %78 bekleniyor"
-    ]
-   ],
-   "sn": 190.3
-  },
-  "ZIH": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "portfoy tablosunda yeterli satir yok (2)",
-     {
-      "bolum": true,
-      "ornek": [
-       "A.PAY Isin Kodu İhraçcı Vade Nominal Faiz Nominal Birim Satın İç Borsa Repo Günlük Toplam Grup (%) Toplam",
-       "Faiz Ödeme Değer Alış Alış İskont Sözle Teminat Birim Değer / (%)",
-       "Oranı Sayısı Fiyatı Tarihi o şme Tutarı Değer Net",
-       "Oranı No Varlık",
-       "Değeri",
-       "ALTNY.E ALTINAY 111.000,0 16,293000 10,07000 1.117.77 1,11 0,92",
-       "SAVUNMA 00 0 0,00",
-       "TEKNOLOJİLERİ"
-      ],
-      "ilk": "ZIH-HAVACILK SAVUNMA EKIM-2026 AYLIK RAPORU 1 - FONU TANITICI BILGILER A - FONUN ADI : ZIH-ZIRAAT PORTFOY HAVACILIK VE SAVUNMA TEKNOLOJILERI DEGISKEN FON B - KURUCUNUN UNVANI : ZIRAAT PORTFOY YONETIMI A.S. C - YONETICININ UNVANI : ZIRAAT PORTFOY YONETIMI A.S. D - FON TUTARI : 3.000.000.000,000 E - F"
-     }
-    ],
-    [
-     "2026-09",
-     "hisse/fon pozisyonu yok"
-    ]
-   ],
-   "sn": 6.8
-  },
-  "GHS": {
-   "id_kaynak": "kayit",
    "durum": "ok",
-   "donem": "2026-09",
-   "sn": 7.0
-  },
-  "GOH": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-09",
-   "sn": 5.0
-  },
-  "YIT": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-09",
-   "sn": 5.5
-  },
-  "YTD": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-09",
-   "sn": 6.7
-  },
-  "AKU": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 6.0
-  },
-  "GTH": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 2.6
-  },
-  "GKG": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 3.3
-  },
-  "GKV": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 2.9
-  },
-  "GAE": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 4.0
-  },
-  "YHS": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        31,
-        29,
-        86.7
-       ]
-      ],
-      "satir": 47,
-      "ornek": [
-       [
-        "TRAAKBNK91N6",
-        [
-         "AKBNK"
-        ],
-        [
-         1400000.35,
-         85260021.19,
-         3.87
-        ]
-       ],
-       [
-        "TRAAKGRT91O5",
-        [
-         "AKGRT"
-        ],
-        [
-         0.0,
-         0.02,
-         0.0
-        ]
-       ],
-       [
-        "TRAALARK91Q0",
-        [
-         "ALARK"
-        ],
-        [
-         0.62,
-         56.92,
-         0.0
-        ]
-       ],
-       [
-        "TREALBK00011",
-        [
-         "ALBRK"
-        ],
-        [
-         0.33,
-         2.55,
-         0.0,
-         1.0,
-         11.0
-        ]
-       ],
-       [
-        "TRAANSGR91O1",
-        [
-         "ANSGR"
-        ],
-        [
-         576900.97,
-         12795663.47,
-         0.58
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 3.4
-  },
-  "HIH": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 3.4
-  },
-  "TTE": {
-   "id_kaynak": "kayit",
-   "durum": "ok",
-   "donem": "2026-10",
-   "sn": 7.1
-  },
-  "GRT": {
-   "id_kaynak": "kayit",
-   "durum": "dogrulanamadi",
-   "sorun": [
-    [
-     "2026-10",
-     "deger/yuzde sutunlari tutarli bulunamadi",
-     {
-      "aday": [
-       [
-        -1,
-        -2,
-        429,
-        422,
-        90.8
-       ],
-       [
-        -1,
-        -3,
-        426,
-        423,
-        91.7
-       ],
-       [
-        -1,
-        -4,
-        424,
-        32,
-        1.6
-       ],
-       [
-        -2,
-        -3,
-        426,
-        422,
-        99.9
-       ],
-       [
-        -2,
-        -4,
-        424,
-        35,
-        1.9
-       ],
-       [
-        -3,
-        -4,
-        424,
-        3,
-        214215.1
-       ]
-      ],
-      "satir": 429,
-      "ornek": [
-       [
-        "TREALTA00014",
-        [
-         "SAVUNMA",
-         "TEKNOLOJİLERİ",
-         "A.Ş."
-        ],
-        [
-         0.0,
-         0.0,
-         10.07,
-         104758.21,
-         0.11,
-         0.1
-        ]
-       ],
-       [
-        "TREALTA00014",
-        [
-         "SAVUNMA",
-         "TEKNOLOJİLERİ",
-         "A.Ş."
-        ],
-        [
-         0.0,
-         0.0,
-         10.07,
-         563920.0,
-         0.62,
-         0.56
-        ]
-       ],
-       [
-        "TREALTA00014",
-        [
-         "SAVUNMA",
-         "TEKNOLOJİLERİ",
-         "A.Ş."
-        ],
-        [
-         0.0,
-         0.0,
-         10.07,
-         100226.71,
-         0.11,
-         0.1
-        ]
-       ],
-       [
-        "TREALTA00014",
-        [
-         "SAVUNMA",
-         "TEKNOLOJİLERİ",
-         "A.Ş."
-        ],
-        [
-         0.0,
-         0.0,
-         10.07,
-         190252.51,
-         0.21,
-         0.19
-        ]
-       ],
-       [
-        "TREALTA00014",
-        [
-         "SAVUNMA",
-         "TEKNOLOJİLERİ",
-         "A.Ş."
-        ],
-        [
-         0.0,
-         0.0,
-         10.07,
-         128050.12,
-         0.14,
-         0.13
-        ]
-       ]
-      ]
-     }
-    ]
-   ],
-   "sn": 3.3
+   "donem": "2026-11",
+   "sn": 2.7
   }
  },
  "kap_kaynak": {
@@ -9517,52 +5414,6 @@
  "tani": {},
  "ham": {
   "YHK": [
-   "YAPI KREDİ PORTFÖY YÖNETİMİ A.Ş.",
-   "Yapı Kredi Portföy Katılım Hisse Senedi Fonu (Hisse Senedi Yoğun Fon)",
-   "01.10.2026 - 30.10.2026PORTFÖY DAĞILIM RAPORUDUR.",
-   "I- FONU TANITICI BİLGİLER",
-   "A. FONUN ADI : Yapı Kredi Portföy Katılım Hisse Senedi Fonu (Hisse Senedi Yoğun Fon)",
-   "B. KURUCUNUN UNVANI : YAPI KREDİ PORTFÖY YÖNETİMİ A.Ş.",
-   "C. YÖNETİCİNİN UNVANI : YAPI KREDİ PORTFÖY YÖNETİMİ A.Ş.",
-   "Ç. TOPLAM DEĞER/NET : 947,752,994.26",
-   "VARLIK DEĞERİ",
-   "D. KATILMA PAYI SAYISI : 579,580,736.00",
-   "E. FONUN KURULUŞ TARİHİ : 24.04.2024",
-   "F. FONUN SÜRESİ : Süresiz",
-   "II- FONUN PERFORMANSINA TL",
-   "İLİŞKİN BİLGİLER",
-   "A. DÖNEM SONU KATILMA : 1.635239",
-   "PAYI FİYATI",
-   "B. ÖNCEKİ DÖNEM : 1.845825",
-   "KATILMA PAYI FİYATI",
-   "C. DÖNEMSEL KATILMA : -11.41%",
-   "PAYI FİYATI ARTIŞ ORANI",
-   "Ç. YILBAŞINA GÖRE FİYAT : 22.17%",
-   "ARTIŞ ORANI",
-   "D. YILLIK KATILMA PAYI : 23.89%",
-   "FİYATI ARTIŞ ORANI",
-   "E. DÖNEMSEL ORTALAMA",
-   "PORTFÖYDEKİ",
-   "MENKUL KIYMETLER :",
-   "YÜZDESİ",
-   "Hisse Senedi 89.70%",
-   "Kira Sertifikası-Özel Sektör-TL 0.72%",
-   "Taahhütlü İşlemler 1.99%",
-   "Yatırım Fonu Katılma Payı 7.58%",
-   "Katılım Hesabı 0.01%",
-   "F. DÖNEMSEL ORTALAMA : 12.84%",
-   "PORTFÖY DEVİR HIZI",
-   "G. PORTFÖYÜN ORTALAMA : 1.90",
-   "VADESİ (GÜN)",
-   "Ğ. KATILMA PAYI : 88,167,606.39",
-   "İHRAÇLARINDAN",
-   "KAYNAKLANAN NAKİT",
-   "GİRİŞLERİ",
-   "H. KATILMA PAYI : 31,348,275.13",
-   "İADELERİNDEN",
-   "KAYNAKLANAN NAKİT",
-   "ÇIKIŞLARI",
-   "III- FON PORTFÖY DEĞERİ : bold",
    "TABLOSU",
    "Isin Kodu Vade İhraçcı Nominal Değeri Rayiç Değeri % bold bold bold",
    "A) HİSSE SENETLERİ :",
@@ -9576,58 +5427,61 @@
    "EBEBK TREEBEB00025 Ebebek Mağazacılık 550,000.00 42,377,500.00 4.41",
    "EGPRO TRAEGPRO91E8 Ege Profil 600,000.00 15,900,000.00 1.66",
    "EKGYO TREEGYO00017 Emlak Konut GYO 2,700,000.00 43,713,000.00 4.55",
-   "ENJSA TREENSA00014 Enerjisa Enerji 178,592.00 18,841,456.00 1.96"
+   "ENJSA TREENSA00014 Enerjisa Enerji 178,592.00 18,841,456.00 1.96",
+   "EREGL TRAEREGL91G3 Ereğli Demir ve Çelik 1,400,000.00 41,524,000.00 4.32",
+   "FONET TREFONT00010 Fonet Bilgi Teknolojileri 2,297,346.00 7,971,790.62 0.83",
+   "FORTE TREFRTE00012 Forte Bilgi İletişim 175,000.00 12,775,000.00 1.33",
+   "FZLGY TREFUZL00026 Fuzul GYO 0.04 0.19 0.00",
+   "GESAN TREGESN00029 GİRİŞİM ELEKTRİK 650,000.00 20,228,000.00 2.11",
+   "GLRMK TREGLRM00010 Gülermak Ağır Sanayi İnşaat 125,000.00 12,887,500.00 1.34",
+   "GRSEL TREGRSL00025 Gür-Sel Turizm 175,000.00 42,262,500.00 4.40",
+   "GUBRF TRAGUBRF91E2 Gübre Fabrikaları 35,000.00 8,758,750.00 0.91",
+   "KCAER TREKCAE00030 Kocaer Çelik 1,650,000.00 13,843,500.00 1.44",
+   "KRDMD TRAKRDMR91G7 Kardemir (D) 1,200,000.00 43,392,000.00 4.52",
+   "KTLEV TREKTLV00019 Katılımevim 0.40 1.47 0.00",
+   "KUTPO TRAKUTPO91F9 Kütahya Porselen 35,000.00 1,968,750.00 0.21",
+   "LMKDC TRELIMK00029 Limak Doğu Anadolu Çimento 901,021.00 17,398,715.51 1.81",
+   "LOGO TRALOGOW91U2 Logo Yazılım 175,000.00 20,020,000.00 2.09",
+   "MAVI TREMAVI00037 Mavi Giyim 1,200,000.00 40,152,000.00 4.18",
+   "MEGMT TREMEGM00024 Mega Metal 1,500,000.00 4,185,000.00 0.44",
+   "MERCN TREMRCN00023 Mercan Kimya 1,500,000.00 12,240,000.00 1.27",
+   "MPARK TREMLPC00021 MLP Sağlık Hizmetleri 225,000.00 85,275,000.00 8.88",
+   "SNGYO TRESNGY00019 Sinpaş GYO 0.31 0.68 0.00",
+   "TUPRS TRATUPRS91E8 Tüpraş 250,000.00 85,875,000.00 8.94",
+   "YUNSA TRAYUNSA91B5 Yünsa 350,000.00 1,830,500.00 0.19",
+   "TOPLAM 22,566,959.75 840,268,464.47 87.52",
+   "Ş) YATIRIM FONU KATILMA :",
+   "PAYI",
+   "PKT redi Portföy Para Piyasası Katılım 47,032,042.00 80,447,508.30 8.38",
+   "Serbest (TL) Fon",
+   "...",
+   "GUBRF TRAGUBRF91E2 Gübre Fabrikaları 35,000.00 8,758,750.00 0.91",
+   "KCAER TREKCAE00030 Kocaer Çelik 1,650,000.00 13,843,500.00 1.44",
+   "KRDMD TRAKRDMR91G7 Kardemir (D) 1,200,000.00 43,392,000.00 4.52",
+   "KTLEV TREKTLV00019 Katılımevim 0.40 1.47 0.00",
+   "KUTPO TRAKUTPO91F9 Kütahya Porselen 35,000.00 1,968,750.00 0.21",
+   "LMKDC TRELIMK00029 Limak Doğu Anadolu Çimento 901,021.00 17,398,715.51 1.81",
+   "LOGO TRALOGOW91U2 Logo Yazılım 175,000.00 20,020,000.00 2.09",
+   "MAVI TREMAVI00037 Mavi Giyim 1,200,000.00 40,152,000.00 4.18",
+   "MEGMT TREMEGM00024 Mega Metal 1,500,000.00 4,185,000.00 0.44",
+   "MERCN TREMRCN00023 Mercan Kimya 1,500,000.00 12,240,000.00 1.27",
+   "MPARK TREMLPC00021 MLP Sağlık Hizmetleri 225,000.00 85,275,000.00 8.88",
+   "SNGYO TRESNGY00019 Sinpaş GYO 0.31 0.68 0.00",
+   "TUPRS TRATUPRS91E8 Tüpraş 250,000.00 85,875,000.00 8.94",
+   "YUNSA TRAYUNSA91B5 Yünsa 350,000.00 1,830,500.00 0.19",
+   "TOPLAM 22,566,959.75 840,268,464.47 87.52",
+   "Ş) YATIRIM FONU KATILMA :",
+   "PAYI",
+   "PKT redi Portföy Para Piyasası Katılım 47,032,042.00 80,447,508.30 8.38",
+   "Serbest (TL) Fon",
+   "TOPLAM 80,447,508.30 8.38",
+   "AF) SERTIFIKALAR :",
+   "TOPLAM",
+   "AG) TAAHHÜT SÖZLEŞMESİ :",
+   "TRD061027T17 TRD061027T17 02.11.2026 39,414,669.86 39,414,669.86 4.11",
+   "TOPLAM 39,414,669.86 39,414,669.86 4.11"
   ],
   "YHZ": [
-   "YAPI KREDİ PORTFÖY YÖNETİMİ A.Ş.",
-   "YAPI KREDİ PORTFÖY BIST TEKNOLOJİ AĞIR SINIR.ENDEKSİ HİSSE SE.(Hisse Senedi",
-   "Yoğun Fon)",
-   "01.10.2026 - 30.10.2026PORTFÖY DAĞILIM RAPORUDUR.",
-   "I- FONU TANITICI BİLGİLER",
-   "A. FONUN ADI : YAPI KREDİ PORTFÖY BIST TEKNOLOJİ AĞIR SINIR.ENDEKSİ HİSSE SE.(Hisse Senedi Yoğun Fon)",
-   "B. KURUCUNUN UNVANI : YAPI KREDİ PORTFÖY YÖNETİMİ A.Ş.",
-   "C. YÖNETİCİNİN UNVANI : YAPI KREDİ PORTFÖY YÖNETİMİ A.Ş.",
-   "Ç. TOPLAM DEĞER/NET : 894,332,313.02",
-   "VARLIK DEĞERİ",
-   "D. KATILMA PAYI SAYISI : 125,882,587.00",
-   "E. FONUN KURULUŞ TARİHİ : 02.04.2021",
-   "F. FONUN SÜRESİ : Süresiz",
-   "II- FONUN PERFORMANSINA TL",
-   "İLİŞKİN BİLGİLER",
-   "A. DÖNEM SONU KATILMA : 7.104496",
-   "PAYI FİYATI",
-   "B. ÖNCEKİ DÖNEM : 7.626172",
-   "KATILMA PAYI FİYATI",
-   "C. DÖNEMSEL KATILMA : -6.84%",
-   "PAYI FİYATI ARTIŞ ORANI",
-   "Ç. YILBAŞINA GÖRE FİYAT : 22.09%",
-   "ARTIŞ ORANI",
-   "D. YILLIK KATILMA PAYI : 19.83%",
-   "FİYATI ARTIŞ ORANI",
-   "E. DÖNEMSEL ORTALAMA",
-   "PORTFÖYDEKİ",
-   "MENKUL KIYMETLER :",
-   "YÜZDESİ",
-   "Hisse Senedi 82.67%",
-   "VİOP Nakit Teminat 0.68%",
-   "Yatırım Fonu Katılma Payı 16.65%",
-   "F. DÖNEMSEL ORTALAMA : 5.31%",
-   "PORTFÖY DEVİR HIZI",
-   "G. PORTFÖYÜN ORTALAMA : 0.00",
-   "VADESİ (GÜN)",
-   "Ğ. KATILMA PAYI : 65,532,103.19",
-   "İHRAÇLARINDAN",
-   "KAYNAKLANAN NAKİT",
-   "GİRİŞLERİ",
-   "H. KATILMA PAYI : 19,555,861.00",
-   "İADELERİNDEN",
-   "KAYNAKLANAN NAKİT",
-   "ÇIKIŞLARI",
-   "I. DÖNEMLİK : 0.9954292",
-   "KORELASYON",
-   "J. ÜÇ DÖNEMLİK : 0.9857245",
-   "KORELASYON",
-   "III- FON PORTFÖY DEĞERİ : bold",
    "TABLOSU",
    "Isin Kodu Vade İhraçcı Nominal Değeri Rayiç Değeri % bold bold bold",
    "A) HİSSE SENETLERİ :",
@@ -9638,7 +5492,62 @@
    "ARENA TRAARENA91U1 Arena Bilgisayar 150,000.50 1,605,005.35 0.18",
    "ASELS TRAASELS91H2 Aselsan 800,000.00 277,600,000.00 30.56",
    "ATATP TREATTP00023 ATP Ticari Bilgisayar 68,265.50 14,567,857.70 1.60",
-   "DESPC TREDSPC00017 Despec Bilgisayar 65,000.00 1,358,500.00 0.15"
+   "DESPC TREDSPC00017 Despec Bilgisayar 65,000.00 1,358,500.00 0.15",
+   "DGATE TREDGTE00010 Datagate Bilgisayar 48,000.00 2,316,480.00 0.26",
+   "DOFRB TREDFRB00020 Dof Robotik 143,000.00 8,065,200.00 0.89",
+   "EDATA TREEDTA00021 E-Data Teknoloji Pazarlama 549,267.03 1,450,064.96 0.16",
+   "EMPAE TREEMPA00012 Empa Elektronik 152,000.00 5,499,360.00 0.61",
+   "ESCOM TRAESCOM91U8 Escort Teknoloji 2,856,000.11 9,767,520.38 1.08",
+   "FONET TREFONT00010 Fonet Bilgi Teknolojileri 4,000,000.00 13,880,000.00 1.53",
+   "FORTE TREFRTE00012 Forte Bilgi İletişim 275,000.00 20,075,000.00 2.21",
+   "HTTBT TREHTTB00036 Hitit Bilgisayar 571,000.98 16,707,488.67 1.84",
+   "INDES TREINDX00019 İndeks Bilgisayar 6,000,000.95 61,140,009.70 6.73",
+   "INGRM TREARMD00010 Ingram Micro Bilişim Sistemleri 13,235.00 2,529,208.50 0.28",
+   "KAREL TREKREL00019 Karel Elektronik 1,700,000.47 7,310,002.02 0.80",
+   "KFEIN TREKFIN00037 Kafein Yazılım Hizmetleri 1,200,000.00 5,832,000.00 0.64",
+   "KRONT TREKRON00014 Kron Telekomünikasyon 530,000.00 8,342,200.00 0.92",
+   "LINK TRALINKW91U8 Link Bilgisayar 1,073,000.00 2,886,370.00 0.32",
+   "LOGO TRALOGOW91U2 Logo Yazılım 350,000.00 40,040,000.00 4.41",
+   "MACKO TREMACK00017 Mackolik 99,000.00 2,399,760.00 0.26",
+   "MANAS TREMANS00025 Manas Enerji Yönetimi 0.36 0.68 0.00",
+   "MCARD TREMTRP00014 Metropal Kurumsal Hizmetler 76,075.00 8,558,437.50 0.94",
+   "MIATK TREMIAT00015 Mia Teknoloji 1,426,464.00 34,292,194.56 3.78",
+   "MOBTL TREMBTL00025 Mobiltel İletişim Hizmetleri 1,000,000.00 7,990,000.00 0.88",
+   "MTRKS TREMTRK00015 Matriks Bilgi Dağıtım Hizmetleri 466,755.88 6,301,204.34 0.69",
+   "NETAS TRANETAS91H6 Netaş Telekom 101,900.00 6,149,665.00 0.68",
+   "NETCD TRENETC00026 Netcad Yazılım 300,000.00 26,310,000.00 2.90",
+   "OBASE TREOBAS00018 Obase Bilgisayar 67,000.00 1,123,590.00 0.12",
+   "ONRYT TREONRY00015 Onur Yüksek Teknoloji 380,000.00 2,736,000.00 0.30",
+   "PAPIL TREPAPL00010 Papilon Savunma 959,901.00 4,924,292.13 0.54",
+   "PATEK TREPSFD00010 Pasifik Teknoloji 2,400,000.98 17,712,007.21 1.95",
+   "PENTA TREPNTA00042 Penta Teknoloji Ürünleri 601,210.00 4,803,667.90 0.53",
+   "PKART TREPKRT00018 Plastikkart 37,000.00 2,410,550.00 0.27",
+   "...",
+   "PENTA TREPNTA00042 Penta Teknoloji Ürünleri 601,210.00 4,803,667.90 0.53",
+   "PKART TREPKRT00018 Plastikkart 37,000.00 2,410,550.00 0.27",
+   "REEDR TREREED00035 Reeder Teknoloji 718,133.00 1,795,332.50 0.20",
+   "SDTTR TRESDTT00013 SDT Uzay ve Savunma 863,500.00 9,930,250.00 1.09",
+   "Teknolojileri",
+   "SMART TRESMRT00018 Smartiks Yazılım 142,550.00 1,416,947.00 0.16",
+   "VBTYZ TREVBTY00029 VBT Yazılım 182,780.00 3,606,249.40 0.40",
+   "TOPLAM 33,043,541.97 739,181,062.77 81.38",
+   "Ş) YATIRIM FONU KATILMA :",
+   "PAYI",
+   "YLB YAPI KREDI PORTFOY PARA 26,955,784.00 52,479,299.37 5.78",
+   "PIYASASI FONU",
+   "YPT redi Portföy Para Piyasası Serbest 3,310,351.00 14,691,145.74 1.62",
+   "(TL) Fon",
+   "06/11/2026 11:48:12 Sayfa 2 / 6",
+   "YVD Yapı Kredi Portföy İkinci Para 19,016,888.00 89,816,762.02 9.89",
+   "Piyasası (TL) Fonu",
+   "RKA PORTFÖY YÖNETİMİ A.Ş. 2,000.00 5,349,987.63 0.59",
+   "İKAS GSYF",
+   "TOPLAM 162,337,194.76 17.87",
+   "AC) VİOP NAKİT TEMİNAT :",
+   "6,816,549.46 6,816,549.46 0.75",
+   "TOPLAM 6,816,549.46 6,816,549.46 0.75",
+   "AF) SERTIFIKALAR :",
+   "TOPLAM"
   ],
   "KH1": [
    "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
@@ -9681,26 +5590,32 @@
    "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
    "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
    "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
-   "TASARRUF",
-   "FİNANSMA",
-   "N AS",
-   "LMKDC TL Limak Doğu 79.301,00 32,344599 09/06/26 80100511 20,260000 1.606.638,26 2,66 2,16 2,17",
-   "Anadolu",
-   "Çimento TRELIMK00029",
-   "Sanayi ve",
-   "Ticaret A.Ş.",
-   "MAVI TL MAVI TREMAVI00037 80.068,00 43,802899 09/06/26 80100511 31,000000 2.482.108,00 4,10 3,34 3,34",
-   "JEANS",
-   "MEGMT TL ABANA TREMEGM00024 488.000,00 4,289264 01/10/26 80100511 3,360000 1.639.680,00 2,71 2,20 2,21",
-   "MPARK TL MEDİCAL 7.330,00 434,636265 16/11/26 80100511 414,250000 3.036.452,50 5,02 4,08 4,09",
-   "PARK",
+   "...",
    "SAĞLIK TREMLPC00021",
    "HİZMETLE",
    "Rİ A.Ş",
    "PETKM TL PETKM TRAPETKM91E0 72.000,00 23,450457 10/09/26 80100511 15,070000 1.085.040,00 1,79 1,46 1,46",
    "TKNSA TL TEKNOSA 1.400,00 23,464443 24/04/26 80100511 11,580000 16.212,00 0,03 0,02 0,02",
    "İÇ VE DIŞ",
-   "TRETKNO00010"
+   "TRETKNO00010",
+   "TİCARET",
+   "A.Ş.",
+   "TUPRS TL TUPRS TRATUPRS91E8 21.500,00 248,323753 12/11/26 80100511 332,000000 7.138.000,00 11,80 9,59 9,62",
+   "GRUP TOPLAMI 2.244.340,49 60.507.207,67 100,00 81,33 81,55",
+   "GRUP TOPLAMI 2.244.340,49 60.507.207,67 100,00 81,33 81,55",
+   "KATILIM HESABI",
+   "KATILIM HESABI",
+   "VAKIF KATILIM TL 01/12/26 0 38,99 3.435.000,00 30/11/26 3.438.669,33 38,990000 3.438.669,33 50,00 4,62 4,63",
+   "ZIRAAT KATILIM TL 01/12/26 0 34,25 3.435.000,00 30/11/26 3.438.223,25 34,250000 3.438.223,25 50,00 4,62 4,63",
+   "GRUP TOPLAMI 6.870.000,00 6.876.892,58 100,00 9,24 9,26",
+   "GRUP TOPLAMI 6.870.000,00 6.876.892,58 100,00 9,24 9,26",
+   "Taahhüt Sözleşmesi Satış",
+   "TRD020627T17 TL HAZİNE 01/12/26 0 TRD020627T17 38,30 2 5.005.246,58 38,300000 30/11/26 1.898.515,00 82279563 5.005.246,58 38,990000 5.005.246,58 71,42",
+   "TRD020627T17 TL HAZİNE 01/12/26 0 TRD020627T17 38,30 2 1.001.049,32 38,300000 30/11/26 379.705,00 82279563 1.001.049,32 38,990000 1.001.049,32 14,29 1",
+   "TRD020627T17 TL HAZİNE 01/12/26 0 TRD020627T17 38,30 2 1.001.049,32 38,300000 30/11/26 379.705,00 82279563 1.001.049,32 38,990000 1.001.049,32 14,29 1",
+   "GRUP TOPLAMI 7.007.345,22 7.007.345,22 100,00 9,43 9,44",
+   "GRUP TOPLAMI 7.007.345,22 7.007.345,22 100,00 9,43 9,44",
+   "FON PORTFÖY DEĞERİ 74.391.445,47 100,00"
   ],
   "GTM": [
    "Sermaye Piyasas; Arac; İhraçç; Kurum Vade ISIN Kodu Nom. Faiz Oran Faiz Ödeme Say. Nominal Değer Birim A. Fyt Sat;n A. Tar. İç İskt. Oran Borsa Szlş N",
@@ -9743,139 +5658,34 @@
    "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 15,175.00 78.20 20.01.2026 0.00% 0 0.00 60.90 924,157.50 0.12% 0.11%",
    "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 336,657.00 52.73 20.05.2025 0.00% 0 0.00 60.90 20,502,411.30 2.64% 2.39%",
    "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 35,994.00 66.90 20.07.2026 0.00% 0 0.00 60.90 2,192,034.60 0.28% 0.26%",
-   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 28,971.00 78.25 21.01.2026 0.00% 0 0.00 60.90 1,764,333.90 0.23% 0.21%",
-   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 15,000.00 62.00 27.06.2025 0.00% 0 0.00 60.90 913,500.00 0.12% 0.11%",
-   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 51,700.00 76.50 29.06.2026 0.00% 0 0.00 60.90 3,148,530.00 0.41% 0.37%",
-   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 43,735.00 64.20 29.07.2026 0.00% 0 0.00 60.90 2,663,461.50 0.34% 0.31%",
-   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 135,000.00 70.29 31.12.2025 0.00% 0 0.00 60.90 8,221,500.00 1.06% 0.96%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 100,000.00 109.75 05.02.2026 0.00% 0 0.00 91.80 9,180,000.00 1.18% 1.07%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 8,676.00 106.06 05.10.2026 0.00% 0 0.00 91.80 796,456.80 0.10% 0.09%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 4,433.00 109.31 09.10.2026 0.00% 0 0.00 91.80 406,949.40 0.05% 0.05%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 2,522.00 99.77 11.05.2026 0.00% 0 0.00 91.80 231,519.60 0.03% 0.03%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 40,303.00 99.45 14.07.2026 0.00% 0 0.00 91.80 3,699,815.40 0.48% 0.43%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 4,788.00 96.40 15.05.2026 0.00% 0 0.00 91.80 439,538.40 0.06% 0.05%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 3,695.00 115.57 16.02.2026 0.00% 0 0.00 91.80 339,201.00 0.04% 0.04%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 8,506.00 102.83 16.09.2026 0.00% 0 0.00 91.80 780,850.80 0.10% 0.09%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 887.00 106.90 19.01.2026 0.00% 0 0.00 91.80 81,426.60 0.01% 0.01%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 780.00 106.20 20.01.2026 0.00% 0 0.00 91.80 71,604.00 0.01% 0.01%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 5,643.00 110.30 20.07.2026 0.00% 0 0.00 91.80 518,027.40 0.07% 0.06%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 1,490.00 106.60 21.01.2026 0.00% 0 0.00 91.80 136,782.00 0.02% 0.02%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 7,046.00 106.91 29.06.2026 0.00% 0 0.00 91.80 646,822.80 0.08% 0.08%",
-   "ALARK.E ALARKO HOLDİNG A.Ş. TRAALARK91Q0 0.00% 0 6,863.00 101.60 29.07.2026 0.00% 0 0.00 91.80 630,023.40 0.08% 0.07%",
-   "ASELS.E ASELSAN ELEKTRONİK SANAYİ VE TİCARET A.Ş. TRAASELS91H2 0.00% 0 422.00 149.49 01.07.2025 0.00% 0 0.00 347.00 146,434.00 0.02% 0.02%"
-  ],
-  "DLD": [
-   "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
-   "DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP",
-   "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
-   "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
-   "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
-   "HİSSE SENETLERİ",
-   "Hisse Türk",
-   "AEFES TL ANADOLU 100.000,00 20,752406 01/09/26 80100511 15,430000 1.543.000,00 3,25 3,11 3,06",
-   "EFES",
-   "BİRACILIK",
-   "TRAAEFES91A9",
-   "VE MALT",
-   "SANAYİİ",
-   "A.Ş.",
-   "AKBNK TL AKBANK TRAAKBNK91N6 50.000,00 81,171864 01/09/26 80100511 60,900000 3.045.000,00 6,41 6,14 6,04",
-   "T.A.Ş.",
-   "ALARK TL ALARKO 20.000,00 112,900000 11/09/26 80100511 91,800000 1.836.000,00 3,86 3,70 3,64",
-   "HOLDİNG TRAALARK91Q0",
-   "A.Ş.",
-   "ASELS TL ASELSAN 8.000,00 341,000000 20/10/26 80100511 347,000000 2.776.000,00 5,84 5,60 5,51",
-   "ELEKTRON",
-   "İK SANAYİ",
-   "TRAASELS91H2",
-   "VE",
-   "TİCARET",
-   "A.Ş.",
-   "BIMAS TL BİM 11.750,00 293,131255 21/08/26 80100511 347,500000 4.083.125,00 8,62 8,25 8,10",
-   "BİRLEŞİK",
-   "TREBIMM00018",
-   "MAĞAZALA",
-   "R A.Ş.",
-   "BRSAN TL BORUSAN 1.785,00 643,500000 21/09/26 80100511 639,500000 1.141.507,50 2,40 2,30 2,27",
-   "MANNESM",
-   "AN BORU",
-   "TRABRSAN91G8",
-   "SANAYİ VE",
-   "TİCARET",
-   "A.S.",
-   "CCOLA TL COCA- 25.000,00 84,587082 22/07/26 80100511 73,100000 1.827.500,00 3,85 3,69 3,63",
-   "COLA",
-   "TRECOLA00011",
-   "İÇECEK",
-   "A.Ş.",
-   "CVKMD TL CVK 138.375,00 13,544436 07/08/26 80100511 11,150000 1.542.881,25 3,25 3,11 3,06",
-   "MADEN",
-   "İŞLETMELE TRECVKM00021",
-   "Rİ SANAYİ",
-   "DLD-DENİZ PORT. SÜRDÜRÜBLRLK HİS SND. FONU(HİSSE Y",
-   "Ekim-2026",
-   "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
-   "DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP",
-   "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
-   "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
-   "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
-   "VE",
-   "TİCARET",
-   "A.Ş.",
-   "ENKAI TL ENKA 25.000,00 91,847155 14/08/26 80100517 76,650000 1.916.250,00 4,03 3,86 3,80",
-   "INSAAT VE",
-   "TREENKA00011"
+   "...",
+   "TERS REPO",
+   "TRT050630T11 BIST 02.11.2026 TRT050630T11 35.75% 0 40,117,534.25 105.48 30.10.2026 0.00% 0 37,922,580.00 105.79 40,117,534.25 75.47% 4.68%",
+   "TRT090130T12 BIST 02.11.2026 TRT090130T12 35.75% 0 3,008,815.07 106.25 30.10.2026 0.00% 0 2,823,645.00 106.56 3,008,815.07 5.66% 0.35%",
+   "TRT090130T12 BIST 02.11.2026 TRT090130T12 35.75% 0 10,029,383.56 106.25 30.10.2026 0.00% 0 9,412,140.00 106.56 10,029,383.56 18.87% 1.17%",
+   "Toplam 53,155,732.88 0.00% 53,155,732.88100.00% 6.21%",
+   "Ara Grup Toplam; 53,155,732.88 53,155,732.88100.00% 6.21%",
+   "REPO",
+   "TAKASBANK BORSA PARA PİYASASI",
+   "G.1.KATILMA PAYLARI",
+   "YATIRIM FONU",
+   "GAL GARANTİ PORTFÖY YÖNETİMİ A.Ş. TRMGA4WWWWW7 0.00% 12,398.00 234.55 27.03.2025 0.00% 0 0.00 437.58 5,425,096.41 21.38% 0.63%",
+   "GAL GARANTİ PORTFÖY YÖNETİMİ A.Ş. TRMGA4WWWWW7 0.00% 45,602.00 376.27 01.06.2026 0.00% 0 0.00 437.58 19,954,448.01 78.62% 2.33%",
+   "Toplam 58,000.00 25,379,544.42100.00% 2.96%",
+   "BORSA YATIRIM FONU",
+   "YERLİ BORSA YATIRIM FONU KATILMA PAYLARI",
+   "YABANCI BORSA YATIRIM FONU KATILMA PAYLARI",
+   "Ara Grup Toplam; 58,000.00 25,379,544.42100.00% 2.96%",
+   "GAYRİMENKUL SERTİFİKASI",
+   "Ana Grup Toplam; 53,213,732.88 78,535,277.30100.00% 9.17%",
+   "H.MEVDUAT",
+   "VADELI T GARANTİ BANKASI A.Ş. 02.11.2026 VADELI 35.86% 1,353,978.99 1,350,000.00 30.10.2026 0.00% 0 0.00 0.00 1,353,978.99100.00% 0.16%",
+   "Toplam 1,353,978.99 0.00% 1,353,978.99100.00% 0.16%",
+   "Ana Grup Toplam; 1,353,978.99 1,353,978.99100.00% 0.16%",
+   "H.YP MEVDUAT",
+   "FON PORTFOY DEĞERİ 67,414,433.87 856,316,876.47"
   ],
   "YEF": [
-   "YAPI KREDİ PORTFÖY YÖNETİMİ A.Ş.",
-   "(YEF) YAPI KREDI PORTFOY BIST 30 ENDEKSI HISSE SENEDI FONU (HISSE SENEDI",
-   "YOGUN FON)",
-   "01.10.2026 - 30.10.2026PORTFÖY DAĞILIM RAPORUDUR.",
-   "I- FONU TANITICI BİLGİLER",
-   "A. FONUN ADI : (YEF) YAPI KREDI PORTFOY BIST 30 ENDEKSI HISSE SENEDI FONU (HISSE SENEDI YOGUN FON)",
-   "B. KURUCUNUN UNVANI : YAPI KREDİ PORTFÖY YÖNETİMİ A.Ş.",
-   "C. YÖNETİCİNİN UNVANI : YAPI KREDİ PORTFÖY YÖNETİMİ A.Ş.",
-   "Ç. TOPLAM DEĞER/NET : 1,528,052,476.80",
-   "VARLIK DEĞERİ",
-   "D. KATILMA PAYI SAYISI : 1,912,963,903.01",
-   "E. FONUN KURULUŞ TARİHİ : 20.11.2000",
-   "F. FONUN SÜRESİ : Süresiz",
-   "II- FONUN PERFORMANSINA TL",
-   "İLİŞKİN BİLGİLER",
-   "A. DÖNEM SONU KATILMA : 0.798788",
-   "PAYI FİYATI",
-   "B. ÖNCEKİ DÖNEM : 0.888735",
-   "KATILMA PAYI FİYATI",
-   "C. DÖNEMSEL KATILMA : -10.12%",
-   "PAYI FİYATI ARTIŞ ORANI",
-   "Ç. YILBAŞINA GÖRE FİYAT : 11.45%",
-   "ARTIŞ ORANI",
-   "D. YILLIK KATILMA PAYI : 15.16%",
-   "FİYATI ARTIŞ ORANI",
-   "E. DÖNEMSEL ORTALAMA",
-   "PORTFÖYDEKİ",
-   "MENKUL KIYMETLER :",
-   "YÜZDESİ",
-   "Hisse Senedi 93.71%",
-   "VİOP Nakit Teminat 1.09%",
-   "Yatırım Fonu Katılma Payı 5.20%",
-   "F. DÖNEMSEL ORTALAMA : 4.84%",
-   "PORTFÖY DEVİR HIZI",
-   "G. PORTFÖYÜN ORTALAMA : 0.00",
-   "VADESİ (GÜN)",
-   "Ğ. KATILMA PAYI : 107,052,348.06",
-   "İHRAÇLARINDAN",
-   "KAYNAKLANAN NAKİT",
-   "GİRİŞLERİ",
-   "H. KATILMA PAYI : 92,768,519.95",
-   "İADELERİNDEN",
-   "KAYNAKLANAN NAKİT",
-   "ÇIKIŞLARI",
-   "I. DÖNEMLİK : 0.9978560",
-   "KORELASYON",
-   "J. ÜÇ DÖNEMLİK : 0.9987501",
-   "KORELASYON",
-   "III- FON PORTFÖY DEĞERİ : bold",
    "TABLOSU",
    "Isin Kodu Vade İhraçcı Nominal Değeri Rayiç Değeri % bold bold bold",
    "A) HİSSE SENETLERİ :",
@@ -9886,7 +5696,62 @@
    "AKGRT TRAAKGRT91O5 Aksigorta 0.00 0.02 0.00",
    "ALARK TRAALARK91Q0 Alarko Holding 0.73 67.11 0.00",
    "ALBRK TREALBK00011 Albaraka Türk Katılım Bankası 0.60 4.70 0.00",
-   "ALGYO TRAALGYO91Q5 Alarko GYO 1.41 3.41 0.00"
+   "ALGYO TRAALGYO91Q5 Alarko GYO 1.41 3.41 0.00",
+   "ALKIM TRAALKIM91E0 Alkim Alkali Kimya 1.10 9.93 0.00",
+   "ANHYT TRAANHYT91O3 Anadolu Hayat Emeklilik 0.01 0.44 0.00",
+   "ANSGR TRAANSGR91O1 Anadolu Sigorta 0.70 15.53 0.00",
+   "ARCLK TRAARCLK91H5 Arçelik 0.85 57.76 0.00",
+   "ASELS TRAASELS91H2 Aselsan 730,000.76 253,310,263.72 16.53",
+   "ASTOR TREASTR00013 Astor Enerji 100,000.00 15,890,000.00 1.04",
+   "AYGAZ TRAAYGAZ91E0 Aygaz 0.09 23.67 0.00",
+   "BIMAS TREBIMM00018 BİM Birleşik Mağazalar 475,960.00 165,396,100.00 10.80",
+   "BIZIM TREBZMT00017 Bizim Toptan Satış 0.50 7.45 0.00",
+   "DGGYO TRAOSGYO91Q1 Doğuş GYO 0.25 5.74 0.00",
+   "DOHOL TRADOHOL91Q8 Doğan Holding 0.77 12.19 0.00",
+   "DSTKF TREDSTF00012 Destek Faktoring 37,195.00 3,509,348.25 0.23",
+   "EKGYO TREEGYO00017 Emlak Konut GYO 1,000,000.00 16,190,000.00 1.06",
+   "ENKAI TREENKA00011 Enka İnşaat 199,980.69 15,328,519.66 1.00",
+   "EREGL TRAEREGL91G3 Ereğli Demir ve Çelik 1,450,000.06 43,007,001.72 2.81",
+   "FROTO TRAOTOSN91H6 Ford Otomotiv 300,018.00 19,636,178.10 1.28",
+   "GARAN TRAGARAN91N1 Türkiye Garanti Bankası 304,832.50 38,165,029.13 2.49",
+   "GUBRF TRAGUBRF91E2 Gübre Fabrikaları 38,727.00 9,691,431.75 0.63",
+   "HEKTS TRAHEKTS91E4 Hektaş 0.82 1.32 0.00",
+   "HURGZ TRAHURGZ91D9 Hürriyet Gazetecilik 0.38 1.35 0.00",
+   "ISCTR TRAISCTR91N2 İş Bankası 3,750,000.81 43,687,509.38 2.85",
+   "ISFIN TRAISGEN91P9 İş Finansal Kiralama 0.33 5.00 0.00",
+   "ISGYO TRAISGYO91Q3 İş GYO 0.10 1.79 0.00",
+   "KARSN TRAKARSN91H7 Karsan Otomotiv 0.70 4.46 0.00",
+   "KCHOL TRAKCHOL91Q8 Koç Holding 320,001.00 61,696,193.57 4.03",
+   "KRDMD TRAKRDMR91G7 Kardemir (D) 300,000.66 10,848,023.72 0.71",
+   "MGROS TREMGTI00012 Migros Ticaret 33,411.00 13,815,448.50 0.90",
+   "ODAS TREODAS00014 Odaş Elektrik 0.89 3.78 0.00",
+   "OYAKC TRAMRDIN91F2 Oyak Çimento 2.25 40.30 0.00",
+   "...",
+   "YGGYO TREYGMI00012 Yeni Gimat GMYO 0.75 140.25 0.00",
+   "YKBNK TRAYKBNK91N6 Yapı ve Kredi Bankası 1,600,000.60 54,336,020.41 3.55",
+   "ZOREN TRAZOREN91L8 Zorlu Enerji 0.18 0.20 0.00",
+   "TOPLAM 30,449,871.35 1,420,667,511.36 92.73",
+   "Ş) YATIRIM FONU KATILMA :",
+   "PAYI",
+   "SSS redi Portföy Savunma Sanayii 5,000,000.00 5,880,305.00 0.38",
+   "Şirketleri Endeksi Hisse Senedi",
+   "Fonu (Hisse Senedi Yoğun Fon)",
+   "YHI redi Portföy İnşaat Sektörü Hisse 5,996,743.00 7,398,955.42 0.48",
+   "Senedi Serbest (TL) Fon (Hisse",
+   "Senedi Yoğun Fon)",
+   "YLB YAPI KREDI PORTFOY PARA 35,868,950.00 69,832,039.21 4.56",
+   "PIYASASI FONU",
+   "YPT redi Portföy Para Piyasası Serbest 891,849.00 3,957,974.13 0.26",
+   "(TL) Fon",
+   "TOPLAM 87,069,273.76 5.68",
+   "U) VİOP :",
+   "F_XU0301226 -250.00 -352,700,000.00",
+   "TOPLAM 0.00 0.00",
+   "AC) VİOP NAKİT TEMİNAT :",
+   "24,238,475.69 24,238,475.69 1.58",
+   "TOPLAM 24,238,475.69 24,238,475.69 1.58",
+   "AF) SERTIFIKALAR :",
+   "TOPLAM"
   ],
   "AK3": [
    "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
@@ -9929,26 +5794,32 @@
    "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
    "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
    "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
-   "CEMTS TL CEMTS TRACEMTS91G6 0,92 7,480999 01/12/25 80100511 5,780000 5,32 0,00 0,00 0,00",
-   "CIMSA TL CIMSA TRACIMSA91F9 4.235.000,81 50,111095 17/09/26 80100511 38,000000 160.930.030,86 2,74 2,33 2,28",
-   "CRFSA TL CARREFO TRECARF00032 0,08 1,466667 01/12/25 140,200000 10,52 0,00 0,00 0,00",
-   "URSA A.Ş.",
-   "DOHOL TL DOHOL TRADOHOL91Q8 0,18 18,426966 08/01/26 80100517 14,740000 2,62 0,00 0,00 0,00",
-   "ECZYT TL ECZYT TRAECZYT91Q5 0,05 2,592593 01/12/25 138,600000 7,48 0,00 0,00 0,00",
-   "EKGYO TL EMLAK TREEGYO00017 19.550.338,00 19,039575 16/11/26 80100517 16,090000 314.564.938,42 5,36 4,55 4,46",
-   "GMYO",
-   "ENKAI TL ENKAI TREENKA00011 4.530.000,00 69,714709 11/11/26 80100517 78,450000 355.378.500,00 6,06 5,14 5,04",
-   "ENPRA TL QNB Bank TREENPR00014 2,71 0,011070 03/03/26 39,000000 105,69 0,00 0,00 0,00",
+   "...",
+   "Borsa Y.Fonu Türk",
+   "APBDL TL APBDL TRYAKPO01557 29.794,00 22,636157 05/01/26 80100103 33,150000 987.671,10 1,21 0,01 0,01",
+   "APLIB TL APLIB TRYAKPO01573 28.420,00 36,720844 23/10/26 80100103 41,060000 1.166.925,20 1,44 0,02 0,02",
+   "APX30 TL APX30 TRYAKPO01540 14.355,00 25,662024 17/06/26 80100103 33,950000 487.352,25 0,60 0,01 0,01",
+   "GRUP TOPLAMI 72.569,00 2.641.948,55 3,25 0,04 0,04",
+   "Y.Fonu Türk",
+   "ALC-AK PORT. BIST TL AK 145.628.770,00 0,274671 11/11/25 0,316436 46.082.185,46 56,67 0,67 0,65",
+   "T. 25 E. HİSSE PORTFÖY",
+   "TRYAKBK00946",
+   "SENEDİ FONU YÖNETİMİ",
    "A.Ş",
-   "EREGL TL EREGL TRAEREGL91G3 0,96 28,538622 26/08/26 80100517 32,660000 31,29 0,00 0,00 0,00",
-   "FROTO TL FROTO TRAOTOSN91H6 11.690,00 107,709848 30/04/26 80100517 68,350000 799.011,50 0,01 0,01 0,01",
-   "GARAN TL T.GARANTİ 2.515.619,00 130,557692 10/11/26 80100517 140,200000 352.689.783,80 6,01 5,10 5,01",
-   "BANKASI TRAGARAN91N1",
-   "A.S.",
-   "GARAN TL T.GARANTİ -300.000,00 130,557691 27/11/26 80100517 140,200000 -42.060.000,00 -0,72 -0,61 -0,60",
-   "BANKASI TRAGARAN91N1",
-   "A.S.",
-   "GSDHO TL GSDHO TRAGSDHO91Q9 0,76 0,248691 01/12/25 80100517 3,810000 2,91 0,00 0,00 0,00"
+   "ALE AKPORTFÖY TL ALE 15.837,00 12,740383 26/08/26 14,868281 235.468,97 0,29 0,00 0,00",
+   "PARA PİYASASI AKPORTFÖ TRYAKBK00870",
+   "FONU Y",
+   "BGY-AK PORTFÖY TL AKPORTFO 1.700.000,00 12,784532 21/05/25 16,700331 28.390.562,70 34,92 0,41 0,40",
+   "YÖNETIMI A.Ş. Y",
+   "BIRINCI TRYAKPO00211",
+   "GAYRIMENKUL",
+   "YATIRIM FONU",
+   "BHE Ak TL AKPORTFO 2.643.010,00 1,891782 27/08/26 1,497360 3.957.537,45 4,87 0,06 0,06",
+   "Portföy Birinci Hisse Y TRYAKPO01656",
+   "Senedi Serbest Fon (H",
+   "GRUP TOPLAMI 149.987.617,00 78.665.754,58 96,75 1,14 1,11",
+   "GRUP TOPLAMI 150.060.186,00 81.307.703,13 100,00 1,18 1,15",
+   "FON PORTFÖY DEĞERİ 6.917.752.563,22 100,00"
   ],
   "DPT": [
    "MENKUL KIYMET DÖVİZ CİNSİ İHRAÇCI KURUM VADE TARİHİ V K A A D L E A E N Y ISIN KODU A N O L O R F M A A N İN İZ I Ö S D F A A E Y İ M I Z S E I N D O ",
@@ -9991,6 +5862,21 @@
    "GRUP TOPLAMI 1,313,922.13 1,317,377.93 100.00 0.52 0.52",
    "GRUP TOPLAMI 1,313,922.13 1,317,377.93 100.00 0.52 0.52",
    "TPP",
+   "...",
+   "SISE TL TÜRKİYE ŞİŞE VE CAM FABRİKALARI A.Ş. TRASISEW91Q3 1.00 46.760000 06/05/26 32.040000 32.04 0.00 0.00 0.00",
+   "TABGD TL TAB GIDA SANATİ VE TİCARET A.Ş. TRETABG00020 11,560.00 242.204963 16/10/26 80100511225012433796350060 191.000000 2,207,960.00 0.93 0.86 0.87",
+   "TCELL TL TURKCELL İLETİŞİM HİZMETLERİ A.Ş. TRATCELL91M1 133,470.00 93.049158 16/10/26 80100511225012431520910060 90.100000 12,025,647.00 5.06 4.70 4.7",
+   "TOASO TL TOFAŞ TÜRK OTOMOBİL FABRİKASI A.Ş. TRATOASO91H3 17,947.00 263.291241 16/10/26 80100511225012433999530060 211.200000 3,790,406.40 1.60 1.48 1.",
+   "TTRAK TL TÜRK TRAKTÖR VE ZİRAAT MAKİNELERİ A.Ş. TRETTRK00010 0.13 710.880000 05/05/26 8010051122509571362790060 335.000000 41.88 0.00 0.00 0.00",
+   "TUPRS TL TUPRAS-TURKIYE PETROL RAFINELERI A.S. TRATUPRS91E8 139,350.00 193.478121 16/10/26 80100511225012434006230060 343.500000 47,866,725.00 20.12 1",
+   "TURSG TL TÜRKİYE SİGORTA A.Ş. TRAGUSGR91O3 556,076.00 5.048098 16/10/26 80100511225012434013250060 3.290000 1,829,490.04 0.77 0.71 0.72",
+   "GRUP TOPLAMI 4,390,979.19 237,613,498.03 100.00 92.92 93.29",
+   "GRUP TOPLAMI 4,390,979.19 237,613,498.03 100.00 92.92 93.29",
+   "MEVDUAT",
+   "DENİZBANK A.Ş. TL 02/11/26 32.00 1,313,922.13 30/10/26 1,317,377.93 32.000000 1,317,377.93 100.00 0.52 0.52",
+   "GRUP TOPLAMI 1,313,922.13 1,317,377.93 100.00 0.52 0.52",
+   "GRUP TOPLAMI 1,313,922.13 1,317,377.93 100.00 0.52 0.52",
+   "TPP",
    "TPP 02/11/26 36.25 13,038,732.88 36.250000 30/10/26 299803 13,038,732.88 36.250000 13,038,732.88 100.00 5.10 5.12",
    "GRUP TOPLAMI 13,038,732.88 13,038,732.88 100.00 5.10 5.12",
    "GRUP TOPLAMI 13,038,732.88 13,038,732.88 100.00 5.10 5.12",
@@ -10002,13 +5888,488 @@
    "GRUP TOPLAMI 732,909.00 3,747,435.54 100.00 1.46 1.47",
    "GRUP TOPLAMI 732,909.00 3,747,435.54 100.00 1.46 1.47",
    "FON PORTFÖY DEĞERİ 255,717,044.38 100.00"
+  ],
+  "GIE": [
+   "Sermaye Piyasas; Arac; İhraçç; Kurum Vade ISIN Kodu Nom. Faiz Oran Faiz Ödeme Say. Nominal Değer Birim A. Fyt Sat;n A. Tar. İç İskt. Oran Borsa Szlş N",
+   "A.PAY",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 1,577.00 17.97 01.09.2026 0.00% 0 0.00 15.43 24,333.11 0.04% 0.04%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 23,159.00 16.84 14.01.2026 0.00% 0 0.00 15.43 357,343.37 0.64% 0.58%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,293.00 19.80 14.09.2026 0.00% 0 0.00 15.43 35,380.99 0.06% 0.06%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,472.00 17.98 16.01.2026 0.00% 0 0.00 15.43 38,142.96 0.07% 0.06%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,948.00 17.12 20.01.2026 0.00% 0 0.00 15.43 45,487.64 0.08% 0.07%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 1,593.00 19.10 20.08.2026 0.00% 0 0.00 15.43 24,579.99 0.04% 0.04%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 3,010.00 16.98 21.01.2026 0.00% 0 0.00 15.43 46,444.30 0.08% 0.08%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,245.00 19.39 21.08.2026 0.00% 0 0.00 15.43 34,640.35 0.06% 0.06%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 6,789.00 18.19 26.01.2026 0.00% 0 0.00 15.43 104,754.27 0.19% 0.17%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,940.00 17.99 27.01.2026 0.00% 0 0.00 15.43 45,364.20 0.08% 0.07%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,252.00 17.89 31.08.2026 0.00% 0 0.00 15.43 34,748.36 0.06% 0.06%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 2,105.00 72.75 01.09.2026 0.00% 0 0.00 60.90 128,194.50 0.23% 0.21%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 3,917.00 73.90 12.01.2026 0.00% 0 0.00 60.90 238,545.30 0.43% 0.39%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 10.00 68.40 12.10.2026 0.00% 0 0.00 60.90 609.00",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 15.00 68.90 13.10.2026 0.00% 0 0.00 60.90 913.50",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 3,062.00 73.06 14.09.2026 0.00% 0 0.00 60.90 186,475.80 0.33% 0.30%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 3,127.00 74.85 16.01.2026 0.00% 0 0.00 60.90 190,434.30 0.34% 0.31%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 28,286.00 70.85 17.12.2025 0.00% 0 0.00 60.90 1,722,617.40 3.07% 2.81%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 3,727.00 77.90 20.01.2026 0.00% 0 0.00 60.90 226,974.30 0.40% 0.37%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 2,129.00 69.50 20.08.2026 0.00% 0 0.00 60.90 129,656.10 0.23% 0.21%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 3,806.00 79.79 21.01.2026 0.00% 0 0.00 60.90 231,785.40 0.41% 0.38%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 2,998.00 70.30 21.08.2026 0.00% 0 0.00 60.90 182,578.20 0.33% 0.30%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 8,588.00 79.50 26.01.2026 0.00% 0 0.00 60.90 523,009.20 0.93% 0.85%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 3,720.00 79.35 27.01.2026 0.00% 0 0.00 60.90 226,548.00 0.40% 0.37%",
+   "AKBNK.E AKBANK T.A.Ş TRAAKBNK91N6 0.00% 0 3,006.00 72.20 31.08.2026 0.00% 0 0.00 60.90 183,065.40 0.33% 0.30%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 5.00 143.20 01.08.2025 0.00% 0 0.00 176.10 880.50",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 28.00 241.10 01.09.2026 0.00% 0 0.00 176.10 4,930.80 0.01% 0.01%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 75.00 163.90 12.01.2026 0.00% 0 0.00 176.10 13,207.50 0.02% 0.02%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 149.00 137.80 12.08.2025 0.00% 0 0.00 176.10 26,238.90 0.05% 0.04%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 41.00 218.60 14.09.2026 0.00% 0 0.00 176.10 7,220.10 0.01% 0.01%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 60.00 161.00 16.01.2026 0.00% 0 0.00 176.10 10,566.00 0.02% 0.02%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 72.00 154.30 20.01.2026 0.00% 0 0.00 176.10 12,679.20 0.02% 0.02%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 28.00 242.30 20.08.2026 0.00% 0 0.00 176.10 4,930.80 0.01% 0.01%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 73.00 153.10 21.01.2026 0.00% 0 0.00 176.10 12,855.30 0.02% 0.02%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 40.00 241.20 21.08.2026 0.00% 0 0.00 176.10 7,044.00 0.01% 0.01%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 125.00 138.30 25.08.2025 0.00% 0 0.00 176.10 22,012.50 0.04% 0.04%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 166.00 167.30 26.01.2026 0.00% 0 0.00 176.10 29,232.60 0.05% 0.05%",
+   "AKCNS.E AKÇANSA ÇİMENTO SANAYİ VE TİCARET A.Ş. TRAAKCNS91F3 0.00% 0 26.00 144.00 26.09.2025 0.00% 0 0.00 176.10 4,578.60 0.01% 0.01%",
+   "...",
+   "YABANCI TAHVIL",
+   "YP VARANT",
+   "İKRAZ İŞT. SER",
+   "YP HİSSE",
+   "BORSA YATIRIM FONLARI",
+   "YABANCI KIRA SER",
+   "E.ALTIN VE DİĞER KIYMETLİ MADENLER",
+   "KIYMETLİ MADEN",
+   "F.VARANTLAR",
+   "G.DİĞER VARLIKLAR",
+   "TERS REPO",
+   "REPO",
+   "TAKASBANK BORSA PARA PİYASASI",
+   "G.1.KATILMA PAYLARI",
+   "YATIRIM FONU",
+   "BORSA YATIRIM FONU",
+   "YERLİ BORSA YATIRIM FONU KATILMA PAYLARI",
+   "YABANCI BORSA YATIRIM FONU KATILMA PAYLARI",
+   "GAYRİMENKUL SERTİFİKASI",
+   "H.MEVDUAT",
+   "VADELI T GARANTİ BANKASI A.Ş. 02.11.2026 VADELI 35.86% 551,621.07 550,000.00 30.10.2026 0.00% 0 0.00 0.00 551,621.07100.00% 0.90%",
+   "Toplam 551,621.07 0.00% 551,621.07100.00% 0.90%",
+   "Ana Grup Toplam; 551,621.07 551,621.07100.00% 0.90%",
+   "H.YP MEVDUAT",
+   "FON PORTFOY DEĞERİ 2,050,446.95 61,194,469.14"
+  ],
+  "YLE": [
+   "TABLOSU",
+   "Isin Kodu Vade İhraçcı Nominal Değeri Rayiç Değeri % bold bold bold",
+   "A) HİSSE SENETLERİ :",
+   "AEFES TRAAEFES91A9 Anadolu Efes 111,600.00 1,721,988.00 0.93",
+   "AGHOL TRAYAZIC91Q6 AG Anadolu Grubu Holding 53,000.00 1,326,060.00 0.71",
+   "04/11/2026 14:05:07 Sayfa 1 / 4",
+   "AKBNK TRAAKBNK91N6 Akbank 176,000.00 10,718,400.00 5.78",
+   "AKSEN TREAKSN00011 Aksa Enerji 15,620.00 946,572.00 0.51",
+   "ALBRK TREALBK00011 Albaraka Türk Katılım Bankası 60,600.11 475,104.85 0.26",
+   "ARCLK TRAARCLK91H5 Arçelik 6,180.00 419,931.00 0.23",
+   "ASELS TRAASELS91H2 Aselsan 68,000.00 23,596,000.00 12.72",
+   "ASTOR TREASTR00013 Astor Enerji 7,500.00 1,191,750.00 0.64",
+   "AYGAZ TRAAYGAZ91E0 Aygaz 4,150.58 1,116,506.29 0.60",
+   "BIMAS TREBIMM00018 BİM Birleşik Mağazalar 50,200.00 17,444,500.00 9.40",
+   "CCOLA TRECOLA00011 Coca Cola 45,000.00 3,289,500.00 1.77",
+   "DOHOL TRADOHOL91Q8 Doğan Holding 60,000.00 951,000.00 0.51",
+   "ENJSA TREENSA00014 Enerjisa Enerji 15,000.00 1,582,500.00 0.85",
+   "ENKAI TREENKA00011 Enka İnşaat 30,060.78 2,304,159.09 1.24",
+   "EREGL TRAEREGL91G3 Ereğli Demir ve Çelik 100,000.00 2,966,000.00 1.60",
+   "FROTO TRAOTOSN91H6 Ford Otomotiv 36,000.00 2,356,200.00 1.27",
+   "GARAN TRAGARAN91N1 Türkiye Garanti Bankası 40,000.00 5,008,000.00 2.70",
+   "GWIND TREGWIN00014 Galata Wind Enerji 15,000.27 246,154.48 0.13",
+   "HALKB TRETHAL00019 Türkiye Halk Bankası 37,000.00 1,465,200.00 0.79",
+   "ISCTR TRAISCTR91N2 İş Bankası 400,000.55 4,660,006.36 2.51",
+   "ISDMR TREISDC00020 İskenderun Demir ve Çelik 10,000.00 496,600.00 0.27",
+   "ISMEN TREISMD00011 İş Yatırım Menkul Değerler 24,000.25 605,286.38 0.33",
+   "KCHOL TRAKCHOL91Q8 Koç Holding 37,500.00 7,230,000.00 3.90",
+   "MAGEN TREMARN00027 Margün Enerji 12,191.00 51,811.75 0.03",
+   "MAVI TREMAVI00037 Mavi Giyim 36,000.00 1,204,560.00 0.65",
+   "MGROS TREMGTI00012 Migros Ticaret 4,750.00 1,964,125.00 1.06",
+   "MPARK TREMLPC00021 MLP Sağlık Hizmetleri 5,000.00 1,895,000.00 1.02",
+   "OTKAR TRAOTKAR91H3 Otokar 1,654.00 496,200.00 0.27",
+   "PETKM TRAPETKM91E0 Petkim 65,000.00 1,055,600.00 0.57",
+   "PGSUS TREPEGS00016 Pegasus 12,500.88 1,437,600.74 0.77",
+   "SAHOL TRASAHOL91Q5 Sabancı Holding 50,500.00 4,095,550.00 2.21",
+   "SASA TRASASAW91E4 Sasa Polyester 1,000,000.00 1,450,000.00 0.78",
+   "SISE TRASISEW91Q3 Şişe Cam 75,000.00 2,403,000.00 1.30",
+   "SOKM TRESOKM00022 Şok Marketler 41,400.00 2,146,590.00 1.16",
+   "TATGD TRATATKS91A5 Tat Gıda 4,500.00 63,000.00 0.03",
+   "TAVHL TRETAVH00018 Tav Havalimanları 15,000.00 3,750,000.00 2.02",
+   "...",
+   "TSKB TRATSKBW91N0 T.S.K.B. 54,000.00 482,760.00 0.26",
+   "TTKOM TRETTLK00013 Türk Telekom 25,000.00 1,154,000.00 0.62",
+   "TTRAK TRETTRK00010 Türk Traktör 2,000.50 670,167.50 0.36",
+   "TUPRS TRATUPRS91E8 Tüpraş 60,000.83 20,610,285.11 11.11",
+   "ULKER TREULKR00015 Ülker Bisküvi 8,300.00 616,690.00 0.33",
+   "VAKBN TREVKFB00019 Türkiye Vakıflar Bankası 60,000.00 1,732,800.00 0.93",
+   "VESBE TREVEST00017 Vestel Beyaz Eşya 40,500.00 113,805.00 0.06",
+   "04/11/2026 14:05:07 Sayfa 2 / 4",
+   "VESTL TRAVESTL91H6 Vestel 15,300.00 168,606.00 0.09",
+   "YKBNK TRAYKBNK91N6 Yapı ve Kredi Bankası 214,000.00 7,267,440.00 3.92",
+   "TOPLAM 3,318,009.75 164,786,609.55 88.81",
+   "Ş) YATIRIM FONU KATILMA :",
+   "PAYI",
+   "YLB YAPI KREDI PORTFOY PARA 5,954,208.00 11,592,045.11 6.25",
+   "PIYASASI FONU",
+   "YPT redi Portföy Para Piyasası Serbest 148,197.00 657,689.69 0.35",
+   "(TL) Fon",
+   "YSO redi Portföy Sağlık Sektörü Serbest 5,000,000.00 7,776,585.00 4.19",
+   "Fon",
+   "TOPLAM 20,026,319.80 10.79",
+   "AC) VİOP NAKİT TEMİNAT :",
+   "732,914.81 732,914.81 0.40",
+   "TOPLAM 732,914.81 732,914.81 0.40",
+   "AF) SERTIFIKALAR :",
+   "TOPLAM"
+  ],
+  "ALC": [
+   "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
+   "DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP",
+   "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
+   "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
+   "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
+   "HİSSE SENETLERİ",
+   "Hisse Türk",
+   "AGESA TL AGESA TRECUHE00018 259.100,00 235,994856 02/11/26 80100511 200,300000 51.897.730,00 4,53 4,11 3,96",
+   "AKBNK TL AKBANK TRAAKBNK91N6 900.000,00 69,425720 10/11/26 80100511 59,450000 53.505.000,00 4,67 4,24 4,08",
+   "T.A.S.",
+   "AKBNK TL AKBANK TRAAKBNK91N6 -350.000,00 69,425720 27/11/26 80100511 59,450000 -20.807.500,00 -1,82 -1,65 -1,59",
+   "T.A.S.",
+   "AKSA TL AKSA TRAAKSAW91E1 3.900.000,00 11,362911 21/08/26 80100511 10,630000 41.457.000,00 3,62 3,28 3,16",
+   "AKSGY TL AKSGY TREAIGY00017 0,10 5,480769 01/12/25 80100511 8,280000 0,86 0,00 0,00 0,00",
+   "ALGYO TL ALGYO TRAALGYO91Q5 0,50 0,813492 19/01/26 80100518 2,510000 1,27 0,00 0,00 0,00",
+   "ALKIM TL ALKIM TRAALKIM91E0 0,73 11,205479 01/12/25 80100512 10,510000 7,67 0,00 0,00 0,00",
+   "ANHYT TL ANHYT TRAANHYT91O3 0,22 102,009132 07/01/26 80100511 80,600000 17,65 0,00 0,00 0,00",
+   "ARDYZ TL ARDYZ TREARDY00023 220.000,00 59,489125 06/11/26 80100511 44,100000 9.702.000,00 0,85 0,77 0,74",
+   "ASELS TL ASELS TRAASELS91H2 385.000,00 266,181102 13/11/26 80100511 330,500000 127.242.500,00 11,11 10,06 9,71",
+   "AYGAZ TL AYGAZ TRAAYGAZ91E0 55.000,20 266,784949 06/11/26 80100511 246,600000 13.563.049,07 1,18 1,07 1,04",
+   "BASGZ TL BASGZ TREBSGZ00037 433.700,00 29,326520 03/07/26 80100511 32,700000 14.181.990,00 1,24 1,12 1,08",
+   "BIMAS TL BIMAS TREBIMM00018 307.000,00 349,896933 23/10/26 80100511 370,750000 113.820.250,00 9,93 9,01 8,69",
+   "CCOLA TL CCOLA TRECOLA00011 175.000,00 62,120637 08/09/26 80100511 77,500000 13.562.500,00 1,18 1,07 1,04",
+   "CCOLA TL CCOLA TRECOLA00011 75.000,00 66,133528 27/11/26 80100511 77,500000 5.812.500,00 0,51 0,46 0,44",
+   "CIMSA TL CIMSA TRACIMSA91F9 900.000,00 43,247318 26/08/26 80100511 38,000000 34.200.000,00 2,98 2,71 2,61",
+   "ENKAI TL ENKAI TREENKA00011 825.000,46 84,014437 13/11/26 80100517 78,450000 64.721.286,40 5,65 5,13 4,94",
+   "EREGL TL EREGL TRAEREGL91G3 1.000.000,00 36,465456 13/11/26 80100517 32,660000 32.660.000,00 2,85 2,59 2,49",
+   "GARAN TL T.GARANTİ 475.000,00 126,836224 06/11/26 80100517 140,200000 66.595.000,00 5,81 5,27 5,08",
+   "BANKASI TRAGARAN91N1",
+   "A.S.",
+   "GWIND TL GALATA 0,62 25,418006 13/04/26 80100517 17,190000 10,69 0,00 0,00 0,00",
+   "WIND TREGWIN00014",
+   "ENERJI",
+   "ALC-Ak Portföy Kar Payı Ödeyen Şirketler Hisse Sen",
+   "Kasım-2026",
+   "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
+   "DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP",
+   "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
+   "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
+   "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
+   "...",
+   "TÜREV",
+   "Futures",
+   "Kısa",
+   "F_ISCTR1226 TL TRVXIST05T56 40.000,00 12,200000 30/11/26 80105125 12,190000 48.760.000,00 0,00 0,00 0,00",
+   "GRUP TOPLAMI 40.000,00 48.760.000,00 0,00 0,00 0,00",
+   "GRUP TOPLAMI 40.000,00 48.760.000,00 0,00 0,00 0,00",
+   "VIOP Nakit Teminatı",
+   "VIOP Nakit Teminatı 47.276.966,89 47.276.966,89 100,00 3,74",
+   "GRUP TOPLAMI 47.276.966,89 47.276.966,89 100,00 3,74",
+   "GRUP TOPLAMI 47.276.966,89 47.276.966,89 100,00 3,74",
+   "DİĞER",
+   "Borsa Y.Fonu Türk",
+   "APBDL TL APBDL TRYAKPO01557 3.000,00 22,507500 03/01/25 80100103 33,150000 99.450,00 0,31 0,01 0,01",
+   "APX30 TL APX30 TRYAKPO01540 3.000,00 26,357500 03/01/25 80100103 33,950000 101.850,00 0,31 0,01 0,01",
+   "GRUP TOPLAMI 6.000,00 201.300,00 0,62 0,02 0,02",
+   "Y.Fonu Türk",
+   "ALE AKPORTFÖY TL ALE 1.898.724,00 11,632993 07/08/26 14,868281 28.230.761,97 87,16 2,24 2,15",
+   "PARA PİYASASI AKPORTFÖ TRYAKBK00870",
+   "FONU Y",
+   "BHE Ak TL AKPORTFO 2.643.010,00 1,891782 27/08/26 1,497360 3.957.537,45 12,22 0,31 0,30",
+   "Portföy Birinci Hisse Y TRYAKPO01656",
+   "Senedi Serbest Fon (H",
+   "GRUP TOPLAMI 4.541.734,00 32.188.299,42 99,38 2,55 2,45",
+   "GRUP TOPLAMI 4.547.734,00 32.389.599,42 100,00 2,57 2,47",
+   "FON PORTFÖY DEĞERİ 1.262.684.255,83 100,00"
+  ],
+  "TIE": [
+   "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
+   "DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP",
+   "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
+   "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
+   "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
+   "HİSSE SENETLERİ",
+   "Hisse Türk",
+   "AEFES TL ANADOLU 1.093.089,00 18,753467 30/11/26 80100511 14,970000 16.363.542,33 1,06 1,02 1,02",
+   "EFES",
+   "BİRACILIK",
+   "TRAAEFES91A9",
+   "VE MALT",
+   "SANAYİİ",
+   "A.Ş.",
+   "AKBNK TL AKBANK TRAAKBNK91N6 1.559.998,05 66,466164 27/11/26 80100511 59,450000 92.741.884,31 6,00 5,76 5,78",
+   "T.A.Ş.",
+   "ASELS TL ASELSAN 757.710,00 270,590066 27/11/26 80100511 330,500000 250.423.155,00 16,17 15,54 15,61",
+   "ELEKTRON",
+   "İK SANAYİ",
+   "TRAASELS91H2",
+   "VE",
+   "TİCARET",
+   "A.Ş.",
+   "ASTOR TL ASTOR 247.575,00 191,681366 30/11/26 80100511 155,000000 38.374.125,00 2,48 2,38 2,39",
+   "ENERJİ TREASTR00013",
+   "A.Ş.",
+   "BIMAS TL BİM 470.430,00 303,109873 30/11/26 254 370,750000 174.411.922,50 11,28 10,83 10,87",
+   "BİRLEŞİK",
+   "TREBIMM00018",
+   "MAĞAZALA",
+   "R A.Ş.",
+   "DOHOL TL DOGAN 0,59 3,018550 04/04/22 80100511 14,740000 8,74 0,00 0,00 0,00",
+   "SIRKETLER",
+   "GRUBU TRADOHOL91Q8",
+   "HOLDING",
+   "A.S.",
+   "EKGYO TL EMLAK 1.116.660,00 18,987794 30/11/26 80100517 16,090000 17.967.059,40 1,16 1,12 1,12",
+   "KONUT",
+   "GAYRİMEN",
+   "KUL TREEGYO00017",
+   "...",
+   "YKBNK TL YAPI VE 01/12/26 1 55.452,00 32,890000 30/11/26 1233 0,00 0,00 0,00 0,00",
+   "KREDİ",
+   "TRAYKBNK91N6",
+   "BANKASI",
+   "A.Ş.",
+   "GRUP TOPLAMI 1.387.583,00 0,00 0,00 0,00 0,00",
+   "GRUP TOPLAMI 35.065.009,69 1.546.308.683,08 100,00 96,02 96,38",
+   "T.REPO",
+   "TRT020130T19 TL HAZİNE 01/12/26 0 TRT020130T19 33,05 2 230.000,00 33,050000 30/11/26 213.095,00 82279563 230.208,26 33,050000 230.208,26 0,43 0,01 0,0",
+   "TRT180237T13 TL HAZİNE 01/12/26 0 TRT180237T13 38,99 1 53.000.000,00 38,990000 30/11/26 8.853.370,00 82279563 53.056.615,62 38,990000 53.056.615,62 99",
+   "GRUP TOPLAMI 53.230.000,00 53.286.823,88 100,00 3,30 3,32",
+   "GRUP TOPLAMI 53.230.000,00 53.286.823,88 100,00 3,30 3,32",
+   "VIOP Nakit Teminatı",
+   "VIOP Nakit Teminatı 2.433,04 2.433,04 100,00 0,00",
+   "GRUP TOPLAMI 2.433,04 2.433,04 100,00 0,00",
+   "GRUP TOPLAMI 2.433,04 2.433,04 100,00 0,00",
+   "DİĞER",
+   "Y.Fonu Türk",
+   "TI1 TL İŞ 5.980,00 1.650,013843 14/08/26 1.835,713545 10.977.567,00 100,00 0,68 0,68",
+   "PORTFÖY TRMTI1WWWW",
+   "YÖNETİMİ W0",
+   "AŞ",
+   "GRUP TOPLAMI 5.980,00 10.977.567,00 100,00 0,68 0,68",
+   "GRUP TOPLAMI 5.980,00 10.977.567,00 100,00 0,68 0,68",
+   "FON PORTFÖY DEĞERİ 1.610.575.507,00 100,00"
+  ],
+  "FUA": [
+   "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
+   "DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP",
+   "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
+   "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
+   "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
+   "HİSSE SENETLERİ",
+   "Hisse Türk",
+   "AEFES TL AEFES TRAAEFES91A9 100.000,00 21,774485 04/09/26 80100511 14,970000 1.497.000,00 0,70 0,59 0,59",
+   "ASELS TL ASELS TRAASELS91H2 72.000,00 275,239367 26/11/26 80100511 330,500000 23.796.000,00 11,07 9,37 9,34",
+   "BRISA TL BRISA TRABRISA91E3 100.000,00 80,802282 17/08/26 80100511 70,000000 7.000.000,00 3,26 2,76 2,75",
+   "BRSAN TL BRSAN TRABRSAN91G8 10.000,00 677,606800 19/11/26 80100511 673,500000 6.735.000,00 3,13 2,65 2,64",
+   "CEMTS TL CEMTS TRACEMTS91G6 250.000,03 9,666235 17/08/26 80100511 5,780000 1.445.000,16 0,67 0,57 0,57",
+   "CIMSA TL CIMSA TRACIMSA91F9 250.000,00 42,832320 08/10/26 80100511 38,000000 9.500.000,00 4,42 3,74 3,73",
+   "EREGL TL EREGL TRAEREGL91G3 300.000,00 31,909031 29/09/26 80100517 32,660000 9.798.000,00 4,56 3,86 3,85",
+   "FROTO TL FROTO TRAOTOSN91H6 85.000,00 89,162304 12/10/26 80100517 68,350000 5.809.750,00 2,70 2,29 2,28",
+   "FROTO TL FROTO TRAOTOSN91H6 -15.000,00 89,162303 27/11/26 80100517 68,350000 -1.025.250,00 -0,48 -0,40 -0,40",
+   "KCAER TL Kocaer TREKCAE00030 1.149.999,91 14,393077 24/09/26 80100511 10,150000 11.672.499,11 5,43 4,60 4,58",
+   "Çelik",
+   "KMPUR TL KIMTEKS TREKMPU00017 150.000,00 40,326128 29/09/26 80100511 10,050000 1.507.500,00 0,70 0,59 0,59",
+   "KORDS TL KORDS TRAKORDS91B2 1.899.901,21 3,769084 16/09/26 80100511 2,190000 4.160.783,65 1,94 1,64 1,63",
+   "KRDMD TL KARDEMIR 300.000,00 40,517165 29/09/26 80100511 36,240000 10.872.000,00 5,06 4,28 4,27",
+   "KARABUK",
+   "DEMİR TRAKRDMR91G7",
+   "ÇELİK",
+   "S.T.A.Ş.",
+   "MEGMT TL ABANA TREMEGM00024 2.652.000,00 5,412072 08/10/26 80100511 3,360000 8.910.720,00 4,15 3,51 3,50",
+   "MPARK TL MEDİCAL 53.000,00 423,780101 17/11/26 80100511 414,250000 21.955.250,00 10,21 8,65 8,62",
+   "PARK",
+   "SAĞLIK TREMLPC00021",
+   "HİZMETLE",
+   "Rİ A.Ş",
+   "PETKM TL PETKM TRAPETKM91E0 100.000,00 20,096686 07/10/26 80100511 15,070000 1.507.000,00 0,70 0,59 0,59",
+   "SARKY TL SARKY TRASARKY91G6 150.000,60 25,576258 12/08/26 80100511 13,360000 2.004.008,06 0,93 0,79 0,79",
+   "SISE TL SISE TRASISEW91Q3 300.000,00 42,316302 17/08/26 80100511 31,480000 9.444.000,00 4,39 3,72 3,71",
+   "FUA-AK PY İHRACATÇI ŞİRKET. HİSSE SENEDI(TL) FON",
+   "Kasım-2026",
+   "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
+   "DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP",
+   "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
+   "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
+   "...",
+   "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
+   "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
+   "TATGD TL TATGD TRATATKS91A5 800.000,00 17,691747 29/09/26 80100511 13,450000 10.760.000,00 5,01 4,24 4,23",
+   "TAVHL TL TAV TRETAVH00018 40.000,00 276,948876 09/11/26 80100511 286,500000 11.460.000,00 5,33 4,51 4,50",
+   "THYAO TL THYAO TRATHYAO91M5 35.000,00 317,424219 23/11/26 80100511 315,500000 11.042.500,00 5,14 4,35 4,34",
+   "TOASO TL TOASO TRATOASO91H3 80.000,00 267,250378 12/10/26 80100511 252,500000 20.200.000,00 9,40 7,96 7,93",
+   "TTRAK TL TTRAK TRETTRK00010 0,38 471,200000 01/12/25 80100511 298,000000 111,75 0,00 0,00 0,00",
+   "TUPRS TL TUPRS TRATUPRS91E8 75.000,00 254,038711 26/11/26 80100511 332,000000 24.900.000,00 11,58 9,81 9,78",
+   "GRUP TOPLAMI 8.936.902,13 214.951.872,73 100,00 84,67 84,41",
+   "GRUP TOPLAMI 8.936.902,13 214.951.872,73 100,00 84,67 84,41",
+   "T.REPO",
+   "TRT120128T11 TL HAZİNE 01/12/26 0 TRT120128T11 38,99 2 3.000.000,00 38,990000 30/11/26 243.045,00 82279563 3.003.204,66 38,990000 3.003.204,66 10,00 1",
+   "TRT151227T16 TL HAZİNE 01/12/26 0 TRT151227T16 38,99 2 1.000.000,00 38,990000 30/11/26 615.530,00 82279563 1.001.068,22 38,990000 1.001.068,22 3,33 0,",
+   "TRT181028T14 TL HAZİNE 01/12/26 0 TRT181028T14 38,99 2 11.000.000,00 38,990000 30/11/26 4.692.525,00 82279563 11.011.750,41 38,990000 11.011.750,41 36",
+   "TRT280531T14 TL HAZİNE 01/12/26 0 TRT280531T14 38,99 2 15.000.000,00 38,990000 30/11/26 1.933.420,00 82279563 15.016.023,29 38,990000 15.016.023,29 50",
+   "GRUP TOPLAMI 30.000.000,00 30.032.046,58 100,00 11,82 11,79",
+   "GRUP TOPLAMI 30.000.000,00 30.032.046,58 100,00 11,82 11,79",
+   "DİĞER",
+   "Y.Fonu Türk",
+   "ALE AKPORTFÖY TL ALE 600.000,00 7,033276 07/01/26 14,868281 8.920.968,60 100,00 3,51 3,50",
+   "PARA PİYASASI AKPORTFÖ TRYAKBK00870",
+   "FONU Y",
+   "GRUP TOPLAMI 600.000,00 8.920.968,60 100,00 3,51 3,50",
+   "GRUP TOPLAMI 600.000,00 8.920.968,60 100,00 3,51 3,50",
+   "FON PORTFÖY DEĞERİ 253.904.887,91 100,00"
+  ],
+  "HVI": [
+   "VADEYE NOMİNAL FAİZ SATIN İÇ BORSA TOPLAMTOPLAM",
+   "DÖVİZ İHRAÇCI VADE BİRİM ALIŞ REPO TEMİNAT NET DÖNÜŞ GÜNLÜK BR GRUP",
+   "MENKUL KIYMET KALAN ISIN KODU FAİZ ÖDEME NOMİNAL DEĞER ALIŞ İSKONTO SÖZLEŞM TOPLAM DEĞER (FPD (FTD",
+   "CİNSİ KURUM TARİHİ FİYATI TUTARI TUTARI DEĞER (%)",
+   "GÜN ORANI SAYISI TARİHİ ORANI (%) E NO GÖRE) GÖRE)",
+   "HİSSE SENETLERİ",
+   "Hisse Türk",
+   "AEFES TL ANADOLU 99.590,00 17,563805 16/10/26 80100511 15,430000 1.536.673,70 5,88 5,53 5,45",
+   "EFES",
+   "BİRACILIK",
+   "TRAAEFES91A9",
+   "VE MALT",
+   "SANAYİİ",
+   "A.Ş.",
+   "AEFES TL ANADOLU -3.000,00 17,563805 27/10/26 80100511 15,430000 -46.290,00 -0,18 -0,17 -0,16",
+   "EFES",
+   "BİRACILIK",
+   "TRAAEFES91A9",
+   "VE MALT",
+   "SANAYİİ",
+   "A.Ş.",
+   "AGESA TL AGESA 3.900,00 236,819123 16/10/26 80100511 199,500000 778.050,00 2,98 2,80 2,76",
+   "HAYAT VE",
+   "TRECUHE00018",
+   "EMEKLİLİK",
+   "A.Ş.",
+   "AGESA TL AGESA -100,00 236,819124 27/10/26 80100511 199,500000 -19.950,00 -0,08 -0,07 -0,07",
+   "HAYAT VE",
+   "TRECUHE00018",
+   "EMEKLİLİK",
+   "A.Ş.",
+   "AGHOL TL AG 41.470,00 32,057005 16/10/26 80100511 25,020000 1.037.579,40 3,97 3,73 3,68",
+   "ANADOLU",
+   "GRUBU TRAYAZIC91Q6",
+   "HOLDİNG",
+   "A.Ş.",
+   "AGHOL TL AG -1.200,00 32,057005 27/10/26 80100511 25,020000 -30.024,00 -0,11 -0,11 -0,11",
+   "ANADOLU",
+   "GRUBU TRAYAZIC91Q6",
+   "HOLDİNG",
+   "...",
+   "YKBNK TL YAPI VE -1.100,00 37,150982 27/10/26 80100511 33,960000 -37.356,00 -0,14 -0,13 -0,13",
+   "KREDİ",
+   "TRAYKBNK91N6",
+   "BANKASI",
+   "A.Ş.",
+   "GRUP TOPLAMI 1.520.675,00 26.128.266,10 100,00 93,95 92,71",
+   "GRUP TOPLAMI 1.520.675,00 26.128.266,10 100,00 93,95 92,71",
+   "MEVDUAT",
+   "DENİZBANK A.Ş. TL 02/11/26 0 32,00 302.701,66 30/10/26 303.497,81 32,000000 303.497,81 100,00 1,09 1,08",
+   "GRUP TOPLAMI 302.701,66 303.497,81 100,00 1,09 1,08",
+   "GRUP TOPLAMI 302.701,66 303.497,81 100,00 1,09 1,08",
+   "TPP",
+   "TPP 02/11/26 0 37,40 752.305,48 37,400000 30/10/26 299753 752.305,48 37,400000 752.305,48 100,00 2,71 2,67",
+   "GRUP TOPLAMI 752.305,48 752.305,48 100,00 2,71 2,67",
+   "GRUP TOPLAMI 752.305,48 752.305,48 100,00 2,71 2,67",
+   "DİĞER",
+   "Y.Fonu Türk",
+   "DCB-DENİZ TL DENİZ 122.151,00 4,093277 02/04/26 5,113098 624.570,03 100,00 2,25 2,22",
+   "PORTFÖY PARA PORTFÖY",
+   "DCB",
+   "PİYASASI SERBEST YÖNETİMİ",
+   "(TL) FON A.Ş.",
+   "GRUP TOPLAMI 122.151,00 624.570,03 100,00 2,25 2,22",
+   "GRUP TOPLAMI 122.151,00 624.570,03 100,00 2,25 2,22",
+   "FON PORTFÖY DEĞERİ 27.808.639,42 100,00"
+  ],
+  "GZR": [
+   "Sermaye Piyasas; Arac; İhraçç; Kurum Vade ISIN Kodu Nom. Faiz Oran Faiz Ödeme Say. Nominal Değer Birim A. Fyt Sat;n A. Tar. İç İskt. Oran Borsa Szlş N",
+   "A.PAY",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 15,732.00 18.80 03.03.2026 0.00% 0 0.00 15.43 242,744.76 0.03% 0.03%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 10,278.00 20.22 03.06.2026 0.00% 0 0.00 15.43 158,589.54 0.02% 0.02%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 5,815.00 18.14 03.09.2026 0.00% 0 0.00 15.43 89,725.45 0.01% 0.01%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 14,774.00 13.61 03.10.2025 0.00% 0 0.00 15.43 227,962.82 0.03% 0.02%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,595.00 19.64 04.06.2026 0.00% 0 0.00 15.43 40,040.85",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 9,533.00 19.50 05.05.2026 0.00% 0 0.00 15.43 147,094.19 0.02% 0.02%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 24,157.00 18.72 06.10.2026 0.00% 0 0.00 15.43 372,742.51 0.04% 0.04%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 24,831.00 17.99 07.10.2026 0.00% 0 0.00 15.43 383,142.33 0.04% 0.04%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 15,306.00 19.72 09.07.2026 0.00% 0 0.00 15.43 236,171.58 0.03% 0.02%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 12,004.00 15.92 10.12.2025 0.00% 0 0.00 15.43 185,221.72 0.02% 0.02%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 200,000.00 17.25 11.03.2026 0.00% 0 0.00 15.43 3,086,000.00 0.36% 0.33%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 3,932.00 16.19 11.12.2025 0.00% 0 0.00 15.43 60,670.76 0.01% 0.01%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,650.00 20.40 12.06.2026 0.00% 0 0.00 15.43 40,889.50",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 78,815.00 18.22 14.10.2026 0.00% 0 0.00 15.43 1,216,115.45 0.14% 0.13%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 6,310.00 18.18 15.10.2026 0.00% 0 0.00 15.43 97,363.30 0.01% 0.01%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 15,566.00 16.33 15.12.2025 0.00% 0 0.00 15.43 240,183.38 0.03% 0.03%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 14,585.00 17.97 16.01.2026 0.00% 0 0.00 15.43 225,046.55 0.03% 0.02%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 3,263.00 21.78 17.02.2026 0.00% 0 0.00 15.43 50,348.09 0.01% 0.01%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 16,072.00 14.48 17.11.2025 0.00% 0 0.00 15.43 247,990.96 0.03% 0.03%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,542.00 21.10 18.06.2026 0.00% 0 0.00 15.43 39,223.06",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 3,992.00 14.57 18.11.2025 0.00% 0 0.00 15.43 61,596.56 0.01% 0.01%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 19,564.00 17.46 19.10.2026 0.00% 0 0.00 15.43 301,872.52 0.03% 0.03%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 3,638.00 17.62 20.01.2026 0.00% 0 0.00 15.43 56,134.34 0.01% 0.01%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 5,741.00 19.08 21.09.2026 0.00% 0 0.00 15.43 88,583.63 0.01% 0.01%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 13,356.00 16.29 22.10.2026 0.00% 0 0.00 15.43 206,083.08 0.02% 0.02%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,686.00 17.08 23.03.2026 0.00% 0 0.00 15.43 41,444.98",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,560.00 20.40 24.06.2026 0.00% 0 0.00 15.43 39,500.80",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 400.00 14.84 24.09.2025 0.00% 0 0.00 15.43 6,172.00",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,537.00 20.74 25.06.2026 0.00% 0 0.00 15.43 39,145.91",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 11,264.00 18.78 25.08.2026 0.00% 0 0.00 15.43 173,803.52 0.02% 0.02%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 3,606.00 14.43 25.09.2025 0.00% 0 0.00 15.43 55,640.58 0.01% 0.01%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 3,955.00 16.51 25.11.2025 0.00% 0 0.00 15.43 61,025.65 0.01% 0.01%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 16,219.00 18.19 26.01.2026 0.00% 0 0.00 15.43 250,259.17 0.03% 0.03%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 2,706.00 19.03 26.08.2026 0.00% 0 0.00 15.43 41,753.58",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 28,535.00 20.82 27.07.2026 0.00% 0 0.00 15.43 440,295.05 0.05% 0.05%",
+   "AEFES.E ANADOLU EFES BİRACILIK VE MALT SANAYİİ A.Ş. TRAAEFES91A9 0.00% 0 10,358.00 21.37 29.06.2026 0.00% 0 0.00 15.43 159,823.94 0.02% 0.02%",
+   "AGESA.E AGESA HAYAT VE EMEKLİLİK A.Ş. TRECUHE00019 0.00% 0 257.00 158.50 02.09.2025 0.00% 0 0.00 199.50 51,271.50 0.01% 0.01%",
+   "AGESA.E AGESA HAYAT VE EMEKLİLİK A.Ş. TRECUHE00019 0.00% 0 416.00 218.48 03.03.2026 0.00% 0 0.00 199.50 82,992.00 0.01% 0.01%",
+   "...",
+   "F.VARANTLAR",
+   "G.DİĞER VARLIKLAR",
+   "TERS REPO",
+   "TRT050630T11 BIST 02.11.2026 TRT050630T11 35.75% 0 5,014,691.78 105.48 30.10.2026 0.00% 0 4,740,325.00 105.79 5,014,691.78 14.29% 0.53%",
+   "TRT050630T11 BIST 02.11.2026 TRT050630T11 35.75% 0 30,088,150.68 105.48 30.10.2026 0.00% 0 28,441,935.00 105.79 30,088,150.68 85.71% 3.18%",
+   "Toplam 35,102,842.46 0.00% 35,102,842.46100.00% 3.71%",
+   "Ara Grup Toplam; 35,102,842.46 35,102,842.46100.00% 3.71%",
+   "REPO",
+   "TAKASBANK BORSA PARA PİYASASI",
+   "G.1.KATILMA PAYLARI",
+   "YATIRIM FONU",
+   "GAL GARANTİ PORTFÖY YÖNETİMİ A.Ş. TRMGA4WWWWW7 0.00% 8,000.00 234.55 27.03.2025 0.00% 0 0.00 437.58 3,500,626.82100.00% 0.37%",
+   "Toplam 8,000.00 3,500,626.82100.00% 0.37%",
+   "BORSA YATIRIM FONU",
+   "YERLİ BORSA YATIRIM FONU KATILMA PAYLARI",
+   "YABANCI BORSA YATIRIM FONU KATILMA PAYLARI",
+   "Ara Grup Toplam; 8,000.00 3,500,626.82100.00% 0.37%",
+   "GAYRİMENKUL SERTİFİKASI",
+   "Ana Grup Toplam; 35,110,842.46 38,603,469.28100.00% 4.08%",
+   "H.MEVDUAT",
+   "VADELI T GARANTİ BANKASI A.Ş. 02.11.2026 VADELI 35.86% 1,303,831.62 1,300,000.00 30.10.2026 0.00% 0 0.00 0.00 1,303,831.62100.00% 0.14%",
+   "Toplam 1,303,831.62 0.00% 1,303,831.62100.00% 0.14%",
+   "Ana Grup Toplam; 1,303,831.62 1,303,831.62100.00% 0.14%",
+   "H.YP MEVDUAT",
+   "FON PORTFOY DEĞERİ 62,723,328.12 946,052,920.72"
   ]
  },
  "ozet": {
-  "dogrulanamadi": 111,
-  "ok": 11
+  "dogrulanamadi": 40,
+  "ok": 32
  },
- "kapsam": "35 / 144 fon",
- "tekrar_sayisi": 20,
- "durdu": "sure doldu (kalanlar sonraki gece)"
+ "kapsam": "67 / 144 fon",
+ "tekrar_sayisi": 6
 }
