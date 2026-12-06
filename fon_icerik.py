@@ -183,6 +183,12 @@ def kayitlar(satirlar, bc):
         i = j + 1
     return out
 
+HAMLAR = {}
+def HAM(kod, satir):
+    """Teshis: ilk 8 fonun III. bolum ham satirlari (yuzde toplami 100'u asan raporlari anlamak icin)."""
+    if kod and len(HAMLAR) < 8 and kod not in HAMLAR:
+        HAMLAR[kod] = [str(x)[:150] for x in satir[:60]]
+        KONTROL["ham"] = HAMLAR
 TPMAX = 130.0     # satir bazinda deger/yuzde tutarliligi zaten ayri dogrulanir; toplam sadece makul-sinir kontroludur
 DIAG = []
 def sutun_bul(kay):
@@ -258,6 +264,7 @@ def rapor_coz(b, fon_ad, beklenen=None, kod=None):
         return None, "portfoy tablosunda yeterli satir yok (%d)" % len(kay), {"bolum": bolum if kaynak == "pdf" else None, "ornek": [str(x)[:160] for x in satir[:8]], "ilk": sade(ilk)[:300]}
     s = sutun_bul(kay)
     if not s:
+        HAM(kod, satir)
         return None, "deger/yuzde sutunlari tutarli bulunamadi", {"aday": DIAG[:12], "satir": len(kay), "ornek": [(a, o[-3:] if o else [], y[-6:]) for a, o, y in kay[:5]]}
     tp, S, oran, es = s
     agg = {}
@@ -284,8 +291,10 @@ def rapor_coz(b, fon_ad, beklenen=None, kod=None):
         return None, "hisse/fon pozisyonu yok"
     hs = round(sum(x["w"] for x in L), 2)
     if oran < 0.6:
+        HAM(kod, satir)
         return None, "satirlarin bir kismi tutarsiz (%.2f)" % oran
     if beklenen is not None and hs < beklenen:
+        HAM(kod, satir)
         return None, "eksik okuma: hisse/fon toplami %%%.1f, en az %%%.0f bekleniyor" % (hs, beklenen)
     return {"poz": L[:10], "ilk10": round(sum(x["w"] for x in L[:10]), 2), "toplam_menkul": round(tp, 2), "hisse_toplam": hs, "kural": 2,
             "satir": len(kay), "tutarlilik": round(oran, 3), "bicim": kaynak}, None
