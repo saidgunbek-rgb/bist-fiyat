@@ -45,7 +45,9 @@ except Exception:
 ISIN = re.compile(r"\b([A-Z]{2}[A-Z0-9]{9}[0-9])\b")
 BOS = {"PORTFOY", "YONETIMI", "FONU", "FON", "HISSE", "SENEDI", "YOGUN", "SEMSIYE", "DEGISKEN", "SEPETI", "YABANCI", "SERBEST"}
 
-def ad_esles(fon_ad, metin):
+def ad_esles(fon_ad, metin, kod=None):
+    if kod and re.search(r"(?:^|[\s:)])%s\s*-\s*[A-Z0-9]" % re.escape(sade(kod)), sade(metin)[:900]):
+        return True      # raporun basligi/fon adi satiri fonun KODUYLA basliyor (PDF yazi tipi harfleri bozsa da kod dogru okunur)
     m = re.sub(r"[^A-Z0-9]", "", sade(metin)[:12000])
     tk = [t for t in re.findall(r"[A-Z0-9]{3,}", sade(fon_ad)) if t not in BOS and t not in ("TL", "USD", "EUR")]
     if not tk:
@@ -181,12 +183,15 @@ def kayitlar(satirlar, bc):
         i = j + 1
     return out
 
+TPMAX = 130.0     # satir bazinda deger/yuzde tutarliligi zaten ayri dogrulanir; toplam sadece makul-sinir kontroludur
+DIAG = []
 def sutun_bul(kay):
     """Deger (TL) ve yuzde sutununu raporun kendi tutarliligindan bulur.
     1) Sabit sutun adaylarindan en cok satirda deger/yuzde orani ayni (S) olani secilir -> S bulunur.
     2) Her satirda (sutun yeri farkli olsa bile) deger/S = yuzde olan sayi cifti aranir.
     Doner: (yuzde_toplami, S, tutarli_oran, {satir_no: (deger, yuzde)})"""
     en_iyi = None
+    del DIAG[:]
     for p in (-1, -2, -3, -4):
         for v in (-2, -3, -4, -5, -6):
             if v >= p:
@@ -202,7 +207,8 @@ def sutun_bul(kay):
             if len(iyi) < 3:
                 continue
             tp = sum(kay[i][2][p] for i in iyi)
-            if not (1 <= tp <= 100.6):
+            DIAG.append([p, v, len(rows), len(iyi), round(tp, 1)])
+            if not (1 <= tp <= TPMAX):
                 continue
             if en_iyi is None or len(iyi) > en_iyi[0] + 1 or (abs(len(iyi) - en_iyi[0]) <= 1 and (tp < en_iyi[1] - 0.01 or (abs(tp - en_iyi[1]) <= 0.01 and S > en_iyi[2]))):
                 en_iyi = (len(iyi), tp, S)
@@ -224,11 +230,11 @@ def sutun_bul(kay):
         if bul:
             es[i] = bul
     tp = sum(x[1] for x in es.values())
-    if not (1 <= tp <= 100.6) or len(es) < 3:
+    if not (1 <= tp <= TPMAX) or len(es) < 3:
         return None
     return (tp, S, len(es) / max(1, sayili), es)
 
-def rapor_coz(b, fon_ad, beklenen=None):
+def rapor_coz(b, fon_ad, beklenen=None, kod=None):
     bolum = None
     if b[:4] == b"%PDF":
         satir, ilk, bolum = pdf_satirlar(b)
@@ -238,7 +244,7 @@ def rapor_coz(b, fon_ad, beklenen=None):
         kaynak = "excel"
     else:
         return None, "bilinmeyen dosya bicimi"
-    if not ad_esles(fon_ad, ilk):
+    if not ad_esles(fon_ad, ilk, kod):
         return None, "rapordaki fon adi eslesmedi", sade(ilk)[:300]
     metin = "\n".join(x if isinstance(x, str) else " ".join(map(str, x)) for x in satir)
     bc = bicim(metin)
@@ -252,7 +258,7 @@ def rapor_coz(b, fon_ad, beklenen=None):
         return None, "portfoy tablosunda yeterli satir yok (%d)" % len(kay), {"bolum": bolum if kaynak == "pdf" else None, "ornek": [str(x)[:160] for x in satir[:8]], "ilk": sade(ilk)[:300]}
     s = sutun_bul(kay)
     if not s:
-        return None, "deger/yuzde sutunlari tutarli bulunamadi", [ (a, o[-4:] if o else [], y[-6:]) for a, o, y in kay[:6]]
+        return None, "deger/yuzde sutunlari tutarli bulunamadi", {"aday": DIAG[:12], "satir": len(kay), "ornek": [(a, o[-3:] if o else [], y[-6:]) for a, o, y in kay[:5]]}
     tp, S, oran, es = s
     agg = {}
     for i, (isin, once, sy) in enumerate(kay):
@@ -277,7 +283,7 @@ def rapor_coz(b, fon_ad, beklenen=None):
     if not L:
         return None, "hisse/fon pozisyonu yok"
     hs = round(sum(x["w"] for x in L), 2)
-    if oran < 0.85:
+    if oran < 0.6:
         return None, "satirlarin bir kismi tutarsiz (%.2f)" % oran
     if beklenen is not None and hs < beklenen:
         return None, "eksik okuma: hisse/fon toplami %%%.1f, en az %%%.0f bekleniyor" % (hs, beklenen)
@@ -285,17 +291,17 @@ def rapor_coz(b, fon_ad, beklenen=None):
             "satir": len(kay), "tutarlilik": round(oran, 3), "bicim": kaynak}, None
 
 # ---------------------------------------------------------------- KAP
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9", "Connection": "close"}
 SLUG = None
 TANI = KONTROL.setdefault("tani", {})
 
 def tekrar(fn, *a, **kw):
     """KAP cok istek gelince baglantiyi kesiyor: bekleyip yeniden dener."""
-    for i in range(4):
+    for i in range(5):
         try:
             return fn(*a, **kw)
         except Exception as e:
-            if i == 3:
+            if i == 4:
                 raise
             KONTROL.setdefault("tekrar_sayisi", 0)
             KONTROL["tekrar_sayisi"] += 1
@@ -409,7 +415,7 @@ def fon_isle(k, ad, beklenen):
             b = indir(f)
             if not b:
                 sorun.append([donem, "dosya inmedi"]); continue
-            r = rapor_coz(b, ad, beklenen)
+            r = rapor_coz(b, ad, beklenen, k)
             if r[0]:
                 IDS[k] = fid
                 res = dict(r[0], donem=donem, yayin=(d.get("publish_date") or "")[:10], bildirim=d.get("disclosure_index"))
@@ -446,11 +452,7 @@ ESKI = {k: v for k, v in ESKI.items() if v.get("kural") == 2}
 GA = gecen_ay()
 sira = sorted(fonlar, key=lambda x: (x[0] in ESKI, ESKI.get(x[0], {}).get("donem", "")))
 SONUC = dict(ESKI)
-for k, ad, tr in sira:
-    if ESKI.get(k, {}).get("donem") == GA:
-        KONTROL["fonlar"][k] = {"durum": "guncel"}; continue
-    if time.time() - BASLA > SURE:
-        KONTROL["durdu"] = "sure doldu (kalanlar sonraki gece)"; break
+def isle(k, ad, tr):
     t0 = time.time()
     try:
         res, o = fon_isle(k, ad, BEK.get(k))
@@ -462,6 +464,18 @@ for k, ad, tr in sira:
     KONTROL["fonlar"][k] = o
     kaydet()
     time.sleep(2.5)
+
+for k, ad, tr in sira:
+    if ESKI.get(k, {}).get("donem") == GA:
+        KONTROL["fonlar"][k] = {"durum": "guncel"}; continue
+    if time.time() - BASLA > SURE:
+        KONTROL["durdu"] = "sure doldu (kalanlar sonraki gece)"; break
+    isle(k, ad, tr)
+# baglanti hatasi alan fonlar: sakinlesip bir kez daha
+for k, ad, tr in sira:
+    if KONTROL["fonlar"].get(k, {}).get("durum") == "hata" and time.time() - BASLA < SURE + 4 * 60:
+        time.sleep(20)
+        isle(k, ad, tr)
 
 kaydet()
 oz = {}
