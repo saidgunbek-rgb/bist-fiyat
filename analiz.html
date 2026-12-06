@@ -110,7 +110,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 .eb-k ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.55;color:#d1d5db}.eb-k li{margin:3px 0}.eb-n{margin-top:10px;font-size:12px;line-height:1.55;color:#a5b4c4}
 .eb-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.eb-t{border:1.5px solid;border-radius:10px;padding:8px 10px}.eb-tn{font-weight:800;font-size:15px}.eb-ts{font-size:12.5px;color:#e5e7eb;margin-top:1px}.eb-tg{font-size:12px;color:#cbd5e1;margin-top:2px;line-height:1.35}
 </style><style>@media (min-width:700px){main{max-width:1400px!important}body{max-width:1400px!important}html.fr body{max-width:none!important}}</style>
-<style>.gecis{display:flex;gap:8px;margin:8px 0 6px}.gecis a{flex:1;text-align:center;padding:9px 6px;border-radius:12px;font-size:13.5px;font-weight:700;background:#242739;color:#9a9ab0;border:1px solid transparent}.gecis a.on{background:rgba(139,124,246,.2);color:#8b7cf6;border-color:#8b7cf6}</style>
+<style>#hislk>summary::-webkit-details-marker{display:none}.gecis:empty{display:none}.gecis{display:flex;gap:8px;margin:8px 0 6px}.gecis a{flex:1;text-align:center;padding:9px 6px;border-radius:12px;font-size:13.5px;font-weight:700;background:#242739;color:#9a9ab0;border:1px solid transparent}.gecis a.on{background:rgba(139,124,246,.2);color:#8b7cf6;border-color:#8b7cf6}</style>
 </head><body>
 <a href="./" style="font-size:13.5px">‹ Panele dön</a>
 <div class="gecis" id="gecis"></div>
@@ -850,8 +850,8 @@ function hisBirles(r){var j=r[0]||{stocks:{}},b=r[1];j.stocks=j.stocks||{};SECIL
 function hisGrup(z){return /YENİ DİP/.test(z)?"dip":/DİBE|ALIM/.test(z)?"alim":/SATIŞ/.test(z)?"satis":"bekle";}
 function hisEk(){var gl=document.querySelector("#hissekutu .gl");if(gl)gl.innerHTML="🏷️ Seçili hisse <span>· listeden ya da aramadan seç</span>";
   if(document.getElementById("hisara"))return;var kt=document.getElementById("hissekutu"),w=document.createElement("div");w.style.marginTop="8px";
-  w.innerHTML='<input id="hisara" type="search" autocomplete="off" placeholder="🔎 Hisse ara: kod ya da ad ('+Object.keys(H.stocks).filter(function(k){return !ENDK(k);}).length+' hisse)" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid #4a4a66;background:rgba(255,255,255,.04);color:inherit;font-size:15px"><div class="row" id="hissonuc" style="margin-top:6px"></div><details id="hislk" style="margin-top:8px"'+(ls("his-liste-kapali")==="1"?"":" open")+'><summary style="cursor:pointer;font-weight:700;font-size:14px">📋 Hisse listesi · süz ve sırala</summary><div id="hisliste" style="margin-top:8px"><div style="color:var(--mut);font-size:13px">⏳ Hisselerin durumu hesaplanıyor…</div></div></details>';kt.appendChild(w);
-  document.getElementById("hislk").addEventListener("toggle",function(){ls("his-liste-kapali",this.open?"0":"1");});setTimeout(hisHazirla,80);}
+  w.innerHTML='<input id="hisara" type="search" autocomplete="off" placeholder="🔎 Hisse ara: kod ya da ad ('+Object.keys(H.stocks).filter(function(k){return !ENDK(k);}).length+' hisse)" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid #4a4a66;background:rgba(255,255,255,.04);color:inherit;font-size:15px"><div class="row" id="hissonuc" style="margin-top:6px"></div><details id="hislk" style="margin-top:8px" open><summary onclick="return false" style="cursor:default;list-style:none;font-weight:700;font-size:14px">📋 Hisse listesi · süz ve sırala</summary><div id="hisliste" style="margin-top:8px"><div style="color:var(--mut);font-size:13px">⏳ Hisselerin durumu hesaplanıyor…</div></div></details>';kt.appendChild(w);
+  setTimeout(hisHazirla,80);}
 function hisHazirla(){try{hisRozet();}catch(e){}hisListe();}
 function hisRozet(){if(HROZ)return HROZ;var anah=(H.updatedAt||"")+"|"+B100U+"|"+Object.keys(H.stocks).length;
   try{var c0=JSON.parse(localStorage.getItem("his-roz")||"null");if(c0&&c0.a===anah&&c0.v){HROZ=c0.v;return HROZ;}}catch(e){}
@@ -1118,6 +1118,5 @@ ilk.then(baslat).catch(function(er){document.documentElement.classList.remove("f
 })();
 </script><script>(function(){try{var q=location.search,L;if(/[?&]k=altin/.test(q))return;
 if(/[?&]k=fon/.test(q))L=[["💼 Fonlar","fonlar.html",0],["📊 Fon analizi","analiz.html?k=fon",1]];
-else if(/[?&]k=hisse/.test(q))L=[["📈 Hızlı hisse","analiz.html",0],["📋 Hisse analizi","analiz.html?k=hisse",1]];
-else L=[["📈 Hızlı hisse","analiz.html",1],["📋 Hisse analizi","analiz.html?k=hisse",0]];
-var bs=document.querySelector("#baslik .t-bist");if(bs&&!/[?&]k=(altin|fon)/.test(q)){var hs=/[?&]k=hisse/.test(q);bs.textContent=hs?"📋 Hisse analizi":"📈 Hızlı hisse";document.title=hs?"Hisse analizi":"Hızlı hisse";}var g=document.getElementById("gecis");if(!g)return;g.innerHTML=L.map(function(x){return'<a href="'+x[1]+'"'+(x[2]?' class="on"':'')+'>'+x[0]+'</a>';}).join("");}catch(e){}})();</script></body></html>
+else L=null;
+var bs=document.querySelector("#baslik .t-bist");if(bs&&!/[?&]k=(altin|fon)/.test(q)){var hs=/[?&]k=hisse/.test(q);bs.textContent=hs?"📋 Hisse analizi":"📈 Hızlı hisse";document.title=hs?"Hisse analizi":"Hızlı hisse";}var g=document.getElementById("gecis");if(!g||!L)return;g.innerHTML=L.map(function(x){return'<a href="'+x[1]+'"'+(x[2]?' class="on"':'')+'>'+x[0]+'</a>';}).join("");}catch(e){}})();</script></body></html>
