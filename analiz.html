@@ -553,7 +553,7 @@ function kararTrend(DUR,DIP){try{DUR=String(DUR||"");if(!CD||!CI)return"";var L=
       var TS2=teySon(),eL=CI.ema[B.n][CD.length-1];if(TS2.pv&&eL!=null){var su=CD[CD.length-1][4]>eL;if(su!==B.up)kh+='<br><span style="color:#fbbf24">⚠ '+(hw?"Bu hafta":"Gün içi")+' fiyat şu an EMA '+B.n+'\'ün '+(su?"üstünde":"altında")+'. '+(hw?"Hafta":"Gün")+' böyle kapanırsa '+(B.ok?"ters yönde yeni kırılım başlar.":"bu kırılım boşa çıkar.")+'</span>';}}}catch(_){}
   return'<div style="font-size:12.5px;margin:0 0 9px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.06);line-height:1.55">'+'<span style="color:#9a9ab0">Kısa vade ('+(hw?"haftalık":"günlük")+'):</span> <span style="color:#e6e6ee">'+t.replace(/^(▲|▼|◆)/,'<b style="color:'+r+'">$1</b>')+'</span>'+uzH+kh+tey+sat+dipH+'</div>';}catch(e){return"";}}
 function hacimRozet(){try{var hw=MUM==="h",bir=hw?"hafta":"gün",st='display:inline-block;padding:5px 9px;border-radius:9px;border:1px solid #3a3d58;background:#1b1d2a;font-size:11.5px;line-height:1.3;color:#cfd0e0';
-  if(typeof FONMOD!=="undefined"&&FONMOD)return'<div style="'+st+'">📊 Hacim<br><span style="color:#8a8ca4">fonlarda borsa hacmi yok</span></div>';
+  if(typeof FONMOD!=="undefined"&&FONMOD)return"";
   var L=teySon().i,v=CD[L]?CD[L][5]||0:0,top=0,say=0;for(var i=L-1;i>=0&&i>=L-20;i--){var x=CD[i][5]||0;if(x>1){top+=x;say++;}}
   if(v<=1||say<10||top/say<=1||!(D[D.length-1][5]>1&&D[D.length-2][5]>1))return'<div style="'+st+'">📊 Hacim<br><span style="color:#8a8ca4">veri yok</span></div>';
   var r=v/(top/say),et=r>=1.5?"YÜKSEK":r<=0.7?"DÜŞÜK":"NORMAL",rk=r>=1.5?"#7dd3fc":r<=0.7?"#9a9cb4":"#e6e6ee";
