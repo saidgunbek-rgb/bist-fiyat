@@ -110,9 +110,11 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 .eb-k ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.55;color:#d1d5db}.eb-k li{margin:3px 0}.eb-n{margin-top:10px;font-size:12px;line-height:1.55;color:#a5b4c4}
 .eb-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.eb-t{border:1.5px solid;border-radius:10px;padding:8px 10px}.eb-tn{font-weight:800;font-size:15px}.eb-ts{font-size:12.5px;color:#e5e7eb;margin-top:1px}.eb-tg{font-size:12px;color:#cbd5e1;margin-top:2px;line-height:1.35}
 </style><style>@media (min-width:700px){main{max-width:1400px!important}body{max-width:1400px!important}html.fr body{max-width:none!important}}</style>
+<style>.gecis{display:flex;gap:8px;margin:8px 0 6px}.gecis a{flex:1;text-align:center;padding:9px 6px;border-radius:12px;font-size:13.5px;font-weight:700;background:#242739;color:#9a9ab0;border:1px solid transparent}.gecis a.on{background:rgba(139,124,246,.2);color:#8b7cf6;border-color:#8b7cf6}</style>
 </head><body>
 <a href="./" style="font-size:13.5px">‹ Panele dön</a>
-<h1 id="baslik"><span class="t-bist">📈 Analiz</span><span class="t-alt"><span class="t-ak">🥇 Altın · Gümüş</span><span class="t-fk">💼 Fonlar</span></span></h1>
+<div class="gecis" id="gecis"></div>
+<h1 id="baslik"><span class="t-bist">📈 Analiz</span><span class="t-alt"><span class="t-ak">🥇 Altın · Gümüş</span><span class="t-fk">📊 Fon analizi</span></span></h1>
 <div class="sub" id="sub"><span class="t-bist">Günlük mum grafiği · Fibonacci · EMA · Supertrend · WaveTrend</span><span class="t-alt"><span class="t-ak">Gram ve ons altın, gram ve ons gümüş · günlük mum grafiği · Fibonacci · EMA · Supertrend · WaveTrend</span><span class="t-fk">Seçtiğin hisse ve tematik fonlar · günlük fiyat · Fibonacci bölgeleri · durum · kademeli alım</span></span></div>
 <div id="uyari"></div>
 <details class="tum" id="panelk" open style="display:none"><summary id="panels">📣 Panel haberleri</summary><div id="panelhab" style="margin-top:8px"></div></details>
@@ -1114,4 +1116,8 @@ if(PANEL){var pk0=document.getElementById("panelk");Array.prototype.forEach.call
 var ilk=PANEL?Promise.reject("panel"):HISMOD?Promise.all([yukle(VERI_URL,"analiz.json"),yukle(B100_URL,"bist100.json").catch(function(){return null;})]).then(hisBirles):FONMOD?yukle(FON_URL,"fon-analiz.json").then(fonHazirla):ALTMOD?(window.ALTIN?Promise.resolve(window.ALTIN):yukle(ALTIN_URL,"altin.json")):(window.VERI?Promise.resolve(window.VERI):yukle(VERI_URL,"analiz.json"));
 ilk.then(baslat).catch(function(er){document.documentElement.classList.remove("fonyuk");if(er==="panel")return;document.getElementById("uyari").innerHTML='<div class="warn">'+(FONMOD?"Fon verisine":ALTMOD?"Altın verisine":"Analiz verisine")+' şu an ulaşılamadı. İnternet bağlantını kontrol edip sayfayı yenile.</div>';});
 })();
-</script></body></html>
+</script><script>(function(){try{var q=location.search,L;if(/[?&]k=altin/.test(q))return;
+if(/[?&]k=fon/.test(q))L=[["💼 Fonlar","fonlar.html",0],["📊 Fon analizi","analiz.html?k=fon",1]];
+else if(/[?&]k=hisse/.test(q))L=[["📈 Hızlı hisse","analiz.html",0],["📋 Hisse analizi","analiz.html?k=hisse",1]];
+else L=[["📈 Hızlı hisse","analiz.html",1],["📋 Hisse analizi","analiz.html?k=hisse",0]];
+var bs=document.querySelector("#baslik .t-bist");if(bs&&!/[?&]k=(altin|fon)/.test(q)){var hs=/[?&]k=hisse/.test(q);bs.textContent=hs?"📋 Hisse analizi":"📈 Hızlı hisse";document.title=hs?"Hisse analizi":"Hızlı hisse";}var g=document.getElementById("gecis");if(!g)return;g.innerHTML=L.map(function(x){return'<a href="'+x[1]+'"'+(x[2]?' class="on"':'')+'>'+x[0]+'</a>';}).join("");}catch(e){}})();</script></body></html>
