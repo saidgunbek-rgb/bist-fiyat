@@ -233,12 +233,41 @@ def satir_esle(kay, S):
         for a in range(len(sy)):
             for b_ in range(a + 1, len(sy)):
                 val, pc = sy[a], sy[b_]
-                if val > 0 and 0.005 < pc <= 100 and abs(val / S - pc) <= 0.011 + 0.01 * pc:
-                    if bul is None or val > bul[0]:
+                if val != 0 and 0.005 < abs(pc) <= 100 and (val > 0) == (pc > 0) and abs(val / S - pc) <= 0.011 + 0.01 * abs(pc):
+                    if bul is None or abs(val) > abs(bul[0]):
                         bul = (val, pc)
         if bul:
             es[i] = bul
     return es, sayili
+
+PCT = re.compile(r"-?\d{1,3}[.,]\d{2}%?")
+def pct_say(t):
+    t = t.rstrip("%")
+    return float(t.replace(",", ".")) if t.count(",") + t.count(".") == 1 else None
+
+def yuzde_yedek(satirlar):
+    """Son care (TL degeri okunamayan raporlar): satir sonundaki iki yuzde (grup %, fon toplami %) okunur.
+    Dogrulama: yuzdelerin toplami %100'u asmaz; hisse/fon payi beklenenin altina dusmez (ust katmanda). TL degeri yazilmaz."""
+    kay, es = [], {}
+    for r in satirlar:
+        if not isinstance(r, str):
+            continue
+        tok = r.split()
+        if len(tok) < 4 or not (PCT.fullmatch(tok[-1]) and PCT.fullmatch(tok[-2])):
+            continue
+        a, b = pct_say(tok[-2]), pct_say(tok[-1])
+        if a is None or b is None or not (0.005 < abs(b) <= 100) or abs(b) > abs(a) + 0.011:
+            continue
+        isin = next((t for t in tok if ISIN.fullmatch(t)), None)
+        once = tok[:tok.index(isin)] if isin else tok[:-2]
+        if not isin:
+            tk = next((t for t in tok[:2] if re.fullmatch(r"[A-Z0-9]{3,6}\.E", t)), None)
+            if not tk:
+                continue
+            isin = "XK:" + tk[:-2]
+        es[len(kay)] = (0.0, b)
+        kay.append((isin, once, [a, b]))
+    return kay, es
 
 def nav_ile(kay, ilk):
     """Fon toplam degerine dayali okuma (tablo duzeni ne olursa olsun). Doner sutun_bul ile ayni bicimde ya da None."""
@@ -327,11 +356,22 @@ def rapor_coz(b, fon_ad, beklenen=None, kod=None):
         if x[2] and anah in gor:
             continue
         gor.add(anah); kay.append(x)
+    ham_sorun = None
     if len(kay) < 3:
-        return None, "portfoy tablosunda yeterli satir yok (%d)" % len(kay), {"bolum": bolum if kaynak == "pdf" else None, "ornek": [str(x)[:160] for x in satir[:8]], "ilk": sade(ilk)[:300]}
-    s = nav_ile(kay, ilk) or sutun_bul(kay)
+        ham_sorun = ("portfoy tablosunda yeterli satir yok (%d)" % len(kay), {"bolum": bolum if kaynak == "pdf" else None, "ornek": [str(x)[:160] for x in satir[:8]], "ilk": sade(ilk)[:300]})
+        s = None
+    else:
+        s = nav_ile(kay, ilk) or sutun_bul(kay)
+    yedek = False
     if not s:
         HAM(kod, satir)
+        k2, e2 = yuzde_yedek(satir)
+        tp2 = sum(x[1] for x in e2.values())
+        if len(e2) >= 3 and 1 <= tp2 <= 100.8:
+            kay, s, yedek = k2, (tp2, 0, 1.0, e2), True
+    if not s and ham_sorun:
+        return None, ham_sorun[0], ham_sorun[1]
+    if not s:
         return None, "deger/yuzde sutunlari tutarli bulunamadi", {"aday": DIAG[:12], "satir": len(kay), "ornek": [(a, o[-3:] if o else [], y[-6:]) for a, o, y in kay[:5]]}
     tp, S, oran, es = s
     agg = {}
@@ -351,7 +391,9 @@ def rapor_coz(b, fon_ad, beklenen=None, kod=None):
         if d["t"] == "borclanma":
             continue
         d["w"] = round(d["w"], 2); d["tl"] = round(d["tl"])
-        d["yab"] = not d["isin"].startswith("TR")
+        d["yab"] = not (d["isin"].startswith("TR") or d["isin"].startswith("XK:"))
+        if yedek:
+            d["tl"] = 0
         L.append(d)
     L.sort(key=lambda x: -x["w"])
     if not L:
@@ -364,7 +406,7 @@ def rapor_coz(b, fon_ad, beklenen=None, kod=None):
         HAM(kod, satir)
         return None, "eksik okuma: hisse/fon toplami %%%.1f, en az %%%.0f bekleniyor" % (hs, beklenen)
     return {"poz": L[:10], "ilk10": round(sum(x["w"] for x in L[:10]), 2), "toplam_menkul": round(tp, 2), "hisse_toplam": hs, "kural": 2,
-            "satir": len(kay), "tutarlilik": round(oran, 3), "bicim": kaynak}, None
+            "satir": len(kay), "tutarlilik": round(oran, 3), "bicim": kaynak, "dogrulama": "yuzde" if yedek else "deger"}, None
 
 # ---------------------------------------------------------------- KAP
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "tr-TR,tr;q=0.9", "Connection": "close"}
