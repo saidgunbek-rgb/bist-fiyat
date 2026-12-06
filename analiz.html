@@ -1117,6 +1117,5 @@ var ilk=PANEL?Promise.reject("panel"):HISMOD?Promise.all([yukle(VERI_URL,"analiz
 ilk.then(baslat).catch(function(er){document.documentElement.classList.remove("fonyuk");if(er==="panel")return;document.getElementById("uyari").innerHTML='<div class="warn">'+(FONMOD?"Fon verisine":ALTMOD?"Altın verisine":"Analiz verisine")+' şu an ulaşılamadı. İnternet bağlantını kontrol edip sayfayı yenile.</div>';});
 })();
 </script><script>(function(){try{var q=location.search,L;if(/[?&]k=altin/.test(q))return;
-if(/[?&]k=fon/.test(q))L=[["💼 Fonlar","fonlar.html",0],["📊 Fon analizi","analiz.html?k=fon",1]];
-else L=null;
+L=null;
 var bs=document.querySelector("#baslik .t-bist");if(bs&&!/[?&]k=(altin|fon)/.test(q)){var hs=/[?&]k=hisse/.test(q);bs.textContent=hs?"📋 Hisse analizi":"📈 Hızlı hisse";document.title=hs?"Hisse analizi":"Hızlı hisse";}var g=document.getElementById("gecis");if(!g||!L)return;g.innerHTML=L.map(function(x){return'<a href="'+x[1]+'"'+(x[2]?' class="on"':'')+'>'+x[0]+'</a>';}).join("");}catch(e){}})();</script></body></html>
