@@ -904,7 +904,7 @@ function ALTN(k){return !!(H&&H.stocks[k]&&H.stocks[k].grup==="altin");}
 var HABER=null;
 /* ---- Panel haberleri: panelin kendi verisinden (gunluk mumlar) hesaplanan durum ve gelisme notlari. Yorum/tavsiye degil, olculen sey yazilir. */
 function panelHaber(){if(!/[?&]panel=1/.test(location.search))return;var kt=document.getElementById("panelk"),el=document.getElementById("panelhab");if(!kt||!el||!H||!H.stocks)return;
-  var G={dip:[9,"bk","Dibe yakın: son 1 yılın en alt bölgesinde"],gup:[8,"up","Yükselişe devam edenler: son günde sert yükselenler"],gdn:[8,"dn","Bugün en az %3 düşenler"],emu:[7,"up","Fiyatı EMA 50'nin üstüne çıkanlar (son 5 iş günü)"],emd:[7,"dn","Fiyatı EMA 50'nin altına inenler (son 5 iş günü)"],stu:[7,"up","Supertrend yükselişe dönenler (son 5 iş günü)"],std:[7,"dn","Supertrend düşüşe dönenler (son 5 iş günü)"],rlo:[6,"bk","RSI 30 altında (aşırı satım bölgesi)"],rhi:[6,"bk","RSI 70 üstünde (aşırı alım bölgesi)"],rup:[6,"up","RSI 30'un altından çıkanlar (son 5 iş günü)"],mup:[6,"up","Yükselişe devam edenler: son 1 ayda belirgin yükselenler"],mdn:[6,"dn","Son 1 ayda belirgin düşenler"],wup:[5,"up","WaveTrend dipte yukarı kesişenler (son 5 iş günü)"],wdn:[5,"dn","WaveTrend tepede aşağı kesişenler (son 5 iş günü)"],zrv:[5,"up","Yükselişe devam edenler: 1 yıllık zirveye çok yakın"]};
+  var G={dip:[9,"bk","Dibe yakın: son 1 yılın en alt bölgesinde"],dkr:[9,"dn","Dibi kıranlar: son 60 işlem gününün en düşük kapanışını son 3 işlem gününde aşağı kıranlar"],gup:[8,"up","Yükselişe devam edenler: son günde sert yükselenler"],gdn:[8,"dn","Bugün en az %3 düşenler"],emu:[7,"up","Fiyatı EMA 50'nin üstüne çıkanlar (son 5 iş günü)"],emd:[7,"dn","Fiyatı EMA 50'nin altına inenler (son 5 iş günü)"],stu:[7,"up","Supertrend yükselişe dönenler (son 5 iş günü)"],std:[7,"dn","Supertrend düşüşe dönenler (son 5 iş günü)"],rlo:[6,"bk","RSI 30 altında (aşırı satım bölgesi)"],rhi:[6,"bk","RSI 70 üstünde (aşırı alım bölgesi)"],rup:[6,"up","RSI 30'un altından çıkanlar (son 5 iş günü)"],mup:[6,"up","Yükselişe devam edenler: son 1 ayda belirgin yükselenler"],mdn:[6,"dn","Son 1 ayda belirgin düşenler"],wup:[5,"up","WaveTrend dipte yukarı kesişenler (son 5 iş günü)"],wdn:[5,"dn","WaveTrend tepede aşağı kesişenler (son 5 iş günü)"],zrv:[5,"up","Yükselişe devam edenler: 1 yıllık zirveye çok yakın"]};
   var out={},toplam=0,SIG={};function P(x,g){return x.toFixed(g==null?1:g).replace(".",",");}
   var SIGAD={emu:"EMA 50",stu:"Supertrend",rup:"RSI",wup:"WaveTrend"};
   function ekle(g,k,ad,v){(out[g]=out[g]||[]).push({k:k,ad:ad,v:v});toplam++;if(SIGAD[g]){var q=SIG[k]=SIG[k]||{ad:ad,l:[]};q.l.push(SIGAD[g]);}}
@@ -916,6 +916,7 @@ function panelHaber(){if(!/[?&]panel=1/.test(location.search))return;var kt=docu
     var pos=hi>lo?(c-lo)/(hi-lo):null;
     if(pos!=null&&pos<=0.214)ekle("dip",k,ad,"dipten %"+P((c/lo-1)*100)+" yukarıda");
     else if(c>=0.97*hi)ekle("zrv",k,ad,"zirveden %"+P((1-c/hi)*100)+" aşağıda");
+    if(n>=63){var l60=1e18;for(i=n-62;i<=n-3;i++){if(d[i][4]<l60)l60=d[i][4];}for(i=n-2;i<=n;i++){if(d[i][4]<l60){ekle("dkr",k,ad,gun(i));break;}}}
     for(i=n;i>n-5&&i>1;i--){var e=R.ema[50];
       if(e[i]!=null&&e[i-1]!=null){if(d[i][4]>e[i]&&d[i-1][4]<=e[i-1]){ekle("emu",k,ad,gun(i));break;}
         if(d[i][4]<e[i]&&d[i-1][4]>=e[i-1]){ekle("emd",k,ad,gun(i));break;}}}
@@ -930,7 +931,7 @@ function panelHaber(){if(!/[?&]panel=1/.test(location.search))return;var kt=docu
 var PHO=null,PHT="yuk";
 var PHA={};
 function phCiz(){var kt=document.getElementById("panelk"),el=document.getElementById("panelhab");if(!PHO||!kt||!el)return;var out=PHO.out,G=PHO.G;
-  var S5=[["gdn","🔻 Düşerken",["gdn"]],["dip","🟡 Dibe yakın",["dip"]],["st","🔄 Supertrend",["stu","std"]],["rsi","📉 RSI",["rup","rlo","rhi"]],["yd","🟢 Yükselişe devam",["mup","gup","zrv"]]];
+  var S5=[["gdn","🔻 Düşerken",["gdn"]],["dip","🟡 Dibe yakın",["dip"]],["dkr","🕳️ Dibi kıranlar",["dkr"]],["st","🔄 Supertrend",["stu","std"]],["rsi","📉 RSI",["rup","rlo","rhi"]],["yd","🟢 Yükselişe devam",["mup","gup","zrv"]]];
   function sv(g,x){var v=String(x.v);if(g==="dip")return v.replace("dipten ","").replace(" yukarıda","");if(g==="stu")return"▲ "+v.replace(" gün önce","g");if(g==="std")return"▼ "+v.replace(" gün önce","g");if(g==="rup")return"30↑ "+v.replace(" gün önce","g");if(g==="rlo")return"30↓ "+v.replace("RSI ","");if(g==="rhi")return"70↑ "+v.replace("RSI ","");if(g==="zrv")return"zirve";return v;}
   var ic={up:"🟢",dn:"🔴",bk:"🟡"};
   var rows=S5.map(function(s){var it=[];s[2].forEach(function(g){(out[g]||[]).forEach(function(x){it.push({g:g,x:x});});});return{id:s[0],t:s[1],it:it,gs:s[2]};}).filter(function(r){return r.it.length;});
