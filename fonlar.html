@@ -58,7 +58,7 @@ canvas{width:100%;height:150px;display:block}
 #kcv{height:auto;aspect-ratio:520/330;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .tbs{display:flex;gap:8px;margin:0 0 10px}.tbs button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--mut);font-size:13px;font-weight:700;font-family:inherit}.tbs button.on{border-color:#8b7cf6;color:#fff;background:#241f45}.tahd .dur{font-size:12px;color:var(--mut);margin:0 0 8px;line-height:1.5}.tahd .dur b{color:#facc15}.tahd table{width:100%;border-collapse:collapse}.tahd th{font-size:11px;color:var(--mut);text-align:right;padding:5px 4px;border-bottom:1px solid var(--ln);font-weight:600}.tahd th:first-child{text-align:left}.tahd td{padding:9px 4px;border-bottom:1px solid #2a2d42;font-size:13.5px;text-align:right;white-space:nowrap}.tahd td:first-child{text-align:left;white-space:normal}.tahd td b{font-size:15px}.tahd td,.tahd th{background:transparent!important;position:static!important}.tahd td:first-child{min-width:92px}.tahd td small{display:block;white-space:nowrap;color:var(--mut);font-size:10.5px;margin-top:1px}.tahd .u{color:#4ade80}.tahd .d{color:#f87171}.tahd .m{color:var(--mut)}.tahd .h{font-size:12.5px;font-weight:700;margin:12px 0 4px}.gecis{display:flex;gap:8px;margin:8px 0 6px}.gecis a{flex:1;text-align:center;padding:9px 6px;border-radius:12px;font-size:13.5px;font-weight:700;background:#242739;color:#9a9ab0;border:1px solid transparent}.gecis a.on{background:rgba(139,124,246,.2);color:#8b7cf6;border-color:#8b7cf6}</style><style>.fdr{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;margin:0 0 12px}.fdr .fdt{font-size:12.5px;font-weight:700;margin-bottom:2px}.fdr .fdl{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid var(--ln);font-size:13px}.fdr .fdl:first-of-type{border-top:0}.fdr .fdi{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#0d0d16}.fdr .fdn{flex:1}.fdr .fdn small{display:block;color:var(--mut);font-size:11.5px;margin-top:1px}.fdr .fdd{font-weight:700;font-size:12px;white-space:nowrap}</style>
 <style>@media (min-width:700px){main{max-width:1400px!important}body{max-width:1400px!important}html.fr body{max-width:none!important}}</style>
-</head><body>
+<style>.ytr{margin:6px 0}#ytb{width:100%;padding:10px;border-radius:12px;border:1px solid #3c3f58;background:transparent;color:#a594ff;font-size:13.5px;font-weight:700;font-family:inherit}#ytw{display:none}html.yt body>*:not(#tw):not(#ytw):not(#ov):not(#bp):not(script):not(style){display:none!important}html.yt #tw{position:fixed;inset:0;z-index:50;margin:0;border-radius:0;max-height:none;height:100%;overflow:auto;padding-top:44px;background:#14151d}html.yt #ytw{display:block;position:fixed;inset:0;z-index:70;pointer-events:none;text-align:right;padding:6px 10px;box-sizing:border-box}html.yt #ytk{pointer-events:auto;display:inline-block;padding:7px 14px;border-radius:18px;background:#241f45;color:#fff;border:1px solid #8b7cf6;font-size:13px;font-weight:700;font-family:inherit}html.ytd #tw{inset:auto;top:0;left:0;width:100vh;height:100vw;transform:rotate(90deg) translateY(-100%);transform-origin:top left}html.ytd #ytw{inset:auto;top:0;left:0;width:100vh;height:100vw;transform:rotate(90deg) translateY(-100%);transform-origin:top left}</style></head><body>
 <div><a href="index.html">‹ Panele dön</a></div>
 
 <h1>💼 Fonlar</h1>
@@ -74,8 +74,10 @@ canvas{width:100%;height:150px;display:block}
 <details class="sut" id="sutk" open><summary onclick="return false" style="cursor:default;list-style:none">⚙️ Sütunları seç</summary><div id="sut"></div></details>
 <div class="flt" id="flt"></div>
 <div class="nt" id="bilgi"></div>
+<div class="ytr"><button id="ytb">⤢ Tabloyu yatay aç</button></div>
 <div class="tw" id="tw"><table id="tb"></table></div>
 <div class="nt" id="not"></div>
+<div id="ytw"><button id="ytk">✕ Kapat</button></div>
 <div id="ov"></div><div id="bp"></div>
 <script>
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -409,4 +411,11 @@ function alert4(){var el=document.getElementById("ksug");if(el)el.innerHTML='<di
 document.addEventListener("change",function(e){var t=e.target;if(t&&(t.id==="koz1"||t.id==="koz2")){if(t.id==="koz1"){KA.ozB=t.value;ss("fonlar-koz1",t.value);}else{KA.ozE=t.value;ss("fonlar-koz2",t.value);}karCiz();}});
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="kara"){KA.ara=e.target.value;karSug();}});
 yukle();
-</script></body></html>
+</script><script>(function(){try{if(location.hash!=="#don")return;var x=JSON.parse(localStorage.getItem("fonlar-don")||"null");localStorage.removeItem("fonlar-don");if(!x||!(Date.now()-x.t<3600000)||!(x.y>0))return;var n=0,t=setInterval(function(){n++;var h=document.documentElement.scrollHeight;if(h>=x.y+window.innerHeight||n>40){clearInterval(t);window.scrollTo(0,Math.min(x.y,Math.max(0,h-window.innerHeight)));}},150);}catch(e){}})();</script><script>(function(){var YT=false,YK=false,Y0=0,de=document.documentElement;
+function dur(){de.classList.toggle("ytd",YT&&!YK&&innerHeight>innerWidth);}
+function ac(){Y0=window.pageYOffset||0;YT=true;YK=false;de.classList.add("yt");window.scrollTo(0,0);dur();
+  try{var fs=de.requestFullscreen||de.webkitRequestFullscreen;if(fs){Promise.resolve(fs.call(de)).then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock("landscape").then(function(){YK=true;dur();});throw 0;}).catch(function(){dur();});}}catch(e){}}
+function kapat(){YT=false;YK=false;de.classList.remove("yt","ytd");try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();}catch(e){}setTimeout(function(){window.scrollTo(0,Y0);},50);}
+document.getElementById("ytb").onclick=ac;document.getElementById("ytk").onclick=kapat;
+document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&YT)kapat();});
+window.addEventListener("resize",function(){if(YT)dur();});})();</script></body></html>

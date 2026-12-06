@@ -146,7 +146,7 @@ function bant(t){if(gos||window.top!==window)return;gos=1;var z=t&&t.length>15?n
  if(document.body)ek();else document.addEventListener("DOMContentLoaded",ek);}
 window.fetch=function(){return of.apply(this,arguments).then(function(r){try{var k=r.headers.get("x-onbellek");if(k)bant(k);}catch(e){}return r;});};})();</script>
 <style>@media (min-width:700px){main{max-width:1400px!important}body{max-width:1400px!important}html.fr body{max-width:none!important}}</style>
-<style>.pfa{display:block;width:100%;margin:6px 0;padding:11px;border-radius:12px;border:1px solid var(--p,#7c6cff);background:transparent;color:var(--p,#a594ff);font-size:14px;font-weight:700;font-family:inherit}</style></head><body>
+<style>.pfa{display:block;width:100%;margin:6px 0;padding:11px;border-radius:12px;border:1px solid var(--p,#7c6cff);background:transparent;color:var(--p,#a594ff);font-size:14px;font-weight:700;font-family:inherit}</style><style>.gyt{float:right;margin-left:6px;padding:4px 10px;border-radius:10px;border:1px solid #3c3f58;background:transparent;color:#a594ff;font-size:12px;font-weight:700;font-family:inherit}.gfw.tamg{position:fixed;inset:0;z-index:300;margin:0;border-radius:0;padding:8px 13px;overflow:hidden;background:#1b1d29;border:0;display:flex;flex-direction:column}.gfw.tamg .gfh{padding-right:0}.gfw.tamg.dg{inset:auto;top:0;left:0;width:100vh;height:100vw;transform:rotate(90deg) translateY(-100%);transform-origin:top left}.gfw.tamg #gssvg{max-height:calc(100vh - 135px)}.gfw.tamg.dg #gssvg{max-height:calc(100vw - 135px)}.gfw.tamg #gsar,.gfw.tamg #gstg{margin:3px 0}.gfw.tamg #gslg{display:none}</style></head><body>
 <div><a href="index.html">‹ Panele dön</a></div>
 <h1>Tematik fonlar</h1>
 <div class="sub" id="sub">Sektör / tema odaklı TEFAS fonları</div>
@@ -294,6 +294,14 @@ function seriYukle(cb){if(SERI)return cb();fetch("yabanci-seri.json?"+Date.now()
 var GS=null,GSK="";
 function gsFp(v){return v<1?v.toFixed(4):v<100?v.toFixed(3):v.toFixed(2);}
 function gsTr(s){return s.replace(".",",");}
+
+var GW=380,GYT=false,GYD=false;
+function gcx(e){return GYD?e.clientY:e.clientX;}
+function gYhesap(w,f){GYD=GYT&&window.innerHeight>window.innerWidth;w.classList.toggle("dg",GYD);
+  if(GYT){var aw=(GYD?window.innerHeight:window.innerWidth)-26,ah=(GYD?window.innerWidth:window.innerHeight)-135;GW=Math.max(380,Math.min(900,Math.round(250*aw/Math.max(120,ah))));}else GW=380;
+  setTimeout(function(){try{gsCiz(f);}catch(e){}},60);}
+function gYatay(f){var w=document.querySelector(".gfw");if(!w)return;GYT=!GYT;w.classList.toggle("tamg",GYT);var b=document.getElementById("gyt");if(b)b.textContent=GYT?"✕ Kapat":"⤢ Yatay";gYhesap(w,f);}
+window.addEventListener("resize",function(){var w=document.querySelector(".gfw");if(w&&GYT&&typeof FCUR!=="undefined")gYhesap(w,FCUR);});
 function gsKay(k){try{localStorage.setItem("yab-gor-"+k,JSON.stringify({gar:GS.gar,ema:GS.ema,fib:GS.fib,bist:GS.bist,rsi:GS.rsi,rse:GS.rse,s5:GS.s5,s13:GS.s13,s26:GS.s26,s52:GS.s52,fr:GS.fr,n:GS.n,tamam:GS.tamam}));}catch(e){}}
 function gsAc(k,N){var s={gar:12,ema:0,fib:0,bist:0,rsi:0,rse:0,s5:0,s13:0,s26:0,s52:0,fr:null,n:null};try{var x=JSON.parse(localStorage.getItem("yab-gor-"+k)||"null");if(x&&typeof x==="object"){["gar","bist"].forEach(function(a){if(x[a]!=null)s[a]=+x[a];});if(x.n>=8&&x.n<=N&&x.fr!=null){s.n=+x.n;s.fr=+x.fr;}}}catch(e){}return s;}
 function gsDonem(S,ay){var N=S.length;if(!ay)return[0,N];var son=S[N-1][0],Y_=+son.slice(0,4),M_=+son.slice(5,7)-ay,G_=+son.slice(8,10);while(M_<=0){M_+=12;Y_--;}
@@ -305,7 +313,7 @@ function gsEmaN(a,n){var o=[],i0=-1,i;for(i=0;i<a.length;i++){if(a[i]!=null){i0=
 function gsRsi(v,n){var o=[],ag=0,al=0;for(var i=0;i<v.length;i++){if(i<n){o.push(null);if(i>0){var d=v[i]-v[i-1];ag+=d>0?d:0;al+=d<0?-d:0;}if(i===n){ag/=n;al/=n;o[i]=al===0?100:100-100/(1+ag/al);}continue;}
   var d2=v[i]-v[i-1];ag=(ag*(n-1)+(d2>0?d2:0))/n;al=(al*(n-1)+(d2<0?-d2:0))/n;o.push(al===0?100:100-100/(1+ag/al));}return o;}
 function grafikFon(f){
-  var bas='<div class="gfw"><div class="gfh"><span>'+esc(f.k)+' · fiyat grafiği</span></div>';
+  var bas='<div class="gfw"><div class="gfh"><button class="gyt" id="gyt">⤢ Yatay</button><span>'+esc(f.k)+' · fiyat grafiği</span></div>';
   if(!SERI)return bas+'<div class="alt" style="padding:30px 0;text-align:center">Grafik yükleniyor…</div></div>';
   var S=SERI.fon&&SERI.fon[f.k];
   if(!S||S.length<3)return bas+'<div class="alt" style="padding:20px 0;text-align:center">Bu fonun grafik verisi henüz yok.</div></div>';
@@ -318,7 +326,7 @@ function gsCiz(f){var S=SERI.fon[f.k],N=S.length,v=S.map(function(p){return p[1]
   GS.n=Math.max(Math.min(8,N),Math.min(N,GS.n));GS.fr=Math.max(0,Math.min(N-GS.n,GS.fr));
   var fr=Math.round(GS.fr),n=GS.n,bit=Math.min(N,Math.ceil(fr+n)),bist=GS.bist,
       rs=GS.rsi&&!bist,ems=GS.ema&&!bist,fb=GS.fib&&!bist;
-  var W=380,H=rs?330:250,L=4,R=bist?48:50,T=8,B=18,RH=rs?62:0,hh=250-T-B,sag=0,e13=gsEma(v,13),e39=gsEma(v,39),SM=[[5,"s5","#a3e635"],[13,"s13","#fbbf24"],[26,"s26","#38bdf8"],[52,"s52","#f472b6"]].filter(function(a){return GS[a[1]]&&!bist;}).map(function(a){return{n:a[0],c:a[2],v:gsSma(v,a[0])};});
+  var W=GW,H=rs?330:250,L=4,R=bist?48:50,T=8,B=18,RH=rs?62:0,hh=250-T-B,sag=0,e13=gsEma(v,13),e39=gsEma(v,39),SM=[[5,"s5","#a3e635"],[13,"s13","#fbbf24"],[26,"s26","#38bdf8"],[52,"s52","#f472b6"]].filter(function(a){return GS[a[1]]&&!bist;}).map(function(a){return{n:a[0],c:a[2],v:gsSma(v,a[0])};});
   var BS=SERI.bist||[],bs=[];if(bist){var bj=0;S.forEach(function(p){while(bj<BS.length-1&&BS[bj+1][0]<=p[0])bj++;bs.push(BS.length&&BS[bj][0]<=p[0]?BS[bj][1]:null);});}
   var ser=[],i;
   if(bist){var f0=v[fr],b0=null;for(i=fr;i<bit;i++)if(bs[i]!=null){b0=bs[i];break;}
@@ -362,19 +370,19 @@ function gsCiz(f){var S=SERI.fon[f.k],N=S.length,v=S.map(function(p){return p[1]
   var lg=document.getElementById("gslg");
   lg.innerHTML=bist?'<span style="color:#a594ff">━ '+esc(f.k)+'</span> &nbsp; <span style="color:#f0957a">━ Nasdaq-100</span> &nbsp; · görünen aralığın başı = 100 (kıyas açıkken EMA, Fibonacci ve RSI gizlenir)':
     'Haftalık fon fiyatı'+(ems?' · <span style="color:#26a69a">━ EMA 13</span> <span style="color:#ef5350">━ EMA 39</span>':'')+SM.map(function(m){return' <span style="color:'+m.c+'">━ SMA '+m.n+'</span>';}).join("")+(fb?' · Fibonacci: son 52 haftanın en yükseği ve en düşüğü':'')+(rs?' · RSI 14 hafta (EMA yumuşatmalı)'+(GS.rse?' · <span style="color:#60a5fa">┅ RSI sinyal (EMA 9)</span>':''):'')+'<br>Sürükle: kaydır · iki parmak: yakınlaştır';}
-function gsBagla(f){var o=document.getElementById("gsv");if(!o||!SERI||!SERI.fon[f.k])return;var S=SERI.fon[f.k],N=S.length;
+var FCUR;function gsBagla(f){FCUR=f;var o=document.getElementById("gsv");if(!o||!SERI||!SERI.fon[f.k])return;var S=SERI.fon[f.k],N=S.length;
   Array.prototype.forEach.call(document.querySelectorAll("#gsar .gab"),function(b){b.onclick=function(){GS.gar=+b.getAttribute("data-gar");var d=gsDonem(S,GS.gar);GS.fr=d[0];GS.n=Math.max(8,Math.min(N,d[1]));gsKay(f.k);gsCiz(f);};});
   Array.prototype.forEach.call(document.querySelectorAll("#gstg .gab"),function(b){b.onclick=function(){var a=b.getAttribute("data-tg");GS[a]=GS[a]?0:1;gsKay(f.k);gsCiz(f);};});
   var P={},pn=0,sx=0,sf=0,sd=0,sn=0;
-  function gw(){var s=o.querySelector("svg");return s?s.getBoundingClientRect().width:300;}
-  function pw(){return gw()*(380-4-50)/380;}
-  o.onpointerdown=function(e){P[e.pointerId]=e.clientX;pn=Object.keys(P).length;try{o.setPointerCapture(e.pointerId);}catch(x){}
-    if(pn===1){sx=e.clientX;sf=GS.fr;}else if(pn===2){var k=Object.keys(P);sd=Math.abs(P[k[0]]-P[k[1]])||1;sn=GS.n;sf=GS.fr+GS.n/2;}};
-  o.onpointermove=function(e){if(P[e.pointerId]==null)return;P[e.pointerId]=e.clientX;pn=Object.keys(P).length;
-    if(pn===1){GS.fr=sf-(e.clientX-sx)/pw()*GS.n;gsCiz(f);}
+  function gw(){var s=o.querySelector("svg");if(!s)return 300;var r=s.getBoundingClientRect();return GYD?r.height:r.width;}
+  function pw(){return gw()*(GW-4-50)/GW;}
+  o.onpointerdown=function(e){P[e.pointerId]=gcx(e);pn=Object.keys(P).length;try{o.setPointerCapture(e.pointerId);}catch(x){}
+    if(pn===1){sx=gcx(e);sf=GS.fr;}else if(pn===2){var k=Object.keys(P);sd=Math.abs(P[k[0]]-P[k[1]])||1;sn=GS.n;sf=GS.fr+GS.n/2;}};
+  o.onpointermove=function(e){if(P[e.pointerId]==null)return;P[e.pointerId]=gcx(e);pn=Object.keys(P).length;
+    if(pn===1){GS.fr=sf-(gcx(e)-sx)/pw()*GS.n;gsCiz(f);}
     else if(pn===2){var k=Object.keys(P),d=Math.abs(P[k[0]]-P[k[1]])||1,nn=Math.max(8,Math.min(N,sn*sd/d));GS.fr=sf-nn/2;GS.n=nn;gsCiz(f);}};
   function bit(e){if(P[e.pointerId]==null)return;delete P[e.pointerId];pn=Object.keys(P).length;if(pn===1){var k=Object.keys(P);sx=P[k[0]];sf=GS.fr;}if(pn===0){GS.gar=-1;gsKay(f.k);gsCiz(f);}}
-  o.onpointerup=bit;o.onpointercancel=bit;
+  o.onpointerup=bit;o.onpointercancel=bit;GYT=false;GYD=false;GW=380;var yb=document.getElementById("gyt");if(yb)yb.onclick=function(){gYatay(f);};
   o.onwheel=function(e){e.preventDefault();var nn=Math.max(8,Math.min(N,GS.n*(e.deltaY>0?1.15:.87))),mid=GS.fr+GS.n/2;GS.fr=mid-nn/2;GS.n=nn;GS.gar=-1;gsKay(f.k);gsCiz(f);};
   gsCiz(f);}
 /* ---- Fon analizi (fon penceresinde): getiri karnesi, istikrar, digerleri arasinda sira, su anki durum.
@@ -469,4 +477,4 @@ fetch("yabanci.json?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)t
 </script>
 <style>.emb,.emb body{background:transparent!important}.emb body>*:not(#pop):not(script):not(style){display:none!important}</style>
 <script>(function(){var m=/#k=([A-Za-z0-9]+)/.exec(location.hash);if(!m)return;document.documentElement.className+=" emb";var t=setInterval(function(){if(typeof D!=="undefined"&&D&&D.fonlar&&typeof pencere==="function"){clearInterval(t);pencere(m[1].toUpperCase());}},150);setTimeout(function(){clearInterval(t);},20000);})();</script>
-<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".pfa");if(!b)return;try{localStorage.setItem("fon-sec",b.getAttribute("data-k"));}catch(_){}(window.top||window).location.href="analiz.html?k=fon";});</script></body></html>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".pfa");if(!b)return;var kk=b.getAttribute("data-k");try{localStorage.setItem("fon-sec",kk);var T=window.top||window;localStorage.setItem("fonlar-don",JSON.stringify({y:Math.round(T.pageYOffset||0),k:kk,t:Date.now()}));}catch(_){}(window.top||window).location.href="analiz.html?k=fon#grafik";});</script></body></html>
