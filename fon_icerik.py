@@ -33,6 +33,9 @@ def sade(s):
     return re.sub(r"\s+", " ", s.upper()).strip()
 BAS_RE = re.compile(r"PORTF.{0,2}Y\s*DE.{0,2}ER.{0,2}\s*TABLOSU")
 SON_RE = re.compile(r"TOPLAM\s*DE.{0,2}ER.{0,2}\s*TABLOSU")
+# Bazi raporlarda baslik iki satira bolunur ("III- FON PORTFOY DEGERI" / "TABLOSU"): bolum numarasindan da taniriz
+BAS2_RE = re.compile(r"^III\s*[-.]?\s*FON\s*PORTF.{0,2}Y\s*DE.{0,2}ER")
+SON2_RE = re.compile(r"^(IV|V|VI|VII|VIII|IX|X)\s*[-.]\s*[A-Z]")
 try:
     import pdfplumber
 except Exception:
@@ -123,9 +126,9 @@ def pdf_satirlar(b):
             ilk += t + "\n"
         for s_ in t.split("\n"):
             ss = sade(s_)
-            if not basladi and BAS_RE.search(ss) and not SON_RE.search(ss):
+            if not basladi and (BAS_RE.search(ss) or BAS2_RE.search(ss)) and not SON_RE.search(ss):
                 basladi = True; tum = []; continue
-            if basladi and SON_RE.search(ss):
+            if basladi and (SON_RE.search(ss) or SON2_RE.search(ss)):
                 return tum, ilk, True
             tum.append(s_)
         if i > 400:
@@ -160,6 +163,7 @@ def excel_satirlar(b):
 def kayitlar(satirlar, bc):
     """Her ISIN'li satir: (isin, once_tokenlar, sayilar). Metin satirlarinda alt satira kayan devami birlestirilir."""
     out = []
+    KULLANILDI = set()
     i = 0
     while i < len(satirlar):
         r = satirlar[i]
@@ -179,6 +183,15 @@ def kayitlar(satirlar, bc):
                 break
             j += 1; sonra += nx.split()
         sy = [x for x in (sayi(t, bc) for t in sonra) if x is not None]
+        if len(sy) < 2 and isinstance(r, str):
+            # ISIN, satirin altina sarkmis olabilir: sayilar ISIN'siz ONCEKI satirdadir (en fazla 3 satir geri, bir satir bir kez kullanilir)
+            for g in range(i - 1, max(-1, i - 4), -1):
+                pr = satirlar[g]
+                if g in KULLANILDI or not isinstance(pr, str) or ISIN.search(pr):
+                    continue
+                py = [x for x in (sayi(t, bc) for t in pr.split()) if x is not None]
+                if len(py) >= 4:
+                    sy = py; KULLANILDI.add(g); break
         out.append((isin, once, sy))
         i = j + 1
     return out
@@ -186,10 +199,64 @@ def kayitlar(satirlar, bc):
 HAMLAR = {}
 def HAM(kod, satir):
     """Teshis: ilk 8 fonun III. bolum ham satirlari (yuzde toplami 100'u asan raporlari anlamak icin)."""
-    if kod and len(HAMLAR) < 8 and kod not in HAMLAR:
-        HAMLAR[kod] = [str(x)[:150] for x in satir[:60]]
+    if kod and len(HAMLAR) < 14 and kod not in HAMLAR:
+        HAMLAR[kod] = [str(x)[:150] for x in satir[:40]] + ["..."] + [str(x)[:150] for x in satir[-25:]]
         KONTROL["ham"] = HAMLAR
-TPMAX = 130.0     # satir bazinda deger/yuzde tutarliligi zaten ayri dogrulanir; toplam sadece makul-sinir kontroludur
+def sayi_oto(t):
+    t = t.strip(".,")
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", t):
+        return float(t.replace(",", ""))
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?", t):
+        return float(t.replace(".", "").replace(",", "."))
+    if re.fullmatch(r"\d+(?:[.,]\d+)?", t):
+        return float(t.replace(",", "."))
+    return None
+
+def nav_adaylari(ilk):
+    """Raporun kendi ilk sayfasindaki 'Toplam Deger / Net Varlik Degeri' (fon buyuklugu). Satir yuzdeleri buna gore dogrulanir."""
+    m = sade(ilk)[:6000]
+    out = []
+    for x in re.finditer(r"TOPLAM\s*DE.{0,2}ER.{0,40}?(\d[\d.,]{6,})", m):
+        v = sayi_oto(x.group(1))
+        if v and v >= 1e5 and v not in out:
+            out.append(v)
+    return out[:3]
+
+def satir_esle(kay, S):
+    """Her satirda (sutun yeri fark etmeksizin) deger/S = yuzde olan sayi ciftini arar."""
+    es, sayili = {}, 0
+    for i, (_, _, sy) in enumerate(kay):
+        if len(sy) < 2:
+            continue
+        sayili += 1
+        bul = None
+        for a in range(len(sy)):
+            for b_ in range(a + 1, len(sy)):
+                val, pc = sy[a], sy[b_]
+                if val > 0 and 0.005 < pc <= 100 and abs(val / S - pc) <= 0.011 + 0.01 * pc:
+                    if bul is None or val > bul[0]:
+                        bul = (val, pc)
+        if bul:
+            es[i] = bul
+    return es, sayili
+
+def nav_ile(kay, ilk):
+    """Fon toplam degerine dayali okuma (tablo duzeni ne olursa olsun). Doner sutun_bul ile ayni bicimde ya da None."""
+    en = None
+    for nav in nav_adaylari(ilk):
+        S = nav / 100.0
+        es, sayili = satir_esle(kay, S)
+        if len(es) < 3:
+            continue
+        tp = sum(x[1] for x in es.values())
+        if not (1 <= tp <= 100.8):
+            continue
+        r = (tp, S, len(es) / max(1, sayili), es)
+        if en is None or len(es) > len(en[3]):
+            en = r
+    return en
+
+TPMAX = 100.8     # yuzde toplami (ayni pozisyon tekrar sayilirsa) 100'u asamaz
 DIAG = []
 def sutun_bul(kay):
     """Deger (TL) ve yuzde sutununu raporun kendi tutarliligindan bulur.
@@ -262,7 +329,7 @@ def rapor_coz(b, fon_ad, beklenen=None, kod=None):
         gor.add(anah); kay.append(x)
     if len(kay) < 3:
         return None, "portfoy tablosunda yeterli satir yok (%d)" % len(kay), {"bolum": bolum if kaynak == "pdf" else None, "ornek": [str(x)[:160] for x in satir[:8]], "ilk": sade(ilk)[:300]}
-    s = sutun_bul(kay)
+    s = nav_ile(kay, ilk) or sutun_bul(kay)
     if not s:
         HAM(kod, satir)
         return None, "deger/yuzde sutunlari tutarli bulunamadi", {"aday": DIAG[:12], "satir": len(kay), "ornek": [(a, o[-3:] if o else [], y[-6:]) for a, o, y in kay[:5]]}
