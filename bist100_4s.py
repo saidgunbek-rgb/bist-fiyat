@@ -158,7 +158,7 @@ def main():
                 eski = {b[0]: b for b in j.get("d", [])}
         except Exception:
             eski = {}
-    ilk = not eski
+    ilk = len({k[:10] for k in eski}) < 150   # gecmis kisaysa ya da bosluklu ise ~1 yil geri doldurulur
 
     # resmi gunluk mum
     try:
