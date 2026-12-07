@@ -157,6 +157,7 @@ def main():
         return
     resmi.pop(bugun, None) if (simdi.hour, simdi.minute) < (18, 20) else None  # seans bitmeden bugun yazilmaz
 
+    ham = {}
     adaylar = []  # (ad, {gun: barlar}, sabitle)
     for ad, f, adim, donem in (("tradingview_1s", tv, 60, "1y" if ilk else "3ay"),
                                ("tradingview_5dk", tv, 5, "3ay" if ilk else "1ay")):
@@ -165,12 +166,14 @@ def main():
             KONTROL["kaynak"][ad] = "ok (%d mum, %s .. %s, dakikalar %s)" % (
                 len(m), m[0][0].strftime("%Y-%m-%d %H:%M"), m[-1][0].strftime("%Y-%m-%d %H:%M"),
                 sorted({x[0].minute for x in m})[:12])
+            ham[ad] = m
             adaylar.append((ad, dort_saat(m, adim), False))
         except Exception as e:
             KONTROL["kaynak"][ad] = "hata: %s" % str(e)[:200]
     try:
         m, host = yahoo("60m", "1y" if ilk else "3mo")
         KONTROL["kaynak"]["yahoo_1s"] = "ok (%s, %d mum)" % (host, len(m))
+        ham["yahoo_1s"] = m
         adaylar.append(("yahoo_1s", dort_saat(m, 60), True))
     except Exception as e:
         KONTROL["kaynak"]["yahoo_1s"] = "hata: %s" % e
@@ -196,6 +199,16 @@ def main():
         else:
             if g >= ilk_gun:
                 red[g] = "resmi gunluk mumla uyusmadi: " + (", ".join(notlar) or "saatlik veri yok/eksik")
+    # TANI: son 5 gunun ham mumlari (kaynaklar neden tutmuyor, saat kaymasi var mi gormek icin)
+    tani = {}
+    for g in sorted(resmi)[-5:]:
+        t = {"resmi_gunluk": [round(x, 2) for x in resmi[g]]}
+        for ad, m in ham.items():
+            if ad == "tradingview_5dk":
+                continue
+            t[ad] = [[x[0].strftime("%H:%M")] + [round(v, 2) for v in x[1:]] for x in m if x[0].strftime("%Y-%m-%d") == g]
+        tani[g] = t
+    KONTROL["tani"] = tani
     KONTROL["kaynak_secimi"] = secim
     KONTROL["reddedilen"] = red
     if not yeni:
