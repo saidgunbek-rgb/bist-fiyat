@@ -92,10 +92,24 @@ def tv(aralik, donem):
 
 
 # ---------------- 4 saatlik birlestirme ----------------
+def acilis_seansi(mumlar):
+    """Acilis seansi (10:00'dan once baslayan mumlar) tek bir fiyat noktasidir: mumun acilisi bir onceki gunun
+    kapanisidir, gercek acilis o mumun KAPANISIDIR. Bu mumlar tek noktaya (kapanis) indirilir; boylece gunun acilisi
+    ve en dusuk/en yuksek degerleri bir onceki kapanisla bozulmaz."""
+    out = []
+    for t, o, h, l, c in mumlar:
+        if t.hour < 10:
+            out.append((t, c, c, c, c))
+        else:
+            out.append((t, o, h, l, c))
+    return out
+
+
 def dort_saat(mumlar, adim_dk):
     """Mumlari gun ve yariya ayirir. Bir mum 14:00 sinirini asiyorsa (ornegin 13:55-14:55) kullanilmaz."""
     gun = {}
-    for t, o, h, l, c in sorted(mumlar):
+    mumlar = acilis_seansi(sorted(mumlar))
+    for t, o, h, l, c in mumlar:
         bas = t.hour * 60 + t.minute
         if bas + adim_dk <= 14 * 60:
             yari = 0
