@@ -1,0 +1,39 @@
+# BIST 100 endeksi 4 saatlik mumlar: bist100-4s.json (+ bist100-4s-kontrol.json)
+name: BIST 100 4 saatlik
+
+on:
+  schedule:
+    - cron: "27 15 * * 1-5"   # hafta ici 18:27 (Turkiye saati), kapanis sonrasi
+    - cron: "37 18 * * 1-5"   # hafta ici 21:37: yedek calisma
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bist100-4s
+  cancel-in-progress: false
+
+jobs:
+  dort-saat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 4 saatlik mumlari al, dogrula
+        run: python3 bist100_4s.py
+
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add bist100-4s.json bist100-4s-kontrol.json
+          git diff --cached --quiet && exit 0
+          git commit -m "BIST 100 4 saatlik veri"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
