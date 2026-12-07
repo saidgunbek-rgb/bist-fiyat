@@ -1,139 +1,216 @@
 # -*- coding: utf-8 -*-
 """BIST 100 endeksi (XU100) icin 4 saatlik mumlar: bist100-4s.json (+ bist100-4s-kontrol.json)
 
-Kurallar (yanlis ya da eksik veri yazilmaz):
-- Saatlik mumlar Yahoo'dan alinir (Turkiye saati = UTC+3). Gunde 2 tane 4 saatlik mum olusur:
-  1. mum = 10:00-13:59 saatlik mumlari (10, 11, 12, 13 hepsi olmali)
-  2. mum = 14:00-18:59 saatlik mumlari (14, 15, 16, 17 hepsi olmali; 18 varsa eklenir)
-  Eksik saatli mum (yarim gun, veri deligi) YAZILMAZ.
-- Her gun, ayni kaynagin gunluk mumuyla karsilastirilir: gunun son kapanisi %0,6'dan fazla ayrisirsa ya da
-  4 saatlik en yuksek/en dusuk gunluk araligin disina %0,3'ten fazla tasarsa o gun ALINMAZ.
-- Kaynak calismazsa ya da hicbir mum dogrulanamazsa ESKI dosya korunur; bos/yanlis veri yazilmaz.
-- Eski mumlar korunur, yeni dogrulananlar eklenir/guncellenir; son 200 is gunu tutulur.
+Surum 2. Kurallar (yanlis ya da eksik veri yazilmaz):
+- Gunde 2 mum: sabah (10:00-14:00) ve ogleden sonra (14:00-kapanis). Turkiye saati.
+- Kaynak sirasi (her gun icin ayri ayri):
+    1) TradingView (borsapy) saatlik mumlar   2) TradingView 5 dakikalik mumlar
+    3) Yahoo saatlik mumlar (acilis = resmi acilis seansi, kapanis = resmi kapanis seansi fiyati)
+- RESMI GUNLUK MUM: Yahoo gunluk (BIST 100 acilis/en yuksek/en dusuk/kapanis).
+- Bir gunun iki mumu ancak resmi gunluk mumla BIREBIR uyusursa yazilir:
+  acilis, kapanis, gunun en yuksegi ve en dusugu en fazla %0,05 farkli olabilir.
+  Hicbir kaynak bu testi gecemezse o gun YAZILMAZ ve kontrol dosyasina nedeni yazilir.
+- Kaynak calismazsa ESKI dosya korunur; bos/yanlis veri yazilmaz. Son 200 is gunu tutulur.
 """
-import json, os, sys, time, datetime, urllib.request, urllib.error
+import json, os, sys, time, datetime, urllib.request
 
+SURUM = 2
 SEMBOL = "XU100.IS"
 DOSYA = "bist100-4s.json"
 KONTROL_DOSYA = "bist100-4s-kontrol.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; fiyat-bot)"}
-KONTROL = {"calisma": None, "kaynak": {}, "gunler": {}, "sonuc": None}
+KONTROL = {"calisma": None, "surum": SURUM, "kaynak": {}, "kaynak_secimi": {}, "reddedilen": {}, "sonuc": None}
 TZ = 3 * 3600
+TOL = 0.0005  # %0,05
 
 
-def indir(sembol, aralik, rng):
-    son_hata = None
+# ---------------- Yahoo ----------------
+def yahoo(aralik, rng):
+    son = None
     for host in ("query1", "query2"):
-        u = "https://%s.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=%s&includePrePost=false" % (host, sembol, rng, aralik)
+        u = "https://%s.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=%s&includePrePost=false" % (host, SEMBOL, rng, aralik)
         for i in range(3):
             try:
                 with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
-                    j = json.loads(r.read().decode("utf-8"))
-                res = (j.get("chart") or {}).get("result")
+                    res = (json.loads(r.read().decode("utf-8")).get("chart") or {}).get("result")
                 if res:
-                    KONTROL["kaynak"]["%s_%s" % (aralik, host)] = "ok"
-                    return res[0]
-                son_hata = "bos sonuc"
+                    return yahoo_mum(res[0]), host
+                son = "bos sonuc"
             except Exception as e:
-                son_hata = str(e)[:120]
+                son = str(e)[:120]
                 time.sleep(3 * (i + 1))
-        KONTROL["kaynak"]["%s_%s" % (aralik, host)] = "hata: %s" % son_hata
-    return None
+    raise RuntimeError(son)
 
 
-def mumlar(res):
+def yahoo_mum(res):
     ts = res.get("timestamp") or []
     q = ((res.get("indicators") or {}).get("quote") or [{}])[0]
     out = []
     for i, t in enumerate(ts):
         try:
             o, h, l, c = q["open"][i], q["high"][i], q["low"][i], q["close"][i]
-            v = (q.get("volume") or [0] * len(ts))[i] or 0
         except Exception:
             continue
         if None in (o, h, l, c) or min(o, h, l, c) <= 0:
             continue
-        yer = datetime.datetime.utcfromtimestamp(t + TZ)
-        out.append((yer, o, h, l, c, v))
+        out.append((datetime.datetime.utcfromtimestamp(t + TZ), float(o), float(h), float(l), float(c)))
     return out
 
 
-def gunluk_harita(res):
-    h = {}
-    for yer, o, hi, lo, c, v in mumlar(res):
-        h[yer.strftime("%Y-%m-%d")] = (o, hi, lo, c)
-    return h
+# ---------------- TradingView (borsapy) ----------------
+def tv(aralik, donem):
+    import borsapy as bp
+    df, hata = None, []
+    for yap in (lambda: bp.Ticker("XU100").history(period=donem, interval=aralik),
+                lambda: bp.Index("XU100").history(period=donem, interval=aralik)):
+        try:
+            df = yap()
+            if df is not None and len(df):
+                break
+        except Exception as e:
+            hata.append(str(e)[:120])
+    if df is None or not len(df):
+        raise RuntimeError("; ".join(hata) or "bos sonuc")
+    kol = {c.lower(): c for c in df.columns}
+    out = []
+    for idx, row in df.iterrows():
+        try:
+            o, h, l, c = (float(row[kol[k]]) for k in ("open", "high", "low", "close"))
+        except Exception:
+            continue
+        if not all(x == x and x > 0 for x in (o, h, l, c)):
+            continue
+        t = idx.to_pydatetime() if hasattr(idx, "to_pydatetime") else idx
+        if getattr(t, "tzinfo", None) is not None:
+            t = (t.astimezone(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(seconds=TZ))
+        out.append((t, o, h, l, c))
+    # saat dilimi belirsizse: BIST islemleri TR 10-18 = UTC 07-15; 9'dan kucuk saat varsa UTC kabul et
+    if out and getattr(df.index, "tz", None) is None and min(x[0].hour for x in out) < 9:
+        out = [(x[0] + datetime.timedelta(seconds=TZ),) + tuple(x[1:]) for x in out]
+        KONTROL["kaynak"]["tv_%s_saat_dilimi" % aralik] = "UTC kabul edildi, +3 saat"
+    return out
 
 
-def dort_saatlik(saatlik, gunluk):
+# ---------------- 4 saatlik birlestirme ----------------
+def dort_saat(mumlar, adim_dk):
+    """Mumlari gun ve yariya ayirir. Bir mum 14:00 sinirini asiyorsa (ornegin 13:55-14:55) kullanilmaz."""
     gun = {}
-    for yer, o, h, l, c, v in saatlik:
-        gun.setdefault(yer.strftime("%Y-%m-%d"), []).append((yer, o, h, l, c, v))
-    sonuc, reddedilen = {}, {}
-    for g, L in sorted(gun.items()):
-        A = [x for x in L if 10 <= x[0].hour <= 13]
-        B = [x for x in L if 14 <= x[0].hour <= 18]
-        if {x[0].hour for x in A} != {10, 11, 12, 13} or not {14, 15, 16, 17} <= {x[0].hour for x in B}:
-            reddedilen[g] = "eksik saatlik mum (yarim gun ya da veri deligi)"
-            continue
-        barlar = []
-        for ad, K in (("10:00", A), ("14:00", B)):
-            K = sorted(K, key=lambda x: x[0])
-            barlar.append([g + " " + ad, K[0][1], max(x[2] for x in K), min(x[3] for x in K), K[-1][4], int(sum(x[5] for x in K))])
-        # gunluk mumla tutarlilik
-        d = gunluk.get(g)
-        if d:
-            _, dh, dl, dc = d
-            kap = barlar[-1][4]
-            hi = max(b[2] for b in barlar); lo = min(b[3] for b in barlar)
-            if abs(kap / dc - 1) > 0.006:
-                reddedilen[g] = "kapanis gunluk mumla uyusmuyor (%.2f / %.2f)" % (kap, dc); continue
-            if hi > dh * 1.003 or lo < dl * 0.997:
-                reddedilen[g] = "en yuksek/en dusuk gunluk araligin disinda"; continue
+    for t, o, h, l, c in sorted(mumlar):
+        bas = t.hour * 60 + t.minute
+        if bas + adim_dk <= 14 * 60:
+            yari = 0
+        elif bas >= 14 * 60:
+            yari = 1
         else:
-            reddedilen[g] = "gunluk mum bulunamadi, dogrulanamadi"
+            gun.setdefault(t.strftime("%Y-%m-%d"), {})["sinir"] = True
             continue
-        for b in barlar:
-            sonuc[b[0]] = [round(x, 2) if isinstance(x, float) else x for x in b]
-    return sonuc, reddedilen
+        gun.setdefault(t.strftime("%Y-%m-%d"), {}).setdefault(yari, []).append((t, o, h, l, c))
+    out = {}
+    for g, Y in gun.items():
+        if Y.get("sinir") or 0 not in Y or 1 not in Y:
+            continue
+        b = []
+        for yari in (0, 1):
+            K = Y[yari]
+            b.append([K[0][1], max(x[2] for x in K), min(x[3] for x in K), K[-1][4], K[0][0], K[-1][0]])
+        out[g] = b
+    return out
+
+
+def uyusma(b, d):
+    """b: [[o,h,l,c,..],[o,h,l,c,..]], d: resmi gunluk (o,h,l,c). En buyuk sapma (oran)."""
+    o, h, l, c = d
+    return max(abs(b[0][0] - o), abs(max(b[0][1], b[1][1]) - h), abs(min(b[0][2], b[1][2]) - l), abs(b[1][3] - c)) / c
+
+
+def yahoo_sabitle(b, d):
+    """Yahoo saatlik mumlar acilis/kapanis seansini icermez: acilis ve kapanis resmi gunluk degerle yazilir."""
+    o, h, l, c = d
+    x, y = [v[:] for v in b]
+    x[0] = o; x[1] = max(x[1], o); x[2] = min(x[2], o)
+    y[3] = c; y[1] = max(y[1], c); y[2] = min(y[2], c)
+    return [x, y]
 
 
 def main():
     simdi = datetime.datetime.utcnow() + datetime.timedelta(seconds=TZ)
+    bugun = simdi.strftime("%Y-%m-%d")
     KONTROL["calisma"] = simdi.strftime("%Y-%m-%d %H:%M")
     eski = {}
     if os.path.exists(DOSYA):
         try:
-            for b in json.load(open(DOSYA, encoding="utf-8")).get("d", []):
-                eski[b[0]] = b
+            j = json.load(open(DOSYA, encoding="utf-8"))
+            if j.get("surum") == SURUM:          # eski surumun (dogrulanmamis) verisi kullanilmaz
+                eski = {b[0]: b for b in j.get("d", [])}
         except Exception:
             eski = {}
-    rng = "2mo" if eski else "1y"
-    sh = indir(SEMBOL, "60m", rng)
-    gn = indir(SEMBOL, "1d", rng)
-    if not sh or not gn:
-        KONTROL["sonuc"] = "kaynak alinamadi; eski dosya korundu"
-        yaz_kontrol(); print(KONTROL["sonuc"]); return
-    yeni, red = dort_saatlik(mumlar(sh), gunluk_harita(gn))
-    KONTROL["gunler"] = red
+    ilk = not eski
+
+    # resmi gunluk mum
+    try:
+        gm, host = yahoo("1d", "1y" if ilk else "3mo")
+        resmi = {t.strftime("%Y-%m-%d"): (o, h, l, c) for t, o, h, l, c in gm}
+        KONTROL["kaynak"]["yahoo_gunluk"] = "ok (%s, %d gun)" % (host, len(resmi))
+    except Exception as e:
+        KONTROL["kaynak"]["yahoo_gunluk"] = "hata: %s" % e
+        KONTROL["sonuc"] = "resmi gunluk mum alinamadi; eski dosya korundu"
+        return
+    resmi.pop(bugun, None) if (simdi.hour, simdi.minute) < (18, 20) else None  # seans bitmeden bugun yazilmaz
+
+    adaylar = []  # (ad, {gun: barlar}, sabitle)
+    for ad, f, adim, donem in (("tradingview_1s", tv, 60, "1y" if ilk else "3ay"),
+                               ("tradingview_5dk", tv, 5, "3ay" if ilk else "1ay")):
+        try:
+            m = f("1h" if adim == 60 else "5m", donem)
+            KONTROL["kaynak"][ad] = "ok (%d mum, %s .. %s, dakikalar %s)" % (
+                len(m), m[0][0].strftime("%Y-%m-%d %H:%M"), m[-1][0].strftime("%Y-%m-%d %H:%M"),
+                sorted({x[0].minute for x in m})[:12])
+            adaylar.append((ad, dort_saat(m, adim), False))
+        except Exception as e:
+            KONTROL["kaynak"][ad] = "hata: %s" % str(e)[:200]
+    try:
+        m, host = yahoo("60m", "1y" if ilk else "3mo")
+        KONTROL["kaynak"]["yahoo_1s"] = "ok (%s, %d mum)" % (host, len(m))
+        adaylar.append(("yahoo_1s", dort_saat(m, 60), True))
+    except Exception as e:
+        KONTROL["kaynak"]["yahoo_1s"] = "hata: %s" % e
+
+    ilk_gun = min((min(G) for _, G, _ in adaylar if G), default="9999")
+    yeni, secim, red = {}, {}, {}
+    for g, d in sorted(resmi.items()):
+        notlar = []
+        for ad, G, sabit in adaylar:
+            b = G.get(g)
+            if not b:
+                continue
+            if sabit:
+                b = yahoo_sabitle(b, d)
+            s = uyusma(b, d)
+            if s <= TOL:
+                for yari, saat in ((0, "10:00"), (1, "14:00")):
+                    o, h, l, c = b[yari][:4]
+                    yeni[g + " " + saat] = [g + " " + saat, round(o, 2), round(h, 2), round(l, 2), round(c, 2)]
+                secim[ad] = secim.get(ad, 0) + 1
+                break
+            notlar.append("%s %%%.2f" % (ad, s * 100))
+        else:
+            if g >= ilk_gun:
+                red[g] = "resmi gunluk mumla uyusmadi: " + (", ".join(notlar) or "saatlik veri yok/eksik")
+    KONTROL["kaynak_secimi"] = secim
+    KONTROL["reddedilen"] = red
     if not yeni:
         KONTROL["sonuc"] = "dogrulanan mum yok; eski dosya korundu"
-        yaz_kontrol(); print(KONTROL["sonuc"]); return
+        return
     eski.update(yeni)
-    anahtar = sorted(eski)
-    gunler = sorted({k[:10] for k in anahtar})[-200:]
-    d = [eski[k] for k in anahtar if k[:10] in gunler]
-    cikti = {"updated": simdi.strftime("%d.%m.%Y %H:%M"), "updatedAt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+    gunler = sorted({k[:10] for k in eski})[-200:]
+    d = [eski[k] for k in sorted(eski) if k[:10] in gunler]
+    cikti = {"surum": SURUM, "updated": simdi.strftime("%d.%m.%Y %H:%M"),
+             "updatedAt": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
              "sembol": "XU100", "ad": "BIST 100", "aralik": "4 saat", "son": d[-1][0], "d": d}
     tmp = DOSYA + ".tmp"
     json.dump(cikti, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, DOSYA)
-    KONTROL["sonuc"] = "ok: %d mum, son %s, reddedilen gun %d" % (len(d), d[-1][0], len(red))
-    yaz_kontrol(); print(KONTROL["sonuc"])
-
-
-def yaz_kontrol():
-    json.dump(KONTROL, open(KONTROL_DOSYA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    KONTROL["sonuc"] = "ok: %d mum (%d gun), son %s, reddedilen gun %d" % (len(d), len(gunler), d[-1][0], len(red))
 
 
 if __name__ == "__main__":
@@ -141,5 +218,6 @@ if __name__ == "__main__":
         main()
     except Exception as e:
         KONTROL["sonuc"] = "beklenmeyen hata: %s; eski dosya korundu" % str(e)[:200]
-        yaz_kontrol(); print(KONTROL["sonuc"])
+    json.dump(KONTROL, open(KONTROL_DOSYA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(KONTROL["sonuc"])
     sys.exit(0)

@@ -1,0 +1,83 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
+<title>BIST 100 · 4 saat</title>
+<style>
+:root{--bg:#12131c;--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--r:#f87171;--p:#8b7cf6;--ln:#3a3d55}
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:16px}
+a{color:var(--p);text-decoration:none}
+h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f0957a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:12.5px;color:var(--mut);margin-bottom:12px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.sec{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}.sec button{border:1px solid var(--ln);background:var(--card2);color:var(--tx);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;font-family:inherit}.sec button.on{background:var(--p);border-color:var(--p);color:#12131c}
+.sg{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:6px 0 0}.sg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--ln);font-size:14px}.row:first-of-type{border-top:0}.row span:first-child{color:var(--mut)}.row b{text-align:right}
+.pos{color:var(--g)}.neg{color:var(--r)}.mut{color:var(--mut)}
+.nt{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:8px}
+.uy{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:12px;padding:9px 12px;font-size:12.5px;margin:0 0 10px;line-height:1.45}
+svg{width:100%;height:auto;display:block}
+</style></head><body>
+<a href="index.html">‹ Panele dön</a>
+<h1>⏱ BIST 100 · 4 saat</h1>
+<div class="sub" id="alt">Yükleniyor…</div>
+<div id="uy"></div>
+<div class="card" id="gc" style="display:none">
+  <div class="sec" id="sec"><button data-n="60">60 mum</button><button data-n="100" class="on">100 mum</button><button data-n="160">160 mum</button></div>
+  <div id="cz"></div>
+  <div class="sg"><span><i style="background:#facc15"></i>EMA 20</span><span><i style="background:#8b7cf6"></i>EMA 50</span><span><i style="background:#4ade80"></i>Supertrend yukarı</span><span><i style="background:#f87171"></i>Supertrend aşağı</span></div>
+</div>
+<div class="card" id="dc" style="display:none"></div>
+<div class="nt" id="not" style="display:none">Günde 2 mum: 10:00–14:00 ve 14:00–18:00 (Türkiye saati). Mumlar saatlik veriden birleştirilir ve günlük mumla karşılaştırılarak doğrulanır; uyuşmayan ya da eksik saatli gün alınmaz. Gösterge ayarları 4 saatlik mum içindir: EMA 20 ve 50, Supertrend (10, 3), RSI 14. Ölçülen durumu yazar; al-sat önerisi ya da tahmin değildir.</div>
+<script>
+(function(){
+var D=null,N=100;
+function $(i){return document.getElementById(i);}
+function fx(n,d){return n.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function ema(c,n){var o=[],k=2/(n+1),s=0,v=null;for(var i=0;i<c.length;i++){if(i<n-1){o.push(null);s+=c[i];continue;}if(i===n-1){s+=c[i];v=s/n;}else v=c[i]*k+v*(1-k);o.push(v);}return o;}
+function rsi(c,n){var o=[],g=0,l=0;for(var i=0;i<c.length;i++){if(i===0){o.push(null);continue;}var d=c[i]-c[i-1],u=d>0?d:0,w=d<0?-d:0;if(i<=n){g+=u;l+=w;if(i===n){g/=n;l/=n;o.push(l===0?100:100-100/(1+g/l));}else o.push(null);}else{g=(g*(n-1)+u)/n;l=(l*(n-1)+w)/n;o.push(l===0?100:100-100/(1+g/l));}}return o;}
+function supertrend(d,n,m){var tr=[],atr=[],up=[],dn=[],dir=[],st=[];for(var i=0;i<d.length;i++){var h=d[i][2],l=d[i][3],pc=i?d[i-1][4]:d[i][4];tr.push(Math.max(h-l,Math.abs(h-pc),Math.abs(l-pc)));}
+ var a=null;for(i=0;i<d.length;i++){if(i<n-1){atr.push(null);continue;}if(i===n-1){var s=0;for(var j=0;j<n;j++)s+=tr[j];a=s/n;}else a=(a*(n-1)+tr[i])/n;atr.push(a);}
+ for(i=0;i<d.length;i++){if(atr[i]===null){up.push(null);dn.push(null);dir.push(0);st.push(null);continue;}var mid=(d[i][2]+d[i][3])/2,u=mid+m*atr[i],lw=mid-m*atr[i];
+  if(i>0&&up[i-1]!==null){if(!(u<up[i-1]||d[i-1][4]>up[i-1]))u=up[i-1];if(!(lw>dn[i-1]||d[i-1][4]<dn[i-1]))lw=dn[i-1];}
+  var dr;if(i===0||dir[i-1]===0)dr=d[i][4]>mid?1:-1;else if(dir[i-1]===1)dr=d[i][4]<lw?-1:1;else dr=d[i][4]>u?1:-1;
+  up.push(u);dn.push(lw);dir.push(dr);st.push(dr===1?lw:u);}
+ return{st:st,dir:dir};}
+function tr(s){var p=s.split(" "),a=p[0].split("-");return a[2]+"."+a[1]+" "+p[1];}
+function gecerli(j){if(!j||j.surum!==2||!j.d||!j.d.length)return null;var o=[];for(var i=0;i<j.d.length;i++){var b=j.d[i];if(b.length<5)continue;var ok=true;for(var k=1;k<=4;k++){if(typeof b[k]!=="number"||!isFinite(b[k])||b[k]<=0)ok=false;}if(ok&&b[2]>=b[3])o.push(b);}return o.length>=60?o:null;}
+function ciz(){
+ var d=D,C=d.map(function(b){return b[4];}),E20=ema(C,20),E50=ema(C,50),R=rsi(C,14),S=supertrend(d,10,3);
+ var n=Math.min(N,d.length),b0=d.length-n,W=380,H=250,L=8,Rg=52,T=8,B=22,pw=W-L-Rg,ph=H-T-B,lo=1e18,hi=-1e18,i,v;
+ for(i=b0;i<d.length;i++){lo=Math.min(lo,d[i][3]);hi=Math.max(hi,d[i][2]);[E20[i],E50[i],S.st[i]].forEach(function(x){if(x!==null){lo=Math.min(lo,x);hi=Math.max(hi,x);}});}
+ var pad=(hi-lo)*0.04;lo-=pad;hi+=pad;var sx=pw/n;function X(k){return L+sx*(k-b0+0.5);}function Y(p){return T+ph*(1-(p-lo)/(hi-lo));}
+ var s='<svg viewBox="0 0 '+W+' '+H+'">';
+ for(i=0;i<=4;i++){var pv=lo+(hi-lo)*i/4,y=Y(pv);s+='<line x1="'+L+'" x2="'+(W-Rg)+'" y1="'+y+'" y2="'+y+'" stroke="#2c2f45" stroke-width="1"/><text x="'+(W-Rg+4)+'" y="'+(y+3)+'" font-size="9.5" fill="#9a9ab0">'+fx(pv,0)+'</text>';}
+ var son="";for(i=b0;i<d.length;i++){var g=d[i][0].slice(0,10);if(g!==son&&d[i][0].slice(11)==="10:00"){son=g;var dg=g.split("-");if((i-b0)%Math.max(1,Math.round(n/9))<2||i===b0)s+='<text x="'+X(i)+'" y="'+(H-6)+'" font-size="9" fill="#9a9ab0" text-anchor="middle">'+dg[2]+"."+dg[1]+'</text>';}}
+ function yol(A,renk,w){var p="",a=false;for(var k=b0;k<d.length;k++){if(A[k]===null){a=false;continue;}p+=(a?"L":"M")+X(k).toFixed(1)+" "+Y(A[k]).toFixed(1);a=true;}return'<path d="'+p+'" fill="none" stroke="'+renk+'" stroke-width="'+w+'"/>';}
+ s+=yol(E50,"#8b7cf6",1.4)+yol(E20,"#facc15",1.4);
+ for(i=b0+1;i<d.length;i++){if(S.st[i]===null||S.st[i-1]===null||S.dir[i]!==S.dir[i-1])continue;s+='<line x1="'+X(i-1).toFixed(1)+'" y1="'+Y(S.st[i-1]).toFixed(1)+'" x2="'+X(i).toFixed(1)+'" y2="'+Y(S.st[i]).toFixed(1)+'" stroke="'+(S.dir[i]===1?"#4ade80":"#f87171")+'" stroke-width="1.6" stroke-dasharray="3 2" opacity=".9"/>';}
+ var cw=Math.max(1.2,sx*0.62);
+ for(i=b0;i<d.length;i++){var b=d[i],up=b[4]>=b[1],cl=up?"#4ade80":"#f87171",x=X(i);s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+Y(b[2]).toFixed(1)+'" y2="'+Y(b[3]).toFixed(1)+'" stroke="'+cl+'" stroke-width="1"/><rect x="'+(x-cw/2).toFixed(1)+'" y="'+Math.min(Y(b[1]),Y(b[4])).toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+Math.max(1,Math.abs(Y(b[1])-Y(b[4]))).toFixed(1)+'" fill="'+cl+'"/>';}
+ s+='</svg>';$("cz").innerHTML=s;
+ var k=d.length-1,c=C[k],e20=E20[k],e50=E50[k],r=R[k],dr=S.dir[k],kac=0;for(i=k;i>=0&&S.dir[i]===dr;i--)kac++;
+ var sinceBar=d[Math.max(0,k-kac+1)][0];
+ var h='';
+ h+='<div class="row"><span>Son mum</span><b>'+tr(d[k][0])+' · '+fx(c,2)+'</b></div>';
+ h+='<div class="row"><span>Fiyat · EMA 20</span><b class="'+(c>=e20?"pos":"neg")+'">'+(c>=e20?"üstünde":"altında")+' · '+fx(e20,0)+'</b></div>';
+ h+='<div class="row"><span>Fiyat · EMA 50</span><b class="'+(c>=e50?"pos":"neg")+'">'+(c>=e50?"üstünde":"altında")+' · '+fx(e50,0)+'</b></div>';
+ h+='<div class="row"><span>EMA 20 · EMA 50</span><b class="'+(e20>=e50?"pos":"neg")+'">'+(e20>=e50?"20 üstte":"20 altta")+'</b></div>';
+ h+='<div class="row"><span>Supertrend (10, 3)</span><b class="'+(dr===1?"pos":"neg")+'">'+(dr===1?"yukarı":"aşağı")+' · '+kac+' mumdur · '+tr(sinceBar)+'\'den beri</b></div>';
+ h+='<div class="row"><span>RSI 14</span><b class="'+(r>=70?"neg":r<=30?"pos":"")+'">'+fx(r,1)+(r>=70?" · aşırı alım bölgesi":r<=30?" · aşırı satım bölgesi":"")+'</b></div>';
+ $("dc").innerHTML=h;
+}
+function baslat(j){
+ D=gecerli(j);
+ if(!D){$("alt").textContent="Veri henüz hazır değil.";$("uy").innerHTML='<div class="uy">4 saatlik veri henüz oluşmadı ya da doğrulanamadı. Bot ilk çalışmasından sonra burada görünecek. Yanlış ya da eksik veri gösterilmez.</div>';return;}
+ var son=D[D.length-1][0],bug=new Date(),fark=(bug-new Date(son.slice(0,10)+"T12:00:00"))/86400000;
+ $("alt").textContent="BIST 100 endeksi · son mum "+tr(son)+(j.updated?" · güncelleme "+j.updated:"");
+ if(fark>4)$("uy").innerHTML='<div class="uy">Veri '+Math.floor(fark)+' gün önceye ait görünüyor; bot son günlerde yeni mum ekleyememiş olabilir.</div>';
+ $("gc").style.display="";$("dc").style.display="";$("not").style.display="";ciz();
+}
+document.getElementById("sec").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!D)return;N=+b.getAttribute("data-n");Array.prototype.forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});ciz();});
+fetch("bist100-4s.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(baslat).catch(function(){baslat(null);});
+})();
+</script></body></html>
