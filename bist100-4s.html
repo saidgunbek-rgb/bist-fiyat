@@ -15,6 +15,7 @@ h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f09
 .pos{color:var(--g)}.neg{color:var(--r)}.mut{color:var(--mut)}
 .nt{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:8px}
 .uy{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:12px;padding:9px 12px;font-size:12.5px;margin:0 0 10px;line-height:1.45}
+.tk summary{cursor:pointer;font-weight:700;font-size:14px;padding:2px 0}.tk p{font-size:12.8px;line-height:1.55;color:var(--tx);margin:8px 0 0}.tk p b{color:var(--y)}.tk .bk{border-top:1px solid var(--ln);margin-top:10px;padding-top:2px}
 svg{width:100%;height:auto;display:block}
 </style></head><body>
 <a href="index.html">‹ Panele dön</a>
@@ -27,6 +28,15 @@ svg{width:100%;height:auto;display:block}
   <div class="sg"><span><i style="background:#facc15"></i>EMA 20</span><span><i style="background:#8b7cf6"></i>EMA 50</span><span><i style="background:#4ade80"></i>Supertrend yukarı</span><span><i style="background:#f87171"></i>Supertrend aşağı</span></div>
 </div>
 <div class="card" id="dc" style="display:none"></div>
+<div class="card tk" id="tk"><details open><summary>📘 Teknik bilgi · 4 saatlik nasıl okunur</summary>
+<div class="bk"><p><b>Amaç.</b> Günlük grafik yönü (trendi) verir; 4 saatlik grafik o yön içinde zamanlamayı gösterir. Önce günlüğe bakılır, 4 saatlik ikinci sırada okunur.</p></div>
+<div class="bk"><p><b>Mum.</b> Günde 2 mum: 10:00–14:00 ve 14:00–18:00. Her mum, o 4 saatteki açılış, en yüksek, en düşük ve kapanışı gösterir. Yeşil: kapanış açılıştan yüksek. Kırmızı: düşük.</p></div>
+<div class="bk"><p><b>EMA 20 / EMA 50.</b> Son 20 ve 50 mumun üstel ortalaması (yaklaşık 10 ve 25 işlem günü). Fiyat ortalamanın üstündeyse kısa vadeli yapı güçlü, altındaysa zayıf okunur. EMA 20'nin EMA 50'yi yukarı kesmesi yükseliş yönlü, aşağı kesmesi düşüş yönlü kesişimdir. Yatay piyasada çok sahte kesişim üretir.</p></div>
+<div class="bk"><p><b>Supertrend (10, 3).</b> 10 mumluk ortalama aralığın (ATR) 3 katı uzaklıkta izleyen çizgi. Fiyat çizginin üstündeyse yön yukarı (yeşil), altındaysa aşağı (kırmızı). Fiyat çizgiyi kapanışla kırınca yön değişir. "Kaç mumdur" satırı, yönün kaç mumdur sürdüğünü gösterir. Dar yatay bantta sık yön değiştirir.</p></div>
+<div class="bk"><p><b>RSI 14.</b> 0–100 arası momentum ölçüsü. 70 üstü aşırı alım, 30 altı aşırı satım bölgesidir. Güçlü trendlerde uzun süre bu bölgelerde kalabilir; tek başına dönüş sinyali değildir.</p></div>
+<div class="bk"><p><b>Güncelleme.</b> Mum kapandıktan sonra saatlik veriden birleştirilir ve resmi günlük mumla %0,05 içinde uyuşursa kaydedilir. Uyuşmayan gün alınmaz. Gün içindeki açık (kapanmamış) mum gösterilmez.</p></div>
+<div class="bk"><p><b>Sınırlar.</b> Göstergeler geçmişi ölçer, geleceği tahmin etmez. Haber ve boşluk açılışları 4 saatlikte yanıltıcı olabilir. Al-sat önerisi değildir.</p></div>
+</details></div>
 <div class="nt" id="not" style="display:none">Günde 2 mum: 10:00–14:00 ve 14:00–18:00 (Türkiye saati). Mumlar saatlik veriden birleştirilir ve günlük mumla karşılaştırılarak doğrulanır; uyuşmayan ya da eksik saatli gün alınmaz. Gösterge ayarları 4 saatlik mum içindir: EMA 20 ve 50, Supertrend (10, 3), RSI 14. Ölçülen durumu yazar; al-sat önerisi ya da tahmin değildir.</div>
 <script>
 (function(){
