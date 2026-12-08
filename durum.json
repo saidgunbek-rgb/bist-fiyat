@@ -1,9 +1,8 @@
 {
  "bist": {
-  "b": null,
+  "b": 10665.3,
   "d": "2026-12-08",
   "gunler": {
-   "2026-11-24": true,
    "2026-11-25": true,
    "2026-11-26": true,
    "2026-11-27": true,
@@ -12,10 +11,14 @@
    "2026-12-02": true,
    "2026-12-03": true,
    "2026-12-04": true,
-   "2026-12-07": true
+   "2026-12-07": true,
+   "2026-12-08": true
   },
-  "kaynaklar": [],
-  "teyit": false
+  "kaynaklar": [
+   "yahoo",
+   "borsapy"
+  ],
+  "teyit": true
  },
  "deneme": {
   "fiyat|2026-12-07": {
@@ -59,8 +62,8 @@
    "son": "2026-12-07T19:10"
   },
   "karne|2026-12-08": {
-   "n": 0,
-   "son": null
+   "n": 1,
+   "son": "2026-12-08T20:17"
   }
  },
  "enf": {
@@ -72,11 +75,11 @@
  "kaynaklar": {
   "fiyat": {
    "deneme": 1,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "Teyit edilemeyen: THYAO, FROTO",
-   "saat": "2026-12-07T16:30:27Z",
-   "veri": "2026-12-07"
+   "not": "",
+   "saat": "2026-12-08T16:32:05Z",
+   "veri": "2026-12-08"
   },
   "fon": {
    "deneme": 0,
@@ -88,28 +91,28 @@
   },
   "kap": {
    "deneme": 0,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "Son KAP taraması gecikti",
-   "saat": "2026-12-08 17:34",
-   "veri": "2026-12-08 17:34"
+   "not": "",
+   "saat": "2026-12-08 19:27",
+   "veri": "2026-12-08 19:27"
   },
   "karne": {
-   "deneme": 0,
+   "deneme": 1,
    "durum": "deneniyor",
    "maks": 4,
-   "not": "bugünün hesabı yok",
-   "saat": "2026-12-08T06:13:01Z",
+   "not": "THYAO bazı bölümler önceki günden",
+   "saat": "2026-12-08T16:45:27Z",
    "veri": "2026-12-08"
   },
   "kutuphane": {
    "deneme": 0,
-   "durum": "bekliyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "bugünün verisi yok",
-   "saat": "2026-12-07T19:07:26Z",
-   "veri": "2026-12-07"
+   "not": "",
+   "saat": "2026-12-08T17:02:23Z",
+   "veri": "2026-12-08"
   }
  },
- "kontrolAt": "2026-12-08T16:06:37Z"
+ "kontrolAt": "2026-12-08T17:17:30Z"
 }
