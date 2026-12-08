@@ -1,7 +1,7 @@
 {
  "bist": {
-  "b": 10692.37,
-  "d": "2026-12-07",
+  "b": null,
+  "d": "2026-12-08",
   "gunler": {
    "2026-11-24": true,
    "2026-11-25": true,
@@ -14,16 +14,17 @@
    "2026-12-04": true,
    "2026-12-07": true
   },
-  "kaynaklar": [
-   "yahoo",
-   "borsapy"
-  ],
-  "teyit": true
+  "kaynaklar": [],
+  "teyit": false
  },
  "deneme": {
   "fiyat|2026-12-07": {
    "n": 1,
    "son": "2026-12-07T18:48"
+  },
+  "fiyat|2026-12-08": {
+   "n": 1,
+   "son": "2026-12-08T19:06"
   },
   "fon|2026-12-07": {
    "n": 1,
@@ -49,9 +50,17 @@
    "n": 1,
    "son": "2026-12-08T14:42"
   },
+  "kap|2026-12-08 18": {
+   "n": 0,
+   "son": null
+  },
   "karne|2026-12-07": {
    "n": 1,
    "son": "2026-12-07T19:10"
+  },
+  "karne|2026-12-08": {
+   "n": 0,
+   "son": null
   }
  },
  "enf": {
@@ -59,48 +68,48 @@
   "t": "2026-12-08",
   "y": 30.08
  },
- "islem_gunu": "2026-12-07",
+ "islem_gunu": "2026-12-08",
  "kaynaklar": {
   "fiyat": {
    "deneme": 1,
-   "durum": "ok",
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "Teyit edilemeyen: THYAO, FROTO",
    "saat": "2026-12-07T16:30:27Z",
    "veri": "2026-12-07"
   },
   "fon": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
+   "not": "Bugünün fon taraması yok",
    "saat": "2026-12-08T09:43:35Z",
    "veri": "2026-12-08"
   },
   "kap": {
    "deneme": 0,
-   "durum": "ok",
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "Son KAP taraması gecikti",
    "saat": "2026-12-08 17:34",
    "veri": "2026-12-08 17:34"
   },
   "karne": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "bugünün hesabı yok",
    "saat": "2026-12-08T06:13:01Z",
-   "veri": "2026-12-07"
+   "veri": "2026-12-08"
   },
   "kutuphane": {
    "deneme": 0,
-   "durum": "ok",
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
+   "not": "bugünün verisi yok",
    "saat": "2026-12-07T19:07:26Z",
    "veri": "2026-12-07"
   }
  },
- "kontrolAt": "2026-12-08T14:47:35Z"
+ "kontrolAt": "2026-12-08T16:06:37Z"
 }
