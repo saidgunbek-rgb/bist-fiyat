@@ -34,13 +34,13 @@ svg{width:100%;height:auto;display:block}
 <div class="bk"><p><b>EMA 20 / EMA 50.</b> Son 20 ve 50 mumun üstel ortalaması (yaklaşık 10 ve 25 işlem günü). Fiyat ortalamanın üstündeyse kısa vadeli yapı güçlü, altındaysa zayıf okunur. EMA 20'nin EMA 50'yi yukarı kesmesi yükseliş yönlü, aşağı kesmesi düşüş yönlü kesişimdir. Yatay piyasada çok sahte kesişim üretir.</p></div>
 <div class="bk"><p><b>Supertrend (10, 3).</b> 10 mumluk ortalama aralığın (ATR) 3 katı uzaklıkta izleyen çizgi. Fiyat çizginin üstündeyse yön yukarı (yeşil), altındaysa aşağı (kırmızı). Fiyat çizgiyi kapanışla kırınca yön değişir. "Kaç mumdur" satırı, yönün kaç mumdur sürdüğünü gösterir. Dar yatay bantta sık yön değiştirir.</p></div>
 <div class="bk"><p><b>RSI 14.</b> 0–100 arası momentum ölçüsü. 70 üstü aşırı alım, 30 altı aşırı satım bölgesidir. Güçlü trendlerde uzun süre bu bölgelerde kalabilir; tek başına dönüş sinyali değildir.</p></div>
-<div class="bk"><p><b>Güncelleme.</b> Mum kapandıktan sonra saatlik veriden birleştirilir ve resmi günlük mumla %0,05 içinde uyuşursa kaydedilir. Uyuşmayan gün alınmaz. Gün içindeki açık (kapanmamış) mum gösterilmez.</p></div>
+<div class="bk"><p><b>Güncelleme.</b> Kalıcı mumlar kapanıştan sonra (≈18:27) saatlik veriden birleştirilir; resmi günlük mumla %0,05 içinde uyuşursa kaydedilir, uyuşmayan gün alınmaz. Gün içinde iki ek bakış var: ≈14:10'da biten sabah mumu ve ≈18:20'de öğleden sonra mumu <b>geçici</b> olarak gösterilir (içi boş mum). Geçici mum yalnızca tamamlanmış 4 saati kapsar, açık mum asla gösterilmez. İki veri kaynağı birbirini tutmazsa geçici mum çizilmez. Kapanış sonrası doğrulamada geçici mum ya kalıcı olur ya silinir.</p></div>
 <div class="bk"><p><b>Sınırlar.</b> Göstergeler geçmişi ölçer, geleceği tahmin etmez. Haber ve boşluk açılışları 4 saatlikte yanıltıcı olabilir. Al-sat önerisi değildir.</p></div>
 </details></div>
 <div class="nt" id="not" style="display:none">Günde 2 mum: 10:00–14:00 ve 14:00–18:00 (Türkiye saati). Mumlar saatlik veriden birleştirilir ve günlük mumla karşılaştırılarak doğrulanır; uyuşmayan ya da eksik saatli gün alınmaz. Gösterge ayarları 4 saatlik mum içindir: EMA 20 ve 50, Supertrend (10, 3), RSI 14. Ölçülen durumu yazar; al-sat önerisi ya da tahmin değildir.</div>
 <script>
 (function(){
-var D=null,N=100;
+var D=null,N=100,GN=0;
 function $(i){return document.getElementById(i);}
 function fx(n,d){return n.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});}
 function ema(c,n){var o=[],k=2/(n+1),s=0,v=null;for(var i=0;i<c.length;i++){if(i<n-1){o.push(null);s+=c[i];continue;}if(i===n-1){s+=c[i];v=s/n;}else v=c[i]*k+v*(1-k);o.push(v);}return o;}
@@ -54,6 +54,12 @@ function supertrend(d,n,m){var tr=[],atr=[],up=[],dn=[],dir=[],st=[];for(var i=0
  return{st:st,dir:dir};}
 function tr(s){var p=s.split(" "),a=p[0].split("-");return a[2]+"."+a[1]+" "+p[1];}
 function gecerli(j){if(!j||j.surum!==2||!j.d||!j.d.length)return null;var o=[];for(var i=0;i<j.d.length;i++){var b=j.d[i];if(b.length<5)continue;var ok=true;for(var k=1;k<=4;k++){if(typeof b[k]!=="number"||!isFinite(b[k])||b[k]<=0)ok=false;}if(ok&&b[2]>=b[3])o.push(b);}var st=0;for(var k2=1;k2<o.length;k2++){var d1=new Date(o[k2-1][0].slice(0,10)),d2=new Date(o[k2][0].slice(0,10));if((d2-d1)/864e5>9)st=k2;}o=o.slice(st);return o.length>=60?o:null;}
+function geciciler(j,dv){var g=j&&j.gecici;if(!g||!g.length||!dv.length)return[];var sonG=dv[dv.length-1][0].slice(0,10),o=[],gun=null,i;
+ for(i=0;i<g.length;i++){var b=g[i];if(!b||b.length<5||typeof b[0]!=="string")return[];var d=b[0].slice(0,10),sa=b[0].slice(11);if(d<=sonG)return[];if(gun===null)gun=d;if(d!==gun)return[];
+  if(sa!==(i===0?"10:00":"14:00"))return[];for(var k=1;k<=4;k++){if(typeof b[k]!=="number"||!isFinite(b[k])||b[k]<=0)return[];}
+  if(!(b[2]>=Math.max(b[1],b[4])&&b[3]<=Math.min(b[1],b[4])&&b[2]>b[3]))return[];
+  var rf=dv[dv.length-1][4];if(Math.abs(b[4]/rf-1)>0.10)return[];o.push(b);}
+ return o.length<=2?o:[];}
 function ciz(){
  var d=D,C=d.map(function(b){return b[4];}),E20=ema(C,20),E50=ema(C,50),R=rsi(C,14),S=supertrend(d,10,3);
  var n=Math.min(N,d.length),b0=d.length-n,W=380,H=250,L=8,Rg=52,T=8,B=22,pw=W-L-Rg,ph=H-T-B,lo=1e18,hi=-1e18,i,v;
@@ -66,12 +72,12 @@ function ciz(){
  s+=yol(E50,"#8b7cf6",1.4)+yol(E20,"#facc15",1.4);
  for(i=b0+1;i<d.length;i++){if(S.st[i]===null||S.st[i-1]===null||S.dir[i]!==S.dir[i-1])continue;s+='<line x1="'+X(i-1).toFixed(1)+'" y1="'+Y(S.st[i-1]).toFixed(1)+'" x2="'+X(i).toFixed(1)+'" y2="'+Y(S.st[i]).toFixed(1)+'" stroke="'+(S.dir[i]===1?"#4ade80":"#f87171")+'" stroke-width="1.6" stroke-dasharray="3 2" opacity=".9"/>';}
  var cw=Math.max(1.2,sx*0.62);
- for(i=b0;i<d.length;i++){var b=d[i],up=b[4]>=b[1],cl=up?"#4ade80":"#f87171",x=X(i);s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+Y(b[2]).toFixed(1)+'" y2="'+Y(b[3]).toFixed(1)+'" stroke="'+cl+'" stroke-width="1"/><rect x="'+(x-cw/2).toFixed(1)+'" y="'+Math.min(Y(b[1]),Y(b[4])).toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+Math.max(1,Math.abs(Y(b[1])-Y(b[4]))).toFixed(1)+'" fill="'+cl+'"/>';}
+ for(i=b0;i<d.length;i++){var b=d[i],up=b[4]>=b[1],cl=up?"#4ade80":"#f87171",x=X(i),gc=i>=d.length-GN;s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+Y(b[2]).toFixed(1)+'" y2="'+Y(b[3]).toFixed(1)+'" stroke="'+cl+'" stroke-width="1"/><rect x="'+(x-cw/2).toFixed(1)+'" y="'+Math.min(Y(b[1]),Y(b[4])).toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+Math.max(1,Math.abs(Y(b[1])-Y(b[4]))).toFixed(1)+'" fill="'+(gc?"#1b1d2a":cl)+'"'+(gc?' stroke="'+cl+'" stroke-width="1.2" stroke-dasharray="2 1.5"':"")+'/>';}
  s+='</svg>';$("cz").innerHTML=s;
  var k=d.length-1,c=C[k],e20=E20[k],e50=E50[k],r=R[k],dr=S.dir[k],kac=0;for(i=k;i>=0&&S.dir[i]===dr;i--)kac++;
  var sinceBar=d[Math.max(0,k-kac+1)][0];
  var h='';
- h+='<div class="row"><span>Son mum</span><b>'+tr(d[k][0])+' · '+fx(c,2)+'</b></div>';
+ h+='<div class="row"><span>Son mum</span><b>'+tr(d[k][0])+' · '+fx(c,2)+(GN?' · geçici':'')+'</b></div>';
  h+='<div class="row"><span>Fiyat · EMA 20</span><b class="'+(c>=e20?"pos":"neg")+'">'+(c>=e20?"üstünde":"altında")+' · '+fx(e20,0)+'</b></div>';
  h+='<div class="row"><span>Fiyat · EMA 50</span><b class="'+(c>=e50?"pos":"neg")+'">'+(c>=e50?"üstünde":"altında")+' · '+fx(e50,0)+'</b></div>';
  h+='<div class="row"><span>EMA 20 · EMA 50</span><b class="'+(e20>=e50?"pos":"neg")+'">'+(e20>=e50?"20 üstte":"20 altta")+'</b></div>';
@@ -80,11 +86,13 @@ function ciz(){
  $("dc").innerHTML=h;
 }
 function baslat(j){
- D=gecerli(j);
+ D=gecerli(j);var DV=D;
  if(!D){$("alt").textContent="Veri henüz hazır değil.";$("uy").innerHTML='<div class="uy">4 saatlik veri henüz oluşmadı ya da doğrulanamadı. Bot ilk çalışmasından sonra burada görünecek. Yanlış ya da eksik veri gösterilmez.</div>';return;}
- var son=D[D.length-1][0],bug=new Date(),fark=(bug-new Date(son.slice(0,10)+"T12:00:00"))/86400000;
- $("alt").textContent="BIST 100 endeksi · son mum "+tr(son)+(j.updated?" · güncelleme "+j.updated:"");
- if(fark>4)$("uy").innerHTML='<div class="uy">Veri '+Math.floor(fark)+' gün önceye ait görünüyor; bot son günlerde yeni mum ekleyememiş olabilir.</div>';
+ var G=geciciler(j,DV);GN=G.length;if(GN)D=DV.concat(G);
+ var son=DV[DV.length-1][0],bug=new Date(),fark=(bug-new Date(son.slice(0,10)+"T12:00:00"))/86400000;
+ $("alt").textContent="BIST 100 endeksi · son doğrulanmış mum "+tr(son)+(j.updated?" · güncelleme "+j.updated:"");
+ if(GN)$("uy").innerHTML='<div class="uy">Gün içi <b>geçici</b> mum gösteriliyor (içi boş çizilir): '+G.map(function(b){return b[0].slice(11);}).join(" ve ")+' mumu, saatlik ve 5 dakikalık veri aynı çıktığı için gösterildi; resmi günlük mumla henüz doğrulanmadı. Kapanıştan sonra doğrulanırsa kalıcı olur, doğrulanmazsa silinir. Göstergeler bu mumu da içerir.'+(j.gecici_updated?" Son gün içi güncelleme "+j.gecici_updated+".":"")+'</div>';
+ if(fark>4)$("uy").innerHTML+='<div class="uy">Veri '+Math.floor(fark)+' gün önceye ait görünüyor; bot son günlerde yeni mum ekleyememiş olabilir.</div>';
  $("gc").style.display="";$("dc").style.display="";$("not").style.display="";ciz();
 }
 document.getElementById("sec").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!D)return;N=+b.getAttribute("data-n");Array.prototype.forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});ciz();});

@@ -11,6 +11,13 @@ Surum 2. Kurallar (yanlis ya da eksik veri yazilmaz):
   acilis, kapanis, gunun en yuksegi ve en dusugu en fazla %0,05 farkli olabilir.
   Hicbir kaynak bu testi gecemezse o gun YAZILMAZ ve kontrol dosyasina nedeni yazilir.
 - Kaynak calismazsa ESKI dosya korunur; bos/yanlis veri yazilmaz. Son 200 is gunu tutulur.
+
+GUN ICI (--gunici) calisma: "d" listesine DOKUNMAZ. Sadece bugunun biten mumlari icin "gecici" listesi yazar:
+- sabah mumu 14:03'ten sonra, ogleden sonra mumu 18:12'den sonra (acik/bitmemis mum asla yazilmaz).
+- TradingView saatlik ve 5 dakikalik mumlar BIREBIR uyusmali (%0,05); mum ici tutarli (en yuksek/en dusuk) ve
+  son dogrulanan kapanisa gore %10 icinde olmali. Resmi gunluk mum henuz yoktur; bu yuzden "gecici" denir.
+- Bugunun mumlari "d" icinde dogrulanmis olarak varsa "gecici" bosaltilir.
+- Kapanis sonrasi normal (dogrulayan) calisma "d"yi yazar ve gecici mumlari siler.
 """
 import json, os, sys, time, datetime, urllib.request
 
@@ -240,7 +247,101 @@ def main():
     KONTROL["sonuc"] = "ok: %d mum (%d gun), son %s, reddedilen gun %d" % (len(d), len(gunler), d[-1][0], len(red))
 
 
+# ---------------- GUN ICI (gecici mum) ----------------
+GUNICI_KONTROL_DOSYA = "bist100-4s-gunici-kontrol.json"
+SINIR_DK = 14 * 60
+KAPANIS_DK = 18 * 60
+
+
+def yari_mum(mumlar, adim, gun, yari):
+    """Bir gunun sabah (0) ya da ogleden sonra (1) mumu; veri o yarinin sonuna kadar gelmediyse None."""
+    K = [x for x in acilis_seansi(sorted(mumlar)) if x[0].strftime("%Y-%m-%d") == gun]
+    S = []
+    for t, o, h, l, c in K:
+        bas = t.hour * 60 + t.minute
+        if bas < SINIR_DK < bas + adim:
+            return None                      # 14:00 sinirini asan mum: kullanilmaz
+        if (yari == 0 and bas + adim <= SINIR_DK) or (yari == 1 and bas >= SINIR_DK):
+            S.append((t, o, h, l, c))
+    if not S:
+        return None
+    son = S[-1][0].hour * 60 + S[-1][0].minute + adim
+    if son < (SINIR_DK if yari == 0 else KAPANIS_DK):
+        return None                          # yarinin sonuna kadar veri yok (mum bitmemis)
+    return [S[0][1], max(x[2] for x in S), min(x[3] for x in S), S[-1][4]]
+
+
+def gunici():
+    simdi = datetime.datetime.utcnow() + datetime.timedelta(seconds=TZ)
+    bugun = simdi.strftime("%Y-%m-%d")
+    dk = simdi.hour * 60 + simdi.minute
+    K = {"calisma": simdi.strftime("%Y-%m-%d %H:%M"), "surum": SURUM, "kaynak": {}, "sonuc": None}
+    try:
+        if not os.path.exists(DOSYA):
+            K["sonuc"] = "ana dosya yok; bir sey yazilmadi"
+            return K
+        j = json.load(open(DOSYA, encoding="utf-8"))
+        if j.get("surum") != SURUM or not j.get("d"):
+            K["sonuc"] = "ana dosya gecerli degil; bir sey yazilmadi"
+            return K
+        if any(b[0][:10] == bugun for b in j["d"]):
+            j["gecici"] = []
+            K["sonuc"] = "bugun zaten dogrulanmis; gecici mum yok"
+            yaz(j)
+            return K
+        ref = j["d"][-1][4]
+        kaynak = {}
+        for ad, aralik, adim, donem in (("tv_1s", "1h", 60, "3ay"), ("tv_5dk", "5m", 5, "1ay")):
+            try:
+                kaynak[ad] = (tv(aralik, donem), adim)
+                m = kaynak[ad][0]
+                K["kaynak"][ad] = "ok (%d mum, son %s)" % (len(m), m[-1][0].strftime("%Y-%m-%d %H:%M"))
+            except Exception as e:
+                K["kaynak"][ad] = "hata: %s" % str(e)[:160]
+        if len(kaynak) < 2:
+            K["sonuc"] = "iki kaynak da gerekli, biri calismadi; eski dosya korundu"
+            return K
+        gecici, notlar = [], []
+        for yari, saat, esik in ((0, "10:00", 14 * 60 + 3), (1, "14:00", 18 * 60 + 12)):
+            if dk < esik:
+                notlar.append("%s mumu: saat henuz erken" % saat)
+                continue
+            a = yari_mum(kaynak["tv_1s"][0], 60, bugun, yari)
+            b = yari_mum(kaynak["tv_5dk"][0], 5, bugun, yari)
+            if not a or not b:
+                notlar.append("%s mumu: veri eksik/bitmemis (1s %s, 5dk %s)" % (saat, bool(a), bool(b)))
+                break
+            c = a[3]
+            fark = max(abs(x - y) for x, y in zip(a, b)) / c
+            o, h, l, cc = a
+            if fark > TOL:
+                notlar.append("%s mumu: kaynaklar uyusmadi (%%%.3f)" % (saat, fark * 100))
+                break
+            if not (h >= max(o, cc) and l <= min(o, cc) and h > l and abs(cc / ref - 1) <= 0.10 and abs(o / ref - 1) <= 0.10):
+                notlar.append("%s mumu: tutarlilik testi gecmedi" % saat)
+                break
+            gecici.append([bugun + " " + saat] + [round(v, 2) for v in a])
+        j["gecici"] = gecici
+        j["gecici_updated"] = simdi.strftime("%d.%m.%Y %H:%M")
+        yaz(j)
+        K["sonuc"] = "ok: %d gecici mum; %s" % (len(gecici), "; ".join(notlar) or "tam")
+    except Exception as e:
+        K["sonuc"] = "beklenmeyen hata: %s; eski dosya korundu" % str(e)[:200]
+    return K
+
+
+def yaz(j):
+    tmp = DOSYA + ".tmp"
+    json.dump(j, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, DOSYA)
+
+
 if __name__ == "__main__":
+    if "--gunici" in sys.argv:
+        K = gunici()
+        json.dump(K, open(GUNICI_KONTROL_DOSYA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(K["sonuc"])
+        sys.exit(0)
     try:
         main()
     except Exception as e:
