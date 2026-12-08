@@ -1,20 +1,20 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#CFDDEC">
 <title>BIST 100 · 4 saat</title>
 <style>
-:root{--bg:#12131c;--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--r:#f87171;--p:#8b7cf6;--ln:#3a3d55}
+:root{--bg:#CFDDEC;--card:#EDF3FA;--card2:#C2D3E6;--mut:#45586F;--tx:#141D28;--g:#2E7D5B;--y:#8A6A12;--r:#C0483D;--p:#245A9A;--ln:#A9BFD6}
 *{box-sizing:border-box}body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:16px}
 a{color:var(--p);text-decoration:none}
-h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f0957a);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#245A9A,#245A9A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:12.5px;color:var(--mut);margin-bottom:12px;line-height:1.5}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px}
-.sec{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}.sec button{border:1px solid var(--ln);background:var(--card2);color:var(--tx);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;font-family:inherit}.sec button.on{background:var(--p);border-color:var(--p);color:#12131c}
+.sec{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}.sec button{border:1px solid var(--ln);background:var(--card2);color:var(--tx);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;font-family:inherit}.sec button.on{background:var(--p);border-color:var(--p);color:#CFDDEC}
 .sg{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:6px 0 0}.sg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--ln);font-size:14px}.row:first-of-type{border-top:0}.row span:first-child{color:var(--mut)}.row b{text-align:right}
 .pos{color:var(--g)}.neg{color:var(--r)}.mut{color:var(--mut)}
 .nt{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:8px}
-.uy{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:12px;padding:9px 12px;font-size:12.5px;margin:0 0 10px;line-height:1.45}
+.uy{background:#CED3DA;border:1px solid var(--y);color:var(--y);border-radius:12px;padding:9px 12px;font-size:12.5px;margin:0 0 10px;line-height:1.45}
 .tk summary{cursor:pointer;font-weight:700;font-size:14px;padding:2px 0}.tk p{font-size:12.8px;line-height:1.55;color:var(--tx);margin:8px 0 0}.tk p b{color:var(--y)}.tk .bk{border-top:1px solid var(--ln);margin-top:10px;padding-top:2px}
 svg{width:100%;height:auto;display:block}
 </style></head><body>
@@ -25,7 +25,7 @@ svg{width:100%;height:auto;display:block}
 <div class="card" id="gc" style="display:none">
   <div class="sec" id="sec"><button data-n="60">60 mum</button><button data-n="100" class="on">100 mum</button><button data-n="160">160 mum</button></div>
   <div id="cz"></div>
-  <div class="sg"><span><i style="background:#facc15"></i>EMA 20</span><span><i style="background:#8b7cf6"></i>EMA 50</span><span><i style="background:#4ade80"></i>Supertrend yukarı</span><span><i style="background:#f87171"></i>Supertrend aşağı</span></div>
+  <div class="sg"><span><i style="background:#8A6A12"></i>EMA 20</span><span><i style="background:#2F5FA8"></i>EMA 50</span><span><i style="background:#2E7D5B"></i>Supertrend yukarı</span><span><i style="background:#C0483D"></i>Supertrend aşağı</span></div>
 </div>
 <div class="card" id="dc" style="display:none"></div>
 <div class="card tk" id="tk"><details open><summary>📘 Teknik bilgi · 4 saatlik nasıl okunur</summary>
@@ -66,13 +66,13 @@ function ciz(){
  for(i=b0;i<d.length;i++){lo=Math.min(lo,d[i][3]);hi=Math.max(hi,d[i][2]);[E20[i],E50[i],S.st[i]].forEach(function(x){if(x!==null){lo=Math.min(lo,x);hi=Math.max(hi,x);}});}
  var pad=(hi-lo)*0.04;lo-=pad;hi+=pad;var sx=pw/n;function X(k){return L+sx*(k-b0+0.5);}function Y(p){return T+ph*(1-(p-lo)/(hi-lo));}
  var s='<svg viewBox="0 0 '+W+' '+H+'">';
- for(i=0;i<=4;i++){var pv=lo+(hi-lo)*i/4,y=Y(pv);s+='<line x1="'+L+'" x2="'+(W-Rg)+'" y1="'+y+'" y2="'+y+'" stroke="#2c2f45" stroke-width="1"/><text x="'+(W-Rg+4)+'" y="'+(y+3)+'" font-size="9.5" fill="#9a9ab0">'+fx(pv,0)+'</text>';}
- var son="";for(i=b0;i<d.length;i++){var g=d[i][0].slice(0,10);if(g!==son&&d[i][0].slice(11)==="10:00"){son=g;var dg=g.split("-");if((i-b0)%Math.max(1,Math.round(n/9))<2||i===b0)s+='<text x="'+X(i)+'" y="'+(H-6)+'" font-size="9" fill="#9a9ab0" text-anchor="middle">'+dg[2]+"."+dg[1]+'</text>';}}
+ for(i=0;i<=4;i++){var pv=lo+(hi-lo)*i/4,y=Y(pv);s+='<line x1="'+L+'" x2="'+(W-Rg)+'" y1="'+y+'" y2="'+y+'" stroke="#A9BFD6" stroke-width="1"/><text x="'+(W-Rg+4)+'" y="'+(y+3)+'" font-size="9.5" fill="#45586F">'+fx(pv,0)+'</text>';}
+ var son="";for(i=b0;i<d.length;i++){var g=d[i][0].slice(0,10);if(g!==son&&d[i][0].slice(11)==="10:00"){son=g;var dg=g.split("-");if((i-b0)%Math.max(1,Math.round(n/9))<2||i===b0)s+='<text x="'+X(i)+'" y="'+(H-6)+'" font-size="9" fill="#45586F" text-anchor="middle">'+dg[2]+"."+dg[1]+'</text>';}}
  function yol(A,renk,w){var p="",a=false;for(var k=b0;k<d.length;k++){if(A[k]===null){a=false;continue;}p+=(a?"L":"M")+X(k).toFixed(1)+" "+Y(A[k]).toFixed(1);a=true;}return'<path d="'+p+'" fill="none" stroke="'+renk+'" stroke-width="'+w+'"/>';}
- s+=yol(E50,"#8b7cf6",1.4)+yol(E20,"#facc15",1.4);
- for(i=b0+1;i<d.length;i++){if(S.st[i]===null||S.st[i-1]===null||S.dir[i]!==S.dir[i-1])continue;s+='<line x1="'+X(i-1).toFixed(1)+'" y1="'+Y(S.st[i-1]).toFixed(1)+'" x2="'+X(i).toFixed(1)+'" y2="'+Y(S.st[i]).toFixed(1)+'" stroke="'+(S.dir[i]===1?"#4ade80":"#f87171")+'" stroke-width="1.6" stroke-dasharray="3 2" opacity=".9"/>';}
+ s+=yol(E50,"#2F5FA8",1.4)+yol(E20,"#8A6A12",1.4);
+ for(i=b0+1;i<d.length;i++){if(S.st[i]===null||S.st[i-1]===null||S.dir[i]!==S.dir[i-1])continue;s+='<line x1="'+X(i-1).toFixed(1)+'" y1="'+Y(S.st[i-1]).toFixed(1)+'" x2="'+X(i).toFixed(1)+'" y2="'+Y(S.st[i]).toFixed(1)+'" stroke="'+(S.dir[i]===1?"#2E7D5B":"#C0483D")+'" stroke-width="1.6" stroke-dasharray="3 2" opacity=".9"/>';}
  var cw=Math.max(1.2,sx*0.62);
- for(i=b0;i<d.length;i++){var b=d[i],up=b[4]>=b[1],cl=up?"#4ade80":"#f87171",x=X(i),gc=i>=d.length-GN;s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+Y(b[2]).toFixed(1)+'" y2="'+Y(b[3]).toFixed(1)+'" stroke="'+cl+'" stroke-width="1"/><rect x="'+(x-cw/2).toFixed(1)+'" y="'+Math.min(Y(b[1]),Y(b[4])).toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+Math.max(1,Math.abs(Y(b[1])-Y(b[4]))).toFixed(1)+'" fill="'+(gc?"#1b1d2a":cl)+'"'+(gc?' stroke="'+cl+'" stroke-width="1.2" stroke-dasharray="2 1.5"':"")+'/>';}
+ for(i=b0;i<d.length;i++){var b=d[i],up=b[4]>=b[1],cl=up?"#2E7D5B":"#C0483D",x=X(i),gc=i>=d.length-GN;s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+Y(b[2]).toFixed(1)+'" y2="'+Y(b[3]).toFixed(1)+'" stroke="'+cl+'" stroke-width="1"/><rect x="'+(x-cw/2).toFixed(1)+'" y="'+Math.min(Y(b[1]),Y(b[4])).toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+Math.max(1,Math.abs(Y(b[1])-Y(b[4]))).toFixed(1)+'" fill="'+(gc?"#EDF3FA":cl)+'"'+(gc?' stroke="'+cl+'" stroke-width="1.2" stroke-dasharray="2 1.5"':"")+'/>';}
  s+='</svg>';$("cz").innerHTML=s;
  var k=d.length-1,c=C[k],e20=E20[k],e50=E50[k],r=R[k],dr=S.dir[k],kac=0;for(i=k;i>=0&&S.dir[i]===dr;i--)kac++;
  var sinceBar=d[Math.max(0,k-kac+1)][0];
