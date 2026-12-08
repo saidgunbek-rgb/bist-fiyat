@@ -12,13 +12,12 @@
    "2026-12-03": true,
    "2026-12-04": true,
    "2026-12-07": true,
-   "2026-12-08": true
+   "2026-12-08": false
   },
   "kaynaklar": [
-   "yahoo",
    "borsapy"
   ],
-  "teyit": true
+  "teyit": false
  },
  "deneme": {
   "fiyat|2026-12-07": {
@@ -26,8 +25,8 @@
    "son": "2026-12-07T18:48"
   },
   "fiyat|2026-12-08": {
-   "n": 1,
-   "son": "2026-12-08T19:06"
+   "n": 2,
+   "son": "2026-12-09T00:35"
   },
   "fon|2026-12-07": {
    "n": 1,
@@ -78,10 +77,10 @@
  "islem_gunu": "2026-12-08",
  "kaynaklar": {
   "fiyat": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 2,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "BIST 100 kapanışı iki kaynakla teyit edilemedi",
    "saat": "2026-12-08T16:32:05Z",
    "veri": "2026-12-08"
   },
@@ -118,5 +117,5 @@
    "veri": "2026-12-08"
   }
  },
- "kontrolAt": "2026-12-08T20:33:53Z"
+ "kontrolAt": "2026-12-08T21:35:57Z"
 }
