@@ -1,10 +1,14 @@
-# BIST 100 endeksi 4 saatlik mumlar: bist100-4s.json (+ bist100-4s-kontrol.json)
+# BIST 100 endeksi 4 saatlik mumlar: bist100-4s.json (+ kontrol dosyalari)
+# 14:10 ve 18:20: gun ici GECICI mum (sadece "gecici" listesini yazar)
+# 18:27 ve 21:37: resmi gunluk mumla dogrulanmis kalici mumlar ("d" listesi)
 name: BIST 100 4 saatlik
 
 on:
   schedule:
-    - cron: "27 15 * * 1-5"   # hafta ici 18:27 (Turkiye saati), kapanis sonrasi
-    - cron: "37 18 * * 1-5"   # hafta ici 21:37: yedek calisma
+    - cron: "10 11 * * 1-5"   # hafta ici 14:10 (Turkiye saati): sabah mumu, gecici
+    - cron: "20 15 * * 1-5"   # hafta ici 18:20: oglen mumu, gecici
+    - cron: "27 15 * * 1-5"   # hafta ici 18:27: kapanis sonrasi, dogrulanmis
+    - cron: "37 18 * * 1-5"   # hafta ici 21:37: yedek calisma, dogrulanmis
   workflow_dispatch:
 
 permissions:
@@ -29,7 +33,12 @@ jobs:
         continue-on-error: true
         run: pip install borsapy 2>&1 | tail -1
 
+      - name: Gun ici gecici mum
+        if: github.event.schedule == '10 11 * * 1-5' || github.event.schedule == '20 15 * * 1-5'
+        run: python3 bist100_4s.py --gunici
+
       - name: 4 saatlik mumlari al, dogrula
+        if: github.event.schedule != '10 11 * * 1-5' && github.event.schedule != '20 15 * * 1-5'
         run: python3 bist100_4s.py
 
       - name: Kaydet
@@ -37,7 +46,7 @@ jobs:
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
-          git add bist100-4s.json bist100-4s-kontrol.json
+          git add bist100-4s*.json
           git diff --cached --quiet && exit 0
           git commit -m "BIST 100 4 saatlik veri"
           for i in 1 2 3; do
