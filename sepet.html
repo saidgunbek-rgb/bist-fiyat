@@ -119,7 +119,8 @@ window.__sp={fx:fx,sg:sg,cl:cl,dt:dt,P:P,son:son,get L(){return L}};
 function bar(el,lg,A){var b="",l="";for(var i=0;i<4;i++){b+='<div style="width:'+A[i]+'%;background:'+CAT[i][1]+'"></div>';l+='<span><i style="background:'+CAT[i][1]+'"></i>'+CAT[i][0]+' %'+fx(A[i],A[i]%1?1:0)+'</span>'}$(el).innerHTML=b;$(lg).innerHTML=l}
 function dr(){bar("bar","lg",V)}
 function mk(){var h="";for(var i=0;i<4;i++)h+='<div class="w"><span style="width:112px">'+CAT[i][0]+'</span><input type="range" min="0" max="100" step="0.1" value="0" disabled data-i="'+i+'" style="opacity:1"><b id="v'+i+'">%0</b></div>';$("ws").innerHTML=h}
-function gz(A){for(var j=0;j<4;j++){$("v"+j).textContent="%"+fx(A[j],A[j]%1?1:0);var el=document.querySelector('input[data-i="'+j+'"]');if(el)el.value=A[j]}bar("bar","lg",A)}
+function gz(A,yaz){for(var j=0;j<4;j++){$("v"+j).textContent="%"+fx(A[j],A[j]%1?1:0);var el=document.querySelector('input[data-i="'+j+'"]');if(el)el.value=A[j]}bar("bar","lg",A);if(yaz!==false&&A[0]+A[1]+A[2]+A[3]>0){try{localStorage.setItem("sepet-son-dagilim",JSON.stringify(A))}catch(e){}}}
+function gzOnb(){try{var A=JSON.parse(localStorage.getItem("sepet-son-dagilim")||"null");if(A&&A.length==4){gz(A,false);return true}}catch(e){}return false}
 /* fon listesi */
 function fl(){var h="";for(var c=0;c<4;c++){h+='<optgroup label="'+CAT[c][0]+'">';for(var k in FON)if(FON[k][0]==c)h+='<option value="'+k+'">'+(FON[k][1])+'</option>';h+='</optgroup>'}$("fk").innerHTML=h}
 /* hesap */
@@ -138,7 +139,7 @@ function hesap(){
  var d="";for(var k in ag){var s=son(k);if(ag[k].a>0&&s!=null)d+='<span class="sm">'+k+': '+fx(ag[k].a,2)+' pay · ort. maliyet '+fx(ag[k].c/ag[k].a,4)+' TL'+(ag[k].k?' · kâr payı +'+fx(ag[k].k)+' TL':'')+'</span><br>'}
  var ep="";if(window.__EP){var eg=0,eh=0,ec=0;["GRAM","GGUM"].forEach(function(k){var e=window.__EP[k==="GRAM"?"GRAMALTIN":"GRAMGUMUS"];if(e&&e.alis&&ag[k]&&ag[k].a>0){eg+=ag[k].a*e.alis;ec+=ag[k].c;var sp=son(k);if(sp!=null)eh+=ag[k].a*sp}});if(ec>0)ep='<div class="nt" style="margin:0 0 6px">Enpara\'dan aldığın altın ve gümüşü <b>bugün Enpara\'ya satsan</b> (alış fiyatından): <b>'+fx(eg)+' TL</b> · maliyetine göre <span class="'+cl(eg-ec)+'">'+sg(eg-ec)+' TL</span> · panelin piyasa değerine göre '+sg(eg-eh)+' TL. Üstteki değer piyasa fiyatıdır.<small style="display:block;color:var(--mut)">Kaynak: Enpara alış/satış (doviz.com), '+(window.__EP.updatedAt||"").slice(0,16).replace("T"," ")+' UTC</small></div>'}
  $("ds").innerHTML=(d?'<div class="nt" style="margin:0 0 6px">'+d+'</div>':"")+ep;if(0)$("ds").innerHTML=d?'<div class="nt" style="margin:0 0 6px">'+d+'</div>':"";
- var T=cv[0]+cv[1]+cv[2]+cv[3];if(T>0){var A=cv.map(function(x){return Math.round(x/T*1000)/10});gz(A)}else{gz([0,0,0,0])}
+ var T=cv[0]+cv[1]+cv[2]+cv[3];if(T>0){var A=cv.map(function(x){return Math.round(x/T*1000)/10});gz(A)}else if(!L.length){gz([0,0,0,0],false)}
  [].forEach.call($("lots").querySelectorAll(".x"),function(b){b.onclick=function(){if(demo)return;L.splice(+b.dataset.i,1);sv(L);hesap()}});
  ciz()}
 function ciz(){var al=L.filter(function(x){return x.t=="al"});if(!al.length){$("gf").innerHTML="";return}
@@ -163,7 +164,7 @@ $("eb").onclick=function(){var k=$("fk").value,d=$("ft").value;if(demo){$("kn").
 $("yk").onclick=function(){$("yb").value=JSON.stringify(L)};
 $("yy").onclick=function(){try{var a=JSON.parse($("yb").value);if(!Array.isArray(a))throw 0;a=a.filter(function(x){return FON[x.k]&&x.d&&((x.t=="al"&&x.a>0&&x.f>0)||(x.t=="kp"&&x.m>0))});if(demo)return;L=a;sv(L);hesap();$("kn").textContent=a.length+" kayıt yüklendi."}catch(e){$("kn").textContent="Yedek metni okunamadı."}};
 if(demo)$("demo").innerHTML='<div class="tas">ÖRNEK VERİ · gerçek kaydınız değildir</div>';
-mk();fl();setm("al");
+mk();gzOnb();fl();setm("al");
 var q=[fetch("enpara.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){window.__EP=j}).catch(function(){}),fetch("fon-analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s)P[k]=s}}),
  fetch("altin.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}),
  fetch("analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){["FROTO","KTLEV"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}),
@@ -227,10 +228,13 @@ function git(y){if(FRAME){try{parent.postMessage({sepetGit:y},"*")}catch(e){}}el
 function ac(k){onceki=window.pageYOffset||0;var box=document.getElementById("anl");
   try{localStorage.setItem(k!=="KTLEV"&&window.FON&&FON[k]?"fon-sec":(k==="GRAM"||k==="GGUM")?"altin-sec":"analiz-sec",k)}catch(e){}
   box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>'+k+' · analiz</b><div class="ks" style="margin:0">'+(AD[k]||(window.FON&&FON[k]&&FON[k][1])||k)+'</div></div><button class="bt2" id="ank" type="button" style="width:auto;padding:6px 12px">✕ Kapat</button></div><iframe id="anf" title="Analiz" scrolling="no" style="width:100%;height:900px;border:0;display:block;margin-top:6px;background:transparent"></iframe>';
-  box.style.display="block";document.getElementById("anf").src=url(k);document.getElementById("ank").onclick=kapat;
+  box.style.display="block";var yk=document.createElement("div");yk.id="any";yk.className="nt";yk.style.cssText="padding:22px 8px;text-align:center;font-size:13px";yk.textContent="Analiz yükleniyor…";box.insertBefore(yk,document.getElementById("anf"));
+  var fr=document.getElementById("anf");fr.style.height="0px";fr.style.visibility="hidden";
+  function yukle(){fr.src=url(k)+"&v="+Date.now();clearTimeout(window.__any);window.__any=setTimeout(function(){var y=document.getElementById("any");if(y&&fr.style.visibility==="hidden"){y.innerHTML='Analiz açılamadı. <button class="bt2" id="any2" type="button" style="width:auto;padding:6px 12px;margin-top:6px">Yeniden dene</button>';document.getElementById("any2").onclick=function(){y.textContent="Analiz yükleniyor…";yukle()}}},20000)}
+  yukle();document.getElementById("ank").onclick=kapat;
   git(box.getBoundingClientRect().top+(window.pageYOffset||0))}
 function kapat(){var b=document.getElementById("anl");b.style.display="none";b.innerHTML="";if(FRAME)git(onceki);else window.scrollTo({top:onceki})}
-window.addEventListener("message",function(e){var f=document.getElementById("anf");if(f&&e.source===f.contentWindow&&e.data&&e.data.anH)f.style.height=Math.max(300,Math.min(12000,+e.data.anH))+"px"});
+window.addEventListener("message",function(e){var f=document.getElementById("anf");if(f&&e.source===f.contentWindow&&e.data&&e.data.anH){var h=+e.data.anH;if(h>450){f.style.visibility="visible";var y=document.getElementById("any");if(y)y.remove();clearTimeout(window.__any)}if(f.style.visibility==="visible")f.style.height=Math.max(300,Math.min(12000,h))+"px"}});
 function kod(row){var sp=row.querySelector("span");if(!sp)return null;var t=(sp.childNodes[0]&&sp.childNodes[0].textContent||"").trim().split(/\s+/)[0];
   if(t==="KTLEV"||t==="GRAM"||t==="GGUM"||(window.FON&&FON[t]))return t;return null}
 document.addEventListener("click",function(e){if(e.target.closest("button,a,input,select,summary,#anl"))return;var r=e.target.closest(".row");if(!r)return;var k=kod(r);if(k)ac(k)});
