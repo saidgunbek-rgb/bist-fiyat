@@ -262,9 +262,33 @@ def birlestir(K):
 
 
 import signal
+import threading
+ZAMAN_ASIMI = {}
+DURUM = {}
+KILIT = threading.Lock()
+SERT_SURE = 28 * 60  # is ne olursa olsun bu sureden sonra eldeki veriyle kaydedilip bitirilir
 
 
-class _Zaman(Exception):
+def _bekci():
+    time.sleep(SERT_SURE)
+    with KILIT:
+        print("SERT SURE DOLDU: eldeki veriyle kaydediliyor", flush=True)
+        try:
+            for k in DURUM["kodlar"]:
+                if k not in DURUM["stocks"] and (DURUM["eski"].get(k) or {}).get("d"):
+                    DURUM["stocks"][k] = DURUM["eski"][k]
+                    DURUM["korunan"].append(k)
+            bitir(DURUM["stocks"], DURUM["log"], DURUM["korunan"])
+            code = 0
+        except BaseException as e:
+            print("Bekci kaydedemedi:", e, flush=True)
+            code = 1
+        sys.stdout.flush()
+        os._exit(code)
+SURE_HISSE = 150
+
+
+class _Zaman(BaseException):
     pass
 
 
@@ -275,69 +299,16 @@ def sureli(fn, kod, sn):
     eski = signal.signal(signal.SIGALRM, _k)
     signal.alarm(sn)
     try:
-        return fn(kod)
+        try:
+            return fn(kod)
+        except _Zaman as z:
+            raise RuntimeError("zaman asimi: %s" % z)
     finally:
         signal.alarm(0)
         signal.signal(signal.SIGALRM, eski)
 
 
-def main():
-    kodlar, adlar = hisse_listesi()
-    print("Hisseler:", kodlar)
-    try:
-        onceki = json.load(open("analiz.json", encoding="utf-8"))
-    except Exception:
-        onceki = {}
-    eski = onceki.get("stocks") or {}
-    try:
-        import borsapy  # noqa: F401
-        bp_var = True
-    except Exception as e:
-        print("borsapy yok:", e)
-        bp_var = False
-
-    # Endeksin onceki dogrulanmis verisi de yedek olarak kalir
-    eski = dict(eski)
-    for _k, _v in (onceki.get("endeks") or {}).items():
-        eski.setdefault(_k, _v)
-    stocks, log, korunan = {}, {}, []
-    for kod in kodlar + [ENDEKS]:
-        K, hatalar = {}, []
-        kaynaklar = [("yahoo", yahoo)] + ([("borsapy", borsapy_gecmis)] if bp_var else [])
-        for ad, fn in kaynaklar:
-            try:
-                K[ad] = sureli(fn, kod, 150)
-            except Exception as e:
-                K[ad] = {}
-                hatalar.append("%s: %s" % (ad, e))
-                print("HATA", kod, ad, e)
-        # Is Yatirim sadece iki kaynak bazi gunlerde tutmadiginda ya da biri hic gelmediginde sorulur
-        # Is Yatirim her zaman sorulur: ucuncu kaynak olarak tutmayan gunlerin dogru degerini bulmaya yarar
-        if kod != ENDEKS:  # Is Yatirim endeks icin sorulmaz (iki kaynak yeterli, endekste temettu duzeltmesi yok)
-            try:
-                K["isyatirim"] = sureli(isyatirim, kod, 240)
-            except Exception as e:
-                hatalar.append("isyatirim: %s" % e)
-                print("HATA", kod, "isyatirim", e)
-        seri, say, kayit = birlestir(K)
-        # Bu calismada kesinlestirilemeyen gun, daha once dogrulanip kaydedilmisse o deger korunur (bosluk kalmaz)
-        eskiler = {r[0]: r for r in (eski.get(kod) or {}).get("d", [])}
-        mevcut = {r[0] for r in seri}
-        korunan_gun = [x["tarih"] for x in kayit if "alinmadi" in x.get("neden", "") and x["tarih"] in eskiler and x["tarih"] not in mevcut]
-        if korunan_gun:
-            seri = sorted(seri + [eskiler[t] for t in korunan_gun])
-            say["onceki_dogrulanmis"] = len(korunan_gun)
-            say["atlanan"] -= len(korunan_gun)
-        if len(seri) >= EN_AZ_GUN:
-            stocks[kod] = {"ad": adlar.get(kod, ""), "d": seri, "son": seri[-1][0]}
-        elif (eski.get(kod) or {}).get("d"):
-            stocks[kod] = eski[kod]  # bugun dogrulanamadi: son dogrulanmis veri kalir
-            korunan.append(kod)
-        log[kod] = {"ozet": say, "kaynak_gun": {s: len(v) for s, v in K.items()}, "hatalar": hatalar,
-                     # alinamayan ve yakin cozulen gunlerin hepsi, digerlerinin son 20'si saklanir (kontrol icin)
-                     "kayit": [x for x in kayit if "alinmadi" in x["neden"] or "en yakin" in x["neden"]] + [x for x in kayit if "alinmadi" not in x["neden"] and "en yakin" not in x["neden"]][-20:]}
-        print(kod, say, "gun:", len(seri), hatalar)
-
+def bitir(stocks, log, korunan):
     if not stocks:
         print("Hic veri alinamadi; dosya degistirilmedi")
         sys.exit(1)
@@ -359,5 +330,108 @@ def main():
     print("Tamam. Korunan:", korunan)
 
 
+def main():
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except Exception:
+        pass
+    kodlar, adlar = hisse_listesi()
+    print("Hisseler:", kodlar)
+    try:
+        onceki = json.load(open("analiz.json", encoding="utf-8"))
+    except Exception:
+        onceki = {}
+    eski = onceki.get("stocks") or {}
+    try:
+        import borsapy  # noqa: F401
+        bp_var = True
+    except Exception as e:
+        print("borsapy yok:", e)
+        bp_var = False
+
+    # Endeksin onceki dogrulanmis verisi de yedek olarak kalir
+    eski = dict(eski)
+    for _k, _v in (onceki.get("endeks") or {}).items():
+        eski.setdefault(_k, _v)
+    stocks, log, korunan = {}, {}, []
+    DURUM.update(stocks=stocks, log=log, korunan=korunan, eski=eski, kodlar=kodlar + [ENDEKS])
+    threading.Thread(target=_bekci, daemon=True).start()
+    # Verisi hic olmayan (yeni eklenen) hisseler once alinir; toplam sure dolarsa kalanlar onceki dogrulanmis verisiyle kalir
+    _sira = sorted(kodlar, key=lambda k: 0 if not (eski.get(k) or {}).get("d") else 1) + [ENDEKS]
+    _bas = time.time()
+    for kod in _sira:
+        if time.time() - _bas > 25 * 60:
+            print("Toplam sure doldu, atlandi:", kod, flush=True)
+            if (eski.get(kod) or {}).get("d"):
+                stocks[kod] = eski[kod]
+                korunan.append(kod)
+            continue
+        K, hatalar = {}, []
+        kaynaklar = [("yahoo", yahoo)] + ([("borsapy", borsapy_gecmis)] if bp_var else [])
+        if kod != ENDEKS:  # Is Yatirim endeks icin sorulmaz; hisse icin ucuncu kaynak olarak her zaman sorulur
+            kaynaklar.append(("isyatirim", isyatirim))
+        # Tum kaynaklar ayni anda sorulur; biri takilirsa digerleri beklemez, takilan kaynak atlanir (tek yola bagli kalinmaz)
+        sonuc = {}
+
+        def _calis(ad, fn):
+            try:
+                sonuc[ad] = ("ok", fn(kod), time.time())
+            except BaseException as e:
+                sonuc[ad] = ("hata", str(e), time.time())
+
+        _t0 = time.time()
+        for ad, fn in kaynaklar:
+            if ZAMAN_ASIMI.get(ad, 0) >= 2:
+                sonuc[ad] = ("hata", "onceki hisselerde 2 kez zaman asimi: bu calismada atlandi", _t0)
+                continue
+            threading.Thread(target=_calis, args=(ad, fn), daemon=True).start()
+        while time.time() - _t0 < SURE_HISSE and len(sonuc) < len(kaynaklar):
+            time.sleep(0.5)
+        for ad, fn in kaynaklar:
+            r = sonuc.get(ad)
+            if r and r[0] == "ok":
+                K[ad] = r[1]
+                print(kod, ad, "%d sn, %d gun" % (r[2] - _t0, len(r[1])), flush=True)
+            else:
+                K[ad] = {}
+                neden = r[1] if r else "%d sn icinde yanit gelmedi" % SURE_HISSE
+                if not r:
+                    ZAMAN_ASIMI[ad] = ZAMAN_ASIMI.get(ad, 0) + 1
+                hatalar.append("%s: %s" % (ad, neden))
+                print("HATA", kod, ad, neden, flush=True)
+        seri, say, kayit = birlestir(K)
+        # Bu calismada kesinlestirilemeyen gun, daha once dogrulanip kaydedilmisse o deger korunur (bosluk kalmaz)
+        eskiler = {r[0]: r for r in (eski.get(kod) or {}).get("d", [])}
+        mevcut = {r[0] for r in seri}
+        korunan_gun = [x["tarih"] for x in kayit if "alinmadi" in x.get("neden", "") and x["tarih"] in eskiler and x["tarih"] not in mevcut]
+        if korunan_gun:
+            seri = sorted(seri + [eskiler[t] for t in korunan_gun])
+            say["onceki_dogrulanmis"] = len(korunan_gun)
+            say["atlanan"] -= len(korunan_gun)
+        if len(seri) >= EN_AZ_GUN:
+            stocks[kod] = {"ad": adlar.get(kod, ""), "d": seri, "son": seri[-1][0]}
+        elif (eski.get(kod) or {}).get("d"):
+            stocks[kod] = eski[kod]  # bugun dogrulanamadi: son dogrulanmis veri kalir
+            korunan.append(kod)
+        log[kod] = {"ozet": say, "kaynak_gun": {s: len(v) for s, v in K.items()}, "hatalar": hatalar,
+                     # alinamayan ve yakin cozulen gunlerin hepsi, digerlerinin son 20'si saklanir (kontrol icin)
+                     "kayit": [x for x in kayit if "alinmadi" in x["neden"] or "en yakin" in x["neden"]] + [x for x in kayit if "alinmadi" not in x["neden"] and "en yakin" not in x["neden"]][-20:]}
+        print(kod, say, "gun:", len(seri), hatalar)
+
+    with KILIT:
+        bitir(stocks, log, korunan)
+
+
 if __name__ == "__main__":
-    main()
+    kod_ = 0
+    try:
+        main()
+    except SystemExit as e:
+        kod_ = e.code if isinstance(e.code, int) else 1
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        kod_ = 1
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(kod_)  # takili kalmis kaynak is parcaciklari cikisi engellemesin
