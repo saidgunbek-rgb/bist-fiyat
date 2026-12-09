@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><script>if(/[?&]panel=1/.test(location.search))document.write("<style>html,body{background:transparent!important}body>*:not(#panelk):not(script):not(style){display:none!important}</style>");</script><meta charset="utf-8">
+<!doctype html><html lang="tr"><head><script>if(/[?&]em=1/.test(location.search))document.write("<style>html,body{background:transparent!important}body{padding-top:0!important;margin-top:4px!important}body>*:not(#pmtop):not(#kart):not(#teyit):not(#kkutu):not(#yorum):not(#kaynak):not(#haberk):not(.g-z):not(.g-g):not(script):not(style){display:none!important}</style>");</script><script>if(/[?&]panel=1/.test(location.search))document.write("<style>html,body{background:transparent!important}body>*:not(#panelk):not(script):not(style){display:none!important}</style>");</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
 <title>Analiz</title>
@@ -1164,6 +1164,8 @@ var PANEL=/[?&]panel=1/.test(location.search);
 if(!PANEL&&/[?&]dn=1/.test(location.search)){var dn=document.createElement("a");dn.href="index.html";dn.id="dn";dn.textContent="← Panele dön";dn.style.cssText="display:block;position:sticky;top:0;z-index:50;margin:0 0 8px;padding:9px 12px;background:#242739;color:#e6e6ee;border:1px solid #2c2f44;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none";document.body.insertBefore(dn,document.body.firstChild);var og=document.querySelector('a[href="./"]');if(og)og.style.display="none";
   (function(){var t0=Date.now(),kez=0,son=-1;function git(){var k=document.getElementById("kart");if(k&&k.offsetHeight>150&&k.querySelector("canvas")){var y=k.getBoundingClientRect().top+window.pageYOffset-56;if(Math.abs(y-son)>4){window.scrollTo(0,Math.max(0,y));son=y;}kez++;}if(Date.now()-t0<12000&&kez<8)setTimeout(git,kez?600:250);}setTimeout(git,250);
    ["touchstart","wheel"].forEach(function(ev){window.addEventListener(ev,function(){t0=0;},{once:true,passive:true});});})();}
+if(/[?&]em=1/.test(location.search)){(function(){var son=0;function g(){try{var h=Math.ceil(document.body.getBoundingClientRect().height)+8;if(Math.abs(h-son)>2){son=h;parent.postMessage({anH:h},"*");}}catch(e){}}
+  try{new ResizeObserver(g).observe(document.body);}catch(e){}setInterval(g,800);window.addEventListener("load",g);setTimeout(g,500);})();}
 if(PANEL){var pk0=document.getElementById("panelk");Array.prototype.forEach.call(document.body.children,function(c){if(c!==pk0&&c.tagName!=="SCRIPT")c.style.display="none";});
   document.body.style.padding="0";document.body.style.background="transparent";document.body.insertBefore(pk0,document.body.firstChild);pk0.style.margin="0";
   var ph_send=function(){try{parent.postMessage({phH:Math.ceil(pk0.getBoundingClientRect().height)+2},"*");}catch(e){}};

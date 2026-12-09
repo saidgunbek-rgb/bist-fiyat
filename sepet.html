@@ -17,6 +17,7 @@ h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f09
 .row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--ln);font-size:13.3px}.row b{font-weight:600;text-align:right;display:block}
 .row small{display:block;color:var(--mut);font-size:11.3px;font-weight:400}.row b small{font-weight:600}
 .pos{color:var(--g)}.neg{color:var(--r)}
+.tg{width:100%;text-align:left;background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:6px 0;display:flex;justify-content:space-between}.tg:after{content:"▾";color:var(--mut)}.tg.ac:after{content:"▴"}
 .nt{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:6px}
 .hd{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);padding:2px 0 4px}
 .w{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px}.w input[type=range]{flex:1;accent-color:#8b7cf6}.w b{width:44px;text-align:right}
@@ -33,16 +34,18 @@ svg{width:100%;height:auto;display:block}
 </style></head><body>
 <a href="index.html" id="pd">‹ Panele dön</a>
 <h1>🧺 Sepet</h1>
-<div class="sub">Dört kategori, hepsi TEFAS fonu: kâr payı · Amerikan borsası · BIST · değerli metaller. Rakamlar panel verisinden; oranları siz belirlersiniz. Öneri değildir.</div>
+<div class="sub">Dört kategori, hepsi TEFAS fonu: kâr payı · Amerikan borsası · BIST · değerli metaller. Rakamlar panel verisinden; oranlar kayıtlarınızdan hesaplanır. Öneri değildir.</div>
 <div class="tas">TASLAK · veriler 07.12.2026 itibarıyla. Gram altın ve gümüş kaydı açık; değerli metaller fon verisi eklenecek.</div>
 
-<div class="card"><h2>⚖️ Hedef dağılım</h2><div class="ks">Kaydırarak kendi hedefinizi deneyin. Altta gerçek dağılımınız görünür.</div>
+<div id="anl" class="card" style="display:none"></div>
+<div class="card"><h2>⚖️ Güncel dağılım</h2><div class="ks">Kayıtlarınızdaki fonların güncel değerine göre oranlar. Alım ya da fiyat değiştikçe kendiliğinden güncellenir.</div>
 <div class="bar" id="bar"></div><div class="lg" id="lg"></div><div id="ws"></div>
-<div class="hd" style="margin-top:10px"><span>Gerçek dağılım (kayıtlarınızdan)</span></div><div class="bar" id="bar2"></div><div class="lg" id="lg2"></div></div>
+<div class="bar" id="bar2" style="display:none"></div><div class="lg" id="lg2" style="display:none"></div></div>
 
 <div class="card"><h2>📒 Kayıtlarım</h2>
 <div class="ks">Aldığınız fon ve adedi yazın; kâr/zarar, oran ve büyüme burada hesaplanır. Fon kâr payı geldiğinde onu da kaydedin; toplam getiriye eklenir. Kayıtlar bu cihazın tarayıcısında saklanır.</div>
-<div id="demo"></div><div class="tot" id="tot"></div><div id="gf"></div><div id="ds"></div><div id="lots"></div>
+<div id="demo"></div><div class="tot" id="tot"></div><div id="gf"></div><div id="ds"></div><button class="tg" id="tgl" type="button"></button><div id="lotw" style="display:none"><div id="lots"></div></div>
+<button class="tg" id="tgf" type="button">➕ Yeni kayıt ekle</button><div id="formw" style="display:none">
 <div class="seg" id="seg"><button data-m="al" class="on">Alım</button><button data-m="kp">Kâr payı</button></div>
 <div class="f">
 <div class="full"><label>Fon</label><select id="fk"></select></div>
@@ -50,7 +53,7 @@ svg{width:100%;height:auto;display:block}
 <div id="fa1"><label>Adet (pay / lot) / gram</label><input type="number" id="fg" step="0.0001" min="0" inputmode="decimal"></div>
 <div id="fa2"><label>Alış fiyatı (TL)</label><input type="number" id="ff" step="0.000001" min="0" inputmode="decimal"></div>
 <div id="fa3" style="display:none"><label>Aldığınız kâr payı (TL, vergi sonrası)</label><input type="number" id="fm" step="0.01" min="0" inputmode="decimal"></div></div>
-<button class="bt" id="eb">Kaydı ekle</button><div class="nt" id="kn"></div>
+<button class="bt" id="eb">Kaydı ekle</button><div class="nt" id="kn"></div></div>
 <details style="margin-top:8px"><summary class="sm" style="cursor:pointer">Yedek al / yedekten yükle</summary>
 <div class="nt">Tarayıcı verisi silinirse kayıtlar gider. Metni bir yere kopyalayıp saklayın; geri yüklemek için aynı metni yapıştırın.</div>
 <textarea id="yb"></textarea><div style="display:flex;gap:8px;margin-top:6px"><button class="bt2" id="yk">Yedeği göster</button><button class="bt2" id="yy">Yedekten yükle</button></div></details></div>
@@ -82,6 +85,7 @@ svg{width:100%;height:auto;display:block}
 <div class="row"><span>YEF<small>Yapı Kredi Portföy BIST 30 Endeksi · 1,5 milyar TL</small></span><b><span class="pos">+17,7%</span> · <span class="pos">+30,7%</span></b></div>
 <div class="row"><span>GTM<small>Garanti Portföy Temettü Ödeyen Şirketler · 0,8 milyar TL</small></span><b><span class="pos">+18,5%</span> · <span class="pos">+36,5%</span></b></div>
 <div class="row"><span>ALC<small>Ak Portföy Kâr Payı Ödeyen Şirketler · 1,3 milyar TL</small></span><b><span class="pos">+14,8%</span> · <span class="pos">+41,0%</span></b></div>
+<div class="row" id="ktr"><span>KTLEV<small>Katılımevim Tasarruf Finansman · hisse, sepetinizde</small></span><b id="ktv">—</b></div>
 <div class="nt">BIST 100 endeksi aynı 1 yıllık dönemde yaklaşık −%1 ile −%2. Fonların bu kadar üstte olmasının nedenini doğrulamadım. Yıllık enflasyon %30,08.</div></div>
 
 <div class="card"><h2>🥇 4 · Değerli metaller</h2>
@@ -96,7 +100,7 @@ svg{width:100%;height:auto;display:block}
 <script>
 (function(){
 var CAT=[["Kâr payı","#f0957a"],["Amerikan borsası","#8b7cf6"],["BIST","#4ade80"],["Değerli metaller","#facc15"]];
-var FON={AYA:[0,"AYA"],KPH:[0,"KPH"],KPD:[0,"KPD"],GSP:[0,"GSP"],KPA:[0,"KPA"],AFA:[1,"AFA"],TMG:[1,"TMG"],TFF:[1,"TFF"],GUH:[1,"GUH"],AK3:[2,"AK3"],AKU:[2,"AKU"],YEF:[2,"YEF"],GTM:[2,"GTM"],ALC:[2,"ALC"],FROTO:[2,"FROTO (hisse)"],KTLEV:[2,"KTLEV (hisse)"],GRAM:[3,"Gram altın"],GGUM:[3,"Gram gümüş"]};
+var FON={AYA:[0,"AYA"],KPH:[0,"KPH"],KPD:[0,"KPD"],GSP:[0,"GSP"],KPA:[0,"KPA"],AFA:[1,"AFA"],TMG:[1,"TMG"],TFF:[1,"TFF"],GUH:[1,"GUH"],AK3:[2,"AK3"],AKU:[2,"AKU"],YEF:[2,"YEF"],GTM:[2,"GTM"],ALC:[2,"ALC"],FROTO:[2,"FROTO (hisse)"],KTLEV:[2,"KTLEV (hisse)"],GRAM:[3,"Gram altın"],GGUM:[3,"Gram gümüş"]};window.FON=FON;
 function _t(k,a,f){return{t:"al",k:k,d:"2026-12-09",a:a,f:f}}
 var SEED=[_t("KTLEV",1500,12.93),_t("KTLEV",500,12.97),_t("KTLEV",500,13.03),_t("KTLEV",500,12.84),_t("AFA",4073,1.2273),_t("AFA",12221,1.2273),_t("GSP",39968,0.5053),_t("GRAM",5,6242),_t("GRAM",1,6250),_t("GRAM",4,6214),_t("GGUM",350,77.403),_t("GGUM",50,77.546),_t("GGUM",200,76.451),_t("GGUM",100,76.755)];
 var V=[25,25,25,25],KEY="sepet-fon-kayit",P={},demo=/demo=1/.test(location.search),mode="al",L=demo?[]:ld();try{if(!demo&&!localStorage.getItem("sepet-tohum-1")){L=L.concat(SEED);localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem("sepet-tohum-1","1")}}catch(e){if(!L.length)L=SEED.slice()}
@@ -110,14 +114,12 @@ function pr(k,t){var s=P[k];if(!s)return null;var r=null;for(var i=0;i<s.length;
 function son(k){var s=P[k];return s&&s.length?s[s.length-1][1]:null}
 function gun(t){return Math.max(0,Math.floor((new Date()-new Date(t))/864e5))}
 function dt(t){return t.split("-").reverse().join(".")}
+window.__sp={fx:fx,sg:sg,cl:cl,dt:dt,P:P,son:son,get L(){return L}};
 /* hedef dagilim */
 function bar(el,lg,A){var b="",l="";for(var i=0;i<4;i++){b+='<div style="width:'+A[i]+'%;background:'+CAT[i][1]+'"></div>';l+='<span><i style="background:'+CAT[i][1]+'"></i>'+CAT[i][0]+' %'+fx(A[i],A[i]%1?1:0)+'</span>'}$(el).innerHTML=b;$(lg).innerHTML=l}
 function dr(){bar("bar","lg",V)}
-function mk(){var h="";for(var i=0;i<4;i++)h+='<div class="w"><span style="width:112px">'+CAT[i][0]+'</span><input type="range" min="0" max="100" step="5" value="'+V[i]+'" data-i="'+i+'"><b id="v'+i+'">'+V[i]+'%</b></div>';$("ws").innerHTML=h;
-[].forEach.call(document.querySelectorAll("input[type=range]"),function(el){el.oninput=function(){var i=+el.dataset.i,n=+el.value,o=V.reduce(function(a,b){return a+b},0)-V[i],r=100-n,j;
-if(o>0){for(j=0;j<4;j++)if(j!=i)V[j]=Math.round(V[j]*r/o/5)*5}else{for(j=0;j<4;j++)if(j!=i)V[j]=Math.round(r/3/5)*5}
-V[i]=n;var s=V.reduce(function(a,b){return a+b},0);if(s!=100){for(j=0;j<4;j++)if(j!=i&&V[j]>0){V[j]+=100-s;break}}
-for(j=0;j<4;j++){$("v"+j).textContent=V[j]+"%";document.querySelector('input[data-i="'+j+'"]').value=V[j]}dr()}})}
+function mk(){var h="";for(var i=0;i<4;i++)h+='<div class="w"><span style="width:112px">'+CAT[i][0]+'</span><input type="range" min="0" max="100" step="0.1" value="0" disabled data-i="'+i+'" style="opacity:1"><b id="v'+i+'">%0</b></div>';$("ws").innerHTML=h}
+function gz(A){for(var j=0;j<4;j++){$("v"+j).textContent="%"+fx(A[j],A[j]%1?1:0);var el=document.querySelector('input[data-i="'+j+'"]');if(el)el.value=A[j]}bar("bar","lg",A)}
 /* fon listesi */
 function fl(){var h="";for(var c=0;c<4;c++){h+='<optgroup label="'+CAT[c][0]+'">';for(var k in FON)if(FON[k][0]==c)h+='<option value="'+k+'">'+(FON[k][1])+'</option>';h+='</optgroup>'}$("fk").innerHTML=h}
 /* hesap */
@@ -136,7 +138,7 @@ function hesap(){
  var d="";for(var k in ag){var s=son(k);if(ag[k].a>0&&s!=null)d+='<span class="sm">'+k+': '+fx(ag[k].a,2)+' pay · ort. maliyet '+fx(ag[k].c/ag[k].a,4)+' TL'+(ag[k].k?' · kâr payı +'+fx(ag[k].k)+' TL':'')+'</span><br>'}
  var ep="";if(window.__EP){var eg=0,eh=0,ec=0;["GRAM","GGUM"].forEach(function(k){var e=window.__EP[k==="GRAM"?"GRAMALTIN":"GRAMGUMUS"];if(e&&e.alis&&ag[k]&&ag[k].a>0){eg+=ag[k].a*e.alis;ec+=ag[k].c;var sp=son(k);if(sp!=null)eh+=ag[k].a*sp}});if(ec>0)ep='<div class="nt" style="margin:0 0 6px">Enpara\'dan aldığın altın ve gümüşü <b>bugün Enpara\'ya satsan</b> (alış fiyatından): <b>'+fx(eg)+' TL</b> · maliyetine göre <span class="'+cl(eg-ec)+'">'+sg(eg-ec)+' TL</span> · panelin piyasa değerine göre '+sg(eg-eh)+' TL. Üstteki değer piyasa fiyatıdır.<small style="display:block;color:var(--mut)">Kaynak: Enpara alış/satış (doviz.com), '+(window.__EP.updatedAt||"").slice(0,16).replace("T"," ")+' UTC</small></div>'}
  $("ds").innerHTML=(d?'<div class="nt" style="margin:0 0 6px">'+d+'</div>':"")+ep;if(0)$("ds").innerHTML=d?'<div class="nt" style="margin:0 0 6px">'+d+'</div>':"";
- var T=cv[0]+cv[1]+cv[2]+cv[3];if(T>0){var A=cv.map(function(x){return Math.round(x/T*1000)/10});bar("bar2","lg2",A)}else{$("bar2").innerHTML="";$("lg2").innerHTML='<span>Kayıt eklendiğinde görünür</span>'}
+ var T=cv[0]+cv[1]+cv[2]+cv[3];if(T>0){var A=cv.map(function(x){return Math.round(x/T*1000)/10});gz(A)}else{gz([0,0,0,0])}
  [].forEach.call($("lots").querySelectorAll(".x"),function(b){b.onclick=function(){if(demo)return;L.splice(+b.dataset.i,1);sv(L);hesap()}});
  ciz()}
 function ciz(){var al=L.filter(function(x){return x.t=="al"});if(!al.length){$("gf").innerHTML="";return}
@@ -161,7 +163,7 @@ $("eb").onclick=function(){var k=$("fk").value,d=$("ft").value;if(demo){$("kn").
 $("yk").onclick=function(){$("yb").value=JSON.stringify(L)};
 $("yy").onclick=function(){try{var a=JSON.parse($("yb").value);if(!Array.isArray(a))throw 0;a=a.filter(function(x){return FON[x.k]&&x.d&&((x.t=="al"&&x.a>0&&x.f>0)||(x.t=="kp"&&x.m>0))});if(demo)return;L=a;sv(L);hesap();$("kn").textContent=a.length+" kayıt yüklendi."}catch(e){$("kn").textContent="Yedek metni okunamadı."}};
 if(demo)$("demo").innerHTML='<div class="tas">ÖRNEK VERİ · gerçek kaydınız değildir</div>';
-mk();dr();fl();setm("al");
+mk();fl();setm("al");
 var q=[fetch("enpara.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){window.__EP=j}).catch(function(){}),fetch("fon-analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s)P[k]=s}}),
  fetch("altin.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}),
  fetch("analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){["FROTO","KTLEV"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}),
@@ -194,5 +196,46 @@ Array.prototype.forEach.call(kartlar,function(c,i){
     st[ad]=!a;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
   });
 });
+})();</script>
+<script>(function(){
+/* Kayit listesi ve ekleme formu: gizle / goster (son durum hatirlanir) */
+var K2="sepet-gor-v1",st={};try{st=JSON.parse(localStorage.getItem(K2)||"{}")}catch(e){}
+function kur(btn,box,ad,yaz){var b=document.getElementById(btn),w=document.getElementById(box);if(!b||!w)return;
+  function ciz(){var a=!!st[ad];w.style.display=a?"block":"none";b.classList.toggle("ac",a);b.firstChild&&0;b.textContent=yaz(a)}
+  b.onclick=function(){st[ad]=!st[ad];try{localStorage.setItem(K2,JSON.stringify(st))}catch(e){}ciz()};
+  b._ciz=ciz;ciz();return ciz}
+function say(){return document.querySelectorAll("#lots .row").length}
+var c1=kur("tgl","lotw","lots",function(a){return (a?"📋 Alım kayıtlarını gizle":"📋 Alım kayıtlarını göster")+" ("+say()+")"});
+kur("tgf","formw","form",function(a){return a?"➕ Yeni kayıt ekle (kapat)":"➕ Yeni kayıt ekle"});
+try{new MutationObserver(function(){if(c1)c1()}).observe(document.getElementById("lots"),{childList:true})}catch(e){}
+})();</script>
+<script>(function(){
+/* KTLEV getirisi: fiyat serisinden (analiz.json) 1 ve 2 yillik degisim; veri yetmezse "—" */
+function ay(d,gun){var t=new Date(d);t.setDate(t.getDate()-gun);return t.toISOString().slice(0,10)}
+function pc(v){return '<span class="'+(v>=0?"pos":"neg")+'">'+(v>=0?"+":"−")+Math.abs(v).toFixed(1).replace(".",",")+"%</span>"}
+function ciz(){var el=document.getElementById("ktv");if(!el)return;var S=window.__KT;if(!S||!S.length)return;
+  var son=S[S.length-1];function geri(g){var h=ay(son[0],g),r=null;for(var i=0;i<S.length;i++){if(S[i][0]<=h)r=S[i];else break}return r}
+  var a=geri(365),b=geri(730);
+  el.innerHTML=(a?pc((son[1]/a[1]-1)*100):"—")+" · "+(b?pc((son[1]/b[1]-1)*100):"—")}
+fetch("analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){var d=(j.stocks.KTLEV||{}).d;if(d){window.__KT=d.map(function(r){return[r[0],r[4]]});ciz()}}).catch(function(){});
+})();</script>
+<script>(function(){
+/* Bir varligin uzerine dokununca analiz alani (analiz sayfasindaki cizelge ve gostergeler) Sepet'in icinde, en ustte acilir */
+var FRAME=/[?&]frame=/.test(location.search),AD={KTLEV:"Katılımevim Tasarruf Finansman (hisse)",GRAM:"Gram altın",GGUM:"Gram gümüş"},onceki=0;
+function url(k){var s="&s="+k+"&em=1";if(k==="GRAM"||k==="GGUM")return "analiz.html?k=altin"+s;if(k!=="KTLEV"&&window.FON&&FON[k])return "analiz.html?k=fon"+s;return "analiz.html?x=1"+s}
+function git(y){if(FRAME){try{parent.postMessage({sepetGit:y},"*")}catch(e){}}else window.scrollTo({top:Math.max(0,y-10),behavior:"smooth"})}
+function ac(k){onceki=window.pageYOffset||0;var box=document.getElementById("anl");
+  try{localStorage.setItem(k!=="KTLEV"&&window.FON&&FON[k]?"fon-sec":(k==="GRAM"||k==="GGUM")?"altin-sec":"analiz-sec",k)}catch(e){}
+  box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>'+k+' · analiz</b><div class="ks" style="margin:0">'+(AD[k]||(window.FON&&FON[k]&&FON[k][1])||k)+'</div></div><button class="bt2" id="ank" type="button" style="width:auto;padding:6px 12px">✕ Kapat</button></div><iframe id="anf" title="Analiz" scrolling="no" style="width:100%;height:900px;border:0;display:block;margin-top:6px;background:transparent"></iframe>';
+  box.style.display="block";document.getElementById("anf").src=url(k);document.getElementById("ank").onclick=kapat;
+  git(box.getBoundingClientRect().top+(window.pageYOffset||0))}
+function kapat(){var b=document.getElementById("anl");b.style.display="none";b.innerHTML="";if(FRAME)git(onceki);else window.scrollTo({top:onceki})}
+window.addEventListener("message",function(e){var f=document.getElementById("anf");if(f&&e.source===f.contentWindow&&e.data&&e.data.anH)f.style.height=Math.max(300,Math.min(12000,+e.data.anH))+"px"});
+function kod(row){var sp=row.querySelector("span");if(!sp)return null;var t=(sp.childNodes[0]&&sp.childNodes[0].textContent||"").trim().split(/\s+/)[0];
+  if(t==="KTLEV"||t==="GRAM"||t==="GGUM"||(window.FON&&FON[t]))return t;return null}
+document.addEventListener("click",function(e){if(e.target.closest("button,a,input,select,summary,#anl"))return;var r=e.target.closest(".row");if(!r)return;var k=kod(r);if(k)ac(k)});
+var st=document.createElement("style");st.textContent=".row.tk{cursor:pointer}.row.tk:active{background:rgba(255,255,255,.04)}";document.head.appendChild(st);
+function isaret(){[].forEach.call(document.querySelectorAll(".row"),function(r){if(kod(r))r.classList.add("tk")})}
+isaret();try{new MutationObserver(isaret).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();</script>
 </body></html>
