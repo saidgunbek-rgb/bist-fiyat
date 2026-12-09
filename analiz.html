@@ -943,7 +943,7 @@ function phYeni(){var kt=document.getElementById("panelk"),el=document.getElemen
   var em=ev.filter(function(e){return e.g==="m";}),h="";
   if(!em.length)h+='<div style="padding:6px 0 10px;font-size:13px;color:var(--mut)">Varlıklarında bugün yeni bir olay yok.</div>';
   em.forEach(function(e){h+=sat(e);});
-  if(ok.length)h+='<button class="phq" data-z="zm">Olay yok: '+ok.map(function(o){return esc(o.ad);}).join(", ")+' ('+ok.length+') <span style="float:right">›</span></button><div class="phz" id="zm" style="display:none">'+ok.map(function(o){return'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span><b style="font-weight:700">'+esc(o.ad)+'</b> <span>'+esc(o.t)+'</span>'+fy(o.ry)+'</span><span class="tg '+(o.yn?'a2':'b2')+'" style="font-size:12px;padding:3px 8px;border-radius:12px;white-space:nowrap">'+(o.yn?'Yükselişte':'Düşüşte')+'</span></div>';}).join("")+'</div>';
+  if(ok.length)h+='<button class="phq" data-z="zm">Olay yok: '+ok.map(function(o){return esc(o.ad);}).join(", ")+' ('+ok.length+') <span style="float:right">›</span></button><div class="phz" id="zm" style="display:none">'+ok.map(function(o){return'<button class="phr phy" data-k="'+esc(o.k)+'" style="padding:6px 0"><span><b style="font-weight:700">'+esc(o.ad)+'</b> <span>'+esc(o.t)+'</span>'+fy(o.ry)+'</span><span class="tg '+(o.yn?'a2':'b2')+'" style="font-size:12px;padding:3px 8px;border-radius:12px;white-space:nowrap">'+(o.yn?'Yükselişte':'Düşüşte')+'</span></button>';}).join("")+'</div>';
   function kat(e){var d=/^Dibi kırdı/.test(e.t),b=/^Teyit bekliyor/.test(e.tag);
     if(/^Seviye/.test(e.tag))return[9,"Dibi kırmıştı, seviyenin üstüne döndü"];
     if(d)return b?[2,"Dibi kırdı · teyit bekliyor"]:[1,"Dibi kırdı · teyitli"];
