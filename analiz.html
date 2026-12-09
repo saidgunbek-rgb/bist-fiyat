@@ -14,7 +14,7 @@ a{color:var(--p);text-decoration:none}
 h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f0957a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font-size:12.5px;color:var(--mut);margin-bottom:10px;line-height:1.5}
 .warn{background:#3a2a14;color:#fcd9a0;border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:10px;line-height:1.45}
-.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.row .gg{flex-basis:100%;font-size:10.5px;color:#8b8fa8;margin:5px 2px 0}.row .gg:first-child{margin-top:0}
 .row button{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:20px;background:var(--card2);color:var(--mut);border:1px solid transparent}
 .row button.on{background:rgba(139,124,246,.2);color:var(--p);border-color:var(--p);font-weight:700}
 .gh{font-size:12px;color:var(--tx);font-weight:700;margin:2px 2px 5px}.gh span{color:var(--mut);font-weight:400}
@@ -155,8 +155,8 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 var ALT=false,KAYNAK_BIST="",ALTIN_URL="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/altin.json";
 var VERI_URL="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/analiz.json";
 var DONEM=[["3A",63],["6A",126],["1Y",250],["2Y",500],["5Y",1250],["10Y",9999]];
-var GOST=[["fib","Fibonacci (1 yıl)",1],["vp","Hacim profili",0],["ema","EMA 20/50/100/200",0],["e5","EMA 5",0],["e13","EMA 13",0],["e39","EMA 39",0],["st","Supertrend",0],["hac","Hacim",0],["wt","WaveTrend",1],["rsi","RSI",0]];
-var EMA_RENK={20:"#ffd600",50:"#2979ff",100:"#b388ff",200:"#ff6d00",13:"#00e5ff",39:"#b2ff59",5:"#ffffff"};
+var GOST=[["fib","Fibonacci (1 yıl)",1],["vp","Hacim profili",0],["ema","EMA 20/50/100/200",0],["e5","EMA 5",0],["e13","EMA 13",0],["e39","EMA 39",0],["e55","EMA 55",0],["e89","EMA 89",0],["e144","EMA 144",0],["e377","EMA 377",0],["e610","EMA 610",0],["st","Supertrend",0],["hac","Hacim",0],["wt","WaveTrend",1],["rsi","RSI",0]];
+var EMA_RENK={20:"#ffd600",50:"#2979ff",100:"#b388ff",200:"#ff6d00",13:"#00e5ff",39:"#b2ff59",5:"#ffffff",55:"#f06292",89:"#4db6ac",144:"#7986cb",377:"#ffe082",610:"#ff8a65"};var GL={fib:"Genel",st:"Diğer"},VID={e5:1,e13:1,e39:1,e55:1,e89:1,e144:1,e377:1,e610:1},VG={k:[5,13,39],o:[55,89,144],u:[377,610]},VAD={k:"Kısa",o:"Orta",u:"Uzun"},VNOK={k:"linear-gradient(90deg,#fff 33%,#00e5ff 33% 66%,#b2ff59 66%)",o:"linear-gradient(90deg,#f06292 33%,#4db6ac 33% 66%,#7986cb 66%)",u:"linear-gradient(90deg,#ffe082 50%,#ff8a65 50%)"};
 var FIB=[[0,"#ef5350"],[0.236,"#ef5350"],[0.382,"#ffa726"],[0.5,"#66bb6a"],[0.618,"#26a69a"],[0.786,"#4fc3f7"],[1,"#9a9ab0"]];
 var FIB_DOLGU=["rgba(239,83,80,.13)","rgba(255,167,38,.12)","rgba(102,187,106,.12)","rgba(38,166,154,.12)","rgba(79,195,247,.11)","rgba(154,154,176,.08)"];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
@@ -207,7 +207,7 @@ function rma(a,n){var o=new Array(a.length).fill(null),s=0,c=0,p=null;for(var i=
 function hesapla(d){
   var o=d.map(function(x){return x[1];}),h=d.map(function(x){return x[2];}),l=d.map(function(x){return x[3];}),c=d.map(function(x){return x[4];});
   var tr=c.map(function(_,i){return i===0?h[i]-l[i]:Math.max(h[i]-l[i],Math.abs(h[i]-c[i-1]),Math.abs(l[i]-c[i-1]));});
-  var R={ema:{}};[5,13,20,39,50,100,200,150,250].forEach(function(n){R.ema[n]=ema(c,n);});
+  var R={ema:{}};[5,13,20,39,50,100,200,150,250,55,89,144,377,610].forEach(function(n){R.ema[n]=ema(c,n);});
   R.atr14=rma(tr,14);
   /* Supertrend 10, hl2, 3 */
   var PR=window.PAR||{},at=rma(tr,PR.stp||10),st=new Array(d.length).fill(null),yon=new Array(d.length).fill(null),ub=null,lb=null,dir=1;
@@ -275,7 +275,7 @@ function ciz(){
   var pmx=hi,pmn=lo;
   function ekle(arr){for(var i=a;i<=b;i++){var v=arr[i];if(v!=null){if(v>pmx)pmx=v;if(v<pmn)pmn=v;}}}
   if(ACIK.ema){ekle(CI.ema[20]);ekle(CI.ema[50]);ekle(CI.ema[100]);ekle(CI.ema[200]);}
-  if(ACIK.e5)ekle(CI.ema[5]);if(ACIK.e13)ekle(CI.ema[13]);if(ACIK.e39)ekle(CI.ema[39]);if(ACIK.st)ekle(CI.st);
+  if(ACIK.e5)ekle(CI.ema[5]);if(ACIK.e13)ekle(CI.ema[13]);if(ACIK.e39)ekle(CI.ema[39]);if(ACIK.e55)ekle(CI.ema[55]);if(ACIK.e89)ekle(CI.ema[89]);if(ACIK.e144)ekle(CI.ema[144]);if(ACIK.st)ekle(CI.st);
   var pad=(pmx-pmn)*0.06;pmx+=pad;pmn-=pad*(ACIK.hac?3.2:1);
   if(PS.k!==1){var orta_=(pmx+pmn)/2,yar_=(pmx-pmn)/2*PS.k;pmx=orta_+yar_;pmn=orta_-yar_;}
   function Y(p){return 8+(pmx-p)/(pmx-pmn)*(HH-8);}
@@ -313,6 +313,7 @@ function ciz(){
   var OLU={};pembeBtn();
   if(ACIK.ema)[200,100,50,20].forEach(function(n){if(n===200&&(OLU.tr_yuk||OLU.tr_top||OLU.tr_zay||OLU.tr_dus)){cizgi(CI.ema[n],EMA_RENK[n]);x.lineWidth=2.6;for(var j=Math.max(a+1,1);j<=b;j++){if(CI.ema[200][j]==null||CI.ema[200][j-1]==null||!OLU[trDurum(j)])continue;x.strokeStyle=MGN;x.beginPath();x.moveTo(X(j-1),Y(CI.ema[200][j-1]));x.lineTo(X(j),Y(CI.ema[200][j]));x.stroke();}}else cizgi(CI.ema[n],EMA_RENK[n]);});
   if(ACIK.e5)cizgi(CI.ema[5],EMA_RENK[5],2);if(ACIK.e13)cizgi(CI.ema[13],EMA_RENK[13],1.4);if(ACIK.e39)cizgi(CI.ema[39],EMA_RENK[39],1.4);
+  if(ACIK.e610)cizgi(CI.ema[610],EMA_RENK[610],2.4);if(ACIK.e377)cizgi(CI.ema[377],EMA_RENK[377],2.4);if(ACIK.e144)cizgi(CI.ema[144],EMA_RENK[144],1.6);if(ACIK.e89)cizgi(CI.ema[89],EMA_RENK[89],1.6);if(ACIK.e55)cizgi(CI.ema[55],EMA_RENK[55],1.6);
   if(ACIK.st){x.lineWidth=1.6;for(i=Math.max(a+1,1);i<=b;i++){if(CI.st[i]==null||CI.st[i-1]==null||CI.styon[i]!==CI.styon[i-1])continue;var ol_=(CI.styon[i]===1?OLU.st_yuk:OLU.st_dus);x.lineWidth=ol_?2.6:1.6;x.strokeStyle=ol_?MGN:(CI.styon[i]===1?"#26a69a":"#ef5350");x.beginPath();x.moveTo(X(i-1),Y(CI.st[i-1]));x.lineTo(X(i),Y(CI.st[i]));x.stroke();}}
   /* mumlar */
   for(i=a;i<=b;i++){var r=CD[i],up=r[4]>=r[1],cx=X(i);x.strokeStyle=x.fillStyle=up?"#26a69a":"#ef5350";x.lineWidth=1;
@@ -428,12 +429,16 @@ function teyitKart(){var el=document.getElementById("kteyit");if(!el||!CD||!CI)r
   try{var KT=document.getElementById("ktrend");if(KT)KT.outerHTML=kararTrend();}catch(_){}
   var S=teyit(TEYSEC),sm=document.getElementById("teys");
   if(sm)sm.innerHTML="⏱️ Kırılım teyidi"+(S?'<span class="tey-s">· EMA '+TEYSEC+': <span style="color:'+teyRenk(S)+'">'+teyAd(S)+"</span></span>":"");}
+function vadeAktif(){var r="";["k","o","u"].forEach(function(x){var all=VG[x].every(function(n){return ACIK["e"+n];}),dig=["k","o","u"].some(function(y){return y!==x&&VG[y].some(function(n){return ACIK["e"+n];});});if(all&&!dig)r=x;});return r;}
+function vadeSec(v){var h=vadeAktif()===v?"":v;["k","o","u"].forEach(function(x){VG[x].forEach(function(n){var on=x===h;ACIK["e"+n]=on;ls("analiz-g-e"+n,on?"1":"0");});});}
+function vadeHtml(){var a=vadeAktif();return'<span class="gg">Ortalama vadesi · birini seç, hepsi aynı anda açılmaz</span>'+["k","o","u"].map(function(x){return'<button data-v="'+x+'" class="'+(a===x?"on":"")+'"><i style="background:'+VNOK[x]+'"></i>'+VAD[x]+" · "+VG[x].join(" ")+"</button>";}).join("");}
+function vadeKis(){var a=vadeAktif();return["k","o","u"].map(function(x){return'<button data-v="'+x+'" class="'+(a===x?"on":"")+'">'+VAD[x]+"</button>";}).join("");}
 function legend(){var i=CROSS>=0?CROSS:CD.length-1,r=CD[i],p=i>0?CD[i-1][4]:null,ch=p?(r[4]/p-1)*100:null;
   document.getElementById("lg").innerHTML=(MUM==="h"?"Hafta "+trD(r[0])+" (haftalık mum)":trD(r[0]))+" · A <i>"+f2(r[1])+"</i> Y <i>"+f2(r[2])+"</i> D <i>"+f2(r[3])+"</i> K <i>"+f2(r[4])+"</i>"+(ch!=null?' <span class="'+(ch>=0?"up":"dn")+'">'+(ch>=0?"+":"")+f2(ch)+"%</span>":"")
-   +"<br>"+(function(){var K=[],U=[];if(ACIK.e5)K.push(5);if(ACIK.e13)K.push(13);if(ACIK.e39)K.push(39);if(ACIK.ema)U=[20,50,100,200];
-     var it=function(n){return'<span style="white-space:nowrap"><b style="display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px;background:'+EMA_RENK[n]+'"></b><span style="color:'+EMA_RENK[n]+'">EMA '+n+'</span> '+(CI.ema[n][i]==null?'<span style="color:#8b8fa8;font-size:11px">veri yetmiyor ('+n+(MUM==="h"?" hafta":" gün")+')</span>':'<i>'+f2(CI.ema[n][i])+'</i>')+'</span>';};
-     var gr=function(ad,L,ust){return L.length?'<div style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;'+(ust?'border-top:1px solid rgba(255,255,255,.14);':'')+'"><span style="font-size:10.5px;color:#8b8fa8;width:30px;flex:none;padding-top:1px">'+ad+'</span><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px">'+L.map(it).join("")+'</div></div>':"";};
-     return (K.length||U.length)?'<div style="margin:4px 0 2px">'+gr("Kısa",K,false)+gr("Uzun",U,K.length>0)+'</div>':"";})()+"ATR14 <i>"+f2(CI.atr14[i])+"</i>";
+   +"<br>"+(function(){var K=[],U=[];if(ACIK.e5)K.push(5);if(ACIK.e13)K.push(13);if(ACIK.e39)K.push(39);if(ACIK.ema)U=[20,50,100,200];var O=[],Z=[];[55,89,144].forEach(function(n){if(ACIK['e'+n])O.push(n);});[377,610].forEach(function(n){if(ACIK['e'+n])Z.push(n);});
+     var it=function(n){return'<span style="white-space:nowrap"><b style="display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px;background:'+EMA_RENK[n]+'"></b><span style="color:'+EMA_RENK[n]+'">EMA '+n+'</span> '+(CI.ema[n][i]==null?'<span style="color:#8b8fa8;font-size:11px">veri yetmiyor ('+n+(MUM==="h"?" hafta":" gün")+')</span>':'<i>'+f2(CI.ema[n][i])+'</i> <span class="'+(r[4]>=CI.ema[n][i]?'up':'dn')+'" style="font-size:11px">'+(r[4]>=CI.ema[n][i]?'▲':'▼')+f1(Math.abs((r[4]/CI.ema[n][i]-1)*100))+'%</span>')+'</span>';};
+     var gr=function(ad,L,ust){return L.length?'<div style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;'+(ust?'border-top:1px solid rgba(255,255,255,.14);':'')+'"><span style="font-size:10.5px;color:#8b8fa8;width:46px;flex:none;padding-top:1px;line-height:1.35">'+ad+'</span><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px">'+L.map(it).join("")+'</div></div>':"";};
+     var sy=function(L){var u=0,t=0;L.forEach(function(n){var v=CI.ema[n][i];if(v!=null){t++;if(r[4]>=v)u++;}});return t?'<br><b style="color:#e6e6ee;font-weight:500">'+u+'/'+t+' üstte</b>':'';};var RW=[['Kısa'+sy(K),K],['Orta'+sy(O),O],['Uzun'+sy(Z),Z],['Klasik',U]].filter(function(x){return x[1].length;});return RW.length?'<div style="margin:4px 0 2px">'+RW.map(function(x,j){return gr(x[0],x[1],j>0);}).join("")+'</div>':"";})()+"ATR14 <i>"+f2(CI.atr14[i])+"</i>";
   var OL_=olumluSet(),OLn=Object.keys(OL_).length;try{var UM=uyumsuzluk(CD,CI.rsi,CD.length-1);document.getElementById("lg").innerHTML+=UM?'<br><span style="font-size:10.5px;color:'+(UM.tip<0?'#ff8a80':'#7ee2a8')+'">'+(UM.tip<0?'⚠ Negatif uyumsuzluk: fiyat tepede, RSI zayıf. Yükseliş yorulabilir.':'ℹ Pozitif uyumsuzluk: fiyat dipte, RSI güçlü. Düşüş zayıflıyor olabilir.')+'</span>':'';}catch(e){}
   document.getElementById("rsit").innerHTML="RSI 14 · <span style='color:#4fc3f7'>"+f1(CI.rsi[i])+"</span> · <span style='color:#ff2fd0'>EMA5 "+f1(CI.rsi5[i])+"</span> · 70 üstü aşırı alım, 30 altı aşırı satım";
   document.getElementById("wtt").innerHTML="WaveTrend 10/21 · <span class='up'>WT1 "+f1(CI.wt1[i])+"</span> · <span class='dn'>WT2 "+f1(CI.wt2[i])+"</span> · seviyeler ±53 / ±60";}
@@ -792,9 +797,9 @@ function butonlar(){
   document.getElementById("ta").innerHTML='<select id="tsec"'+(ALTN(SEC)?' class="alt"':'')+'>'+ks.map(function(k){return'<option value="'+esc(k)+'"'+(k===SEC?" selected":"")+'>'+esc(FONMOD?k+" · "+(H.stocks[k].ad||"").slice(0,34):ALTN(k)||ENDK(k)?H.stocks[k].ad:k)+"</option>";}).join("")+"</select><i></i>"
     +DONEM.map(function(d){return'<button data-d="'+d[1]+'" class="'+(d[1]===DON?"on":"")+'">'+d[0]+"</button>";}).join("")+"<i></i>"
     +[["g","Gün"],["h","Hafta"]].map(function(m){return'<button data-m="'+m[0]+'" class="'+(MUM===m[0]?"on":"")+'">'+m[1]+"</button>";}).join("")+"<i></i>"
-    +GOST.filter(function(g){return !(ALT&&g[0]==="hac");}).map(function(g){return'<button data-g="'+g[0]+'" class="'+(ACIK[g[0]]?"on":"")+'">'+KIS[g[0]]+"</button>";}).join("");
+    +GOST.filter(function(g){return !(ALT&&g[0]==="hac")&&!VID[g[0]];}).map(function(g){return (g[0]==="st"?vadeKis():"")+'<button data-g="'+g[0]+'" class="'+(ACIK[g[0]]?"on":"")+'">'+KIS[g[0]]+"</button>";}).join("");
   var NOK={fib:"#f59e0b",vp:"#8b7cf6",ema:"conic-gradient(#ffd600 0 25%,#2979ff 0 50%,#b388ff 0 75%,#ff6d00 0)",e5:"#ffffff",e13:"#00e5ff",e39:"#b2ff59",st:"linear-gradient(90deg,#26a69a 50%,#ef5350 50%)",hac:"#9a9ab0",wt:"linear-gradient(90deg,#26a69a 50%,#ef5350 50%)",rsi:"#4fc3f7"};
-  document.getElementById("gost").innerHTML=GOST.filter(function(g){return !(ALT&&g[0]==="hac");}).map(function(g){return'<button data-g="'+g[0]+'" class="'+(ACIK[g[0]]?"on":"")+'"><i style="background:'+NOK[g[0]]+'"></i>'+g[1]+"</button>";}).join("");pembeBtn();}
+  document.getElementById("gost").innerHTML=GOST.filter(function(g){return !(ALT&&g[0]==="hac")&&!VID[g[0]];}).map(function(g){return (g[0]==="st"?vadeHtml():"")+(GL[g[0]]?'<span class="gg">'+GL[g[0]]+'</span>':"")+'<button data-g="'+g[0]+'" class="'+(ACIK[g[0]]?"on":"")+'"><i style="background:'+NOK[g[0]]+'"></i>'+g[1]+"</button>";}).join("");pembeBtn();}
 function pembeBtn(){return;try{var O=olumluSet(),F={ema:["tr_yuk","tr_top","tr_zay","tr_dus"],st:["st_yuk","st_dus"],wt:["wt_dipyuk","wt_yuk","wt_tepeas","wt_as"],rsi:["rsi70","rsi30","rsi_n"]},B=document.querySelectorAll("#gost button,#ta button[data-g]");for(var i=0;i<B.length;i++){var g=B[i].getAttribute("data-g"),v=!!(F[g]&&F[g].some(function(a){return O[a];}));B[i].classList.toggle("pk",v);}}catch(e){}}
 /* ---------- Fonlar modu (analiz.html?k=fon) ----------
    Fonun gunde tek fiyati var. Mum icin onceki fiyattan yeni fiyata cizilir (o = onceki fiyat, h/l = ikisinin yuksegi/dusugu);
@@ -964,7 +969,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
   if(b.dataset.k){sec(b.dataset.k);}
   else if(b.dataset.d){DON=+b.dataset.d;ls("analiz-donem",DON);if(DON>=500)MUM="h";else if(DON<=126)MUM="g";ls("analiz-mum",MUM);grafikVeri(true);butonlar();ciz();}
   else if(b.dataset.m){MUM=b.dataset.m;ls("analiz-mum",MUM);grafikVeri();butonlar();ciz();}
-  else if(b.dataset.g){var g=b.dataset.g;ACIK[g]=!ACIK[g];ls("analiz-g-"+g,ACIK[g]?"1":"0");butonlar();ciz();}});
+  else if(b.dataset.v){vadeSec(b.dataset.v);butonlar();ciz();}   else if(b.dataset.g){var g=b.dataset.g;ACIK[g]=!ACIK[g];ls("analiz-g-"+g,ACIK[g]?"1":"0");butonlar();ciz();}});
 document.addEventListener("change",function(e){if(e.target&&e.target.id==="tsec")sec(e.target.value);});
 /* Dokunma: tek parmakla dokun = o gunun degerleri; tek parmakla saga/sola kaydir = gecmise git;
    iki parmakla ac/kapat = yakinlas/uzaklas; cift dokun = varsayilan gorunume don. Bilgisayarda: tekerlek = yakinlas, surukle = kaydir. */
