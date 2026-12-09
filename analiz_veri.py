@@ -261,6 +261,26 @@ def birlestir(K):
     return seri, say, kayit
 
 
+import signal
+
+
+class _Zaman(Exception):
+    pass
+
+
+def sureli(fn, kod, sn):
+    """Bir kaynak sn saniyede yanit vermezse beklemeyi keser (takilma yerine atlar)."""
+    def _k(sig, frm):
+        raise _Zaman("%d sn icinde yanit gelmedi" % sn)
+    eski = signal.signal(signal.SIGALRM, _k)
+    signal.alarm(sn)
+    try:
+        return fn(kod)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, eski)
+
+
 def main():
     kodlar, adlar = hisse_listesi()
     print("Hisseler:", kodlar)
@@ -286,7 +306,7 @@ def main():
         kaynaklar = [("yahoo", yahoo)] + ([("borsapy", borsapy_gecmis)] if bp_var else [])
         for ad, fn in kaynaklar:
             try:
-                K[ad] = fn(kod)
+                K[ad] = sureli(fn, kod, 150)
             except Exception as e:
                 K[ad] = {}
                 hatalar.append("%s: %s" % (ad, e))
@@ -295,7 +315,7 @@ def main():
         # Is Yatirim her zaman sorulur: ucuncu kaynak olarak tutmayan gunlerin dogru degerini bulmaya yarar
         if kod != ENDEKS:  # Is Yatirim endeks icin sorulmaz (iki kaynak yeterli, endekste temettu duzeltmesi yok)
             try:
-                K["isyatirim"] = isyatirim(kod)
+                K["isyatirim"] = sureli(isyatirim, kod, 240)
             except Exception as e:
                 hatalar.append("isyatirim: %s" % e)
                 print("HATA", kod, "isyatirim", e)
