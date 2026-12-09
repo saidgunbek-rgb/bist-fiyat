@@ -10,6 +10,9 @@ h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f09
 .sub{font-size:12.5px;color:var(--mut);margin-bottom:12px;line-height:1.5}
 .tas{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:12px;padding:8px 12px;font-size:12.5px;margin:0 0 10px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.card.acik>h2,.card.kapali>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0;padding:2px 0;-webkit-tap-highlight-color:transparent}
+.card>h2 .ok{font-size:13px;color:var(--mut);transition:transform .15s}.card.kapali>h2 .ok{transform:rotate(-90deg)}
+.card.kapali>.cb{display:none}.card.acik>.cb{margin-top:6px}
 .card h2{font-size:15.5px;margin:0 0 2px}.card .ks{font-size:12.3px;color:var(--mut);line-height:1.5;margin:0 0 8px}
 .row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--ln);font-size:13.3px}.row b{font-weight:600;text-align:right;display:block}
 .row small{display:block;color:var(--mut);font-size:11.3px;font-weight:400}.row b small{font-weight:600}
@@ -172,4 +175,24 @@ Promise.all(q).then(function(){
 (function(){var fr=/[?&]frame=/.test(location.search);if(!fr)return;var pd=document.getElementById("pd");if(pd)pd.style.display="none";document.body.style.paddingTop="4px";
 function gon(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}}
 try{new ResizeObserver(gon).observe(document.body)}catch(e){setInterval(gon,1500)}window.addEventListener("load",gon);setTimeout(gon,1500);})();
-</script></body></html>
+</script><script>(function(){
+/* Kartlar acilir-kapanir; son durum bu cihazda hatirlanir. Ilk acilista sadece Hedef dagilim acik. */
+var KEY="sepet-acik-v1",st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+var kartlar=document.querySelectorAll(".card");
+Array.prototype.forEach.call(kartlar,function(c,i){
+  var h=c.querySelector(":scope>h2");if(!h)return;
+  var cb=document.createElement("div");cb.className="cb";
+  while(h.nextSibling)cb.appendChild(h.nextSibling);
+  c.appendChild(cb);
+  var ad=h.textContent.trim();
+  h.insertAdjacentHTML("beforeend",'<span class="ok">▾</span>');
+  var ac=(ad in st)?st[ad]:(i===0);
+  c.classList.add(ac?"acik":"kapali");
+  h.addEventListener("click",function(){
+    var a=c.classList.contains("acik");
+    c.classList.toggle("acik",!a);c.classList.toggle("kapali",a);
+    st[ad]=!a;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  });
+});
+})();</script>
+</body></html>
