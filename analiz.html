@@ -909,7 +909,7 @@ function ALTN(k){return !!(H&&H.stocks[k]&&H.stocks[k].grup==="altin");}
 var HABER=null;
 /* ---- Panel haberleri: panelin kendi verisinden (gunluk mumlar) hesaplanan durum ve gelisme notlari. Yorum/tavsiye degil, olculen sey yazilir. */
 function phYeni(){var kt=document.getElementById("panelk"),el=document.getElementById("panelhab");if(!kt||!el)return;
-  var MINE=["GRAM","GGUM","AFA","GSP"],W=Object.keys(H.stocks);
+  var MINE=["KTLEV","GRAM","GGUM","AFA","GSP"],W=Object.keys(H.stocks);
   function dt(s){return String(s).slice(8,10)+"."+String(s).slice(5,7);}
   var ev=[],ok=[],son="";
   W.forEach(function(k){var s=H.stocks[k];if(!s||!s.d||s.d.length<80)return;

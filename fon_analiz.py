@@ -26,6 +26,9 @@ def oku(ad, varsayilan=None):
         return varsayilan
 
 
+EK_FON = ["GSP"]
+
+
 def fon_listesi():
     """{kod: (ad, tur)} hisse (fonlar.json) + tematik (yabanci.json)."""
     out = {}
@@ -37,6 +40,13 @@ def fon_listesi():
     for x in y.get("fonlar") or []:
         if x.get("k"):
             out[x["k"].upper()] = (x.get("ad") or x["k"], "Tematik")
+    # Elde tutulan kâr payı fonları (panelin "Varlıklarım" kartı için); ad nakit-fon.json'dan
+    n = (oku("nakit-fon.json", {}) or {})
+    nf = n.get("fonlar") if isinstance(n.get("fonlar"), dict) else n
+    for k in EK_FON:
+        if k not in out:
+            ad = ((nf or {}).get(k) or {}).get("ad") if isinstance((nf or {}).get(k), dict) else None
+            out[k] = (ad or k, "Kâr payı")
     return out
 
 

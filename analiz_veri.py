@@ -18,6 +18,9 @@ _TR = SIMDI + datetime.timedelta(hours=3)
 SON_GUN = BUGUN.isoformat() if (_TR.hour, _TR.minute) >= (18, 15) or _TR.weekday() >= 5 else (BUGUN - datetime.timedelta(days=1)).isoformat()
 
 
+EK_HISSE = {"KTLEV": "Katılımevim Tasarruf Finansman"}
+
+
 def hisse_listesi():
     """fiyat.yml HISSELER (portfoy) + kutuphane.yml KUTUPHANE. Ad bilgisi kutuphaneden."""
     kodlar, adlar = [], {}
@@ -41,6 +44,11 @@ def hisse_listesi():
                     kodlar.append(k)
     except Exception as e:
         print("kutuphane.yml okunamadi:", e)
+    # Elde tutulan ama kutuphanede olmayan hisseler (panelin "Varlıklarım" kartı için)
+    for k, ad in EK_HISSE.items():
+        if k not in kodlar:
+            kodlar.append(k)
+        adlar.setdefault(k, ad)
     return kodlar, adlar
 
 
