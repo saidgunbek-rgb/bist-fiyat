@@ -100,10 +100,10 @@ svg{width:100%;height:auto;display:block}
 <script>
 (function(){
 var CAT=[["Kâr payı","#f0957a"],["Amerikan borsası","#8b7cf6"],["BIST","#4ade80"],["Değerli metaller","#facc15"]];
-var FON={AYA:[0,"AYA"],KPH:[0,"KPH"],KPD:[0,"KPD"],GSP:[0,"GSP"],KPA:[0,"KPA"],AFA:[1,"AFA"],TMG:[1,"TMG"],TFF:[1,"TFF"],GUH:[1,"GUH"],AK3:[2,"AK3"],AKU:[2,"AKU"],YEF:[2,"YEF"],GTM:[2,"GTM"],ALC:[2,"ALC"],FROTO:[2,"FROTO (hisse)"],KTLEV:[2,"KTLEV (hisse)"],GRAM:[3,"Gram altın"],GGUM:[3,"Gram gümüş"]};window.FON=FON;
+var FON={AYA:[0,"AYA"],KPH:[0,"KPH"],KPD:[0,"KPD"],GSP:[0,"GSP"],KPA:[0,"KPA"],AFA:[1,"AFA"],TMG:[1,"TMG"],TFF:[1,"TFF"],GUH:[1,"GUH"],AK3:[2,"AK3"],AKU:[2,"AKU"],YEF:[2,"YEF"],GTM:[2,"GTM"],ALC:[2,"ALC"],FROTO:[2,"FROTO (hisse)"],KTLEV:[2,"KTLEV (hisse)"],THYAO:[2,"THYAO (hisse)"],GRAM:[3,"Gram altın"],GGUM:[3,"Gram gümüş"]};window.FON=FON;
 function _t(k,a,f){return{t:"al",k:k,d:"2026-12-09",a:a,f:f}}
 var SEED=[_t("KTLEV",1500,12.93),_t("KTLEV",500,12.97),_t("KTLEV",500,13.03),_t("KTLEV",500,12.84),_t("AFA",4073,1.2273),_t("AFA",12221,1.2273),_t("GSP",39968,0.5053),_t("GRAM",5,6242),_t("GRAM",1,6250),_t("GRAM",4,6214),_t("GGUM",350,77.403),_t("GGUM",50,77.546),_t("GGUM",200,76.451),_t("GGUM",100,76.755)];
-var V=[25,25,25,25],KEY="sepet-fon-kayit",P={},demo=/demo=1/.test(location.search),mode="al",L=demo?[]:ld();try{if(!demo&&!localStorage.getItem("sepet-tohum-1")){L=L.concat(SEED);localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem("sepet-tohum-1","1")}}catch(e){if(!L.length)L=SEED.slice()}
+var V=[25,25,25,25],KEY="sepet-fon-kayit",P={},demo=/demo=1/.test(location.search),mode="al",L=demo?[]:ld();try{if(!demo&&!localStorage.getItem("sepet-tohum-1")){L=L.concat(SEED);localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem("sepet-tohum-1","1")}if(!demo&&!localStorage.getItem("sepet-tohum-2")){L=L.concat([{t:"al",k:"THYAO",d:"2026-12-10",a:150,f:314.5}]);localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem("sepet-tohum-2","1")}}catch(e){if(!L.length)L=SEED.slice()}
 function $(i){return document.getElementById(i)}
 function fx(n,d){return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})}
 function sg(n,d){return(n>0?"+":n<0?"−":"")+fx(Math.abs(n),d)}
@@ -173,7 +173,7 @@ if(demo)$("demo").innerHTML='<div class="tas">ÖRNEK VERİ · gerçek kaydınız
 mk();gzOnb();fl();setm("al");
 var q=[fetch("enpara.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){window.__EP=j}).catch(function(){}),fetch("fon-analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s)P[k]=s}}),
  fetch("altin.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}),
- fetch("analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){["FROTO","KTLEV"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})});var g=(j.gunici||{}).KTLEV;if(g&&P.KTLEV&&P.KTLEV.length&&g[0]>P.KTLEV[P.KTLEV.length-1][0])P.KTLEV.push([g[0],g[4]])}),
+ fetch("analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){["FROTO","KTLEV","THYAO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]});var g=(j.gunici||{})[k];if(g&&P[k]&&P[k].length&&g[0]>P[k][P[k].length-1][0])P[k].push([g[0],g[4]])})}),
  fetch("nakit-fon-seri.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){for(var k in FON){if(j.seri&&j.seri[k])P[k]=j.seri[k]}})];
 function bugunFiyat(){try{var E=window.__EP;if(!E)return;[["GRAM","GRAMALTIN"],["GGUM","GRAMGUMUS"]].forEach(function(p){var e=E[p[1]],s=P[p[0]];if(!e||!e.alis||!e.satis||!e.zaman||!s||!s.length)return;var t=e.zaman.slice(0,10);if(t>s[s.length-1][0])s.push([t,Math.round((e.alis+e.satis)/2*100)/100])})}catch(x){}}
 Promise.all(q).then(function(){bugunFiyat();
@@ -229,11 +229,11 @@ fetch("analiz.json?"+Date.now()).then(function(r){return r.json()}).then(functio
 })();</script>
 <script>(function(){
 /* Bir varligin uzerine dokununca analiz alani (analiz sayfasindaki cizelge ve gostergeler) Sepet'in icinde, en ustte acilir */
-var FRAME=/[?&]frame=/.test(location.search),AD={KTLEV:"Katılımevim Tasarruf Finansman (hisse)",GRAM:"Gram altın",GGUM:"Gram gümüş"},onceki=0;
-function url(k){var s="&s="+k+"&em=1";if(k==="GRAM"||k==="GGUM")return "analiz.html?k=altin"+s;if(k!=="KTLEV"&&window.FON&&FON[k])return "analiz.html?k=fon"+s;return "analiz.html?x=1"+s}
+var FRAME=/[?&]frame=/.test(location.search),AD={THYAO:"Türk Hava Yolları (hisse)",KTLEV:"Katılımevim Tasarruf Finansman (hisse)",GRAM:"Gram altın",GGUM:"Gram gümüş"},onceki=0;
+var HIS={KTLEV:1,FROTO:1,THYAO:1};function url(k){var s="&s="+k+"&em=1";if(k==="GRAM"||k==="GGUM")return "analiz.html?k=altin"+s;if(!HIS[k]&&window.FON&&FON[k])return "analiz.html?k=fon"+s;return "analiz.html?x=1"+s}
 function git(y){if(FRAME){try{parent.postMessage({sepetGit:y},"*")}catch(e){}}else window.scrollTo({top:Math.max(0,y-10),behavior:"smooth"})}
 function ac(k){onceki=window.pageYOffset||0;var box=document.getElementById("anl");
-  try{localStorage.setItem(k!=="KTLEV"&&window.FON&&FON[k]?"fon-sec":(k==="GRAM"||k==="GGUM")?"altin-sec":"analiz-sec",k)}catch(e){}
+  try{localStorage.setItem(!HIS[k]&&window.FON&&FON[k]?"fon-sec":(k==="GRAM"||k==="GGUM")?"altin-sec":"analiz-sec",k)}catch(e){}
   box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>'+k+' · analiz</b><div class="ks" style="margin:0">'+(AD[k]||(window.FON&&FON[k]&&FON[k][1])||k)+'</div></div><button class="bt2" id="ank" type="button" style="width:auto;padding:6px 12px">✕ Kapat</button></div><iframe id="anf" title="Analiz" scrolling="no" style="width:100%;height:900px;border:0;display:block;margin-top:6px;background:transparent"></iframe>';
   box.style.display="block";var yk=document.createElement("div");yk.id="any";yk.className="nt";yk.style.cssText="padding:22px 8px;text-align:center;font-size:13px";yk.textContent="Analiz yükleniyor…";box.insertBefore(yk,document.getElementById("anf"));
   var fr=document.getElementById("anf");fr.style.height="0px";fr.style.visibility="hidden";

@@ -970,7 +970,7 @@ yukle();setInterval(yukle,300000);
 </script>
 <script>(function(){
 /* Hisse portfoyu bossa ana ekranda Sepet ozeti gosterilir (Sepet kayitlarindan, guncel fiyatlarla). Hisse alimi olursa eski kart geri gelir. */
-var FON={AYA:0,KPH:0,KPD:0,GSP:0,KPA:0,AFA:1,TMG:1,TFF:1,GUH:1,AK3:2,AKU:2,YEF:2,GTM:2,ALC:2,FROTO:2,KTLEV:2,GRAM:3,GGUM:3},
+var FON={AYA:0,KPH:0,KPD:0,GSP:0,KPA:0,AFA:1,TMG:1,TFF:1,GUH:1,AK3:2,AKU:2,YEF:2,GTM:2,ALC:2,FROTO:2,KTLEV:2,THYAO:2,GRAM:3,GGUM:3},
 CAT=[["Kâr payı","#f0957a"],["Amerikan borsası","#8b7cf6"],["BIST","#4ade80"],["Değerli metaller","#facc15"]],P={},EP=null,hazir=false;
 function fx(n,d){return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})}
 function sg(n,d){return(n>0?"+":n<0?"−":"")+fx(Math.abs(n),d)}
@@ -979,7 +979,7 @@ function kayit(){try{var a=JSON.parse(localStorage.getItem("sepet-fon-kayit")||"
 function js(u){return fetch(u+"?"+Date.now()).then(function(r){return r.json()})}
 function yukle(){return Promise.all([
  js("altin.json").then(function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}).catch(function(){}),
- js("analiz.json").then(function(j){["KTLEV","FROTO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})});var g=(j.gunici||{}).KTLEV;if(g&&P.KTLEV&&P.KTLEV.length&&g[0]>P.KTLEV[P.KTLEV.length-1][0])P.KTLEV.push([g[0],g[4]])}).catch(function(){}),
+ js("analiz.json").then(function(j){["KTLEV","FROTO","THYAO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]});var g=(j.gunici||{})[k];if(g&&P[k]&&P[k].length&&g[0]>P[k][P[k].length-1][0])P[k].push([g[0],g[4]])})}).catch(function(){}),
  js("fon-analiz.json").then(function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s)P[k]=s}}).catch(function(){}),
  js("enpara.json").then(function(j){EP=j}).catch(function(){}),
  js("nakit-fon-seri.json").then(function(j){for(var k in FON){if(j.seri&&j.seri[k])P[k]=j.seri[k]}}).catch(function(){})]).then(function(){try{[["GRAM","GRAMALTIN"],["GGUM","GRAMGUMUS"]].forEach(function(p){var e=EP&&EP[p[1]],s=P[p[0]];if(!e||!e.alis||!e.satis||!e.zaman||!s||!s.length)return;var d=e.zaman.slice(0,10);if(d>s[s.length-1][0])s.push([d,Math.round((e.alis+e.satis)/2*100)/100])})}catch(x){}hazir=true})}
