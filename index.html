@@ -142,7 +142,8 @@ html,body{background:linear-gradient(160deg,var(--hero1),var(--hero2)) fixed!imp
 h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
 #sbos{color:rgba(255,255,255,.88)!important}
 .tb,.sbar{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
-.tb button,.sbar button{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}</style>
+.tb button,.sbar button{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}.ssb{display:flex;gap:8px}.ssb button{flex:1;padding:10px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;cursor:pointer}.ssb button.on{background:#fff;color:#4b2fd0;border-color:#fff}body.ss-f .ss-hisse{display:none!important}body.ss-h .ss-fon{display:none!important}
+</style>
 </head>
 <body>
 <main>
@@ -186,6 +187,7 @@ h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!i
 <nav class="tb" id="tb"><button data-s="arac">🧰 Araçlar</button><button data-s="sepet">🧺 Sepet</button><button data-s="ayar">⚙️ Ayarlar</button></nav>
 <div id="sbos" class="mut" style="text-align:center;margin:2px 0 14px">Diğer bölümler için yukarıdaki sekmelerden birine dokun.</div>
 <div class="card" id="cla"><iframe id="phfr" scrolling="no" title="Panel haberleri" style="width:100%;height:0;border:0;display:block;margin-bottom:10px;background:transparent;opacity:0;transition:opacity .25s"></iframe><div class="arg"><a href="analiz.html"><b>📈 Hızlı hisse</b><span>Hızlı düğmelerle seçtiğin hisseler: grafik, seviyeler, kademeli toplama</span></a><a href="karne.html?k=kutuphane"><b>📚 Kütüphane</b><span>İzlediğin hisseler</span></a><a href="analiz.html?k=altin"><b>🥇 Altın</b><span>Altın ve gümüş analizi</span></a><a href="analiz.html?k=hisse"><b>📋 Hisse analizi</b><span>BIST 100 hisseleri: durum, dipten dönüş, süz ve sırala</span></a><a href="analiz.html?k=fon"><b>📊 Fon analizi</b><span>Seçtiğin hisse ve tematik fonlar: bölgeler, durum, kademeli alım</span></a><a href="fonlar.html"><b>💼 Fonlar</b><span>Hisse, tematik ve borçlanma fonları: sütun seç, sırala</span></a><a href="temettu.html"><b>💰 Temettü</b><span>5 yıl art arda temettü ve fiyat artışı: geçmiş, son ve yaklaşan temettüler</span></a><a href="bist100-4s.html"><b>⏱ BIST 100 · 4 saat</b><span>Endeksin 4 saatlik grafiği: EMA, Supertrend, RSI</span></a><a href="nakit-fon.html"><b>💵 Nakit Kâr Payı</b><span>Hesaba nakit kâr payı ödeyen fonlar: geçmiş, sıklık, sıradaki tarih</span></a></div></div><div id="gsb"></div></div>
+<div class="card" id="ssb" style="padding:6px"><div class="ssb"><button type="button" data-ss="fon">💼 Fon</button><button type="button" data-ss="hisse">📈 Hisse · altın · gümüş</button></div></div>
 <div class="card" id="clsp"><iframe id="spfr" scrolling="no" title="Sepet" style="width:100%;height:900px;border:0;display:block;border-radius:10px"></iframe></div>
 <div class="card" id="clk"><iframe id="kfr" scrolling="no" title="Karne" style="width:100%;height:560px;border:0;display:block;border-radius:10px"></iframe><div class="mut" style="margin-top:6px"><a href="karne.html" target="_blank" rel="noopener" style="color:inherit">Tam sayfada aç ↗</a></div></div>
 <div class="card"><details class="cl" id="cln" open><summary><h2>Telefon bildirimleri</h2></summary><div id="bld"></div></details></div>
@@ -202,7 +204,7 @@ h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!i
 <details class="ac"><summary>🔗 Bu tablo neye bağlı?</summary>• Her satır bir günün kapanış fiyatları ve o günkü durumdur. Satırlar <b>Gün sonu fiyatları</b> ve <b>işlemler</b>den hesaplanır.<br>• <b>Düzenle</b> o günün fiyatlarını yukarıdaki forma getirir, Kaydet’le değişir. <b>Sil</b> yalnızca o günün fiyat kaydını siler, işlemlerin silinmez.<br>• Geçmişe işlem eklersen veya düzenlersen, o tarihten sonraki <b>tüm günlerin K/Z’si</b> yeniden hesaplanır. Yeni bir hisseyi geriye dönük eklersen o günlerde “Fiyat eksik” çıkar, Düzenle ile tamamla.<br>• Buradaki her değişiklik Özet, Hisse bazında durum, Haftalık/aylık özet ve Grafikleri de günceller.</details></details></div>
 
 <div class="card"><details class="cl" id="clt">
-<summary><h2>Hisse alım / satım işlemleri</h2></summary>
+<summary><h2>Hisse, altın ve gümüş alım / satım</h2></summary>
 <div class="mut" id="pos" style="margin-bottom:10px"></div>
 <div id="enp" style="margin:0 0 10px;padding:10px 12px;background:var(--card);border:1px solid var(--bd,#333);border-radius:12px;font-size:13px"><div style="font-weight:700;margin-bottom:6px">🥇 Sanal alım / satım · Enpara gram altın ve gümüş</div><div id="enpv" class="mut">Fiyatlar yükleniyor…</div><div class="row" style="margin-top:8px;gap:8px"><button class="ghost" id="enpa" type="button">Gram altın</button><button class="ghost" id="enpg" type="button">Gram gümüş</button></div><div class="mut" style="margin-top:6px;font-size:11.5px">Sanal kayıttır, gerçek işlem yapmaz. Alımda Enpara <b>satış</b>, satımda <b>alış</b> fiyatı forma gelir; değiştirebilirsin. Değer, Enpara alış fiyatıyla hesaplanır. Kaynak doviz.com, saatlik gecikme olabilir.</div></div>
 <div class="row"><label for="td">Tarih</label><input type="date" id="td" style="flex:2"></div>
@@ -745,12 +747,16 @@ fetch(karneUrl()+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.js
 <script>
 /* ---- Sekmeler: Ozet her zaman ana ekranda; diger bolumler sekmelerde ---- */
 (function(){
-var SK={grafik:["#clg"],arac:["#cla"],karne:["#clk"],sepet:["#clsp","#clt","#clv","#cls"],gecmis:["#clw","#clh"],ayar:["#cln","#clb"]};
+var SK={grafik:["#clg"],arac:["#cla"],karne:["#clk"],sepet:["#ssb","#clsp","#clt","#clv","#cls"],gecmis:["#clw","#clh"],ayar:["#cln","#clb"]};
 var ACIK={grafik:["clg"],sepet:["clt"]},SEC=null;
 var main=document.querySelector("main"),tb=document.getElementById("tb"),bos=document.getElementById("sbos");
 function kart(sel){var e=document.querySelector(sel);if(!e)return null;return e.closest(".card")||e;}
 (function(){var cv=document.getElementById("clv"),cs=document.getElementById("cls");if(cv&&cs){var a=cv.closest(".card"),b=cs.closest(".card");if(a&&b&&a.parentNode)a.parentNode.insertBefore(b,a.nextSibling);}})();
 Object.keys(SK).forEach(function(k){SK[k].forEach(function(sel){var c=kart(sel);if(c)c.setAttribute("data-sk",k);});});
+(function(){var f=kart("#clsp");if(f)f.classList.add("ss-fon");["#clt","#clv","#cls"].forEach(function(q){var c=kart(q);if(c)c.classList.add("ss-hisse")});
+  var bt=document.querySelectorAll("#ssb button"),ss="fon";try{ss=sessionStorage.getItem("ssb")==="hisse"?"hisse":"fon"}catch(e){}
+  function ayarla(v){ss=v;document.body.classList.toggle("ss-h",v==="hisse");document.body.classList.toggle("ss-f",v!=="hisse");[].forEach.call(bt,function(b){b.classList.toggle("on",b.getAttribute("data-ss")===v)});try{sessionStorage.setItem("ssb",v)}catch(e){}}
+  [].forEach.call(bt,function(b){b.onclick=function(){ayarla(b.getAttribute("data-ss"))}});ayarla(ss);})();
 /* sekme cubugundan sonra gelip bir sekmeye atanmamis kucuk parcalar, onceki bolume baglanir */
 var sonra=false;Array.prototype.forEach.call(main.children,function(c){if(c===tb){sonra=true;return;}if(!sonra||c===bos||c.tagName==="SCRIPT")return;
   if(!c.hasAttribute("data-sk")){var p=c.previousElementSibling;if(p&&p.getAttribute("data-sk"))c.setAttribute("data-sk",p.getAttribute("data-sk"));}});
@@ -834,7 +840,7 @@ function araclar(){var now=Date.now();UC={};
     var iz=R.filter(function(r){return!r.n}),kot=iz.filter(function(r){return r.ic==="!"}).length,bek=iz.filter(function(r){return r.ic==="⟳"}).length,ok=iz.filter(function(r){return r.ic==="✓"}).length;
     window.__ARC={rows:R,kot:kot,bek:bek,ok:ok,top:iz.length,yok:R.length-iz.length}})}
 function ciz(){var el=document.getElementById("vd"),D=window.DURUM;if(!el||!D||!D.kaynaklar)return;
-  var ks=["fiyat","karne","kap","kutuphane","fon"].filter(function(k){return D.kaynaklar[k];}),kot=0,bek=0;
+  var ks=["fiyat","kutuphane","fon"].filter(function(k){return D.kaynaklar[k];}),kot=0,bek=0;
   var yas=(Date.now()-new Date(D.kontrolAt||0).getTime())/36e5,hi=new Date().getDay()%6!==0,eski=yas>(hi?6:30);
   var sat=ks.map(function(k){var x=D.kaynaklar[k],ic,t;
     if(x.durum==="ok"||x.durum==="bekliyor"){ic="✓";t=acik(k,x)+(x.saat?" · güncellendi "+tz(x.saat):"")+(x.durum==="bekliyor"&&SAAT[k]?" · bugünkü güncelleme "+SAAT[k]+" sonrası":"");}
