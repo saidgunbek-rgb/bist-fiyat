@@ -128,11 +128,11 @@ function hesap(){
  var tc=0,tv=0,tk=0,h="",ag={},cv=[0,0,0,0];
  L.slice().sort(function(a,b){return a.d<b.d?1:-1}).forEach(function(x){var idx=L.indexOf(x);
   if(x.t=="kp"){tk+=x.m;ag[x.k]=ag[x.k]||{a:0,c:0,k:0};ag[x.k].k+=x.m;
-   h+='<div class="row"><span>'+x.k+' · kâr payı<small>'+dt(x.d)+'</small></span><b class="pos">+'+fx(x.m)+' TL</b><button class="x" data-i="'+idx+'">✕</button></div>';return}
+   h+='<div class="row"><span>'+x.k+' · kâr payı<small>'+dt(x.d)+'</small></span><b class="pos">+'+fx(x.m)+' TL</b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>';return}
   var s=son(x.k),m=x.a*x.f;ag[x.k]=ag[x.k]||{a:0,c:0,k:0};ag[x.k].a+=x.a;ag[x.k].c+=m;tc+=m;
-  if(s==null){tc-=m;ag[x.k].a-=x.a;ag[x.k].c-=m;h+='<div class="row"><span>'+x.k+' · '+fx(x.a,2)+' pay<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · güncel fiyat bu akşam gelecek, toplama katılmıyor</small></span><b>—</b><button class="x" data-i="'+idx+'">✕</button></div>';return}
+  if(s==null){tc-=m;ag[x.k].a-=x.a;ag[x.k].c-=m;h+='<div class="row"><span>'+x.k+' · '+fx(x.a,2)+' pay<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · güncel fiyat bu akşam gelecek, toplama katılmıyor</small></span><b>—</b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>';return}
   var v=x.a*s,kz=v-m,o=kz/m*100;tv+=v;cv[FON[x.k]?FON[x.k][0]:0]+=v;
-  h+='<div class="row"><span>'+x.k+' · '+fx(x.a,2)+' pay<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · '+gun(x.d)+' gün</small></span><b><span class="'+cl(kz)+'">'+sg(kz)+' TL</span><small class="'+cl(o)+'">'+sg(o,2)+'%</small></b><button class="x" data-i="'+idx+'">✕</button></div>'});
+  h+='<div class="row"><span>'+x.k+' · '+fx(x.a,2)+' pay<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · '+gun(x.d)+' gün</small></span><b><span class="'+cl(kz)+'">'+sg(kz)+' TL</span><small class="'+cl(o)+'">'+sg(o,2)+'%</small></b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>'});
  $("lots").innerHTML=L.length?h:'<div class="nt">Henüz kayıt yok. Aşağıdan ilk alımınızı ekleyin.</div>';
  var SAT=(function(){var sc=0,sv=0,rows="",epv=false,ENP={GRAM:"GRAMALTIN",GGUM:"GRAMGUMUS"},AD={GRAM:"Gram altın",GGUM:"Gram gümüş"};
   Object.keys(ag).forEach(function(k){var g=ag[k];if(!(g.a>0)||son(k)==null)return;var v,not="piyasa fiyatı",e=window.__EP&&ENP[k]&&window.__EP[ENP[k]];
@@ -146,7 +146,8 @@ function hesap(){
  var ep="";if(SAT.sc>0){ep='<div class="nt" style="margin:0 0 6px;font-size:12.5px;line-height:1.55"><b>Kalem kalem · bugün satsan</b>'+SAT.rows+'<small style="display:block;color:var(--mut);margin-top:4px">Altın ve gümüş Enpara\'nın alış fiyatıyla, KTLEV gün içi fiyatla (30 dakikada bir, gecikmeli olabilir), AFA ve GSP son kapanışla hesaplanır. Komisyon ve fon çıkış ücreti dahil değil.'+(SAT.epv?' Enpara fiyatı: '+(window.__EP.updatedAt||"").slice(0,16).replace("T"," ")+' UTC.':'')+'</small></div>'}
  $("ds").innerHTML=(d?'<div class="nt" style="margin:0 0 6px">'+d+'</div>':"")+ep;if(0)$("ds").innerHTML=d?'<div class="nt" style="margin:0 0 6px">'+d+'</div>':"";
  var T=cv[0]+cv[1]+cv[2]+cv[3];if(T>0){var A=cv.map(function(x){return Math.round(x/T*1000)/10});gz(A)}else if(!L.length){gz([0,0,0,0],false)}
- [].forEach.call($("lots").querySelectorAll(".x"),function(b){b.onclick=function(){if(demo)return;L.splice(+b.dataset.i,1);sv(L);hesap()}});
+ [].forEach.call($("lots").querySelectorAll(".x[data-i]"),function(b){b.onclick=function(){if(demo)return;if(!confirm("Bu kayıt silinsin mi?"))return;var i=+b.dataset.i;if(EI===i)bitir();else if(EI!=null&&i<EI)EI--;L.splice(i,1);sv(L);hesap()}});
+ [].forEach.call($("lots").querySelectorAll(".x[data-e]"),function(b){b.onclick=function(){if(!demo)duz(+b.dataset.e)}});
  ciz()}
 function ciz(){var al=L.filter(function(x){return x.t=="al"});if(!al.length){$("gf").innerHTML="";return}
  var d0=al.map(function(x){return x.d}).sort()[0],ds={};al.forEach(function(x){(P[x.k]||[]).forEach(function(r){if(r[0]>=d0)ds[r[0]]=1})});
@@ -163,10 +164,14 @@ function setm(m){mode=m;[].forEach.call($("seg").children,function(b){b.classNam
 [].forEach.call($("seg").children,function(b){b.onclick=function(){setm(b.dataset.m)}});
 $("ft").value=new Date().toISOString().slice(0,10);
 $("fk").onchange=function(){var s=son($("fk").value);if(s!=null&&mode=="al")$("ff").placeholder="güncel "+fx(s,4)};
+var EI=null;
+function put(o){if(EI!=null&&L[EI]){L[EI]=o}else L.push(o);bitir()}
+function bitir(){EI=null;$("eb").textContent="Kaydı ekle";var c=$("ec");if(c)c.style.display="none"}
+function duz(i){var x=L[i];if(!x)return;EI=i;var w=$("formw");w.style.display="block";var g=$("tgf");if(g)g.textContent="➕ Yeni kayıt ekle (kapat)";setm(x.t=="kp"?"kp":"al");var f=$("fk");if(![].some.call(f.options,function(o){return o.value==x.k})){var o=document.createElement("option");o.value=x.k;o.textContent=x.k;f.appendChild(o)}f.value=x.k;$("ft").value=x.d;if(x.t=="kp"){$("fm").value=x.m}else{$("fg").value=x.a;$("ff").value=x.f}$("eb").textContent="Kaydı güncelle";var c=$("ec");if(!c){c=document.createElement("button");c.id="ec";c.type="button";c.className="bt2";c.textContent="Vazgeç";c.style.cssText="margin-top:6px;width:100%";c.onclick=function(){bitir();$("fg").value="";$("ff").value="";$("fm").value="";$("kn").textContent=""};$("eb").parentNode.insertBefore(c,$("kn"))}c.style.display="";$("kn").textContent="Kaydı düzenliyorsun. Değiştirip Güncelle'ye bas.";w.scrollIntoView({behavior:"smooth",block:"center"})}
 $("eb").onclick=function(){var k=$("fk").value,d=$("ft").value;if(demo){$("kn").textContent="Örnek görünümde kayıt eklenmez.";return}
- if(mode=="al"){var a=parseFloat($("fg").value),f=parseFloat($("ff").value);if(!d||!(a>0)||!(f>0)){$("kn").textContent="Tarih, adet ve fiyat doğru girilmeli.";return}L.push({t:"al",k:k,d:d,a:a,f:f});$("fg").value="";$("ff").value=""}
- else{var m=parseFloat($("fm").value);if(!d||!(m>0)){$("kn").textContent="Tarih ve tutar doğru girilmeli.";return}L.push({t:"kp",k:k,d:d,m:m});$("fm").value=""}
- sv(L);$("kn").textContent="Kayıt eklendi.";hesap()};
+ if(mode=="al"){var a=parseFloat($("fg").value),f=parseFloat($("ff").value);if(!d||!(a>0)||!(f>0)){$("kn").textContent="Tarih, adet ve fiyat doğru girilmeli.";return}put({t:"al",k:k,d:d,a:a,f:f});$("fg").value="";$("ff").value=""}
+ else{var m=parseFloat($("fm").value);if(!d||!(m>0)){$("kn").textContent="Tarih ve tutar doğru girilmeli.";return}put({t:"kp",k:k,d:d,m:m});$("fm").value=""}
+ sv(L);$("kn").textContent=EI==null&&$("eb").textContent=="Kaydı ekle"?"Kayıt eklendi / güncellendi.":"Kayıt eklendi.";hesap()};
 $("yk").onclick=function(){$("yb").value=JSON.stringify(L)};
 $("yy").onclick=function(){try{var a=JSON.parse($("yb").value);if(!Array.isArray(a))throw 0;a=a.filter(function(x){return FON[x.k]&&x.d&&((x.t=="al"&&x.a>0&&x.f>0)||(x.t=="kp"&&x.m>0))});if(demo)return;L=a;sv(L);hesap();$("kn").textContent=a.length+" kayıt yüklendi."}catch(e){$("kn").textContent="Yedek metni okunamadı."}};
 if(demo)$("demo").innerHTML='<div class="tas">ÖRNEK VERİ · gerçek kaydınız değildir</div>';
