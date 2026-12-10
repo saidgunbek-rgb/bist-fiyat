@@ -45,6 +45,7 @@ h1{font-size:23px;background:linear-gradient(90deg,var(--b1),var(--c1));-webkit-
 .card:nth-of-type(4){border-top-color:var(--c3)}.card:nth-of-type(4) h2{color:var(--c3)}
 #sum{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border:0;box-shadow:0 6px 18px rgba(91,61,245,.3)}
 #sum .mut{color:rgba(255,255,255,.85)}
+#sepsum{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border:0;box-shadow:0 6px 18px rgba(91,61,245,.3)}#sepsum .mut{color:rgba(255,255,255,.85)}#sepsum .pos,#sepsum .neg{display:block;width:fit-content;padding:4px 10px;border-radius:999px}#sepsum button.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 #sum .pos,#sum .neg{display:block;width:fit-content;padding:4px 10px;border-radius:999px;margin-top:6px}
 #sum .pos{background:#e3f6ec;color:#0a7f3f}
 #sum .neg{background:#fde8e7;color:#c62828}
@@ -144,6 +145,7 @@ window.fetch=function(){return of.apply(this,arguments).then(function(r){try{var
 
 <div class="ast na" id="ast">Otomatik fiyat güncellemesi kontrol ediliyor…</div>
 <details class="vd" id="vd" style="display:none"></details>
+<div class="card" id="sepsum" style="display:none"></div>
 <div class="card" id="sum"></div>
 <details class="ac" style="margin:-4px 6px 14px;border-top:0;padding-top:0"><summary>🔗 Özet kartı neye bağlı?</summary>• <b>Değer</b> = eldeki adet × son fiyat. Adet ve maliyet “Alım / satım işlemleri”nden, fiyat her akşam otomatik gelen kapanış fiyatıdır.<br>• <b>Toplam K/Z</b> = değer − kalan maliyet + gerçekleşen K/Z (satışlardan) + temettü.<br>• <b>Günlük</b> = toplam K/Z’nin bir önceki kayıtlı güne göre farkı.<br>• İşlem veya temettü eklersen, düzenlersen ya da silersen kart hemen değişir. Gün sonu fiyatı kaydedersen “(tahmini)” ibaresi kalkar ve rakam kesinleşir.</details>
 
@@ -174,7 +176,7 @@ window.fetch=function(){return of.apply(this,arguments).then(function(r){try{var
 <details class="ac"><summary>🔗 Neyi değiştirir?</summary>• Kaydettiğin kapanış fiyatları <b>Özet kartı, Hisse bazında durum, Geçmiş, Haftalık/aylık özet ve Grafikler</b>i günceller.<br>• BIST 100 kapanışı girersen <b>BIST karşılaştırması</b> (özet kartı) ve <b>grafikteki BIST çizgisi</b> güncellenir.<br>• Hangi hisselerin fiyat kutusu çıkacağı <b>Alım / satım işlemleri</b>ne bağlıdır: seçtiğin tarihte elinde olan hisseler listelenir.<br>• Aynı tarihe tekrar kaydedersen o günün kaydı değişir. Fiyat girmediğin işlem günleri son işlem fiyatıyla tahmini hesaplanır.</details>
 </details></div>
 
-<div class="card"><h2>Hisselerim</h2><div id="byk"></div><details class="ac" style="margin:4px 0 6px"><summary>Tablo görünümü</summary><div class="scroll"><table id="bys"></table></div></details><div class="mut" id="bysd" style="margin-top:6px;display:none"></div><details class="ac" style="display:none"><summary>🔗 Bu tablo neye bağlı?</summary>• <b>Adet, ort. maliyet ve gerçekleşen K/Z</b> tüm alım/satım işlemlerinden hesaplanır. İşlem ekleyince tablo anında değişir.<br>• <b>Alım</b> adedi artırır ve ort. maliyeti günceller. <b>Satım</b> adedi azaltır, ort. maliyeti değiştirmez, kârı/zararı gerçekleşen K/Z’ye ekler. Tamamen satılan hissede adet 0 olur, yalnızca gerçekleşen K/Z kalır.<br>• <b>Fiyat</b> son kayıtlı kapanıştan gelir. Gün sonu fiyatını değiştirirsen Değer, K/Z, % ve Pay güncellenir. İşlem yaptığın gün kapanış girilmediyse * işaretli son işlem fiyatı kullanılır.<br>• <b>Temettü</b> girersen ilgili hissenin K/Z’sine eklenir. <b>Toplam</b> satırı yalnızca elindeki hisselerin toplamıdır. Satılan hisseler ve gerçekleşen kâr aşağıdaki “Satışlar ve gerçekleşen kâr” bölümündedir; Özet kartı ikisini birlikte gösterir.</details></div>
+<div class="card" id="hscard"><h2>Hisselerim</h2><div id="byk"></div><details class="ac" style="margin:4px 0 6px"><summary>Tablo görünümü</summary><div class="scroll"><table id="bys"></table></div></details><div class="mut" id="bysd" style="margin-top:6px;display:none"></div><details class="ac" style="display:none"><summary>🔗 Bu tablo neye bağlı?</summary>• <b>Adet, ort. maliyet ve gerçekleşen K/Z</b> tüm alım/satım işlemlerinden hesaplanır. İşlem ekleyince tablo anında değişir.<br>• <b>Alım</b> adedi artırır ve ort. maliyeti günceller. <b>Satım</b> adedi azaltır, ort. maliyeti değiştirmez, kârı/zararı gerçekleşen K/Z’ye ekler. Tamamen satılan hissede adet 0 olur, yalnızca gerçekleşen K/Z kalır.<br>• <b>Fiyat</b> son kayıtlı kapanıştan gelir. Gün sonu fiyatını değiştirirsen Değer, K/Z, % ve Pay güncellenir. İşlem yaptığın gün kapanış girilmediyse * işaretli son işlem fiyatı kullanılır.<br>• <b>Temettü</b> girersen ilgili hissenin K/Z’sine eklenir. <b>Toplam</b> satırı yalnızca elindeki hisselerin toplamıdır. Satılan hisseler ve gerçekleşen kâr aşağıdaki “Satışlar ve gerçekleşen kâr” bölümündedir; Özet kartı ikisini birlikte gösterir.</details></div>
 <nav class="tb" id="tb"><button data-s="grafik">📈 Grafik</button><button data-s="karne">📋 Karne</button><button data-s="arac">🧰 Araçlar</button><button data-s="sepet">🧺 Sepet</button><button data-s="islem">💼 İşlemler</button><button data-s="gecmis">🗓 Geçmiş</button><button data-s="ayar">⚙️ Ayarlar</button></nav>
 <div id="sbos" class="mut" style="text-align:center;margin:2px 0 14px">Diğer bölümler için yukarıdaki sekmelerden birine dokun.</div>
 <div class="card" id="cla"><iframe id="phfr" scrolling="no" title="Panel haberleri" style="width:100%;height:0;border:0;display:block;margin-bottom:10px;background:transparent;opacity:0;transition:opacity .25s"></iframe><div class="arg"><a href="analiz.html"><b>📈 Hızlı hisse</b><span>Hızlı düğmelerle seçtiğin hisseler: grafik, seviyeler, kademeli toplama</span></a><a href="karne.html?k=kutuphane"><b>📚 Kütüphane</b><span>İzlediğin hisseler</span></a><a href="analiz.html?k=altin"><b>🥇 Altın</b><span>Altın ve gümüş analizi</span></a><a href="analiz.html?k=hisse"><b>📋 Hisse analizi</b><span>BIST 100 hisseleri: durum, dipten dönüş, süz ve sırala</span></a><a href="analiz.html?k=fon"><b>📊 Fon analizi</b><span>Seçtiğin hisse ve tematik fonlar: bölgeler, durum, kademeli alım</span></a><a href="fonlar.html"><b>💼 Fonlar</b><span>Hisse, tematik ve borçlanma fonları: sütun seç, sırala</span></a><a href="temettu.html"><b>💰 Temettü</b><span>5 yıl art arda temettü ve fiyat artışı: geçmiş, son ve yaklaşan temettüler</span></a><a href="bist100-4s.html"><b>⏱ BIST 100 · 4 saat</b><span>Endeksin 4 saatlik grafiği: EMA, Supertrend, RSI</span></a><a href="nakit-fon.html"><b>💵 Nakit Kâr Payı</b><span>Hesaba nakit kâr payı ödeyen fonlar: geçmiş, sıklık, sıradaki tarih</span></a></div></div><div id="gsb"></div></div>
@@ -279,7 +281,7 @@ function reelHtml(){var a=rows().filter(function(x){return x.v!==null&&x.v>0;}).
     (inf!==null?'<div style="margin-top:2px;font-size:11px;opacity:.8">Enflasyon: yıllık TÜFE %'+String(y).replace(".",",")+'’nin bu '+Math.round(gun)+' güne oranlanmış hali.</div>':'')+'</div>';}
 function firstBuy(){var d=null;S.t.forEach(function(x){if(x.y==='a'&&(!d||x.d<d))d=x.d;});return d;}
 function render(){
-  var r=rows(),last=latest(r),s=document.getElementById("sum");
+  var r=rows(),last=latest(r),s=document.getElementById("sum");window.__hv=!!(last&&last.v>0);setTimeout(function(){if(window.__sepetOzet)window.__sepetOzet();},0);
   if(!last){s.innerHTML='<div class="mut">Başlamak için aşağıya ilk gün sonu fiyatlarını gir.</div>';}
   else{s.innerHTML='<div class="mut">'+trDate(last.d)+' itibarıyla portföy değeri'+(last.est?' (tahmini)':'')+'</div><div class="big">'+fmt(last.v)+' TL</div>'+
     '<div class="'+cls(last.kz)+'" style="font-weight:600;margin-top:4px">Toplam: '+ar(last.kz)+sg(last.kz)+' TL ('+pc(last.kp)+')</div>'+
@@ -966,5 +968,41 @@ window.__dipAc=function(){
 yukle();setInterval(yukle,300000);
 })();
 </script>
+<script>(function(){
+/* Hisse portfoyu bossa ana ekranda Sepet ozeti gosterilir (Sepet kayitlarindan, guncel fiyatlarla). Hisse alimi olursa eski kart geri gelir. */
+var FON={AYA:0,KPH:0,KPD:0,GSP:0,KPA:0,AFA:1,TMG:1,TFF:1,GUH:1,AK3:2,AKU:2,YEF:2,GTM:2,ALC:2,FROTO:2,KTLEV:2,GRAM:3,GGUM:3},
+CAT=[["Kâr payı","#f0957a"],["Amerikan borsası","#8b7cf6"],["BIST","#4ade80"],["Değerli metaller","#facc15"]],P={},hazir=false;
+function fx(n,d){return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})}
+function sg(n,d){return(n>0?"+":n<0?"−":"")+fx(Math.abs(n),d)}
+function son(k){var s=P[k];return s&&s.length?s[s.length-1][1]:null}
+function kayit(){try{var a=JSON.parse(localStorage.getItem("sepet-fon-kayit")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function js(u){return fetch(u+"?"+Date.now()).then(function(r){return r.json()})}
+function yukle(){return Promise.all([
+ js("altin.json").then(function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}).catch(function(){}),
+ js("analiz.json").then(function(j){["KTLEV","FROTO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}).catch(function(){}),
+ js("fon-analiz.json").then(function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s)P[k]=s}}).catch(function(){}),
+ js("nakit-fon-seri.json").then(function(j){for(var k in FON){if(j.seri&&j.seri[k])P[k]=j.seri[k]}}).catch(function(){})]).then(function(){hazir=true})}
+function ciz(){var L=kayit(),el=document.getElementById("sepsum");if(!el)return;
+ var tc=0,tv=0,tk=0,cv=[0,0,0,0],n=0;
+ L.forEach(function(x){if(x.t==="kp"){tk+=x.m||0;return}var s=son(x.k);if(s==null)return;var m=x.a*x.f;tc+=m;tv+=x.a*s;cv[FON[x.k]!=null?FON[x.k]:0]+=x.a*s;n++});
+ if(!n){el.innerHTML='<div class="mut">Sepet</div><div style="margin-top:4px">Henüz kayıt yok. Alımlarını Sepet sekmesinden ekleyebilirsin.</div>';return}
+ var kz=tv-tc,tg=kz+tk,o=tc?tg/tc*100:0,T=cv[0]+cv[1]+cv[2]+cv[3],A=cv.map(function(x){return T?Math.round(x/T*1000)/10:0}),b="",lg="";
+ for(var i=0;i<4;i++){b+='<div style="width:'+A[i]+'%;background:'+CAT[i][1]+'"></div>';lg+='<span style="margin-right:10px;white-space:nowrap"><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:'+CAT[i][1]+';margin-right:4px"></i>'+CAT[i][0]+' %'+fx(A[i],A[i]%1?1:0)+'</span>'}
+ var ps=function(v){return '<div class="'+(v>=0?"pos":"neg")+'">'+v+'</div>'};
+ el.innerHTML='<div class="mut">🧺 Sepet · güncel değer</div><div class="big">'+fx(tv)+' TL</div>'
+  +'<div class="'+(tg>=0?"pos":"neg")+'" style="font-weight:600;margin-top:4px">Toplam: '+(tg>=0?"▲ ":"▼ ")+sg(tg)+' TL ('+sg(o,2)+'%)</div>'
+  +'<div class="mut" style="margin-top:6px">Maliyet: '+fx(tc)+' TL'+(tk?' · Alınan kâr payı: +'+fx(tk)+' TL':'')+'</div>'
+  +'<div style="display:flex;height:12px;border-radius:99px;overflow:hidden;margin:10px 0 6px;background:rgba(255,255,255,.15)">'+b+'</div><div style="font-size:12px;line-height:1.8">'+lg+'</div>'
+  +'<button class="ghost" id="sepac" type="button" style="margin-top:8px;width:100%">Sepet\'i aç</button>'
+  +'<div class="mut" style="margin-top:6px;font-size:11px">Piyasa fiyatlarıyla; Enpara alış-satış farkı hariç. Ölçülen veridir, öneri değildir.</div>';
+ var bt=document.getElementById("sepac");if(bt)bt.onclick=function(){var t=document.querySelector('#tb [data-s="sepet"]');if(t)t.click()}}
+window.__sepetOzet=function(){var s=document.getElementById("sum"),e=document.getElementById("sepsum"),h=document.getElementById("hscard");if(!s||!e)return;
+ var det=s.nextElementSibling&&s.nextElementSibling.tagName==="DETAILS"?s.nextElementSibling:null;
+ if(window.__hv){e.style.display="none";s.style.display="";if(det)det.style.display="";if(h)h.style.display="";return}
+ s.style.display="none";if(det)det.style.display="none";if(h)h.style.display="none";e.style.display="";
+ if(hazir)ciz();else{e.innerHTML='<div class="mut">Sepet hesaplanıyor…</div>';yukle().then(ciz)}};
+window.addEventListener("storage",function(ev){if(ev.key==="sepet-fon-kayit"&&hazir)ciz()});
+if(window.__hv===false)window.__sepetOzet();
+})();</script>
 </body>
 </html>
