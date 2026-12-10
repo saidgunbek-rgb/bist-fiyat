@@ -134,10 +134,16 @@ function hesap(){
   var v=x.a*s,kz=v-m,o=kz/m*100;tv+=v;cv[FON[x.k]?FON[x.k][0]:0]+=v;
   h+='<div class="row"><span>'+x.k+' · '+fx(x.a,2)+' pay<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · '+gun(x.d)+' gün</small></span><b><span class="'+cl(kz)+'">'+sg(kz)+' TL</span><small class="'+cl(o)+'">'+sg(o,2)+'%</small></b><button class="x" data-i="'+idx+'">✕</button></div>'});
  $("lots").innerHTML=L.length?h:'<div class="nt">Henüz kayıt yok. Aşağıdan ilk alımınızı ekleyin.</div>';
+ var SAT=(function(){var sc=0,sv=0,rows="",epv=false,ENP={GRAM:"GRAMALTIN",GGUM:"GRAMGUMUS"},AD={GRAM:"Gram altın",GGUM:"Gram gümüş"};
+  Object.keys(ag).forEach(function(k){var g=ag[k];if(!(g.a>0)||son(k)==null)return;var v,not="piyasa fiyatı",e=window.__EP&&ENP[k]&&window.__EP[ENP[k]];
+   if(e&&e.alis){v=g.a*e.alis;not="Enpara alış";epv=true}else v=g.a*son(k);sc+=g.c;sv+=v;var kz=v-g.c;
+   rows+='<div style="display:flex;justify-content:space-between;gap:8px"><span>'+(AD[k]||k)+' <small style="color:var(--mut)">('+not+')</small></span><span class="'+cl(kz)+'">'+sg(kz)+' TL</span></div>'});
+  return{sc:sc,sv:sv,rows:rows,epv:epv}})();
  var kz=tv-tc,tg=kz+tk,o=tc?tg/tc*100:0;
- $("tot").innerHTML='<div><span>Toplam maliyet</span><b>'+fx(tc)+' TL</b></div><div><span>Güncel değer</span><b>'+fx(tv)+' TL</b></div><div><span>Fiyat kâr/zararı</span><b class="'+cl(kz)+'">'+sg(kz)+' TL</b></div><div><span>Alınan kâr payı</span><b class="pos">+'+fx(tk)+' TL</b></div><div><span>Toplam getiri</span><b class="'+cl(tg)+'">'+sg(tg)+' TL</b></div><div><span>Oran</span><b class="'+cl(o)+'">'+sg(o,2)+'%</b></div>';
+ var st=SAT.sv-SAT.sc+tk,sp=SAT.sc?st/SAT.sc*100:0;
+ $("tot").innerHTML='<div><span>Toplam maliyet</span><b>'+fx(SAT.sc)+' TL</b></div><div><span>Bugün satsan eline geçer</span><b>'+fx(SAT.sv)+' TL</b></div><div><span>Kâr/zarar <small>(bugün satsan)</small></span><b class="'+cl(st)+'">'+sg(st)+' TL</b><small class="'+cl(sp)+'">'+sg(sp,2)+'%</small></div><div><span>Alınan kâr payı</span><b class="pos">+'+fx(tk)+' TL</b></div>';
  var d="";for(var k in ag){var s=son(k);if(ag[k].a>0&&s!=null)d+='<span class="sm">'+k+': '+fx(ag[k].a,2)+' pay · ort. maliyet '+fx(ag[k].c/ag[k].a,4)+' TL'+(ag[k].k?' · kâr payı +'+fx(ag[k].k)+' TL':'')+'</span><br>'}
- var ep="";if(window.__EP){var eg=0,eh=0,ec=0;["GRAM","GGUM"].forEach(function(k){var e=window.__EP[k==="GRAM"?"GRAMALTIN":"GRAMGUMUS"];if(e&&e.alis&&ag[k]&&ag[k].a>0){eg+=ag[k].a*e.alis;ec+=ag[k].c;var sp=son(k);if(sp!=null)eh+=ag[k].a*sp}});if(ec>0)ep='<div class="nt" style="margin:0 0 6px">Enpara\'dan aldığın altın ve gümüşü <b>bugün Enpara\'ya satsan</b> (alış fiyatından): <b>'+fx(eg)+' TL</b> · maliyetine göre <span class="'+cl(eg-ec)+'">'+sg(eg-ec)+' TL</span> · panelin piyasa değerine göre '+sg(eg-eh)+' TL. Üstteki değer piyasa fiyatıdır.<small style="display:block;color:var(--mut)">Kaynak: Enpara alış/satış (doviz.com), '+(window.__EP.updatedAt||"").slice(0,16).replace("T"," ")+' UTC</small></div>'}
+ var ep="";if(SAT.sc>0){ep='<div class="nt" style="margin:0 0 6px;font-size:12.5px;line-height:1.55"><b>Kalem kalem · bugün satsan</b>'+SAT.rows+'<small style="display:block;color:var(--mut);margin-top:4px">Altın ve gümüş Enpara\'nın alış fiyatıyla, KTLEV, AFA ve GSP son kapanışla hesaplanır. Komisyon ve fon çıkış ücreti dahil değil.'+(SAT.epv?' Enpara fiyatı: '+(window.__EP.updatedAt||"").slice(0,16).replace("T"," ")+' UTC.':'')+'</small></div>'}
  $("ds").innerHTML=(d?'<div class="nt" style="margin:0 0 6px">'+d+'</div>':"")+ep;if(0)$("ds").innerHTML=d?'<div class="nt" style="margin:0 0 6px">'+d+'</div>':"";
  var T=cv[0]+cv[1]+cv[2]+cv[3];if(T>0){var A=cv.map(function(x){return Math.round(x/T*1000)/10});gz(A)}else if(!L.length){gz([0,0,0,0],false)}
  [].forEach.call($("lots").querySelectorAll(".x"),function(b){b.onclick=function(){if(demo)return;L.splice(+b.dataset.i,1);sv(L);hesap()}});
@@ -169,7 +175,8 @@ var q=[fetch("enpara.json?"+Date.now()).then(function(r){return r.json()}).then(
  fetch("altin.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}),
  fetch("analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){["FROTO","KTLEV"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}),
  fetch("nakit-fon-seri.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){for(var k in FON){if(j.seri&&j.seri[k])P[k]=j.seri[k]}})];
-Promise.all(q).then(function(){
+function bugunFiyat(){try{var E=window.__EP;if(!E)return;[["GRAM","GRAMALTIN"],["GGUM","GRAMGUMUS"]].forEach(function(p){var e=E[p[1]],s=P[p[0]];if(!e||!e.alis||!e.satis||!e.zaman||!s||!s.length)return;var t=e.zaman.slice(0,10);if(t>s[s.length-1][0])s.push([t,Math.round((e.alis+e.satis)/2*100)/100])})}catch(x){}}
+Promise.all(q).then(function(){bugunFiyat();
  if(demo){function z(k,t,a,o){var p=pr(k,t);return{t:"al",k:k,d:t,a:a,f:Math.round(p*100000)/100000}}
   L=[z("AK3","2026-03-02",300),z("AFA","2026-05-04",8000),z("KPD","2026-06-15",1000),z("AFA","2026-09-14",3000),{t:"kp",k:"KPD",d:"2026-10-01",m:15}]}
  hesap()}).catch(function(){$("lots").innerHTML='<div class="nt">Fiyat verisi alınamadı; kâr/zarar hesaplanamıyor.</div>'});
