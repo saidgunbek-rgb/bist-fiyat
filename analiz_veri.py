@@ -403,7 +403,7 @@ def main():
         # Bu calismada kesinlestirilemeyen gun, daha once dogrulanip kaydedilmisse o deger korunur (bosluk kalmaz)
         eskiler = {r[0]: r for r in (eski.get(kod) or {}).get("d", [])}
         mevcut = {r[0] for r in seri}
-        korunan_gun = [x["tarih"] for x in kayit if "alinmadi" in x.get("neden", "") and x["tarih"] in eskiler and x["tarih"] not in mevcut]
+        korunan_gun = [x["tarih"] for x in kayit if x["tarih"] in eskiler and x["tarih"] not in mevcut]  # daha once dogrulanmis her gun korunur (kaynak takilsa da gun silinmez)
         if korunan_gun:
             seri = sorted(seri + [eskiler[t] for t in korunan_gun])
             say["onceki_dogrulanmis"] = len(korunan_gun)

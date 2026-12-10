@@ -979,7 +979,7 @@ function kayit(){try{var a=JSON.parse(localStorage.getItem("sepet-fon-kayit")||"
 function js(u){return fetch(u+"?"+Date.now()).then(function(r){return r.json()})}
 function yukle(){return Promise.all([
  js("altin.json").then(function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}).catch(function(){}),
- js("analiz.json").then(function(j){["KTLEV","FROTO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}).catch(function(){}),
+ js("analiz.json").then(function(j){["KTLEV","FROTO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})});var g=(j.gunici||{}).KTLEV;if(g&&P.KTLEV&&P.KTLEV.length&&g[0]>P.KTLEV[P.KTLEV.length-1][0])P.KTLEV.push([g[0],g[4]])}).catch(function(){}),
  js("fon-analiz.json").then(function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s)P[k]=s}}).catch(function(){}),
  js("enpara.json").then(function(j){EP=j}).catch(function(){}),
  js("nakit-fon-seri.json").then(function(j){for(var k in FON){if(j.seri&&j.seri[k])P[k]=j.seri[k]}}).catch(function(){})]).then(function(){try{[["GRAM","GRAMALTIN"],["GGUM","GRAMGUMUS"]].forEach(function(p){var e=EP&&EP[p[1]],s=P[p[0]];if(!e||!e.alis||!e.satis||!e.zaman||!s||!s.length)return;var d=e.zaman.slice(0,10);if(d>s[s.length-1][0])s.push([d,Math.round((e.alis+e.satis)/2*100)/100])})}catch(x){}hazir=true})}
