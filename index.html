@@ -74,7 +74,7 @@ button.rb.on{background:var(--bd);color:var(--tx)}
 .ac{margin-top:12px;padding-top:10px;border-top:1px dashed var(--bd);font-size:12.5px;line-height:1.5;color:var(--mut)}.ac b{color:var(--tx)}
 .ac summary{cursor:pointer;font-weight:700;color:var(--b1);font-size:13px;padding:2px 0}.ac[open] summary{margin-bottom:6px}
 .vd{border-radius:10px;margin:-6px 0 12px;font-size:12.5px;line-height:1.5;padding:7px 12px;background:rgba(127,127,127,.12);color:var(--mut)}
-.vd summary{cursor:pointer;list-style:none;font-weight:600}.vd summary::-webkit-details-marker{display:none}.vd summary.vsm{display:flex;justify-content:flex-start;gap:14px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;font-size:12.5px}.vd summary.vsm::-webkit-scrollbar{display:none}.vd summary.vsm span{white-space:nowrap}.vd summary b{font-weight:600;margin-right:6px;white-space:nowrap}
+.vd summary{cursor:pointer;list-style:none;font-weight:600}.vd summary::-webkit-details-marker{display:none}.vd summary.vsm{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:3px 12px;white-space:normal;font-size:12px;line-height:1.45}.vd summary.vsm span{white-space:nowrap}.vd summary b{font-weight:600;margin-right:6px;white-space:nowrap}
 .vd.ok{background:var(--posbg);color:var(--pos)}.vd.bk{background:#fff4dc;color:#a15c00}.vd.no{background:#ffe8d6;color:#b54708}
 .vd .vs{color:var(--tx);font-weight:400;padding:6px 0;border-top:1px solid rgba(127,127,127,.25)}.vd .vs:first-of-type{margin-top:6px}.vd .vs small{display:block;color:var(--mut);font-size:11.5px}
 :root[data-theme="dark"] .vd.bk{background:#3a2a10;color:#ffcf70}:root[data-theme="dark"] .vd.no{background:#3d2312;color:#ffb27a}
@@ -137,7 +137,12 @@ window.fetch=function(){return of.apply(this,arguments).then(function(r){try{var
 .dgr{font-size:12px;color:var(--mut);margin-top:8px;padding:8px 10px;border:1px dashed var(--bd);border-radius:10px;line-height:1.6}
 </style>
 <style>@media (min-width:700px){main{max-width:1400px!important}body{max-width:1400px!important}html.fr body{max-width:none!important}}</style>
-<style>/* 10.12.2026: ana ekranda para ve kar/zarar bilgisi istenmedi; kod calismaya devam etsin diye silinmedi */#sum,#hscard,#sum+details.ac{display:none!important}</style>
+<style>/* 10.12.2026: ana ekranda para ve kar/zarar bilgisi istenmedi; kod calismaya devam etsin diye silinmedi */#sum,#hscard,#sum+details.ac,#sepsum{display:none!important}
+html,body{background:linear-gradient(160deg,var(--hero1),var(--hero2)) fixed!important;min-height:100vh}
+h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+#sbos{color:rgba(255,255,255,.88)!important}
+.tb,.sbar{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+.tb button,.sbar button{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}</style>
 </head>
 <body>
 <main>
