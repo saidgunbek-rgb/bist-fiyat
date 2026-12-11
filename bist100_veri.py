@@ -4,7 +4,7 @@
 # 2) Her hissenin son 5 yillik gunluk mumu alinir. Kural analiz_veri.py ile aynidir: bir gunun KAPANISI en az iki
 #    kaynakta (Yahoo, borsapy) ayni degilse Is Yatirim ile cozulur; cozulemezse o gun alinmaz (uydurulmaz).
 # Diger dosyalara dokunmaz.
-import json, re, sys, time, datetime, html as H, urllib.request
+import json, os, re, signal, sys, time, datetime, html as H, urllib.request
 import analiz_veri as av
 
 YIL = 5
@@ -15,6 +15,24 @@ KOD_RE = re.compile(r"^[A-Z][A-Z0-9]{2,5}$")
 YASAK = {"BIST", "XU100", "XU030", "XU050", "HISSE", "KOD", "TL", "USD", "EUR", "SON", "FIYAT", "ADI", "SEMBOL"}
 LISTE_MIN, LISTE_MAX = 90, 105
 KONTROL = {"liste_kaynaklari": {}, "hisseler": {}}
+# Zaman guvenligi (11.12.2026): is 60 dk sinirina takilip iptal olunca hicbir sey kaydedilmiyordu.
+# Artik toplam sure butcesi var; bitince kalan hisseler icin onceki dogrulanmis veri korunur ve dosya yine yazilir.
+BASLA = time.time()
+BUTCE_SN = int(os.environ.get("BUTCE_DK", "38")) * 60   # tum hisseler icin en fazla bu kadar
+HISSE_SN = int(os.environ.get("HISSE_SN", "150"))        # tek hisse en fazla bu kadar surebilir
+YAKIN_GUN = 200                                          # eski verisi olan hissede Is Yatirim'a sadece son bu kadar gun sorulur
+
+
+class Sure(BaseException):  # "except Exception" ile yutulmasin
+    pass
+
+
+def _alarm(*_):
+    raise Sure("tek hisse suresi (%d sn) doldu" % HISSE_SN)
+
+
+def kalan():
+    return BUTCE_SN - (time.time() - BASLA)
 
 
 def html_al(url):
@@ -187,6 +205,9 @@ def hisse_verisi(kod, eski, bp_var):
         gunler = [(av.BAS + datetime.timedelta(days=i)).isoformat() for i in range(0, (av.BUGUN - av.BAS).days + 1, 90)]
     else:
         gunler = [x["tarih"] for x in kayit if "alinmadi" in x.get("neden", "")]
+    if gunler and (eski or {}).get("d"):
+        sinir = (av.BUGUN - datetime.timedelta(days=YAKIN_GUN)).isoformat()
+        gunler = [g for g in gunler if g >= sinir]   # eski gunler onceki dogrulanmis veriden korunur
     if gunler:
         K["isyatirim"], h2 = isy_gerekli(kod, gunler)
         hatalar += ["isyatirim " + h for h in h2]
@@ -222,9 +243,50 @@ def main():
     except Exception:
         bp_var = False
     eski = onceki.get("stocks") or {}
-    stocks, korunan, eksik = {}, [], []
-    for i, kod in enumerate(liste):
-        seri = hisse_verisi(kod, eski.get(kod), bp_var)
+    stocks, korunan, eksik, yapilmayan = {}, [], [], []
+    # En eski verisi olan hisse once: sure yetmezse bir sonraki calisma kalanlardan devam etmis olur
+    sira = sorted(liste, key=lambda k: ((eski.get(k) or {}).get("son") or "0000", k))
+    signal.signal(signal.SIGALRM, _alarm)
+
+    def yaz(son_mu):
+        tum, kor = dict(stocks), list(korunan)
+        for k in liste:
+            if k not in tum and (eski.get(k) or {}).get("d"):
+                tum[k] = eski[k]
+                if k not in kor:
+                    kor.append(k)
+        if not tum:
+            return None
+        son = max(s["son"] for s in tum.values())
+        # Durust tazelik: listenin en az %80'i bu calismada gercekten yenilenmediyse "updatedAt" eski kalir,
+        # panel "guncellenmedi" gosterir (yari yenilenmis veri tam guncel gibi gorunmez).
+        taze = [k for k in stocks if k not in korunan]
+        tam = len(taze) >= 0.8 * len(liste)
+        ua = av.SIMDI.strftime("%Y-%m-%dT%H:%M:%SZ") if tam else (onceki.get("updatedAt") or "")
+        veri = {"updated": son, "updatedAt": ua, "denendiAt": av.SIMDI.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "yenilenen": len(taze), "kismi": not tam, "liste": liste, "liste_durumu": durum,
+                "adlar": {k: adlar.get(k, "") for k in liste}, "korunan": kor,
+                "eksik": [k for k in liste if k not in tum], "yapilmayan": yapilmayan, "stocks": tum}
+        if son_mu or len(stocks) % 15 == 0:
+            json.dump(veri, open("bist100.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+            KONTROL.update({"updatedAt": veri["denendiAt"], "yenilenen": veri["yenilenen"], "kismi": veri["kismi"], "hisse_sayisi": len(tum), "korunan": kor, "eksik": veri["eksik"],
+                            "yapilmayan": yapilmayan, "sure_sn": int(time.time() - BASLA)})
+            json.dump(KONTROL, open("bist100-kontrol.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return veri
+
+    for i, kod in enumerate(sira):
+        if kalan() < 60:
+            yapilmayan.append(kod)
+            continue
+        signal.alarm(int(max(5, min(HISSE_SN, kalan() - 30))))
+        try:
+            seri = hisse_verisi(kod, eski.get(kod), bp_var)
+        except Sure as e:
+            seri = []
+            KONTROL["hisseler"].setdefault(kod, {})["hatalar"] = [str(e)]
+            KONTROL["hisseler"][kod].setdefault("ozet", {})
+        finally:
+            signal.alarm(0)
         if len(seri) >= av.EN_AZ_GUN:
             stocks[kod] = {"ad": adlar.get(kod, ""), "d": seri, "son": seri[-1][0]}
         elif (eski.get(kod) or {}).get("d"):
@@ -232,18 +294,18 @@ def main():
             korunan.append(kod)
         else:
             eksik.append(kod)
-        print(i + 1, kod, len(seri), KONTROL["hisseler"][kod]["ozet"])
+        print(i + 1, kod, len(seri), KONTROL["hisseler"].get(kod, {}).get("ozet"), "kalan sure %d sn" % kalan(), flush=True)
+        yaz(False)
         time.sleep(0.3)
-    if not stocks:
+    if yapilmayan:
+        print("Sure butcesi doldu; bu hisseler icin onceki dogrulanmis veri korundu:", yapilmayan)
+    veri = yaz(True)
+    if not veri:
         print("Hic hisse verisi alinamadi; dosya degistirilmedi")
         sys.exit(1)
-    son = max(s["son"] for s in stocks.values())
-    veri = {"updated": son, "updatedAt": av.SIMDI.strftime("%Y-%m-%dT%H:%M:%SZ"), "liste": liste, "liste_durumu": durum,
-            "adlar": {k: adlar.get(k, "") for k in liste}, "korunan": korunan, "eksik": eksik, "stocks": stocks}
-    json.dump(veri, open("bist100.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    KONTROL.update({"updatedAt": veri["updatedAt"], "hisse_sayisi": len(stocks), "korunan": korunan, "eksik": eksik})
-    json.dump(KONTROL, open("bist100-kontrol.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("Tamam.", len(stocks), "hisse. Korunan:", korunan, "Eksik:", eksik)
+    korunan = veri["korunan"]
+    eksik = veri["eksik"]
+    print("Tamam.", len(veri["stocks"]), "hisse (bu calismada yenilenen %d). Korunan:" % veri["yenilenen"], korunan, "Eksik:", eksik)
 
 
 if __name__ == "__main__":
