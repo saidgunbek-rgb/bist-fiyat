@@ -146,6 +146,22 @@ h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!i
 /* 11.12.2026: Sepet tek sayfa; hisse/altin/gumus kayitlari da sepet.html Kayitlarim icinde. Eski ayri form gizli (veri silinmedi). */
 .ss-hisse{display:none!important}
 .dkx{cursor:pointer}
+/* Araclar sayfasi (11.12.2026): renkli gruplar, her arac ayri kabarik kart */
+#cla.card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#cla .arg{display:block;margin-top:0}
+.agb{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:16px 4px 8px;display:flex;align-items:center;gap:6px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.agb:first-child{margin-top:4px}
+#cla .arg a.arr{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:0 0 9px;border-radius:16px;border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;box-shadow:0 6px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s}
+#cla .arg a.arr:active{transform:scale(.985)}
+#cla .arg a.arr .ic{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.17);display:flex;align-items:center;justify-content:center;font-size:23px;flex:none;margin:0;opacity:1}
+#cla .arg a.arr div{flex:1;min-width:0}
+#cla .arg a.arr b{display:block;font-size:15.5px;color:#fff;margin:0}
+#cla .arg a.arr div span{display:block;font-size:12.5px;color:rgba(255,255,255,.84);opacity:1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cla .arg a.arr .r{flex:none;font-size:12px;color:rgba(255,255,255,.9);white-space:nowrap;opacity:1;margin:0}
+#cla .arg a.arr .r i{font-style:normal;font-size:18px;margin-left:6px;opacity:.8}
+#cla .arg a.arr .ard{display:block;font-style:normal;font-size:12px;margin-top:5px;color:rgba(255,255,255,.75);line-height:1.35}
+#cla .arg a.arr .ard.o{color:#bbf7d0}#cla .arg a.arr .ard.k{color:#fecaca;font-weight:700}#cla .arg a.arr .ard.w{color:#fde68a}
+.arr.gh{background:linear-gradient(135deg,#1e3a8a,#2563eb)}.arr.gf{background:linear-gradient(135deg,#4c1d95,#7c3aed)}.arr.ga{background:linear-gradient(135deg,#78350f,#d97706)}.arr.gg{background:linear-gradient(135deg,#064e3b,#059669)}.arr.ge{background:linear-gradient(135deg,#134e4a,#0d9488)}.arr.gx{background:linear-gradient(135deg,#334155,#475569)}
 /* 11.12.2026: Bugun dikkat alttaki araclar kutusuyla birlesti */#dik{display:none!important}
 .dkc{font:inherit;font-size:13px;font-weight:700;border-radius:14px;padding:4px 10px;border:1px solid;background:transparent;color:var(--tx)}.dkc i{font-style:normal;font-weight:400;opacity:.85;margin-left:2px}.dkc.d{border-color:#ef4444;background:rgba(239,68,68,.16)}.dkc.y{border-color:#22c55e;background:rgba(34,197,94,.16)}.dkc.s{border-color:#f59e0b;background:rgba(245,158,11,.16)}.dkn{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}.dkn.d{background:#ef4444}.dkn.y{background:#22c55e}.dkn.s{background:#f59e0b}
 #dik.uy .dkc{box-shadow:none}
@@ -861,10 +877,11 @@ function sg(ms){var d=new Date(ms+TZ3);function z(n){return("0"+n).slice(-2)}ret
 function araclar(){var now=Date.now();UC={};
   var bil={};try{[].forEach.call(document.querySelectorAll("#cla .arg a"),function(a){bil[a.getAttribute("href")]=(a.querySelector("b")||{}).textContent||a.getAttribute("href")})}catch(e){}
   var liste=ARC.slice();Object.keys(bil).forEach(function(h){if(!ARC.some(function(x){return x.h===h}))liste.push({a:bil[h].replace(/^[^\wÇĞİÖŞÜçğıöşü]+/,"").trim(),h:h,yok:1})});
+  window.__ARCL=liste;
   return Promise.all(liste.map(function(x){
     if(x.yok)return{ic:"•",a:x.a,t:"bu araç için henüz güncelleme kontrolü tanımlı değil",n:1};
     if(x.d){var k=window.DURUM&&DURUM.kaynaklar&&DURUM.kaynaklar[x.d];if(!k)return{ic:"•",a:x.a,t:"durum bilgisi yok",n:1};
-      return k.durum==="ok"?{ic:"✓",a:x.a,t:"güncel (yukarıdaki "+AD[x.d]+" satırı)"}:{ic:k.durum==="deneniyor"?"⟳":(k.durum==="bekliyor"?"✓":"!"),a:x.a,t:(k.not||"yukarıdaki "+AD[x.d]+" satırına bak")}}
+      var ks=ts(k.saat),kv=k.veri?String(k.veri).slice(8,10)+"."+String(k.veri).slice(5,7)+" kapanışı":"";return k.durum==="ok"?{ic:"✓",a:x.a,t:"güncel"+(kv?" · "+kv:"")+(ks?" · son "+sg(ks):"")}:{ic:k.durum==="deneniyor"?"⟳":(k.durum==="bekliyor"?"✓":"!"),a:x.a,t:(k.not||"yukarıdaki "+AD[x.d]+" satırına bak")}}
     return Promise.all(x.f.map(function(q){return oku(q[0]).then(function(v){var u=ts(v),sl=sonSlot(q[1],x.g,now),ok=u&&u>=sl-3e5;
       return{dosya:q[0],u:u,sl:sl,ok:ok,bek:!ok&&now-sl<GRACE,saat:q[1]}})})).then(function(R){
       var kot=R.filter(function(r){return!r.ok&&!r.bek}),bek=R.filter(function(r){return!r.ok&&r.bek}),en=R.reduce(function(m,r){return r.u&&(!m||r.u<m)?r.u:m},0);
@@ -873,7 +890,7 @@ function araclar(){var now=Date.now();UC={};
       if(!kot.length)return{ic:"⟳",a:x.a,t:bek[0].saat+" güncellemesi bekleniyor"+son};
       return{ic:"!",a:x.a,t:kot[0].saat+" güncellemesi gelmedi"+(R.length>1?" ("+kot.map(function(r){return r.dosya.replace(".json","")}).join(", ")+")":"")+son}})})).then(function(R){
     var iz=R.filter(function(r){return!r.n}),kot=iz.filter(function(r){return r.ic==="!"}).length,bek=iz.filter(function(r){return r.ic==="⟳"}).length,ok=iz.filter(function(r){return r.ic==="✓"}).length;
-    window.__ARC={rows:R,kot:kot,bek:bek,ok:ok,top:iz.length,yok:R.length-iz.length}})}
+    window.__ARC={rows:R,kot:kot,bek:bek,ok:ok,top:iz.length,yok:R.length-iz.length};try{window.__arDurum&&window.__arDurum()}catch(e){}})}
 window.__vdCiz=function(){if(window.__ARC)try{ciz()}catch(e){}};
 function ciz(){var el=document.getElementById("vd"),D=window.DURUM;if(!el||!D||!D.kaynaklar)return;
   var ks=["fiyat","kutuphane","fon"].filter(function(k){return D.kaynaklar[k];}),kot=0,bek=0;
@@ -1108,5 +1125,27 @@ if(window.__hv===false)window.__sepetOzet();
 <script>(function(){var f=document.getElementById("phfr"),a=document.getElementById("cla");if(!f||!a)return;var c=document.createElement("div");c.className="card";c.id="cph";c.style.cssText="padding:0;height:0;overflow:hidden;border:0;margin:0";f.style.marginBottom="0";f.style.height="0";c.appendChild(f);var s=document.getElementById("sbos");s.parentNode.insertBefore(c,s);
 window.addEventListener("message",function(e){if(e.source===f.contentWindow&&e.data&&e.data.phH){c.style.cssText=(+e.data.phH>20)?"padding:8px":"padding:0;height:0;overflow:hidden;border:0;margin:0";}});
 function y(){try{window.__panelYukle&&window.__panelYukle();}catch(x){}}y();setInterval(function(){try{f.src="analiz.html?panel=1&v="+Date.now()}catch(x){}},6e5);})();</script>
+<script>(function(){/* Araclar: gruplu ve renkli kartlar (11.12.2026). Baglantilar ve adresler ayni kalir. */
+var box=document.querySelector("#cla .arg");if(!box)return;
+var G=[["h","📈 Hisse",["analiz.html","analiz.html?k=hisse","karne.html?k=kutuphane"]],["f","💼 Fon",["analiz.html?k=fon","fonlar.html"]],["a","🥇 Altın ve gümüş",["analiz.html?k=altin"]],["g","💰 Temettü ve kâr payı",["temettu.html","nakit-fon.html"]],["e","⏱ Endeks",["bist100-4s.html"]]];
+var A=[].slice.call(box.querySelectorAll("a")),kul={},frag=document.createDocumentFragment();
+function kart(a,g){var b=a.querySelector("b"),s=a.querySelector("span"),t=(b&&b.textContent||"").trim(),m=/^(\S+)\s+(.*)$/.exec(t),em=m&&!/[A-Za-zÇĞİÖŞÜçğıöşü0-9]/.test(m[1])?m[1]:"",ad=em?m[2]:t;
+  a.className="arr g"+g;a.innerHTML='<span class="ic">'+(em||"🔧")+'</span><div><b></b><span></span><em class="ard" data-h="'+a.getAttribute("href")+'">⟳ durum okunuyor…</em></div><span class="r"><i>›</i></span>';a.querySelector("b").textContent=ad;a.querySelector("div").querySelector("span").textContent=s?s.textContent:"";return a;}
+G.forEach(function(g){var l=A.filter(function(a){return g[2].indexOf(a.getAttribute("href"))>=0});if(!l.length)return;var hd=document.createElement("div");hd.className="agb";hd.textContent=g[1];frag.appendChild(hd);
+  g[2].forEach(function(hf){l.forEach(function(a){if(a.getAttribute("href")===hf&&!kul[hf]){kul[hf]=1;frag.appendChild(kart(a,g[0]))}})})});
+var dig=A.filter(function(a){return!kul[a.getAttribute("href")]});if(dig.length){var hd=document.createElement("div");hd.className="agb";hd.textContent="🔧 Diğer";frag.appendChild(hd);dig.forEach(function(a){frag.appendChild(kart(a,"x"))})}
+box.innerHTML="";box.appendChild(frag);
+window.__arDurum=function(){var R=window.__ARC&&window.__ARC.rows,L=window.__ARCL;if(!R||!L)return;
+  L.forEach(function(x,i){var r=R[i];if(!r||!x.h)return;var el=box.querySelector('.ard[data-h="'+x.h+'"]');if(!el)return;
+    /* kartin altinda: durum isareti + ne zaman guncellendigi (tarih ve saat) */
+    var T0=String(r.t||""),sm=/son (?:güncelleme )?(\d\d\.\d\d \d\d:\d\d)/.exec(T0),bs=/^(\d\d:\d\d) güncellemesi/.exec(T0),son=sm?sm[1]:"",
+      t=r.ic==="✓"?(son?"güncel · "+son+(/kapanışı/.test(T0)?" · "+(/(\d\d\.\d\d kapanışı)/.exec(T0)||["",""])[1]:""):T0):
+        r.ic==="⟳"?(son?"son "+son+" · ":"")+(bs?bs[1]+" güncellemesi bekleniyor":"bekleniyor"):
+        r.ic==="!"?(son?"son "+son+" · ":"")+"gecikti"+(bs?" ("+bs[1]+" bekleniyordu)":""):T0;
+    el.className="ard"+(r.ic==="!"?" k":r.ic==="⟳"?" w":r.ic==="✓"?" o":"");
+    el.textContent=(r.ic==="•"?"izlenmiyor":r.ic+" "+t);});};
+function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+try{window.__arDurum()}catch(e){}
+})();</script>
 </body>
 </html>
