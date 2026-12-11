@@ -38,7 +38,9 @@ jobs:
                       if e.code in (429, 500, 502, 503, 504) and i < 3:
                           time.sleep(5 * (i + 1)); continue
                       raise
-                  except (urllib.error.URLError, ConnectionError, http.client.HTTPException, socket.timeout, TimeoutError, OSError):
+                  except (socket.timeout, TimeoutError):
+                      raise   # zaman asimi tekrar edilmez (programin kendi denemesi var); ust uste binen denemeler isi 60 dk'ya tasiyordu
+                  except (urllib.error.URLError, ConnectionError, http.client.HTTPException, OSError):
                       if i == 3:
                           raise
                       time.sleep(3 * (i + 1))
@@ -51,9 +53,14 @@ jobs:
         run: pip install borsapy 2>&1 | tail -1
 
       - name: BIST 100 listesini ve mum verisini al, dogrula
-        run: python3 bist100_veri.py
+        timeout-minutes: 45
+        env:
+          BUTCE_DK: "38"
+          HISSE_SN: "150"
+        run: python3 -u bist100_veri.py
 
       - name: Kaydet
+        if: always()
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
