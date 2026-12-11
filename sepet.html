@@ -45,11 +45,11 @@ body.bk #tgf{display:none!important}body.bk #formw{display:block!important}body.
 <div class="ks">Aldığın ya da sattığın fonu, hisseyi, gram altını veya gümüşü yaz; kâr/zarar ve oranlar burada hesaplanır. Fon kâr payı ya da hisse temettüsü gelince "Kâr payı" ile kaydet; toplam getiriye eklenir. Kayıtlar bu cihazın tarayıcısında saklanır.</div>
 <div id="demo"></div><div class="tot" id="tot"></div><div id="gf"></div><div id="ds"></div><button class="tg" id="tgl" type="button"></button><div id="lotw" style="display:none"><div id="lots"></div></div>
 <button class="tg" id="tgf" type="button">➕ Yeni kayıt ekle</button><div id="formw" style="display:none">
-<div class="seg" id="seg"><button data-m="al" class="on">Alım</button><button data-m="sat">Satım</button><button data-m="kp">Kâr payı / temettü</button></div>
+<div class="seg" id="seg"><button data-m="al" class="on">Alım</button><button data-m="sat">Satım</button><button data-m="kp">Kâr payı / temettü</button><button data-m="esit">Maliyeti eşitle</button></div>
 <div class="f">
 <div class="full"><label>Fon / hisse / altın / gümüş</label><select id="fk"></select></div>
 <div><label>Tarih</label><input type="date" id="ft"></div>
-<div id="fa1"><label>Adet (pay / lot) / gram</label><input type="number" id="fg" step="0.0001" min="0" inputmode="decimal"></div>
+<div id="fa1"><label id="fl1">Adet (pay / lot) / gram</label><input type="number" id="fg" step="0.0001" min="0" inputmode="decimal"></div>
 <div id="fa2"><label id="fl2">Alış fiyatı (TL)</label><input type="number" id="ff" step="0.000001" min="0" inputmode="decimal"></div>
 <div id="fa3" style="display:none"><label>Aldığınız kâr payı (TL, vergi sonrası)</label><input type="number" id="fm" step="0.01" min="0" inputmode="decimal"></div></div>
 <button class="bt" id="eb">Kaydı ekle</button><div class="nt" id="kn"></div></div>
@@ -105,27 +105,32 @@ function gzOnb(){try{var A=JSON.parse(localStorage.getItem("sepet-son-dagilim")|
 function fl(){var h="",GL=["Kâr payı fonları","Amerikan borsası fonları","BIST · fon ve hisse","Altın ve gümüş"];for(var c=0;c<4;c++){h+='<optgroup label="'+GL[c]+'">';for(var k in FON)if(FON[k][0]==c)h+='<option value="'+k+'">'+(FON[k][1])+'</option>';h+='</optgroup>'}$("fk").innerHTML=h}
 function bir(k){return (k==="GRAM"||k==="GGUM")?" gram":(window.HIS&&HIS[k]||k==="KTLEV"||k==="THYAO"||k==="FROTO")?" lot":" pay"}
 /* hesap */
-var RA=new Map(),EV=new Map(),SR=new Map(),SF=new Map(),RG=0,RGany=false;
+var ES=new Map(),RA=new Map(),EV=new Map(),SR=new Map(),SF=new Map(),RG=0,RGany=false;
 function qt(x,t){var q=x.a,e=EV.get(x)||[];e.forEach(function(r){if(r[0]<=t)q-=r[1]});return q}
 function hesap(){
  var tc=0,tv=0,tk=0,h="",ag={},cv=[0,0,0,0];
  RA=new Map();EV=new Map();SR=new Map();SF=new Map();RG=0;RGany=false;
- (function(){var by=function(a,b){return a.d<b.d?-1:a.d>b.d?1:0},al=L.filter(function(x){return x.t=="al"}).sort(by),sa=L.filter(function(x){return x.t=="sat"}).sort(by);
-  al.forEach(function(x){RA.set(x,x.a)});
-  sa.forEach(function(sx){RGany=true;var left=sx.a,rg=0;
-   al.forEach(function(x){if(x.k!==sx.k||left<=1e-9||x.d>sx.d)return;var r=RA.get(x);if(r<=1e-9)return;var q=Math.min(r,left);RA.set(x,r-q);left-=q;rg+=q*(sx.f-x.f);var e=EV.get(x)||[];e.push([sx.d,q]);EV.set(x,e)});
-   SR.set(sx,rg);SF.set(sx,left>1e-9?left:0);RG+=rg})})();
+ /* Olaylar tarih sirasiyla (ayni gun: giris sirasi). Satis: ilk alinandan dusulur. Esitleme (11.12.2026): araci kurumdaki adet ve ortalama maliyet;
+    o ana kadarki lotlar kapanir (gerceklesen kar yazilmaz), yerine tek lot acilir. */
+ ES=new Map();
+ (function(){var ev=L.filter(function(x){return x.t=="al"||x.t=="sat"||x.t=="esit"}).map(function(x){return[x,L.indexOf(x)]}).sort(function(p,q){return p[0].d<q[0].d?-1:p[0].d>q[0].d?1:p[1]-q[1]}),acik=[];
+  ev.forEach(function(p){var x=p[0];
+   if(x.t=="al"){RA.set(x,x.a);acik.push(x);return}
+   if(x.t=="esit"){acik.forEach(function(y){if(y.k!==x.k)return;var r=RA.get(y);if(r>1e-9){RA.set(y,0);var e=EV.get(y)||[];e.push([x.d,r]);EV.set(y,e);ES.set(y,x)}});RA.set(x,x.a);acik.push(x);return}
+   RGany=true;var left=x.a,rg=0;
+   acik.forEach(function(y){if(y.k!==x.k||left<=1e-9)return;var r=RA.get(y);if(r<=1e-9)return;var q=Math.min(r,left);RA.set(y,r-q);left-=q;rg+=q*(x.f-y.f);var e=EV.get(y)||[];e.push([x.d,q]);EV.set(y,e)});
+   SR.set(x,rg);SF.set(x,left>1e-9?left:0);RG+=rg})})();
  L.slice().sort(function(a,b){return a.d<b.d?1:-1}).forEach(function(x){var idx=L.indexOf(x);
   if(x.t=="sat"){var rg=SR.get(x)||0,fz=SF.get(x)||0;
    h+='<div class="row"><span>'+x.k+' · satım · '+fx(x.a,2)+bir(x.k)+'<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL'+(fz?' · ⚠ eldeki paydan '+fx(fz,2)+' fazla':' · ilk alınandan düşüldü')+'</small></span><b><span class="'+cl(rg)+'">'+sg(rg)+' TL</span><small>gerçekleşen</small></b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>';return}
   if(x.t=="kp"){tk+=x.m;ag[x.k]=ag[x.k]||{a:0,c:0,k:0};ag[x.k].k+=x.m;
    h+='<div class="row"><span>'+x.k+' · kâr payı<small>'+dt(x.d)+'</small></span><b class="pos">+'+fx(x.m)+' TL</b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>';return}
   var qa=RA.has(x)?RA.get(x):x.a;
-  if(qa<=1e-9){h+='<div class="row"><span>'+x.k+' · '+fx(x.a,2)+bir(x.k)+'<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · tamamı satıldı</small></span><b>—</b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>';return}
+  if(qa<=1e-9){h+='<div class="row"><span>'+x.k+' · '+fx(x.a,2)+bir(x.k)+'<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · '+(ES.has(x)?'aracı kurumla eşitlendi ('+dt(ES.get(x).d)+')':'tamamı satıldı')+'</small></span><b>—</b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>';return}
   var s=son(x.k),m=qa*x.f;ag[x.k]=ag[x.k]||{a:0,c:0,k:0};ag[x.k].a+=qa;ag[x.k].c+=m;tc+=m;
   if(s==null){tc-=m;ag[x.k].a-=qa;ag[x.k].c-=m;h+='<div class="row"><span>'+x.k+' · '+fx(qa,2)+bir(x.k)+'<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · güncel fiyat bu akşam gelecek, toplama katılmıyor</small></span><b>—</b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>';return}
   var v=qa*s,kz=v-m,o=kz/m*100;tv+=v;cv[FON[x.k]?FON[x.k][0]:0]+=v;
-  h+='<div class="row"><span>'+x.k+' · '+fx(qa,2)+bir(x.k)+''+(qa<x.a-1e-9?' <small style="display:inline">(alınan '+fx(x.a,2)+')</small>':'')+'<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · '+gun(x.d)+' gün</small></span><b><span class="'+cl(kz)+'">'+sg(kz)+' TL</span><small class="'+cl(o)+'">'+sg(o,2)+'%</small></b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>'});
+  h+='<div class="row"><span>'+x.k+' · '+fx(qa,2)+bir(x.k)+''+(qa<x.a-1e-9?' <small style="display:inline">(alınan '+fx(x.a,2)+')</small>':'')+'<small>'+dt(x.d)+' · '+fx(x.f,4)+' TL · '+(x.t=="esit"?'aracı kurumla eşitleme':gun(x.d)+' gün')+'</small></span><b><span class="'+cl(kz)+'">'+sg(kz)+' TL</span><small class="'+cl(o)+'">'+sg(o,2)+'%</small></b><button class="x" data-e="'+idx+'" title="Düzenle">✎</button><button class="x" data-i="'+idx+'">✕</button></div>'});
  $("lots").innerHTML=L.length?h:'<div class="nt">Henüz kayıt yok. Aşağıdan ilk alımınızı ekleyin.</div>';
  var SAT=(function(){var sc=0,sv=0,rows="",epv=false,ENP={GRAM:"GRAMALTIN",GGUM:"GRAMGUMUS"},AD={GRAM:"Gram altın",GGUM:"Gram gümüş"};
   Object.keys(ag).forEach(function(k){var g=ag[k];if(!(g.a>0)||son(k)==null)return;var v,not="piyasa fiyatı",e=window.__EP&&ENP[k]&&window.__EP[ENP[k]];
@@ -153,7 +158,7 @@ function hesap(){
  [].forEach.call($("lots").querySelectorAll(".x[data-i]"),function(b){b.onclick=function(){if(demo)return;if(!confirm("Bu kayıt silinsin mi?"))return;var i=+b.dataset.i;if(EI===i)bitir();else if(EI!=null&&i<EI)EI--;L.splice(i,1);sv(L);hesap()}});
  [].forEach.call($("lots").querySelectorAll(".x[data-e]"),function(b){b.onclick=function(){if(!demo)duz(+b.dataset.e)}});
  ciz()}
-function ciz(){var al=L.filter(function(x){return x.t=="al"});if(!al.length){$("gf").innerHTML="";return}
+function ciz(){var al=L.filter(function(x){return x.t=="al"||x.t=="esit"});if(!al.length){$("gf").innerHTML="";return}
  var d0=al.map(function(x){return x.d}).sort()[0],ds={};al.forEach(function(x){(P[x.k]||[]).forEach(function(r){if(r[0]>=d0)ds[r[0]]=1})});
  var D=Object.keys(ds).sort(),Vv=[],C=[];
  D.forEach(function(t){var v=0,c=0;al.forEach(function(x){if(x.d<=t){var p=pr(x.k,t),q=qt(x,t);if(p!=null){v+=q*p;c+=q*x.f}}});Vv.push(v);C.push(c)});
@@ -164,24 +169,25 @@ function ciz(){var al=L.filter(function(x){return x.t=="al"});if(!al.length){$("
  $("gf").innerHTML='<div style="margin:6px 0 2px;font-size:12.5px;color:var(--mut)">Büyüme (TL, kâr payı hariç)</div><svg viewBox="0 0 '+W+' '+H+'"><path d="'+b+'" fill="none" stroke="#9a9ab0" stroke-width="1.6" stroke-dasharray="5 4"/><path d="'+a+'" fill="none" stroke="'+cc+'" stroke-width="2.2"/><text x="'+(W-pr2+4)+'" y="'+(Y(Vv[n-1])+4)+'" fill="'+cc+'" font-size="11">'+fx(Vv[n-1],0)+'</text><text x="'+(W-pr2+4)+'" y="'+(Y(C[n-1])+4)+'" fill="#9a9ab0" font-size="11">'+fx(C[n-1],0)+'</text><text x="'+pl+'" y="'+(H-3)+'" fill="#9a9ab0" font-size="10.5">'+dt(D[0])+'</text><text x="'+(W-pl2())+'" y="'+(H-3)+'" text-anchor="end" fill="#9a9ab0" font-size="10.5">'+dt(D[n-1])+'</text></svg><div style="display:flex;gap:12px;font-size:11.5px;color:var(--mut)"><span style="color:'+cc+'">▬ Güncel değer</span><span>╌ Maliyet</span></div>'}
 function pl2(){return 58}
 /* form */
-function setm(m){mode=m;[].forEach.call($("seg").children,function(b){b.className=b.dataset.m==m?"on":""});$("fa1").style.display=$("fa2").style.display=(m=="al"||m=="sat")?"":"none";$("fa3").style.display=m=="kp"?"":"none";$("fl2").textContent=m=="sat"?"Satış fiyatı (TL)":"Alış fiyatı (TL)"}
+function setm(m){mode=m;[].forEach.call($("seg").children,function(b){b.className=b.dataset.m==m?"on":""});$("fa1").style.display=$("fa2").style.display=(m=="al"||m=="sat"||m=="esit")?"":"none";$("fa3").style.display=m=="kp"?"":"none";$("fl2").textContent=m=="sat"?"Satış fiyatı (TL)":m=="esit"?"Aracı kurumdaki ortalama maliyet (TL)":"Alış fiyatı (TL)";$("fl1").textContent=m=="esit"?"Aracı kurumdaki adet (lot / pay / gram)":"Adet (pay / lot) / gram";$("eb").textContent=EI!=null?"Kaydı güncelle":m=="esit"?"Maliyeti eşitle":"Kaydı ekle";var kn=$("kn");if(kn&&EI==null)kn.textContent=m=="esit"?"Aracı kurumunda gördüğün güncel adedi ve ortalama maliyeti yaz. Bu varlığın eski alımları kapanır, maliyet bu rakamlara göre hesaplanır; satış kayıtların ve gerçekleşen kâr/zarar silinmez.":""}
 [].forEach.call($("seg").children,function(b){b.onclick=function(){setm(b.dataset.m)}});
 $("ft").value=new Date().toISOString().slice(0,10);
 $("fk").onchange=function(){var s=son($("fk").value);if(s!=null&&mode=="al")$("ff").placeholder="güncel "+fx(s,4)};
 var EI=null;
 function put(o){if(EI!=null&&L[EI]){L[EI]=o}else L.push(o);bitir()}
-function bitir(){EI=null;$("eb").textContent="Kaydı ekle";var c=$("ec");if(c)c.style.display="none"}
-function duz(i){var x=L[i];if(!x)return;EI=i;var w=$("formw");w.style.display="block";var g=$("tgf");if(g)g.textContent="➕ Yeni kayıt ekle (kapat)";setm(x.t=="kp"?"kp":x.t=="sat"?"sat":"al");var f=$("fk");if(![].some.call(f.options,function(o){return o.value==x.k})){var o=document.createElement("option");o.value=x.k;o.textContent=x.k;f.appendChild(o)}f.value=x.k;$("ft").value=x.d;if(x.t=="kp"){$("fm").value=x.m}else{$("fg").value=x.a;$("ff").value=x.f}$("eb").textContent="Kaydı güncelle";var c=$("ec");if(!c){c=document.createElement("button");c.id="ec";c.type="button";c.className="bt2";c.textContent="Vazgeç";c.style.cssText="margin-top:6px;width:100%";c.onclick=function(){bitir();$("fg").value="";$("ff").value="";$("fm").value="";$("kn").textContent=""};$("eb").parentNode.insertBefore(c,$("kn"))}c.style.display="";$("kn").textContent="Kaydı düzenliyorsun. Değiştirip Güncelle'ye bas.";w.scrollIntoView({behavior:"smooth",block:"center"})}
+function bitir(){EI=null;$("eb").textContent=mode=="esit"?"Maliyeti eşitle":"Kaydı ekle";var c=$("ec");if(c)c.style.display="none"}
+function duz(i){var x=L[i];if(!x)return;EI=i;var w=$("formw");w.style.display="block";var g=$("tgf");if(g)g.textContent="➕ Yeni kayıt ekle (kapat)";setm(x.t=="kp"?"kp":x.t=="sat"?"sat":x.t=="esit"?"esit":"al");var f=$("fk");if(![].some.call(f.options,function(o){return o.value==x.k})){var o=document.createElement("option");o.value=x.k;o.textContent=x.k;f.appendChild(o)}f.value=x.k;$("ft").value=x.d;if(x.t=="kp"){$("fm").value=x.m}else{$("fg").value=x.a;$("ff").value=x.f}$("eb").textContent="Kaydı güncelle";var c=$("ec");if(!c){c=document.createElement("button");c.id="ec";c.type="button";c.className="bt2";c.textContent="Vazgeç";c.style.cssText="margin-top:6px;width:100%";c.onclick=function(){bitir();$("fg").value="";$("ff").value="";$("fm").value="";$("kn").textContent=""};$("eb").parentNode.insertBefore(c,$("kn"))}c.style.display="";$("kn").textContent="Kaydı düzenliyorsun. Değiştirip Güncelle'ye bas.";w.scrollIntoView({behavior:"smooth",block:"center"})}
 $("eb").onclick=function(){var k=$("fk").value,d=$("ft").value;if(demo){$("kn").textContent="Örnek görünümde kayıt eklenmez.";return}
  if(mode=="al"){var a=parseFloat($("fg").value),f=parseFloat($("ff").value);if(!d||!(a>0)||!(f>0)){$("kn").textContent="Tarih, adet ve fiyat doğru girilmeli.";return}put({t:"al",k:k,d:d,a:a,f:f});$("fg").value="";$("ff").value=""}
  else if(mode=="sat"){var a2=parseFloat($("fg").value),f2=parseFloat($("ff").value);if(!d||!(a2>0)||!(f2>0)){$("kn").textContent="Tarih, adet ve satış fiyatı doğru girilmeli.";return}
-  var av=0;L.forEach(function(x,i){if(i===EI||x.k!==k)return;if(x.t=="al"&&x.d<=d)av+=x.a;if(x.t=="sat")av-=x.a});
+  var av=0;L.map(function(x,i){return[x,i]}).filter(function(p){return p[1]!==EI&&p[0].k===k&&p[0].d<=d}).sort(function(p,q){return p[0].d<q[0].d?-1:p[0].d>q[0].d?1:p[1]-q[1]}).forEach(function(p){var x=p[0];if(x.t=="al")av+=x.a;else if(x.t=="sat")av-=x.a;else if(x.t=="esit")av=x.a});
   if(a2>av+1e-9){$("kn").textContent="Eldeki pay yetmiyor: "+k+" için satılabilir "+fx(Math.max(av,0),4)+" pay var.";return}
   put({t:"sat",k:k,d:d,a:a2,f:f2});$("fg").value="";$("ff").value=""}
+ else if(mode=="esit"){var a3=parseFloat($("fg").value),f3=parseFloat($("ff").value);if(!d||!(a3>0)||!(f3>0)){$("kn").textContent="Tarih, aracı kurumdaki adet ve ortalama maliyet doğru girilmeli.";return}put({t:"esit",k:k,d:d,a:a3,f:f3});$("fg").value="";$("ff").value=""}
  else{var m=parseFloat($("fm").value);if(!d||!(m>0)){$("kn").textContent="Tarih ve tutar doğru girilmeli.";return}put({t:"kp",k:k,d:d,m:m});$("fm").value=""}
  sv(L);$("kn").textContent=EI==null&&$("eb").textContent=="Kaydı ekle"?"Kayıt eklendi / güncellendi.":"Kayıt eklendi.";hesap()};
 $("yk").onclick=function(){$("yb").value=JSON.stringify(L)};
-$("yy").onclick=function(){try{var a=JSON.parse($("yb").value);if(!Array.isArray(a))throw 0;a=a.filter(function(x){return FON[x.k]&&x.d&&((x.t=="al"&&x.a>0&&x.f>0)||(x.t=="sat"&&x.a>0&&x.f>0)||(x.t=="kp"&&x.m>0))});if(demo)return;L=a;sv(L);hesap();$("kn").textContent=a.length+" kayıt yüklendi."}catch(e){$("kn").textContent="Yedek metni okunamadı."}};
+$("yy").onclick=function(){try{var a=JSON.parse($("yb").value);if(!Array.isArray(a))throw 0;a=a.filter(function(x){return FON[x.k]&&x.d&&((x.t=="al"&&x.a>0&&x.f>0)||(x.t=="sat"&&x.a>0&&x.f>0)||(x.t=="esit"&&x.a>0&&x.f>0)||(x.t=="kp"&&x.m>0))});if(demo)return;L=a;sv(L);hesap();$("kn").textContent=a.length+" kayıt yüklendi."}catch(e){$("kn").textContent="Yedek metni okunamadı."}};
 if(demo)$("demo").innerHTML='<div class="tas">ÖRNEK VERİ · gerçek kaydınız değildir</div>';
 mk();gzOnb();fl();setm("al");
 var q=[fetch("enpara.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){window.__EP=j}).catch(function(){}),fetch("fon-analiz.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s)P[k]=s}}),
