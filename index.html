@@ -858,7 +858,7 @@ function ciz(){var el=document.getElementById("vd"),D=window.DURUM;if(!el||!D||!
     sat.map(function(s){return '<div class="vs">'+s.ic+" <b>"+(s.ad||AD[s.k])+"</b><small>"+s.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</small></div>"+(s.sub||"");}).join("")+
     '<div class="vs"><small>'+(eski?"⚠️ Kontrol sistemi "+Math.round(yas)+" saattir çalışmadı. ":"")+"Son kontrol: "+tz(D.kontrolAt)+" · Sorun olursa ilgili güncelleme kendiliğinden yeniden çalıştırılır.</small></div>";}
 function url(){var u="";try{u=(typeof feedUrl==="function"&&feedUrl())||"";}catch(e){}return /prices\.json/.test(u)?u.replace(/prices\.json.*$/,"durum.json"):"https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/durum.json";}
-fetch(url()+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.DURUM=d;DURUM=d;ciz();try{all();}catch(e){}var yen=function(){araclar().then(ciz).catch(function(){})};yen();setInterval(yen,3e5)}).catch(function(){});
+fetch(url()+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.DURUM=d;DURUM=d;try{all();}catch(e){}var yen=function(){araclar().then(ciz).catch(function(){ciz()})};yen();setTimeout(function(){if(!window.__ARC)ciz()},8000);setInterval(yen,3e5)}).catch(function(){});
 })();
 </script>
 <style>#gsb{margin-top:12px;min-height:520px}#gsb .gb{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:10px}#gsb h4{margin:0 0 8px;font-size:14px}#gsb .gr{margin-bottom:8px}#gsb .gl{font-size:12px;opacity:.7;margin-bottom:4px}#gsb .gl small{float:right;opacity:.8}#gsb .gc{display:inline-block;padding:3px 7px;margin:2px 3px 2px 0;border-radius:8px;background:rgba(255,255,255,.06);opacity:.75;font-size:12px}#gsb .gc.ok{background:#12361f;color:#4ade80;opacity:1}#gsb .gn{font-size:11px;opacity:.6;line-height:1.5}</style>
@@ -1062,5 +1062,8 @@ window.__sepetOzet=function(){var s=document.getElementById("sum"),e=document.ge
 window.addEventListener("storage",function(ev){if(ev.key==="sepet-fon-kayit"&&hazir)ciz()});
 if(window.__hv===false)window.__sepetOzet();
 })();</script>
+<script>(function(){var f=document.getElementById("phfr"),a=document.getElementById("cla");if(!f||!a)return;var c=document.createElement("div");c.className="card";c.id="cph";c.style.cssText="padding:0;height:0;overflow:hidden;border:0;margin:0";f.style.marginBottom="0";f.style.height="0";c.appendChild(f);var s=document.getElementById("sbos");s.parentNode.insertBefore(c,s);
+window.addEventListener("message",function(e){if(e.source===f.contentWindow&&e.data&&e.data.phH){c.style.cssText=(+e.data.phH>20)?"padding:8px":"padding:0;height:0;overflow:hidden;border:0;margin:0";}});
+function y(){try{window.__panelYukle&&window.__panelYukle();}catch(x){}}y();setInterval(function(){try{f.src="analiz.html?panel=1&v="+Date.now()}catch(x){}},6e5);})();</script>
 </body>
 </html>
