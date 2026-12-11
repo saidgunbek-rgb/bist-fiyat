@@ -34,7 +34,7 @@ svg{width:100%;height:auto;display:block}
 /* Panelde iki alt sekme: Sepetim (ozet: kayit karti gizli) · Alim · Satim (sadece kayit karti) */
 body.bk h1,body.bk .sub,body.bk>.nt,body.bk .card:not(#kayk):not(#anl){display:none!important}body.bo #kayk{display:none!important}
 #lots .row{align-items:center;gap:4px}#lots .row>span{flex:1;min-width:0}#lots .row>b{margin-left:auto;min-width:92px}#lots .row>button.x{flex:0 0 26px;padding-left:0;padding-right:0}#lots .row>b{min-width:88px}
-body.bk #tgl,body.bk #tgf{display:none!important}body.bk #lotw,body.bk #formw{display:block!important}body.bk #formw{margin:4px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--ln)}
+body.bk #tgf{display:none!important}body.bk #formw{display:block!important}body.bk #formw{margin:4px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--ln)}
 </style></head><body>
 <a href="index.html" id="pd">‹ Panele dön</a>
 <h1>🧺 Sepet</h1>
@@ -238,7 +238,7 @@ function kur(btn,box,ad,yaz){var b=document.getElementById(btn),w=document.getEl
   b.onclick=function(){st[ad]=!st[ad];try{localStorage.setItem(K2,JSON.stringify(st))}catch(e){}ciz()};
   b._ciz=ciz;ciz();return ciz}
 function say(){return document.querySelectorAll("#lots .row").length}
-var c1=kur("tgl","lotw","lots",function(a){return (a?"📋 Alım kayıtlarını gizle":"📋 Alım kayıtlarını göster")+" ("+say()+")"});
+st.lots=false;/* kayit listesi her acilista kapali baslar */var c1=kur("tgl","lotw","lots",function(a){return (a?"📋 Alım kayıtlarını gizle":"📋 Alım kayıtlarını göster")+" ("+say()+")"});
 kur("tgf","formw","form",function(a){return a?"➕ Yeni kayıt ekle (kapat)":"➕ Yeni kayıt ekle"});
 try{new MutationObserver(function(){if(c1)c1()}).observe(document.getElementById("lots"),{childList:true})}catch(e){}
 })();</script>
