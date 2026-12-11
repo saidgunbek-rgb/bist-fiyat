@@ -255,7 +255,7 @@ fetch("analiz.json?"+Date.now()).then(function(r){return r.json()}).then(functio
 <script>(function(){
 /* Bir varligin uzerine dokununca analiz alani (analiz sayfasindaki cizelge ve gostergeler) Sepet'in icinde, en ustte acilir */
 var FRAME=/[?&]frame=/.test(location.search),AD={THYAO:"Türk Hava Yolları (hisse)",KTLEV:"Katılımevim Tasarruf Finansman (hisse)",GRAM:"Gram altın",GGUM:"Gram gümüş"},onceki=0;
-var HIS={KTLEV:1,FROTO:1,THYAO:1};function url(k){var s="&s="+k+"&em=1";if(k==="GRAM"||k==="GGUM")return "analiz.html?k=altin"+s;if(!HIS[k]&&window.FON&&FON[k])return "analiz.html?k=fon"+s;return "analiz.html?x=1"+s}
+var HIS={KTLEV:1,FROTO:1,THYAO:1};function url(k){var s="&s="+k+"&em=1&v="+Date.now();if(k==="GRAM"||k==="GGUM")return "analiz.html?k=altin"+s;if(!HIS[k]&&window.FON&&FON[k])return "analiz.html?k=fon"+s;return "analiz.html?x=1"+s}
 function git(y){if(FRAME){try{parent.postMessage({sepetGit:y},"*")}catch(e){}}else window.scrollTo({top:Math.max(0,y-10),behavior:"smooth"})}
 function ac(k){onceki=window.pageYOffset||0;var box=document.getElementById("anl");
   try{localStorage.setItem(!HIS[k]&&window.FON&&FON[k]?"fon-sec":(k==="GRAM"||k==="GGUM")?"altin-sec":"analiz-sec",k)}catch(e){}
