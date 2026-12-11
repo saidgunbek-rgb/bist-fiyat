@@ -145,6 +145,7 @@ h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!i
 .tb button,.sbar button{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}.ssb{display:flex;gap:8px}.ssb button{flex:1;padding:10px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;cursor:pointer}.ssb button.on{background:#fff;color:#4b2fd0;border-color:#fff}body.ss-f .ss-hisse{display:none!important}body.ss-h .ss-fon{display:none!important}
 /* 11.12.2026: Sepet tek sayfa; hisse/altin/gumus kayitlari da sepet.html Kayitlarim icinde. Eski ayri form gizli (veri silinmedi). */
 .ss-hisse{display:none!important}
+.dkx{cursor:pointer}
 /* 11.12.2026: Sepet artik ayri uygulama (?uygulama=sepet); panel sekme cubugunda gosterilmez */html:not([data-app]) #tb button[data-s="sepet"]{display:none!important}
 .sbar{background:linear-gradient(160deg,var(--hero1),var(--hero2)) fixed!important;margin-left:-14px!important;margin-right:-14px!important;padding-left:14px!important;padding-right:14px!important}
 #clsp{padding:0!important;overflow:hidden}#clsp iframe{border-radius:10px}
@@ -662,23 +663,29 @@ function kartlar(){var el=document.getElementById("byk");if(!el)return;var L=eld
       (KR&&KR.stocks&&KR.stocks[kod(x.k)]?'<a href="#" onclick="if(window.__sekme)window.__sekme(\'karne\');return false;" style="display:inline-block;margin-top:4px;font-size:12px;color:#a78bfa;text-decoration:none">Karne ›</a>':EMT[kod(x.k)]?'<a href="#" onclick="if(window.__emtiaKarne)window.__emtiaKarne(\''+kod(x.k)+'\');return false;" style="display:inline-block;margin-top:4px;font-size:12px;color:#a78bfa;text-decoration:none">Karne ›</a>':'')+'</div>'+
       '<div style="text-align:right;white-space:nowrap"><b style="font-size:16px">'+fmt(x.p)+'</b>'+(x.gi?'<div style="font-size:10px;color:#fbbf24">GÜN İÇİ · '+x.gi+'</div>':'')+'<div class="'+cls(x.g)+'" style="font-weight:700;font-size:13.5px">'+sg(x.g)+' TL</div><div style="font-size:12px"><span class="'+cls(x.g)+'" style="font-weight:700">'+pc(x.gp)+'</span><span class="mut"> · pay %'+Math.round(x.pay*100)+'</span></div></div></div>';}).join("")+
     (L.length>1?'<div style="display:flex;justify-content:flex-end;font-size:13px;margin:2px 2px 4px"><span class="mut">Toplam:&nbsp;</span><b class="'+cls(top)+'">'+sg(top)+' TL</b></div>':'');}
-function dikkat(){var el=document.getElementById("dik");if(!el)return;var L=eldekiler(),A=[];
-  L.forEach(function(x){var st=KR&&KR.stocks&&KR.stocks[kod(x.k)]||{},t=NS(st.tek);
-    if(t&&t.durum==="risk")A.push(["⚠️",x.k+" risk çizgisinin altında","Fiyat "+fmt(x.p)+", risk çizgisi "+fmt(t.risk)+" ("+(t.riskn||"")+")"+(t.bolge?" · fiyat aynı zamanda "+(t.bolge==="alim2"?"2. alım":"alım")+" bölgesinde":""),1,1,"Risk"]);
-    else if(t&&t.durum==="kar_al")A.push(["🎯",x.k+" kâr al bölgesinde","Fiyat "+fmt(x.p)+", hedef 1: "+fmt(t.h1),2,2,"Kâr al"]);
-    else if(t&&t.durum==="alim")A.push(["🟢",x.k+" alım bölgesinde",fmt(t.f50)+" – "+fmt(t.f382)+" TL arası",3,3,"Alım"]);
-    else if(t&&t.durum==="alim2")A.push(["🟢",x.k+" 2. alım bölgesinde",fmt(t.f786)+" – "+fmt(t.f618)+" TL arası",3,3,"2. alım"]);
-    if(t&&t.kir&&t.vade!=="kisa"&&(t.kir.durum==="ilk"||t.kir.durum==="teyit"))A.push(["🔷",x.k+(t.kir.durum==="teyit"?": kırılım teyit edildi":": dirence üstünde kapanış (1. gün)"),fmt(t.kir.sev)+" TL direnci "+(t.kir.durum==="teyit"?"2 gün üst üste aşıldı, ekleme yapılabilir; geri test bölgesi "+fmt(t.kir.gt_alt)+" – "+fmt(t.kir.gt_ust)+" TL":"bugün aşıldı; yarın da üstünde kapanırsa kırılım teyit edilir ve ekleme yapılabilir"),3,3,"Kırılım"]);
-    (st.kap||[]).forEach(function(b){if(b.o&&gun(b.d)<3)A.push(["📢",x.k+": yeni KAP bildirimi",b.t+(b.y&&b.y.t?" — "+b.y.t.slice(0,110)+(b.y.t.length>110?"…":""):""),2,(b.y&&b.y.e==="olumsuz")?1:(b.y&&b.y.e==="olumlu")?3:2,(b.y&&b.y.e==="olumsuz")?"Olumsuz":(b.y&&b.y.e==="olumlu")?"Olumlu":"İzlenmeli"]);});
-    var fr=(st.kap||[]).filter(function(b){return /Finansal Rapor/i.test(b.t)&&!/ek s[üu]re|erteleme/i.test(b.t);})[0],bt=fr?fr.d:(st.byorum&&st.byorum.ilk);
-    if(st.byorum&&bt&&gun(bt)<7)A.push(["📊",x.k+": yeni bilanço ("+st.byorum.d+")",st.byorum.ozet,2,2,"Bilanço"]);
-    if(st.frapor&&st.frapor.ilk&&gun(st.frapor.ilk)<7)A.push(["📊",x.k+": yeni finansal rapor ("+(st.frapor.donem||st.frapor.d)+")","Rakamlar karnede",2,2,"Rapor"]);});
-  var en=L[0];if(en&&L.length>1&&en.pay>0.5)A.push(["🥧","Portföyün %"+Math.round(en.pay*100)+"'i tek hissede ("+en.k+")","Tek hisseye yoğunlaşma riski artırır.",4,2,"Dağılım"]);
-  if(KR&&KR.updated&&gun(KR.updated)>5)A.push(["⏳","Karne verisi "+trDate(KR.updated)+" tarihli","Otomatik güncelleme birkaç gündür çalışmamış olabilir.",1,1,"Veri"]);
-  A.sort(function(a,b){return a[3]-b[3];});
-  el.style.display="";el.className="card dk"+(A.length?" uy":"");
-  el.innerHTML=(A.length?'<h2>⚠️ Bugün dikkat <b>'+A.length+'</b></h2>':'<h2>Bugün dikkat</h2>')+(A.length?A.map(function(a){return'<div class="dki t'+(a[4]||2)+'" onclick="if(window.__sekme)window.__sekme(\'karne\');"><i>'+a[0]+'</i><div>'+esc(a[1])+(a[5]?'<em>'+esc(a[5])+'</em>':'')+'<small>'+esc(a[2])+'</small></div></div>';}).join(""):
-    '<div class="dki"><i>✅</i><div>Bugün dikkat gerektiren bir durum yok<small>Risk çizgisi, hedef ve KAP tarafında yeni bir şey yok.</small></div></div>');}
+/* Bugun dikkat (11.12.2026): Sepet'e bakmaz. Araclardaki hisse, fon, altin ve gumuste son kapanista YENI baslayan
+   olaylari gosterir (yon degisimi, dip kirilimi, kirilan seviyenin ustune donus). Hesap, panel haberleriyle ayni (analiz.html?panel=1). */
+var DKV=null;try{DKV=JSON.parse(localStorage.getItem("dikkat-onbellek")||"null")}catch(e){}
+window.addEventListener("message",function(e){if(e.data&&e.data.dikkat){DKV=e.data.dikkat;try{dikkat()}catch(x){}}});
+setTimeout(function(){if(!DKV){window.__dkHata=1;try{dikkat()}catch(x){}}},30000);
+function dikkat(){var el=document.getElementById("dik");if(!el)return;el.style.display="";
+  function dt2(s){return s?String(s).slice(8,10)+"."+String(s).slice(5,7)+"."+String(s).slice(0,4):"";}
+  if(!DKV){el.className="card dk";el.innerHTML='<h2>Bugün dikkat</h2><div class="dki"><i>⏳</i><div>'+(window.__dkHata?'Araç verisi şu an okunamadı<small>Birazdan sayfayı yenile; sorun sürerse durum satırına bak.</small>':'Araç verileri yükleniyor…<small>Hisse, fon, altın ve gümüş son kapanışa göre taranıyor.</small>')+'</div></div>';return;}
+  var L=DKV.l||[],G=[["h","📈 Hisseler"],["t","💰 Temettü hisseleri"],["f","💼 Fonlar"],["k","💵 Kâr payı fonları"],["a","🥇 Altın ve gümüş"]],TY={d:["🔻","t1"],y:["🔺","t3"],s:["↩️","t2"]};
+  var bas='<div style="font-size:12px;color:var(--mut);margin:-2px 0 4px">Araçlardaki hisse, temettü hissesi, fon, kâr payı fonu, altın ve gümüşte son kapanışta yeni başlayanlar</div>';
+  el.className="card dk"+(L.length?" uy":"");
+  if(!L.length){el.innerHTML='<h2>Bugün dikkat</h2>'+bas+'<div class="dki"><i>✅</i><div>Yeni bir yön değişimi yok<small>Hiçbir hisse, fon, altın ya da gümüşte son kapanışta yeni bir dönüş, dip kırılımı ya da seviye dönüşü başlamadı.</small></div></div>';return;}
+  var h='<h2>⚠️ Bugün dikkat <b>'+L.length+'</b></h2>'+bas;
+  G.forEach(function(g){var a=L.filter(function(x){return x.g===g[0]});if(!a.length)return;
+    a.sort(function(p,q){return (p.y==="d"?0:p.y==="y"?1:2)-(q.y==="d"?0:q.y==="y"?1:2)});
+    h+='<div style="font-weight:700;font-size:13.5px;margin:10px 0 0">'+g[1]+' · '+a.length+(DKV.gm&&DKV.gm[g[0]]?' <span style="font-weight:400;font-size:12px;color:var(--mut)">('+dt2(DKV.gm[g[0]]).slice(0,5)+' kapanışı)</span>':'')+'</div>';
+    a.forEach(function(x,i){var t=TY[x.y]||TY.s,tag=x.y==="d"?(/^Dibi/.test(x.t)?"Dibi kırdı":"Düşüşe geçti"):x.y==="y"?"Yükselişe geçti":"Seviye üstüne döndü";
+      h+='<div class="dki '+t[1]+' dkx" data-u="'+esc(x.u)+'" data-ks="'+esc(x.ks)+'" data-k="'+esc(x.k)+'"'+(i>=5?' data-fz="'+g[0]+'" style="display:none"':'')+'><i>'+t[0]+'</i><div>'+esc(x.ad)+'<em>'+esc(tag)+'</em><small>'+esc(x.t)+(x.y==="s"?'':' · teyit için 3 kapanış gerekir')+'</small></div></div>';});
+    if(a.length>5)h+='<button type="button" class="dkm" data-g="'+g[0]+'" style="margin-top:6px;background:none;border:0;color:#a78bfa;font:inherit;font-size:13px;cursor:pointer;padding:2px 0">+'+(a.length-5)+' tanesi daha ›</button>';});
+  h+='<div style="font-size:11px;color:var(--mut);margin-top:8px;line-height:1.4">Yön: Supertrend (ATR 10, çarpan 3) · Dip: önceki 60 günün en düşük kapanışı. Ölçülen veridir, al-sat önerisi değildir. Satıra dokununca analizi açılır.</div>';
+  el.innerHTML=h;
+  if(!el.__dkBagli){el.__dkBagli=1;el.addEventListener("click",function(e){var m=e.target.closest&&e.target.closest(".dkm");if(m){var g=m.getAttribute("data-g");[].forEach.call(el.querySelectorAll('[data-fz="'+g+'"]'),function(d){d.style.display=""});m.style.display="none";return}
+    var r=e.target.closest&&e.target.closest(".dkx");if(!r)return;try{localStorage.setItem(r.getAttribute("data-ks"),r.getAttribute("data-k"))}catch(x){}location.href=r.getAttribute("data-u");});}}
 var PX=null,SEC=null;
 function seri(k){var st=KR&&KR.stocks&&KR.stocks[kod(k)]||{};
   if(st.tek&&st.tek.seri&&st.tek.seri.length>20)return st.tek.seri;
