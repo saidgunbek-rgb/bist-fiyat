@@ -143,6 +143,9 @@ h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!i
 #sbos{color:rgba(255,255,255,.88)!important}
 .tb,.sbar{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
 .tb button,.sbar button{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}.ssb{display:flex;gap:8px}.ssb button{flex:1;padding:10px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;cursor:pointer}.ssb button.on{background:#fff;color:#4b2fd0;border-color:#fff}body.ss-f .ss-hisse{display:none!important}body.ss-h .ss-fon{display:none!important}
+/* 11.12.2026: Sepet tek sayfa; hisse/altin/gumus kayitlari da sepet.html Kayitlarim icinde. Eski ayri form gizli (veri silinmedi). */
+.ss-hisse{display:none!important}
+#clsp{padding:0!important;overflow:hidden}#clsp iframe{border-radius:10px}
 </style>
 </head>
 <body>
@@ -187,7 +190,7 @@ h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!i
 <nav class="tb" id="tb"><button data-s="arac">🧰 Araçlar</button><button data-s="sepet">🧺 Sepet</button><button data-s="ayar">⚙️ Ayarlar</button></nav>
 <div id="sbos" class="mut" style="text-align:center;margin:2px 0 14px">Diğer bölümler için yukarıdaki sekmelerden birine dokun.</div>
 <div class="card" id="cla"><iframe id="phfr" scrolling="no" title="Panel haberleri" allowtransparency="true" style="border-radius:12px;width:100%;height:0;border:0;display:block;margin-bottom:10px;background:transparent;opacity:0;transition:opacity .25s"></iframe><div class="arg"><a href="analiz.html"><b>📈 Hızlı hisse</b><span>Hızlı düğmelerle seçtiğin hisseler: grafik, seviyeler, kademeli toplama</span></a><a href="karne.html?k=kutuphane"><b>📚 Kütüphane</b><span>İzlediğin hisseler</span></a><a href="analiz.html?k=altin"><b>🥇 Altın</b><span>Altın ve gümüş analizi</span></a><a href="analiz.html?k=hisse"><b>📋 Hisse analizi</b><span>BIST 100 hisseleri: durum, dipten dönüş, süz ve sırala</span></a><a href="analiz.html?k=fon"><b>📊 Fon analizi</b><span>Seçtiğin hisse ve tematik fonlar: bölgeler, durum, kademeli alım</span></a><a href="fonlar.html"><b>💼 Fonlar</b><span>Hisse, tematik ve borçlanma fonları: sütun seç, sırala</span></a><a href="temettu.html"><b>💰 Temettü</b><span>5 yıl art arda temettü ve fiyat artışı: geçmiş, son ve yaklaşan temettüler</span></a><a href="bist100-4s.html"><b>⏱ BIST 100 · 4 saat</b><span>Endeksin 4 saatlik grafiği: EMA, Supertrend, RSI</span></a><a href="nakit-fon.html"><b>💵 Nakit Kâr Payı</b><span>Hesaba nakit kâr payı ödeyen fonlar: geçmiş, sıklık, sıradaki tarih</span></a></div></div><div id="gsb"></div></div>
-<div class="card" id="ssb" style="padding:6px"><div class="ssb"><button type="button" data-ss="fon">💼 Fon</button><button type="button" data-ss="hisse">📈 Hisse · altın · gümüş</button></div></div>
+<div class="card" id="ssb" style="padding:6px"><div class="ssb"><button type="button" data-ss="ozet">🧭 Genel bakış</button><button type="button" data-ss="kayit">📝 Alım · Satım</button></div></div>
 <div class="card" id="clsp"><iframe id="spfr" scrolling="no" title="Sepet" style="width:100%;height:900px;border:0;display:block;border-radius:10px"></iframe></div>
 <div class="card" id="clk"><iframe id="kfr" scrolling="no" title="Karne" style="width:100%;height:560px;border:0;display:block;border-radius:10px"></iframe><div class="mut" style="margin-top:6px"><a href="karne.html" target="_blank" rel="noopener" style="color:inherit">Tam sayfada aç ↗</a></div></div>
 <div class="card"><details class="cl" id="cln" open><summary><h2>Telefon bildirimleri</h2></summary><div id="bld"></div></details></div>
@@ -587,7 +590,7 @@ all();
 </script>
 <script>(function(){var d=document.getElementById("clk"),f=document.getElementById("kfr");var pf=document.getElementById("phfr");if(pf){window.__panelYukle=function(){if(!pf.getAttribute("src"))pf.setAttribute("src","analiz.html?panel=1&v="+Date.now());setTimeout(function(){pf.style.opacity="1";},4000);};window.addEventListener("message",function(e){if(e.source===pf.contentWindow&&e.data&&e.data.phH){pf.style.opacity="1";pf.style.height=Math.max(0,Math.min(3000,+e.data.phH))+"px";try{localStorage.setItem("phH",String(Math.round(+e.data.phH)))}catch(x){}}});try{var ph0=+localStorage.getItem("phH");if(ph0>0&&ph0<3000)pf.style.height=ph0+"px";}catch(x){}}
 if(!d||!f)return;
-(function(){var sf=document.getElementById("spfr");if(!sf)return;window.__sepetYukle=function(){if(!sf.getAttribute("src"))sf.setAttribute("src","sepet.html?frame=2");};window.addEventListener("message",function(e){if(e.source===sf.contentWindow&&e.data&&e.data.sepetH)sf.style.height=Math.max(300,Math.min(20000,+e.data.sepetH))+"px";if(e.source===sf.contentWindow&&e.data&&e.data.sepetGit!=null){var yy=sf.getBoundingClientRect().top+window.pageYOffset+(+e.data.sepetGit)-60;window.scrollTo({top:Math.max(0,yy),behavior:"smooth"});}});})();window.__karneYukle=function(){if(!f.getAttribute("src"))f.setAttribute("src","karne.html?frame=2");};
+(function(){var sf=document.getElementById("spfr");if(!sf)return;window.__sepetYukle=function(){if(!sf.getAttribute("src"))sf.setAttribute("src","sepet.html?frame=2&bol="+((window.__sepetBol&&window.__sepetBol())||"ozet"));};window.addEventListener("message",function(e){if(e.source===sf.contentWindow&&e.data&&e.data.sepetH)sf.style.height=Math.max(300,Math.min(20000,+e.data.sepetH))+"px";if(e.source===sf.contentWindow&&e.data&&e.data.sepetGit!=null){var yy=sf.getBoundingClientRect().top+window.pageYOffset+(+e.data.sepetGit)-60;window.scrollTo({top:Math.max(0,yy),behavior:"smooth"});}});})();window.__karneYukle=function(){if(!f.getAttribute("src"))f.setAttribute("src","karne.html?frame=2");};
 window.addEventListener("message",function(e){if(e.source===f.contentWindow&&e.data&&e.data.karneH)f.style.height=Math.max(300,Math.min(20000,+e.data.karneH))+"px";});
 var fu=document.getElementById("kfu");if(fu){window.__kutYukle=function(){if(!fu.getAttribute("src"))fu.setAttribute("src","karne.html?frame=2&k=kutuphane");};
 window.addEventListener("message",function(e){if(e.source===fu.contentWindow&&e.data&&e.data.karneH)fu.style.height=Math.max(300,Math.min(20000,+e.data.karneH))+"px";});}})();</script>
@@ -754,8 +757,12 @@ function kart(sel){var e=document.querySelector(sel);if(!e)return null;return e.
 (function(){var cv=document.getElementById("clv"),cs=document.getElementById("cls");if(cv&&cs){var a=cv.closest(".card"),b=cs.closest(".card");if(a&&b&&a.parentNode)a.parentNode.insertBefore(b,a.nextSibling);}})();
 Object.keys(SK).forEach(function(k){SK[k].forEach(function(sel){var c=kart(sel);if(c)c.setAttribute("data-sk",k);});});
 (function(){var f=kart("#clsp");if(f)f.classList.add("ss-fon");["#clt","#clv","#cls"].forEach(function(q){var c=kart(q);if(c)c.classList.add("ss-hisse")});
-  var bt=document.querySelectorAll("#ssb button"),ss="fon";try{ss=sessionStorage.getItem("ssb")==="hisse"?"hisse":"fon"}catch(e){}
-  function ayarla(v){ss=v;document.body.classList.toggle("ss-h",v==="hisse");document.body.classList.toggle("ss-f",v!=="hisse");[].forEach.call(bt,function(b){b.classList.toggle("on",b.getAttribute("data-ss")===v)});try{sessionStorage.setItem("ssb",v)}catch(e){}}
+  /* 11.12.2026: iki alt sekme ayni sepet.html'yi gosterir: Sepetim (ozet) ve Alim · Satim (kayitlar). Eski ayri hisse formu gizli. */
+  var bt=document.querySelectorAll("#ssb button"),ss="ozet",sf=document.getElementById("spfr");try{if(sessionStorage.getItem("ssb2")==="kayit")ss="kayit"}catch(e){}
+  window.__sepetBol=function(){return ss};
+  function gonder(){try{if(sf&&sf.contentWindow)sf.contentWindow.postMessage({bolum:ss},"*")}catch(e){}}
+  if(sf)sf.addEventListener("load",gonder);
+  function ayarla(v){ss=v;[].forEach.call(bt,function(b){b.classList.toggle("on",b.getAttribute("data-ss")===v)});try{sessionStorage.setItem("ssb2",v)}catch(e){}gonder();}
   [].forEach.call(bt,function(b){b.onclick=function(){ayarla(b.getAttribute("data-ss"))}});ayarla(ss);})();
 /* sekme cubugundan sonra gelip bir sekmeye atanmamis kucuk parcalar, onceki bolume baglanir */
 var sonra=false;Array.prototype.forEach.call(main.children,function(c){if(c===tb){sonra=true;return;}if(!sonra||c===bos||c.tagName==="SCRIPT")return;
