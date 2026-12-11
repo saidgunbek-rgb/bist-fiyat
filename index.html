@@ -842,7 +842,12 @@ function araclar(){var now=Date.now();UC={};
 window.__vdCiz=function(){if(window.__ARC)try{ciz()}catch(e){}};
 function ciz(){var el=document.getElementById("vd"),D=window.DURUM;if(!el||!D||!D.kaynaklar)return;
   var ks=["fiyat","kutuphane","fon"].filter(function(k){return D.kaynaklar[k];}),kot=0,bek=0;
-  var yas=(Date.now()-new Date(D.kontrolAt||0).getTime())/36e5,hi=new Date().getDay()%6!==0,eski=yas>(hi?6:30);
+  var yas=(Date.now()-new Date(D.kontrolAt||0).getTime())/36e5,eski=false;
+  /* Kontrol takvimi (kontrol.yml): hafta ici 08:47-17:47 saatte bir, 18:07-23:47 20 dk'da bir; hafta sonu 12:47.
+     Uyari sadece takvime gore beklenen bir kontrol 90 dk'dan fazla gecikmisse cikar (gece calismamasi normaldir). */
+  try{var nw=Date.now(),SL=[],hh;for(hh=8;hh<=17;hh++)SL.push([("0"+hh).slice(-2)+":47","wk"]);for(hh=18;hh<=23;hh++)["07","27","47"].forEach(function(m){SL.push([hh+":"+m,"wk"])});SL.push(["12:47","all"]);
+    var bek=SL.reduce(function(m,s){var t=sonSlot(s[0],s[1],nw-90*6e4);return t>m?t:m},0),ka=new Date(D.kontrolAt||0).getTime();
+    eski=bek>0&&ka<bek;}catch(e){eski=yas>12;}
   var sat=ks.map(function(k){var x=D.kaynaklar[k],ic,t;
     if(x.durum==="ok"||x.durum==="bekliyor"){ic="✓";t=acik(k,x)+(x.saat?" · güncellendi "+tz(x.saat):"")+(x.durum==="bekliyor"&&SAAT[k]?" · bugünkü güncelleme "+SAAT[k]+" sonrası":"");}
     else if(x.durum==="deneniyor"){ic="⟳";bek++;t=(x.not||"Teyit edilemedi")+" · otomatik yeniden deneniyor"+(x.deneme?" ("+x.deneme+"/"+(x.maks||4)+")":"")+". Bu sırada önceki doğrulanmış veri gösteriliyor.";}
