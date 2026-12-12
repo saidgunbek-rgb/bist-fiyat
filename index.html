@@ -901,7 +901,7 @@ function ciz(){var el=document.getElementById("vd"),D=window.DURUM;if(!el||!D||!
      Uyari sadece takvime gore beklenen bir kontrol 90 dk'dan fazla gecikmisse cikar (gece calismamasi normaldir). */
   try{var nw=Date.now(),SL=[],hh;for(hh=8;hh<=17;hh++)SL.push([("0"+hh).slice(-2)+":47","wk"]);for(hh=18;hh<=23;hh++)["07","27","47"].forEach(function(m){SL.push([hh+":"+m,"wk"])});SL.push(["12:47","all"]);
     var bek=SL.reduce(function(m,s){var t=sonSlot(s[0],s[1],nw-90*6e4);return t>m?t:m},0),ka=new Date(D.kontrolAt||0).getTime();
-    eski=bek>0&&ka<bek;}catch(e){eski=yas>12;}
+    /* kontrol.yml degisiklik yoksa durum.json'u 3 saate kadar yazmaz: bu yuzden 3 saat tolerans */eski=bek>0&&ka+3*36e5<bek;}catch(e){eski=yas>12;}
   var sat=ks.map(function(k){var x=D.kaynaklar[k],ic,t;
     if(x.durum==="ok"||x.durum==="bekliyor"){ic="✓";t=acik(k,x)+(x.saat?" · güncellendi "+tz(x.saat):"")+(x.durum==="bekliyor"&&SAAT[k]?" · bugünkü güncelleme "+SAAT[k]+" sonrası":"");}
     else if(x.durum==="deneniyor"){ic="⟳";bek++;t=(x.not||"Teyit edilemedi")+" · otomatik yeniden deneniyor"+(x.deneme?" ("+x.deneme+"/"+(x.maks||4)+")":"")+". Bu sırada önceki doğrulanmış veri gösteriliyor.";}
