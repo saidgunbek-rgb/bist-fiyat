@@ -867,10 +867,10 @@ var ARC=[
  {a:"Hisse analizi",h:"analiz.html?k=hisse",f:[["bist100.json","19:17"]],g:"wk"},
  {a:"Fon analizi",h:"analiz.html?k=fon",f:[["fon-analiz.json","21:40"]],g:"wk"},
  {a:"Fonlar",h:"fonlar.html",f:[["fonlar.json","20:37"],["yabanci.json","20:50"],["borclanma.json","20:57"]],g:"wk"},
- {a:"Temettü",h:"temettu.html",f:[["temettu.json","09:30"]],g:"all"},
+ {a:"Temettü",h:"temettu.html",f:[["temettu.json","02:30"]],g:"all",gr:180},
  {a:"BIST 100 · 4 saat",h:"bist100-4s.html",f:[["bist100-4s.json","18:27"]],g:"wk"},
- {a:"Nakit Kâr Payı",h:"nakit-fon.html",f:[["nakit-fon.json","09:45"]],g:"all"}],
- GRACE=75*6e4,TZ3=108e5,UC={};
+ {a:"Nakit Kâr Payı",h:"nakit-fon.html",f:[["nakit-fon.json","02:45"]],g:"all",gr:180}],
+ /* Temettu/Nakit: asil guncelleme gece (02:30/02:45); GitHub 1-2 saat geciktirebildigi icin 3 saat tolerans (gr). Sabah turu ek. */GRACE=75*6e4,TZ3=108e5,UC={};
 function ts(v){if(!v)return 0;if(/Z$/.test(v))return Date.parse(v)||0;var m=v.match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])-TZ3:0}
 function sonSlot(sa,g,now){var hm=sa.split(":"),t=new Date(now+TZ3);
   for(var i=0;i<9;i++){var d=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()-i,+hm[0],+hm[1])),w=d.getUTCDay();if(g==="wk"&&(w===0||w===6))continue;var ms=d.getTime()-TZ3;if(ms<=now)return ms}return 0}
@@ -885,7 +885,7 @@ function araclar(){var now=Date.now();UC={};
     if(x.d){var k=window.DURUM&&DURUM.kaynaklar&&DURUM.kaynaklar[x.d];if(!k)return{ic:"•",a:x.a,t:"durum bilgisi yok",n:1};
       var ks=ts(k.saat),kv=k.veri?String(k.veri).slice(8,10)+"."+String(k.veri).slice(5,7)+" kapanışı":"";return k.durum==="ok"?{ic:"✓",a:x.a,t:"güncel"+(kv?" · "+kv:"")+(ks?" · son "+sg(ks):"")}:{ic:k.durum==="deneniyor"?"⟳":(k.durum==="bekliyor"?"✓":"!"),a:x.a,t:(k.not||"yukarıdaki "+AD[x.d]+" satırına bak")}}
     return Promise.all(x.f.map(function(q){return oku(q[0]).then(function(v){var u=ts(v),sl=sonSlot(q[1],x.g,now),ok=u&&u>=sl-3e5;
-      return{dosya:q[0],u:u,sl:sl,ok:ok,bek:!ok&&now-sl<GRACE,saat:q[1]}})})).then(function(R){
+      return{dosya:q[0],u:u,sl:sl,ok:ok,bek:!ok&&now-sl<(x.gr?x.gr*6e4:GRACE),saat:q[1]}})})).then(function(R){
       var kot=R.filter(function(r){return!r.ok&&!r.bek}),bek=R.filter(function(r){return!r.ok&&r.bek}),en=R.reduce(function(m,r){return r.u&&(!m||r.u<m)?r.u:m},0);
       var son=en?" · son güncelleme "+sg(en):" · tarih okunamadı";
       if(!kot.length&&!bek.length)return{ic:"✓",a:x.a,t:"güncel"+son};
