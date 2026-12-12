@@ -1,0 +1,83 @@
+/* Araçlar ortak tema (12.2026): canlı degrade zemin, renkli cam kartlar. Sayfa rengi html[data-tema] ya da analiz.html sınıfları ile gelir. */
+:root{--ta:#153e9f;--tb:#2563c9;--bg:#2f3fb8;--card:rgba(255,255,255,.12);--card2:rgba(255,255,255,.16);--mut:rgba(255,255,255,.74);--tx:#fff;--ln:rgba(255,255,255,.2);--p:#e0e7ff;--g:#86efac;--r:#fca5a5;--y:#fde68a}
+html[data-tema=altin],html.altmod{--ta:#8a4106;--tb:#c26a0a}
+html[data-tema=fon],html.fonmod{--ta:#43209f;--tb:#6d3fd1}
+html[data-tema=nakit]{--ta:#1f5640;--tb:#2d7a58}
+html[data-tema=endeks]{--ta:#0a5a54;--tb:#0d8a80}
+html{background:#2a2fb8}
+body{background:radial-gradient(90% 40% at 85% 0%,rgba(94,234,212,.35),transparent 60%),radial-gradient(80% 40% at 0% 25%,rgba(167,139,250,.35),transparent 60%),linear-gradient(180deg,#3a2fc8 0%,#2f4bb0 40%,#1f6f8a 100%) fixed!important;color:#fff!important}
+a{color:#e0e7ff}
+body>a:first-child,a.geri{display:inline-flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;color:#fff;margin-bottom:6px}
+h1{font-size:22px!important;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 3px 12px rgba(0,0,0,.3);margin:4px 0 2px!important}
+h2{color:#fff}
+.sub{color:rgba(255,255,255,.85)!important;font-size:12px!important;margin-bottom:10px!important}
+/* kartlar */
+.card,.kt,.it,.main,.vdg,.bx,.src,.uyar{background:linear-gradient(135deg,var(--ta),var(--tb))!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:16px!important;box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3)!important;color:#fff}
+.kt{border-left:1px solid rgba(255,255,255,.3)!important}
+.kt::before,.kt::after{display:none!important}
+.kt{padding:12px 14px!important;margin:0 0 12px!important}
+.ust{border-bottom:1px solid rgba(255,255,255,.22)!important}
+.k,.ust b{color:#fff}
+.ch,.pn{background:rgba(255,255,255,.22)!important;color:#fff!important}
+.ad,.not,.m,.n,.hd,.mut,.nt,.lg,.wtt,.ks{color:rgba(255,255,255,.85)!important}
+.od{color:#fff}.od+.od{border-top:1px solid rgba(255,255,255,.14)!important}
+.od .t{color:rgba(255,255,255,.75)!important}.od .v{color:#fff;font-weight:700}
+.od.yk{background:rgba(255,255,255,.16);border-radius:12px;padding:7px 8px!important;margin:3px -4px 4px;border:0!important}
+.od.yk .t,.od.yk .v{color:#ecfdf5!important}
+.vr,.rozet{background:rgba(0,0,0,.22)!important;color:#bbf7d0!important}
+.rozet.s{color:#fde68a!important}
+.bos,.tg{color:#fde68a!important}
+.main{background:linear-gradient(135deg,#4a24ad,#6a2fcf)!important}
+.mh,.ih{color:#fff}.mh small,.ih small{color:rgba(255,255,255,.75)!important}
+.in,.in.open{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.22)!important;border-radius:14px!important}
+.in.open{border-color:#fff!important}
+.tabs b,.cp{color:rgba(255,255,255,.88)!important;border-color:rgba(255,255,255,.3)!important;background:rgba(255,255,255,.1)}
+.tabs b.on,.cp.on{background:#fff!important;color:#2f3fb8!important;border-color:#fff!important;font-weight:800}
+.gr,.r3,.vl,.hc,.st,td,th{border-color:rgba(255,255,255,.16)!important}
+th{color:rgba(255,255,255,.8)!important}
+.bar{background:rgba(255,255,255,.2)!important}.bar i{background:#fff!important}
+input,select,textarea{background:rgba(0,0,0,.25)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important;border-radius:12px!important}
+.pos{color:#bbf7d0!important}.neg{color:#fecaca!important}
+/* seçim düğmeleri (filtre/sekme) */
+.flt button,.sec button,.row button{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;font-weight:600;padding:5px 10px!important;font-size:12px!important;border-radius:999px!important;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.flt button.on,.sec button.on,.row button.on{background:#fff!important;color:#1e3a8a!important;border-color:#fff!important;font-weight:800!important;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+html[data-tema=fon] .flt button.on,html.fonmod .row button.on{color:#5b21b6!important}
+html[data-tema=nakit] .flt button.on,html[data-tema=nakit] .sec button.on{color:#14532d!important}
+html[data-tema=endeks] .sec button.on{color:#0f766e!important}
+.uy,.warn{background:rgba(0,0,0,.25)!important;border:1px solid #fde68a!important;color:#fde68a!important;border-radius:14px!important}
+details.tk,.tk{color:#fff}
+/* analiz.html gruplari */
+.grp{position:relative;border:1px solid rgba(255,255,255,.30)!important;border-radius:16px!important;padding:9px 9px 3px!important;margin:0 0 8px!important;box-shadow:0 6px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.grp .gl{font-size:12.5px!important;font-weight:800!important;color:#fff!important;margin:0 1px 6px!important}
+.grp .gl span{color:rgba(255,255,255,.75)!important;font-weight:500!important;font-size:12px}
+.g-h{background:linear-gradient(135deg,#153e9f,#2563c9)!important}
+.g-z{background:linear-gradient(135deg,#0b5d57,#0d8a80)!important}
+.g-g{background:linear-gradient(135deg,#43209f,#6d3fd1)!important}
+.g-y{background:linear-gradient(135deg,#334155,#475569)!important}
+.g-a{background:linear-gradient(135deg,#8a4106,#c26a0a)!important}
+.grp .gg,.grp .row .gg{color:rgba(255,255,255,.8)!important;font-size:10.5px!important;font-weight:700}
+.g-z .row button.on{color:#0f766e!important}.g-g .row button.on{color:#5b21b6!important}.g-a .row button.on{color:#92400e!important}
+.g-g button i{opacity:1!important}
+.emabilgi{background:linear-gradient(135deg,#0b5f78,#0a86a6)!important;border:1px solid rgba(255,255,255,.3)!important;color:#fff;border-radius:14px!important}
+.emabilgi summary{color:#fff!important}
+/* analiz grafik kartı koyu kalır */
+#kart{background:linear-gradient(#12142a,#0d0f1f) padding-box,linear-gradient(135deg,#60a5fa,#a78bfa,#2dd4bf) border-box!important;border:2px solid transparent!important;border-radius:18px!important;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 24px rgba(96,165,250,.25)!important;padding:10px 8px 6px!important}
+#kart .hd{align-items:center!important;padding:0 4px 6px!important;border-bottom:1px solid rgba(255,255,255,.10);margin-bottom:6px}
+#kart .hd b{font-size:15px!important;line-height:1.2;color:#fff}
+#kart .hd .pr{display:inline-block;background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff!important;border-radius:999px;padding:3px 11px;font-size:15px!important;box-shadow:0 3px 10px rgba(20,184,166,.45)}
+#kart .yb{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:999px!important;font-size:11.5px!important;padding:3px 9px!important}
+#kart .lg{background:rgba(255,255,255,.05);border-radius:10px;padding:5px 8px!important;margin:0 2px 6px;color:#c4c9e8!important;font-size:11px!important}
+#kart canvas{border-radius:10px}
+#kart .wtt{color:#c4c9e8!important}
+/* karar özeti ve grafik: eski renk değişkenleri korunur */
+#kkutu,#kart,#kkutu *{--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--ln:#3a3d55;--p:#8b7cf6;--g:#26a69a;--r:#ef5350;--y:#facc15}
+html.fonmod .g-a{background:linear-gradient(135deg,#43209f,#6d3fd1)!important}html.fonmod .g-a .row button.on{color:#5b21b6!important}
+/* grafik içeren tüm kartlar koyu kalır (mum/çizgi renkleri net okunsun) */
+.card:has(canvas),.card:has(svg),details.tum:has(canvas),details#orank{border-radius:16px!important;background:linear-gradient(#12142a,#0d0f1f) padding-box,linear-gradient(135deg,#60a5fa,#a78bfa,#2dd4bf) border-box!important;border:2px solid transparent!important;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 24px rgba(96,165,250,.25)!important}
+.card:has(canvas) .sec button,.card:has(svg) .sec button{background:rgba(255,255,255,.10)!important}
+.card:has(canvas) .sec button.on,.card:has(svg) .sec button.on{background:#fff!important;color:#1e3a8a!important}
+.card:has(canvas) .tabs b.on,.card:has(canvas) .cp.on{background:#fff!important;color:#1e3a8a!important}
+
+/* okunurluk: renkli kartlarda hafif yazı gölgesi */
+.card,.kt,.it,.main,.grp,.emabilgi{text-shadow:0 1px 2px rgba(0,0,0,.28)}
+#kart,#kart *,.card:has(canvas),.card:has(canvas) *,.card:has(svg),.card:has(svg) *,details#orank,details#orank *{text-shadow:none}
