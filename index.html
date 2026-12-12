@@ -874,7 +874,10 @@ var ARC=[
 function ts(v){if(!v)return 0;if(/Z$/.test(v))return Date.parse(v)||0;var m=v.match(/(\d+)-(\d+)-(\d+)[ T](\d+):(\d+)/);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])-TZ3:0}
 function sonSlot(sa,g,now){var hm=sa.split(":"),t=new Date(now+TZ3);
   for(var i=0;i<9;i++){var d=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()-i,+hm[0],+hm[1])),w=d.getUTCDay();if(g==="wk"&&(w===0||w===6))continue;var ms=d.getTime()-TZ3;if(ms<=now)return ms}return 0}
-function oku(f){if(!UC[f])UC[f]=fetch(f+"?t="+Date.now(),{cache:"no-store",headers:{Range:"bytes=0-900"}}).then(function(r){if(!r.ok&&r.status!==206)throw 0;return r.text()}).then(function(t){var m=t.match(/"updatedAt"\s*:\s*"([^"]+)"/)||t.match(/"guncel"\s*:\s*"([^"]+)"/);return m?m[1]:""}).catch(function(){return ""});return UC[f]}
+function oku1(f,n){var o={cache:"no-store"};if(!n)o.headers={Range:"bytes=0-900"};return fetch(f+"?t="+Date.now(),o).then(function(r){if(!r.ok&&r.status!==206)throw 0;return r.text()}).then(function(t){var m=t.match(/"updatedAt"\s*:\s*"([^"]+)"/)||t.match(/"guncel"\s*:\s*"([^"]+)"/);if(!m)throw 0;return m[1]})}
+function bekle(ms){return new Promise(function(r){setTimeout(r,ms)})}
+/* Okuma hatasi (baglanti, GitHub yayin gecisi) "gelmedi" sayilmaz: 3 kez denenir, olmazsa "okunamadi" isaretlenir */
+function oku(f){if(!UC[f])UC[f]=oku1(f,0).catch(function(){return bekle(1500).then(function(){return oku1(f,1)})}).catch(function(){return bekle(4000).then(function(){return oku1(f,1)})}).catch(function(){return ""});return UC[f]}
 function sg(ms){var d=new Date(ms+TZ3);function z(n){return("0"+n).slice(-2)}return z(d.getUTCDate())+"."+z(d.getUTCMonth()+1)+" "+z(d.getUTCHours())+":"+z(d.getUTCMinutes())}
 function araclar(){var now=Date.now();UC={};
   var bil={};try{[].forEach.call(document.querySelectorAll("#cla .arg a"),function(a){bil[a.getAttribute("href")]=(a.querySelector("b")||{}).textContent||a.getAttribute("href")})}catch(e){}
@@ -886,6 +889,7 @@ function araclar(){var now=Date.now();UC={};
       var ks=ts(k.saat),kv=k.veri?String(k.veri).slice(8,10)+"."+String(k.veri).slice(5,7)+" kapanışı":"";return k.durum==="ok"?{ic:"✓",a:x.a,t:"güncel"+(kv?" · "+kv:"")+(ks?" · son "+sg(ks):"")}:{ic:k.durum==="deneniyor"?"⟳":(k.durum==="bekliyor"?"✓":"!"),a:x.a,t:(k.not||"yukarıdaki "+AD[x.d]+" satırına bak")}}
     return Promise.all(x.f.map(function(q){return oku(q[0]).then(function(v){var u=ts(v),sl=sonSlot(q[1],x.g,now),ok=u&&u>=sl-3e5;
       return{dosya:q[0],u:u,sl:sl,ok:ok,bek:!ok&&now-sl<(x.gr?x.gr*6e4:GRACE),saat:q[1]}})})).then(function(R){
+      if(R.some(function(r){return!r.u})){window.__arOkunamadi=1;return{ic:"⟳",a:x.a,t:"bağlantı kurulamadı, birazdan otomatik tekrar kontrol edilecek"}}
       var kot=R.filter(function(r){return!r.ok&&!r.bek}),bek=R.filter(function(r){return!r.ok&&r.bek}),en=R.reduce(function(m,r){return r.u&&(!m||r.u<m)?r.u:m},0);
       var son=en?" · son güncelleme "+sg(en):" · tarih okunamadı";
       if(!kot.length&&!bek.length)return{ic:"✓",a:x.a,t:"güncel"+son};
@@ -920,7 +924,7 @@ function ciz(){var el=document.getElementById("vd"),D=window.DURUM;if(!el||!D||!
     sat.map(function(s){return '<div class="vs">'+s.ic+" <b>"+(s.ad||AD[s.k])+"</b><small>"+s.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</small></div>"+(s.sub||"");}).join("")+
     '<div class="vs"><small>'+(eski?"⚠️ Kontrol sistemi "+Math.round(yas)+" saattir çalışmadı. ":"")+"Son kontrol: "+tz(D.kontrolAt)+" · Sorun olursa ilgili güncelleme kendiliğinden yeniden çalıştırılır.</small></div>";}
 function url(){var u="";try{u=(typeof feedUrl==="function"&&feedUrl())||"";}catch(e){}return /prices\.json/.test(u)?u.replace(/prices\.json.*$/,"durum.json"):"https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/durum.json";}
-fetch(url()+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.DURUM=d;DURUM=d;try{all();}catch(e){}var yen=function(){araclar().then(ciz).catch(function(){ciz()})};yen();setTimeout(function(){if(!window.__ARC)ciz()},8000);setInterval(yen,3e5)}).catch(function(){});
+fetch(url()+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){window.DURUM=d;DURUM=d;try{all();}catch(e){}var tk=0,yen=function(){window.__arOkunamadi=0;araclar().then(ciz).catch(function(){ciz()}).then(function(){if(window.__arOkunamadi&&tk<10){tk++;setTimeout(yen,3e4)}else if(!window.__arOkunamadi)tk=0})};yen();setTimeout(function(){if(!window.__ARC)ciz()},8000);setInterval(yen,3e5)}).catch(function(){});
 })();
 </script>
 <style>#gsb{margin-top:12px;min-height:520px}#gsb .gb{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;margin-bottom:10px}#gsb h4{margin:0 0 8px;font-size:14px}#gsb .gr{margin-bottom:8px}#gsb .gl{font-size:12px;opacity:.7;margin-bottom:4px}#gsb .gl small{float:right;opacity:.8}#gsb .gc{display:inline-block;padding:3px 7px;margin:2px 3px 2px 0;border-radius:8px;background:rgba(255,255,255,.06);opacity:.75;font-size:12px}#gsb .gc.ok{background:#12361f;color:#4ade80;opacity:1}#gsb .gn{font-size:11px;opacity:.6;line-height:1.5}</style>
