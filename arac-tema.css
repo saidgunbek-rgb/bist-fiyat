@@ -81,3 +81,41 @@ html.fonmod .g-a{background:linear-gradient(135deg,#43209f,#6d3fd1)!important}ht
 /* okunurluk: renkli kartlarda hafif yazı gölgesi */
 .card,.kt,.it,.main,.grp,.emabilgi{text-shadow:0 1px 2px rgba(0,0,0,.28)}
 #kart,#kart *,.card:has(canvas),.card:has(canvas) *,.card:has(svg),.card:has(svg) *,details#orank,details#orank *{text-shadow:none}
+
+/* === Öneri B (12.2026): renk üstte ve çerçevede, veri koyu zeminde. Yeşil/kırmızı sayılar koyu zeminde net okunur === */
+.card,.kt,.it,.main,.vdg,.bx,.src,.uyar,.grp,.in{background:linear-gradient(180deg,rgba(18,22,48,.90),rgba(11,14,32,.94))!important;border:1px solid rgba(255,255,255,.16)!important;border-top:4px solid var(--tb)!important;box-shadow:0 8px 18px rgba(0,0,0,.35)!important;text-shadow:none!important;backdrop-filter:none!important}
+.in.open{border-color:rgba(255,255,255,.4)!important;border-top:4px solid var(--tb)!important}
+.grp.g-h{--tb:#3b82f6}.grp.g-z{--tb:#14b8a6}.grp.g-g{--tb:#8b5cf6}.grp.g-y{--tb:#94a3b8}.grp.g-a{--tb:#f59e0b}
+html.fonmod .grp.g-a{--tb:#8b5cf6}
+.emabilgi{background:linear-gradient(180deg,rgba(14,60,80,.92),rgba(9,38,56,.95))!important;border:1px solid rgba(255,255,255,.2)!important;border-top:4px solid #22d3ee!important;text-shadow:none!important}
+.grp .gl,.k,h2,.mh,.ih{color:#fff!important}
+.grp .gl span,.grp .gg{color:#aab4d6!important}
+.ad,.not,.m,.n,.hd,.mut,.nt,.lg,.wtt,.ks,.od .t,.sub{color:#b4bddb!important}
+.od.yk{background:rgba(255,255,255,.07)!important}
+.od.yk .t,.od.yk .v{color:#e6f4ff!important}
+.pos{color:#4ade80!important}.neg{color:#fb7185!important}
+.vr,.rozet{background:rgba(255,255,255,.08)!important;color:#4ade80!important}
+.rozet.s{color:#fde68a!important}
+.ch,.pn{background:rgba(255,255,255,.12)!important}
+.flt button,.sec button,.row button,.tabs b,.cp{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.22)!important;color:#dbe3ff!important;box-shadow:none!important}
+.flt button.on,.sec button.on,.row button.on,.tabs b.on,.cp.on{background:var(--tb)!important;color:#fff!important;border-color:#fff!important;box-shadow:0 3px 10px rgba(0,0,0,.4)!important}
+.g-z .row button.on,.g-g .row button.on,.g-a .row button.on{color:#fff!important}
+html[data-tema] .flt button.on,html[data-tema] .sec button.on,html.fonmod .row button.on{color:#fff!important}
+th{color:#c8d0ee!important}
+.card:has(canvas),.card:has(svg),details#orank{border-top:4px solid var(--tb)!important}
+/* Fonlar, Temettü gibi değişkenle boyanan sayfalar: kart zemini koyu lacivert, şerit sayfa renginde */
+:root{--card:rgba(11,15,36,.90);--card2:rgba(255,255,255,.10);--ln:rgba(255,255,255,.18);--mut:#b4bddb;--p:#c4b5fd}
+.kbas,.seg,details.sut,.tw,.kic,.ksg,.mg div{border:1px solid rgba(255,255,255,.16)!important;border-top:4px solid var(--tb)!important;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.seg button.on,.ch.on,.pre button.on,.flt button.on{background:var(--tb)!important;color:#fff!important;border-color:#fff!important}
+/* Düzeltmeler: yarı saydam kalan kutular ve düğmeler koyu zemine alındı */
+#kar,.kbas,.kic{background:rgba(11,15,36,.92)!important}
+.tbs button,.pre button,.ch{background:rgba(11,15,36,.9)!important;color:#dbe3ff!important;border:1px solid rgba(255,255,255,.22)!important}
+.tbs button.on,.pre button.on,.ch.on{background:var(--tb)!important;color:#fff!important;border-color:#fff!important}
+input,select,textarea{background:rgba(11,15,36,.92)!important}
+.kt .ch,.card .ch{background:transparent!important;border:0!important}
+.card .ch.on{background:transparent!important}
+/* Son düzeltmeler */
+html.fonmod .g-a{background:linear-gradient(180deg,rgba(18,22,48,.90),rgba(11,14,32,.94))!important}
+.card:has(canvas) .sec button,.card:has(svg) .sec button{background:rgba(255,255,255,.08)!important;color:#dbe3ff!important}
+.card:has(canvas) .sec button.on,.card:has(svg) .sec button.on,.card:has(canvas) .tabs b.on,.card:has(canvas) .cp.on{background:var(--tb)!important;color:#fff!important;border-color:#fff!important}
+#kar,.kbas,.kic{border-radius:14px!important}
