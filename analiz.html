@@ -142,6 +142,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
   <div class="wtt" id="rsit"></div>
   <canvas id="rsi" height="110"></canvas>
 </div>
+<div class="card" id="kseviye" style="display:none"></div>
 <div id="teyit" style="display:none"><span id="teys"></span></div>
 <div id="kkutu"><div id="karar"></div>
 <div id="oneri"></div>
@@ -354,7 +355,7 @@ function ciz(){
     x.fillStyle="#e6e6ee";x.fillRect(W,CPY-10,EKS,20);x.fillStyle="#12131c";x.font="bold 11px Roboto,Arial";x.textBaseline="middle";x.fillText(f2(fy),W+4,CPY);
     var son_c=CD[CD.length-1][4],fk=(fy/son_c-1)*100;x.font="10px Roboto,Arial";var tt=(fk>=0?"+":"")+f1(fk)+"% son fiyata göre",tw=x.measureText(tt).width;x.fillStyle="rgba(18,19,28,.85)";x.fillRect(W-tw-8,CPY-17,tw+6,14);x.fillStyle=fk>=0?"#34d399":"#f87171";x.textBaseline="bottom";x.fillText(tt,W-tw-5,CPY-4);}
   else CPF=null;
-  cizWT(a,b,bw);cizRSI(a,b,bw);legend();teyitKart();if(KOARG&&KOMUM!==MUM){try{kararOzet(KOARG[0],KOARG[1]);}catch(_){}}gorKaydet();}
+  cizWT(a,b,bw);cizRSI(a,b,bw);legend();teyitKart();seviyeKart();if(KOARG&&KOMUM!==MUM){try{kararOzet(KOARG[0],KOARG[1]);}catch(_){}}gorKaydet();}
 function halkaCiz(x,X,Y,a,b,bw,arr,r){var RG=halkaIdx(),son=-99,gap=Math.max(8,Math.ceil(24/bw));RG.forEach(function(o){var i=o.i;if(i-son<gap)return;son=i;if(i<a||i>b||arr[i]==null)return;x.strokeStyle=HCR[o.k];x.lineWidth=1.8;x.beginPath();x.arc(X(i),Y(arr[i]),r,0,6.2832);x.stroke();});}
 function cizWT(a,b,bw){var OLU2=MUM==='h'?{}:olumluSet();var cv=document.getElementById("wt");cv.style.display=ACIK.wt?"block":"none";document.getElementById("wtt").style.display=ACIK.wt?"block":"none";if(!ACIK.wt)return;
   var C=hazirla(cv,TAM?96:150),x=C.x,W=C.w-EKS,HH=C.h-4,mx=70,mn=-70,i;
@@ -405,6 +406,77 @@ function teyGenel(){var GR=[["Kısa",[5,13,20]],["Orta",[39,50]],["Uzun",[100,20
   else c="Vadeler karışık → net bir yön yok, sinyaller zayıf.";
   return'<div style="padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.05);margin:2px 0 4px"><div style="font-size:11px;color:var(--mut);font-weight:700;margin-bottom:5px">Genel görünüm</div><div style="display:flex;gap:12px;font-size:12.5px;flex-wrap:wrap">'
     +R.map(function(r){return'<span><span style="color:var(--mut)">'+r.ad+'</span> '+Y(r)+'</span>';}).join("")+'</div><div style="font-size:12.5px;margin-top:6px;line-height:1.45">'+c+'</div></div>';}
+/* ---------- Seviye kirilimi ve hacim (kapanis bazli; Fibonacci 1 yil + 60 gun zirve/dip) ---------- */
+function kirilimHesap(D,L){
+ if(!D||L<70||!(D[L][5]>1))return null;
+ var hi=-1e9,lo=1e9,q,k,i;for(q=Math.max(0,L-249);q<=L;q++){hi=Math.max(hi,D[q][2]);lo=Math.min(lo,D[q][3]);}
+ var FL=[0.236,0.382,0.5,0.618,0.786].map(function(f){return{ad:"Fib "+String(f).replace(".",","),p:hi-(hi-lo)*f,pri:1}});
+ function hz(j){var t=0,n=0;for(var m=j-20;m<j;m++){var v=D[m][5]||0;if(v>1){t+=v;n++}}return(n>=10&&D[j][5]>1)?D[j][5]/(t/n):null}
+ function kz(j){var a=-1e9,b=1e9;for(var m=j-60;m<j;m++){a=Math.max(a,D[m][4]);b=Math.min(b,D[m][4]);}return[a,b];}
+ /* 60 gunluk seviye = onceki 60 KAPANISIN en yuksegi/en dusugu ("Bugun dikkat" ile ayni tanim); yalniz ilk kirilim gunu sayilir */
+ for(i=L;i>L-10;i--){
+  var c0=D[i-1][4],c1=D[i][4],C=[],Z=kz(i),Zp=kz(i-1),z=Z[0],d=Z[1];
+  if(c1>z&&c0<=Zp[0])C.push({up:1,ad:"60 günlük zirve",p:z,pri:2});
+  if(c1<d&&c0>=Zp[1])C.push({up:0,ad:"60 günlük dip",p:d,pri:2});
+  FL.forEach(function(x){if(c0<=x.p&&c1>x.p)C.push({up:1,ad:x.ad,p:x.p,pri:1});else if(c0>=x.p&&c1<x.p)C.push({up:0,ad:x.ad,p:x.p,pri:1})});
+  if(C.length){C.sort(function(a,b){return b.pri-a.pri||Math.abs(a.p-c1)-Math.abs(b.p-c1)});
+   var e=C[0],tut=0,don=false;
+   for(k=i+1;k<=L;k++){var ok=e.up?D[k][4]>e.p:D[k][4]<e.p;if(ok&&!don)tut++;else don=true}
+   var r=hz(i),rr=r==null?null:Math.round(r*10)/10;
+   return{olay:{up:!!e.up,ad:e.ad,p:e.p,i:i,tar:D[i][0],gun:L-i,tut:tut,don:don,hr:rr,hs:rr==null?null:(rr>=1.5?"güçlü":rr<=0.7?"zayıf":"normal")}};}
+ }
+ return{olay:null};}
+window.__kirilimHesap=kirilimHesap;
+function seviyeKart(){var el=document.getElementById("kseviye");if(!el)return;el.style.display="none";window.__SV=null;
+ try{if(typeof FONMOD!=="undefined"&&FONMOD||ALT||!D||D.length<90){onceKart();return;}
+  var bgn=new Date(Date.now()+10800000).toISOString().slice(0,10),pv=!!GI||D[D.length-1][0]>=bgn,L=D.length-1-(pv?1:0);
+  var R=kirilimHesap(D,L);if(!R){onceKart();return;}var o=R.olay,rk="#9a9cb4",h="",sy=function(d){return d.split("-").reverse().join(".").slice(0,5)};
+  var bg=MUM==="h"?"hafta":"işlem günü",ch=function(t,c){return'<span style="display:inline-block;margin:6px 6px 0 0;padding:3px 9px;border-radius:9px;font-size:12.5px;font-weight:700;color:#fff;background:'+c+'33;border:1px solid '+c+'">'+t+'</span>'};
+  var lab='<div style="font-size:11.5px;color:#8b8fa8;margin-bottom:6px">📐 Seviye kırılımı · son 10 '+bg+' · '+(MUM==="h"?"haftalık":"günlük")+' kapanışa göre</div>';
+  if(!o){h=lab+'<div style="font-size:14px;color:#cfd0e0">Fibonacci seviyelerinde ya da 60 günlük zirve/dipte kırılım yok.</div>';}
+  else{rk=o.don?"#fbbf24":o.up?"#7ee2a8":"#ff8a80";
+   var n=o.gun+1,TY=o.don?["↩ kırılım teyidi bozuldu","#ff8a80"]:n>=3?["✅ kırılım teyitli · "+n+" kapanış","#7ee2a8"]:n===2?["🟡 kırılım kısmen teyitli · 2 kapanış","#fbbf24"]:["⏳ kırılım teyit bekliyor · 1 kapanış","#fbbf24"],
+       HC=o.hr==null?["hacim verisi yok","#9a9cb4"]:["hacim "+o.hs+" ("+f1(o.hr)+" kat)",o.hs==="güçlü"?"#7ee2a8":o.hs==="zayıf"?"#ff8a80":"#9a9cb4"];
+   var bas=o.don?"↩ KIRILIM GERİ DÖNDÜ":(o.up?"▲ YUKARI KIRILIM":"▼ AŞAĞI KIRILIM");
+   var zm=o.gun===0?(MUM==="h"?"bu hafta":"son kapanış"):o.gun+" "+bg+" önce ("+sy(o.tar)+")";
+   var c1=o.don?'<b>'+o.ad+'</b> ('+f2(o.p)+') '+(o.up?"üstüne çıkılmıştı":"altına inilmişti")+' · '+zm+'. Sonra seviyenin '+(o.up?"altında":"üstünde")+' kapandı.'
+     :'<b>'+o.ad+'</b> ('+f2(o.p)+') '+(o.up?"üstüne çıktı":"altına indi")+' · '+zm;
+   h=lab+'<div style="display:inline-block;padding:5px 10px;border-radius:10px;background:'+rk+'33;border:1px solid '+rk+';font-weight:700;font-size:14px;color:#fff">'+bas+'</div>'
+    +'<div style="margin-top:8px;font-size:14px;line-height:1.45">'+c1+'</div><div>'+ch(TY[0],TY[1])+ch(HC[0],HC[1])+'</div>';
+   window.__SV={up:!!o.up,ad:o.ad,p:o.p,gun:o.gun,don:o.don,n:n,TY:TY,HC:HC,bg:bg,pv:pv};}
+  el.innerHTML=h+'<div style="margin-top:10px;font-size:11.5px;line-height:1.45;color:#8b8fa8">Kırılım teyidi: kırılımdan sonra seviyenin aynı tarafında kalan kapanış sayısı (3 ve üstü teyitli); trend teyidinden ayrıdır. Hacim: kırılım günü, önceki 20 günün ortalamasının kaç katı. Sadece seviyenin geçilip geçilmediğini gösterir; genel görünüm aşağıdaki Karar özeti\'nde. Al/sat kararı senindir.'+(pv?' Bugünkü yarım mum sayılmaz.':'')+'</div>';
+  el.style.cssText="display:none"; /* kutu kaldirildi: bilgi "Önce bunlara bak" kartinda */
+  if(!o)window.__SV={yok:1,pv:pv};
+ }catch(e){}
+ try{onceKart();}catch(e){}}
+/* "Önce bunlara bak": Karar özeti'nin kendi yazdığı bilgilerden (durum, risk/plan seviyesi, destek) ve Seviye kırılımından derlenir.
+   Hiçbir sayı yeniden hesaplanmaz, yalnız Karar özeti'nde zaten yazan metinden alınır; bulunamayan satır gösterilmez. */
+function onceKart(){try{var ek=document.getElementById("konce"),kb=document.getElementById("kseviye");
+ var ok=!(typeof FONMOD!=="undefined"&&FONMOD)&&!ALT&&D&&D.length>=90;
+ if(!ok||!kb){if(ek)ek.style.display="none";return;}
+ var K=document.getElementById("karar");if(!K||!K.textContent){if(ek)ek.style.display="none";return;}
+ var T=K.textContent.replace(/\s+/g," "),kd=K.querySelector(".kd"),R=[];
+ var dt=kd?kd.textContent.replace(/\s+/g," ").trim():"";
+ if(dt){var rc=dt.indexOf("▲")>=0?"#7ee2a8":dt.indexOf("▼")>=0?"#ff8a80":"#fbbf24";R.push(["🧭",rc,"DURUM",dt.replace(/\s*\((günlük|haftalık)\)/,"").replace(/\s*([▲▼◆])\s*/," $1 "),""]);}
+ var m=/(günlük|haftalık) EMA 20 \(([\d.,]+)\) altında kapanışla bozulmuş/.exec(T);
+ if(m)R.push(["🛡️","#ff8a80","PLAN BOZULMA SEVİYESİ",m[2]+" (EMA 20) altında "+m[1]+" kapanış",""]);
+ m=/risk sınırı: 1 yıllık dip ([\d.,]+)\. Bu seviyenin altında (günlük|haftalık) kapanış/.exec(T);
+ if(m)R.push(["🛡️","#ff8a80","RİSK SINIRI",m[1]+" (1 yıllık dip) altında "+m[2]+" kapanış",""]);
+ m=/ilk destek bölgesi (\d[\d.]*,\d{2}) – (\d[\d.]*,\d{2})/.exec(T);
+ if(m)R.push(["🧱","#60a5fa","GERİ ÇEKİLİRSE DESTEK",m[1]+" – "+m[2],""]);
+ var sv=window.__SV,ch=function(t,c){return'<span style="display:inline-block;margin:4px 6px 0 0;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;background:'+c+'44;border:1px solid '+c+'">'+t+'</span>'};
+ if(sv&&sv.yok)R.push(["📐","#9a9cb4","SEVİYE KIRILIMI","son 10 günde kırılım yok",""]);
+ else if(sv){var zt=sv.gun===0?(MUM==="h"?"son haftalık kapanış":"son kapanış"):sv.gun+" "+(MUM==="h"?"hafta":"gün")+" önce";
+  var tx=sv.ad+" ("+f2(sv.p)+") "+(sv.don?(sv.up?"üstüne çıkılmıştı":"altına inilmişti"):(sv.up?"üstü":"altı"))+" · "+zt+(sv.don?". Sonra seviyenin "+(sv.up?"altında":"üstünde")+" kapandı.":"");
+  R.push(["📐","#fbbf24","SEVİYE KIRILIMI",tx,ch(sv.TY[0],sv.TY[1])+ch(sv.HC[0],sv.HC[1])]);}
+ if(!R.length){if(ek)ek.style.display="none";return;}
+ var h='<div style="font-weight:800;font-size:14px;color:#fbbf24;margin-bottom:8px">🎯 ÖNCE BUNLARA BAK</div>';
+ R.forEach(function(r){h+='<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:6px 0;border-radius:10px;background:'+r[1]+'22;border-left:5px solid '+r[1]+'"><div style="font-size:18px">'+r[0]+'</div><div><div style="font-size:11.5px;color:#aab4d6">'+r[2]+'</div><div style="font-size:14.5px;font-weight:700;color:#fff;line-height:1.35">'+r[3]+'</div>'+r[4]+'</div></div>';});
+ h+='<div style="font-size:11px;line-height:1.45;color:#8b8fa8;margin-top:6px">'+(sv&&!sv.yok?'Kırılım teyidi: kırılımdan sonra seviyenin aynı tarafında kalan kapanış sayısı (3 ve üstü teyitli); trend teyidinden ayrıdır. Hacim: kırılım günü, önceki 20 günün ortalamasının kaç katı. ':'')+'Seviye kırılımı sadece seviyenin geçilip geçilmediğini gösterir.'+(sv&&sv.pv?' Bugünkü yarım mum sayılmaz.':'')+' Bunlar plan seviyeleridir, al/sat önerisi değildir. Ayrıntılar aşağıda.</div>';
+ if(!ek){ek=document.createElement("div");ek.id="konce";kb.parentNode.insertBefore(ek,kb);}
+ ek.style.cssText="display:block;margin:10px 0;padding:12px;border-radius:14px;background:#10131f;border:2px solid #fbbf24";ek.innerHTML=h;
+}catch(e){}}
+
 function teyitKart(){var el=document.getElementById("kteyit");if(!el||!CD||!CI)return;
   var key=SEC+"|"+MUM+"|"+CD.length+"|"+CD[CD.length-1][4]+"|"+TEYSEC+"|"+(GI?1:0);if(key===TEYKEY)return;TEYKEY=key;
   var br=MUM==="h"?"hafta":"gün",bd=MUM==="h"?"haftadır":"gündür",fm=function(i){return trD(CD[i][0]);};
@@ -669,13 +741,14 @@ function kararOzet(z,o){KOARG=[z,o];KOMUM=MUM;var n=D.length-1,c=z.c,E=IND.ema,i
     +'<div><span>⬇️ İnebileceği destekler</span>'+(alt2.length?alt2.map(function(x){return'<b>'+f2(x.p)+'</b> <i>'+x.ad+'</i>';}).join("<br>"):'<b>1 yıllık dibin altında</b>')+'</div></div>';
   if(p10!=null)h+='<div class="kx">📏 <b>1 aylık olası aralık: '+f2(c*(1+p10))+' – '+f2(c*(1+p90))+'</b><br>Bu hissenin son 2 yılında 1 aylık fiyat değişimleri 10 seferden 8\'inde %'+f1(p10*100).replace("-","−")+' ile %+'+f1(p90*100)+' arasında kalmış. Tahmin değil, geçmiş oynaklığın bugünkü fiyata uygulanmışı.</div>';
   h+='<div class="lj2" style="margin-top:6px">Bu özet fiyatın plan seviyelerine göre yerini gösterir, yükselecek ya da düşecek demez. Karar senin.</div></div>';
-  var KK=document.getElementById("kkutu");if(KK){KK.style.background="linear-gradient(180deg,"+BG[1]+" 0px,#1b1d2a 600px)";KK.style.borderColor=BG[2];}document.getElementById("karar").innerHTML=h+(durum.indexOf("DİBE")===0?"":kademeli(z));kararGizle();TEYKEY="";try{teyitKart();}catch(_){}}
+  var KK=document.getElementById("kkutu");if(KK){KK.style.background="linear-gradient(180deg,"+BG[1]+" 0px,#1b1d2a 600px)";KK.style.borderColor=BG[2];}document.getElementById("karar").innerHTML=h+(durum.indexOf("DİBE")===0?"":kademeli(z));kararGizle();TEYKEY="";try{teyitKart();}catch(_){}try{onceKart();}catch(_){}}
 /* Karar ozetinde en onemli kisim (durum, seviyeler, en onemli not) acik kalir; gerisi dokununca acilir */
 function kararGizle(){try{var K=document.getElementById("karar");if(!K)return;
   function sar(list,baslik){list=list.filter(function(e){return e&&e.parentNode;});if(!list.length)return;var d=document.createElement("details");d.className="gz";var sm=document.createElement("summary");sm.textContent=baslik;d.appendChild(sm);list[0].parentNode.insertBefore(d,list[0]);list.forEach(function(e){d.appendChild(e);});}
   var ob=K.querySelector(".onb");if(ob){var g2=ob.querySelector(".ong2"),en=ob.querySelector(".onen");if(g2){var L=[],e=g2;while(e&&e!==en){L.push(e);e=e.nextElementSibling;}L.forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x);});}}if(!ob)ob=K.querySelector(".kdm");if(ob&&ob.tagName==="DETAILS"){ob.open=true;var s0=ob.querySelector("summary");if(s0)s0.style.display="none";}if(ob&&ob.parentNode&&!ob.parentNode.classList.contains("kadm")){var dt=document.createElement("details");dt.className="kadm tum";dt.style.cssText="margin:10px 0;background:#111;border:1px solid #333;border-radius:12px;padding:10px 12px";var sm=document.createElement("summary");sm.style.cssText="font-size:14px;font-weight:700;cursor:pointer";sm.textContent="🪜 Kademeli alım";dt.appendChild(sm);ob.parentNode.insertBefore(dt,ob);dt.appendChild(ob);}
   var kr=K.querySelectorAll(".kr"),L2=[];if(kr.length>1)L2.push(kr[kr.length-1]);var kg=K.querySelector(".kg"),kx=K.querySelector(".kx");if(kg)L2.push(kg);if(kx)L2.push(kx);
   if(kr.length>1&&L2[0]===kr[kr.length-1])sar(L2,"📌 Elindeyse · destekler · 1 aylık aralık");
+  if(kr.length>1&&kr[0].parentNode&&!kr[0].closest("details.gz"))sar([kr[0]],"🛒 Elinde yoksa");
   }catch(e){}}
 
 /* Kademeli toplama (yalniz "DIBE YAKIN" durumunda): bu urun gecmiste 1 yillik araligin en alt %21'lik bolgesine indiginde
