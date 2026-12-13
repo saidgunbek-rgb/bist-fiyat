@@ -889,7 +889,7 @@ function fonEk(){if(!FONMOD)return;var el=document.getElementById("fonek");if(!e
     h+='<div style="color:var(--mut)">Değişim: 10 gün '+pc(ch(10))+' · 3 ay '+pc(ch(63))+(n>=250?' · 1 yıl '+pc(ch(250)):'')+'</div></div>';
     el.innerHTML=h;}
   if(FTAH!==null)return yaz();
-  fetch(TAHMIN_URL,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch("fon-tahmin.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();});}).then(function(j){FTAH=j||{};yaz();}).catch(function(){FTAH={};yaz();});}
+  yukle(TAHMIN_URL,"fon-tahmin.json").then(function(j){FTAH=j||{};yaz();}).catch(function(){FTAH={};yaz();});}
 /* Fon listesi: her fonun durumu, analiz kartindaki ayni hesapla (1 yillik zirve-dip Fibonacci bolgeleri) sayfada bulunur.
    Siralama "bolgeye yakinlik" = fiyatin 1 yillik aralikta nerede oldugu (0 = dip, 1 = zirve). Oneri degil, verinin siralanmis hali. */
 var FL={t:ls("fl-t")||"tum",d:ls("fl-d")||"tum",s:ls("fl-s")||"yak",n:30},FDUR=null;
@@ -1271,7 +1271,12 @@ function baslat(j){/* KTLEV (11.12.2026): BIST 100 hisse analizi listesinde gost
   document.getElementById("kaynak").innerHTML=j.taslak?"":"Veri: "+trD(j.updated)+" kapanışı · Her günün kapanışı üç kaynakla (Yahoo, borsapy, İş Yatırım) karşılaştırılır. Kaynaklar tutmadığında doğru değer, İş Yatırım'ın temettü düzeltme çarpanı çevredeki doğrulanmış günlerden hesaplanarak bulunur; uydurma değer yazılmaz. Sadece borsanın kapalı olduğu günler grafikte yoktur. Göstergeler TradingView'deki formüllerle bu sayfada hesaplanır.";
   sec(SEC&&j.stocks[SEC]?SEC:ks[0]);setTimeout(panelHaber,30);if(ALTMOD&&!FONMOD)setTimeout(oranCiz,40);
   setTimeout(function(){try{TEST=gecmisTest();}catch(e){TEST=null;}degerlendir();if(TEST)dayanikTest();try{ciz();}catch(e){}},60);}
-function yukle(u,yerel){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch(yerel,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();});});}
+/* 13.12.2026: once GitHub ham adresi denenir; 2,5 sn icinde gelmezse (bazi baglantilarda ham adres cok yavas ya da kapali) site adresi de baslatilir, hangisi once gelirse o kullanilir. */
+function yukle(u,yerel){return new Promise(function(ok,no){var bitti=0,bas=0,hr=0,hy=0,tm;function al(x){return fetch(x,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();});}
+  function son(j){if(!bitti){bitti=1;clearTimeout(tm);ok(j);}}
+  function yer(){if(bas)return;bas=1;al(yerel).then(son).catch(function(){hy=1;if(hr&&!bitti){bitti=1;no(0);}});}
+  al(u).then(son).catch(function(){hr=1;yer();if(hy&&!bitti){bitti=1;no(0);}});
+  tm=setTimeout(yer,2500);});}
 var PANEL=/[?&]panel=1/.test(location.search);
 if(!PANEL&&/[?&]dn=1/.test(location.search)){var dn=document.createElement("a");dn.href="index.html";dn.id="dn";dn.textContent="← Panele dön";dn.style.cssText="display:block;position:sticky;top:0;z-index:50;margin:0 0 8px;padding:9px 12px;background:#242739;color:#e6e6ee;border:1px solid #2c2f44;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none";document.body.insertBefore(dn,document.body.firstChild);var og=document.querySelector('a[href="./"]');if(og)og.style.display="none";
   (function(){var t0=Date.now(),kez=0,son=-1;function git(){var k=document.getElementById("kart");if(k&&k.offsetHeight>150&&k.querySelector("canvas")){var y=k.getBoundingClientRect().top+window.pageYOffset-56;if(Math.abs(y-son)>4){window.scrollTo(0,Math.max(0,y));son=y;}kez++;}if(Date.now()-t0<12000&&kez<8)setTimeout(git,kez?600:250);}setTimeout(git,250);
