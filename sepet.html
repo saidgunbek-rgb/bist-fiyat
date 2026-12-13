@@ -51,7 +51,7 @@ body.ba>*:not(#anlz):not(#azs):not(script):not(style){display:none!important}bod
 .azr i{font-style:normal;font-size:15px;line-height:1.2}.azr .e{font-size:10.5px;color:#aab4d6}.azr .v{font-size:13px;font-weight:700;color:#fff;line-height:1.3}.azr .s{font-weight:400;font-size:11.5px;color:#cfd0e0}
 .azr.g{background:#7ee2a822;border-color:#7ee2a8}.azr.k{background:#ff8a8022;border-color:#ff8a80}.azr.m{background:#60a5fa22;border-color:#60a5fa}.azr.a{background:#fbbf2422;border-color:#fbbf24}.azr.n{background:#9a9cb422;border-color:#9a9cb4}
 .azbt{display:inline-block;margin-top:6px;font-size:12.5px;color:#a78bfa;font-weight:700;background:none;border:0;padding:4px 0;cursor:pointer}
-.azd{font-size:12px;color:#8b8fa8;padding:10px 4px}</style></head><body>
+.azd{font-size:12px;color:#8b8fa8;padding:10px 4px}.azch{display:inline-block;margin:2px 4px 0 0;padding:2px 8px;border-radius:8px;border:1px solid;font-size:11.5px;color:#fff;line-height:1.35}.azgc{margin-top:5px;padding:5px 8px;border-radius:8px;background:#ffffff0d;font-size:11px;line-height:1.4;color:#cfd0e0;font-weight:400}</style></head><body>
 <a href="index.html" id="pd">‹ Panele dön</a>
 <h1>🧺 Sepet</h1>
 <div class="sub">Fonların, hisselerin, gram altın ve gümüşün tek yerde. Alım, satım ve kâr payı / temettü kayıtlarını aşağıdan girersin; kâr/zarar ve dağılım kayıtlarından hesaplanır. Öneri değildir.</div>
@@ -211,7 +211,7 @@ var B=window.__spB={};var RAWB="https://raw.githubusercontent.com/saidgunbek-rgb
 function al(f,n){n=n||0;return fetch((n%2?RAWB:"")+f+"?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){if(n>=3)return null;return new Promise(function(ok){setTimeout(ok,1200*(n+1))}).then(function(){return al(f,n+1)})})}
 var KAY=[["enpara.json",function(j){window.__EP=j}],["fon-analiz.json",function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s){P[k]=s;if(s.length)B[k]=s[s.length-1][0]}}}],
  ["altin.json",function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d){P[k]=d.map(function(r){return[r[0],r[4]]});if(d.length)B[k]=d[d.length-1][0]}})}],
- ["analiz.json",function(j){["FROTO","KTLEV","THYAO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d){P[k]=d.map(function(r){return[r[0],r[4]]});if(d.length)B[k]=d[d.length-1][0]}var g=(j.gunici||{})[k];if(g&&P[k]&&P[k].length&&g[0]>P[k][P[k].length-1][0])P[k].push([g[0],g[4]])})}],
+ ["analiz.json",function(j){["FROTO","KTLEV","THYAO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d){P[k]=d.map(function(r){return[r[0],r[4]]});if(d.length)B[k]=d[d.length-1][0];(window.__spO=window.__spO||{})[k]=d.slice(-90).map(function(r){return[r[0],r[1],r[2],r[3],r[4]]})}var g=(j.gunici||{})[k];if(g&&P[k]&&P[k].length&&g[0]>P[k][P[k].length-1][0])P[k].push([g[0],g[4]])})}],
  ["nakit-fon-seri.json",function(j){for(var k in FON){if(j.seri&&j.seri[k]&&!(P[k]&&P[k].length>j.seri[k].length))P[k]=j.seri[k]}}]];
 function topla(L2){return Promise.all(L2.map(function(p){return al(p[0]).then(function(j){if(!j)return p;try{p[1](j);return null}catch(e){return p}})})).then(function(r){return r.filter(Boolean)})}
 var DOS=["analiz.json","altin.json","fon-analiz.json","nakit-fon-seri.json","enpara.json"],UU={},mesgul=0;
@@ -366,6 +366,50 @@ function stratejiSatirlari(k,V,st){
     var e2=kisaEma(T,[100,200]);if(e2)h+=satir(e2.c,"📈","UZUN TREND · EMA 100 · 200",esc(e2.v));
     var fb=T["Fibonacci (son 1 yıl)"];if(fb)h+=satir("m","📏","FIBONACCI (SON 1 YIL)",esc(fb.txt))}
   return{h:h,ozet:ozet}}
+/* Son mum: yalniz Sepet'teki hisseler (KTLEV, THYAO). Olculen sekil; al/sat onerisi degildir. Geçmiş oranlar 14 hisse / ~10 yil testinden. */
+function tr(d){return d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(0,4)}
+function pc(x){return Math.round(x)}
+function mi(d,i){var r=d[i],o=r[1],h=r[2],l=r[3],c=r[4],g=h-l;return{o:o,h:h,l:l,c:c,g:g,b:Math.abs(c-o),u:h-Math.max(o,c),a:Math.min(o,c)-l,y:c>=o,t:r[0]}}
+function ort20(d,i){var s=0,n=0;for(var j=i-20;j<i;j++){if(j<0)continue;s+=Math.abs(d[j][4]-d[j][1]);n++}return n?s/n:0}
+function yerP(d,i){var lo=1e18,hi=-1e18;for(var j=Math.max(0,i-60);j<i;j++){var c=d[j][4];if(c<lo)lo=c;if(c>hi)hi=c}return hi>lo?Math.max(0,Math.min(100,(d[i][4]-lo)/(hi-lo)*100)):50}
+function sekil(d,i){var m=mi(d,i);if(!(m.g>0))return null;var p=i>0?mi(d,i-1):null;
+  if(m.b>0&&m.a>=2*m.b&&m.u<=0.1*m.g)return"cekic";
+  if(m.b>0&&m.u>=2*m.b&&m.a<=0.1*m.g)return"kayan";
+  if(p&&p.b>0&&m.b>0&&m.y!==p.y){if(m.y&&p.y===false&&m.c>p.o&&m.o<=p.c)return"yutY";if(!m.y&&p.y&&m.c<p.o&&m.o>=p.c)return"yutK"}
+  if(m.b<=0.1*m.g)return"doji";
+  if(m.b<=0.3*m.g&&m.u>=0.25*m.g&&m.a>=0.25*m.g)return"topac";return null}
+var SAD={cekic:"Çekiç şekli",kayan:"Kayan yıldız şekli",yutY:"Yeşil yutan mum",yutK:"Kırmızı yutan mum",doji:"Doji · açılış ve kapanış çok yakın",topac:"Topaç · küçük gövde, iki yanda fitil"};
+function yerYaz(y){return y<=25?"son 60 kapanışın dibine yakın (%"+pc(y)+")":y>=75?"son 60 kapanışın zirvesine yakın (%"+pc(y)+")":"son 60 kapanışın ortasında (%"+pc(y)+")"}
+function mumSvg(m,w,h){var gg=m.g>0?m.g:1,y=function(v){return 3+(m.h-v)/gg*(h-6)},x=w/2,col=m.y?"#7ee2a8":"#ff8a80";return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><line x1="'+x+'" y1="'+y(m.h)+'" x2="'+x+'" y2="'+y(m.l)+'" stroke="'+col+'" stroke-width="2"/><rect x="'+(x-8)+'" y="'+y(Math.max(m.o,m.c))+'" width="16" height="'+Math.max(2,(m.b/gg)*(h-6))+'" fill="'+col+'"/></svg>'}
+function seritSvg(d,n){var W=330,H=100,a=Math.max(0,n-7),cs=[],lo=1e18,hi=-1e18;for(var i=a;i<=n;i++){cs.push(d[i]);if(d[i][3]<lo)lo=d[i][3];if(d[i][2]>hi)hi=d[i][2]}if(!(hi>lo))return"";var bw=W/cs.length,y=function(v){return 6+(hi-v)/(hi-lo)*(H-12)},o='<svg width="100%" viewBox="0 0 '+W+' '+H+'" style="max-width:340px">';
+  cs.forEach(function(r,j){var col=r[4]>=r[1]?"#7ee2a8":"#ff8a80",x=j*bw+bw/2;if(j===cs.length-1)o+='<rect x="'+(j*bw+1)+'" y="0" width="'+(bw-2)+'" height="'+H+'" fill="#fbbf2418" stroke="#fbbf24" stroke-dasharray="3 3" rx="4"/>';o+='<line x1="'+x+'" y1="'+y(r[2])+'" x2="'+x+'" y2="'+y(r[3])+'" stroke="'+col+'" stroke-width="2"/><rect x="'+(x-bw*0.3)+'" y="'+y(Math.max(r[1],r[4]))+'" width="'+bw*0.6+'" height="'+Math.max(2,Math.abs(y(r[1])-y(r[4])))+'" fill="'+col+'"/>'});return o+'</svg>'}
+function chip(t,c){return '<span class="azch" style="background:'+c+'44;border-color:'+c+'">'+t+'</span>'}
+function teyitSatir(d,i,sn,sonc){/* i: sekil mumu; sonc: sonraki kapanis (varsa) */
+  var m=mi(d,i),yp=yerP(d,i),f=function(x){return SP.fx(x,2)};
+  if(sn==="cekic"&&yp<=25){if(sonc==null)return{c:"#fbbf24",t:"⏳ teyit bekliyor · sonraki kapanış "+f(m.h)+" üstünde olursa teyitli"};return sonc>m.h?{c:"#7ee2a8",t:"✅ teyitli · sonraki kapanış "+f(sonc)+", mumun en yükseğinin ("+f(m.h)+") üstünde",ok:1}:{c:"#ff8a80",t:"❌ teyit bozuldu · sonraki kapanış "+f(sonc)+", mumun en yükseğinin ("+f(m.h)+") üstüne çıkamadı"}}
+  if(sn==="kayan"&&yp>=75){if(sonc==null)return{c:"#fbbf24",t:"⏳ teyit bekliyor · sonraki kapanış "+f(m.l)+" altında olursa teyitli"};return sonc<m.l?{c:"#ff8a80",t:"✅ teyitli · sonraki kapanış "+f(sonc)+", mumun en düşüğünün ("+f(m.l)+") altında",ok:1}:{c:"#7ee2a8",t:"❌ teyit bozuldu · sonraki kapanış "+f(sonc)+", mumun en düşüğünün ("+f(m.l)+") altına inemedi"}}
+  return null}
+function mumHtml(k){
+  var d=window.__spO&&window.__spO[k];if(!d||d.length<30)return"";var n=d.length-1,m=mi(d,n);if(!(m.g>0))return"";
+  var f=function(x){return SP.fx(x,2)},av=ort20(d,n),kat=av>0?m.b/av:0,uz=kat>=1.5,sn=sekil(d,n),yp=yerP(d,n),renk=m.y?"yeşil":"kırmızı",col=m.y?"g":"k";
+  var ad=sn?SAD[sn]:(m.b<=0?"Doji":(uz?"Uzun ":"")+renk+" mum");if(!sn)ad=ad.charAt(0).toUpperCase()+ad.slice(1);
+  var cp=(m.c-m.l)/m.g*100,l2=(cp>=99.5?"Günün en yükseğinde kapandı (%100)":cp<=0.5?"Günün en düşüğünde kapandı (%0)":"Kapanış, günün aralığında %"+pc(cp)+" seviyesinde")+" · "+(m.u/m.g<0.005?"üst fitil yok":"üst fitil aralığın %"+pc(m.u/m.g*100)+"'i")+" · "+(m.a/m.g<0.005?"alt fitil yok":"alt fitil aralığın %"+pc(m.a/m.g*100)+"'i");
+  var l3=av>0?"Gövde, son 20 gün ortalamasının "+SP.fx(kat,1)+" katı":"";
+  var pv="",p=n>0?mi(d,n-1):null;
+  if(p&&p.b>0&&p.y!==m.y){var r=m.y?(m.c-p.c)/(p.o-p.c):(p.c-m.c)/(p.c-p.o);var pu=av>0&&p.b/av>=1.5;pv="Önceki gün ("+tr(p.t).slice(0,5)+") "+(pu?"uzun ":"")+(p.y?"yeşildi":"kırmızıydı")+"."+(r>0?" Bu mum onun gövdesinin %"+pc(Math.min(r,9.99)*100)+"'ini "+(m.y?"geri aldı.":"geri verdi.")+"":"")}
+  var ch="",ts=null;
+  if(sn==="cekic"||sn==="kayan"){var z=sn==="cekic"?(yp<=25):(yp>=75);ch=chip(z?(sn==="cekic"?"dipte":"zirvede"):"bu şeklin anlamlı bölgesinde değil","#9a9cb4")+" "+(z?"":"");ts=teyitSatir(d,n,sn,null);if(ts)ch+=chip(ts.t,ts.c)}
+  else if(sn)ch=chip("yer: "+yerYaz(yp),"#9a9cb4");
+  else ch=chip("bilinen formasyon yok","#9a9cb4");
+  /* onceki mum sekil + teyit */
+  var on="";if(n>0){var sp=sekil(d,n-1);if(sp==="cekic"||sp==="kayan"){var t2=teyitSatir(d,n-1,sp,m.c);if(t2){on='<div class="s" style="margin-top:4px">Önceki mum ('+tr(p.t).slice(0,5)+') '+(sp==="cekic"?"çekiç":"kayan yıldız")+' şeklindeydi.</div>'+chip(t2.t,t2.c);
+    if(t2.ok&&sp==="cekic")on+='<div class="azgc">📊 <b>Geçmişte (14 hisse, 10 yıl):</b> dipte çıkıp teyit alan 51 çekiçten %67\'sinde 10 gün sonra fiyat yukarıdaydı. Her günün genel oranı %56. Örnek az, fark istatistik olarak güçlü değil.</div>';
+    if(t2.ok&&sp==="kayan")on+='<div class="azgc">📊 <b>Geçmişte (14 hisse, 10 yıl):</b> zirvede çıkıp teyit alan 144 kayan yıldızdan %34\'ünde 10 gün sonra fiyat aşağıdaydı. Her günün genel oranı %44. Yani düşüş beklentisini destekleyen bir sonuç çıkmadı.</div>'}}}
+  var neden="";if(!sn){var w=[];w.push("Çekiç ve kayan yıldız için fitil, gövdenin en az 2 katı olmalı"+(m.b>0?"; burada alt fitil "+SP.fx(m.a/m.b,1)+" kat, üst fitil "+SP.fx(m.u/m.b,1)+" kat":"")+".");
+    if(p&&p.b>0)w.push(p.y!==m.y?"Yutan mum için bu mumun gövdesi önceki mumun gövdesini aşmalıydı"+(m.y?" (kapanış "+f(m.c)+", önceki açılış "+f(p.o)+")":" (kapanış "+f(m.c)+", önceki açılış "+f(p.o)+")")+".":"Yutan mum için önceki mumla ters renk gerekir.");
+    w.push("Yer: "+yerYaz(yp)+".");neden='<details style="margin-top:4px"><summary style="font-size:11px;color:#8b8fa8">ℹ️ Neden "formasyon yok"?</summary><div class="s" style="margin-top:3px;color:#8b8fa8">'+w.join(" ")+'</div></details>'}
+  return '<div class="azr '+col+'"><i>🕯️</i><div style="flex:1;min-width:0"><div class="e">SON MUM · '+tr(m.t)+'</div><div class="v">'+esc(ad)+'</div><div class="s">'+esc(l2)+(l3?"<br>"+esc(l3):"")+'</div>'+(pv?'<div class="s" style="margin-top:4px">'+esc(pv)+'</div>':"")+'<div style="margin-top:4px">'+ch+'</div>'+on+neden+'<div style="margin-top:6px"><div class="e">Son 8 mum</div>'+seritSvg(d,n)+'</div></div><div style="flex:none">'+mumSvg(m,28,56)+'</div></div>'}
+
 function kartHtml(k,g){
   var a=!!S.acik[k],st=str(k),V=R[k],ad=ADI[k]||(FON[k]&&FON[k][1].replace(/\s*\(hisse\)/,""))||k,s=fiyat(k),fd=grup(k)===2?4:2;
   var bos=!SP.P[k]||!SP.P[k].length,yuk=bos&&!yuklendi(k),yok=bos||!!(V&&V.yok),ozet='<span style="color:#8b8fa8;font-weight:400">analiz yükleniyor…</span>',gov="";
@@ -375,7 +419,7 @@ function kartHtml(k,g){
   else if(V&&!V.ok&&!V.yok){ozet='<span style="color:#8b8fa8;font-weight:400">Analiz açılamadı · sekmeye yeniden gir</span>'}
   else if(V&&V.ok){var d=V.v.rows[0],sr=stratejiSatirlari(k,V.v,st);
     ozet='<span style="color:'+(sr.ozet?sr.ozet.c:d.col)+'">'+esc(sr.ozet?sr.ozet.t:d.txt)+'</span>';
-    if(a){var body=poz(k,g)+'<div class="azr" style="border-color:'+d.col+';background:'+d.col+'22"><i>'+esc(d.ic)+'</i><div><div class="e">'+esc(d.lab)+'</div>'+d.html+'</div></div>'+sr.h;
+    if(a){var body=poz(k,g)+'<div class="azr" style="border-color:'+d.col+';background:'+d.col+'22"><i>'+esc(d.ic)+'</i><div><div class="e">'+esc(d.lab)+'</div>'+d.html+'</div></div>'+(grup(k)===0?mumHtml(k):'')+sr.h;
       V.v.rows.slice(1).forEach(function(r){body+='<div class="azr" style="border-color:'+r.col+';background:'+r.col+'22"><i>'+esc(r.ic)+'</i><div><div class="e">'+esc(r.lab)+'</div>'+r.html+'</div></div>'});
       gov=body+'<button class="azbt" type="button" data-tam="'+k+'">Tüm analiz ve grafik ›</button><div id="azt-'+k+'"></div>'}}
   if(a&&!gov)gov=poz(k,g);
