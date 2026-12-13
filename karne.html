@@ -170,14 +170,14 @@ function grafikHtml(k,s){var t=NS(s.tek||{}),TUM=t.seri||[];if(TUM.length<2)retu
   var lg='<div style="margin-top:4px;font-size:11.5px;display:flex;gap:10px;flex-wrap:wrap"><span style="color:#a594ff">━ Fiyat</span><span style="color:#4fc3f7">━ '+(KIS?"20":"50")+' g. basit ort.</span><span style="color:#ff9f43">━ '+(KIS?"50":"200")+' g. basit ort.</span><span style="color:#4ade80">▮ alım bölgesi</span>'+(KIS?'':'<span style="color:#22c55e">▮ 2. alım</span><span style="color:#4fc3f7">┅ kırılım</span>')+'</div><div style="display:none"></div>';
   var ml="";if(mal>0&&fy>0){var kz=(fy/mal-1)*100;ml='<div style="font-size:12.5px;margin-top:6px;color:var(--mut)">Senin maliyetin: <b style="color:var(--tx)">'+f2(mal)+' TL</b> ('+(kz>=0?"+":"−")+"%"+Math.abs(kz).toFixed(1).replace(".",",")+')'+(t.h1>fy?' · Hedef 1\'e uzaklık: %'+((t.h1/fy-1)*100).toFixed(1).replace(".",","):'')+(t.risk>0&&fy>t.risk?' · Risk çizgisine: %'+((1-t.risk/fy)*100).toFixed(1).replace(".",","):'')+'</div>';}
   return'<div class="gr"><div class="grh"><span>Fiyat grafiği</span><span>'+ar+'</span></div>'+g+lg+'</div>';}
-function acHtml(k,s){var ks=s.vade==="kisa",ic=tekHtml(k,s.tek,s.price0||s.price)+uzunHtml(s.uzun)+(ks?frHtml(s.frapor,true):byHtml(s.byorum,s.kap)+kapHtml(s.kap));if(!ic)return"";
-  var d=s.tek&&DUR[s.tek.durum],g=s.uzun&&GOR[s.uzun.gor],b="";
+function acHtml(k,s){var ks=s.vade==="kisa",ic=tekHtml(k,s.tek,s.price0||s.price)+(KUT?"":uzunHtml(s.uzun))+(ks?frHtml(s.frapor,true):byHtml(s.byorum,s.kap)+kapHtml(s.kap));if(!ic)return"";
+  var d=s.tek&&DUR[s.tek.durum],g=!KUT&&s.uzun&&GOR[s.uzun.gor],b="";
   if(d)b+='<span class="bd" style="color:'+d[1]+'">'+d[0]+'</span>';
   if(g)b+='<span class="bd" style="color:'+g[1]+'">'+((s.uzun&&s.uzun.tur==="kisa")?"Kısa vade: ":"Uzun vade: ")+g[0]+'</span>';
   var ny=(s.kap||[]).filter(function(x){return yeniMi(x.d)&&x.o;}).length;if(ny)b+='<span class="bd" style="color:var(--p)">KAP: '+ny+' önemli yeni</span>';
   if(frYeni(s.frapor))b+='<span class="bd" style="color:var(--p)">Yeni finansal rapor</span>';
   if(yeniBil(s.byorum,s.kap))b+='<span class="bd" style="color:var(--p)">Yeni bilanço</span>';
-  return'<details class="ac" data-ac="'+esc(k)+'"'+(ACIK[k]?" open":"")+'><summary><span style="display:flex;gap:6px;flex-wrap:wrap">'+(b||"Seviyeler ve uzun vade")+'</span><span class="gs"></span></summary>'+ic+'</details>';}
+  return'<details class="ac" data-ac="'+esc(k)+'"'+(ACIK[k]?" open":"")+'><summary><span style="display:flex;gap:6px;flex-wrap:wrap">'+(b||(KUT?"Seviyeler":"Seviyeler ve uzun vade"))+'</span><span class="gs"></span></summary>'+ic+'</details>';}
 var NOTES={};try{NOTES=JSON.parse(localStorage.getItem("bist-karne-notlar")||"{}")||{};}catch(e){NOTES={};}
 function saveN(){try{localStorage.setItem("bist-karne-notlar",JSON.stringify(NOTES));}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -353,7 +353,7 @@ function load(){
     if(u&&(Date.now()-u.getTime())>5*864e5)document.getElementById("msg").innerHTML='<div class="warn">Veri 5 günden eski. Otomatik güncelleme çalışmıyor olabilir.</div>';
     (KUT?guniciBirlestir(d):ekler()).then(function(){render(d);});
   }).catch(function(){document.getElementById("sub").textContent="";document.getElementById("msg").innerHTML=KUT?'<div class="warn">Kütüphane verisi henüz hazır değil. GitHub’daki “Hisse kutuphanesi” çalışması ilk kez bittikten sonra burada görünecek.</div>':'<div class="warn">Karne verisi okunamadı. İnternetini kontrol et ya da GitHub’daki “Hisse karnesi” çalışmasının en az bir kez yeşil tikle bittiğinden emin ol.</div>';});}
-if(KUT){document.title="Hisse Kütüphanesi";document.getElementById("h1").textContent="Hisse Kütüphanesi";}
+if(KUT){(function(){var f=document.querySelector(".foot");if(f){f.innerHTML=f.innerHTML.replace(/Kısa vadeli hisselerde[\s\S]*?(?=Bu sayfa bir al\/sat)/,"");var d=document.createElement("details");d.className="fotd";d.innerHTML="<summary style=\"font-size:12.5px;color:#cfd0e0;cursor:pointer;padding:6px 0\">ℹ️ Eşikler ve notlar</summary>";f.parentNode.insertBefore(d,f);d.appendChild(f)}})();document.title="Hisse Kütüphanesi";document.getElementById("h1").textContent="Hisse Kütüphanesi";}
 load();
 document.getElementById("bkc").onclick=function(){var t=JSON.stringify(NOTES);var ta=document.getElementById("bk");ta.value=t;ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}try{if(navigator.clipboard)navigator.clipboard.writeText(t);ok=true;}catch(e){}document.getElementById("bkm").textContent=ok?" Kopyalandı.":" Metni elle kopyala.";};
 document.getElementById("bkr").onclick=function(){try{var o=JSON.parse(document.getElementById("bk").value);if(!o||typeof o!="object"||Array.isArray(o))throw 0;NOTES=o;saveN();document.getElementById("bkm").textContent=" Geri yüklendi.";Array.prototype.forEach.call(document.querySelectorAll(".note"),paintNote);}catch(e){document.getElementById("bkm").textContent=" Metin geçersiz.";}};
