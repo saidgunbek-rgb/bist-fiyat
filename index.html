@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <script>try{var _k="bist-takip-v2",_s=JSON.parse(localStorage.getItem(_k)||"null");if(_s&&(_s.a||_s.ab)){delete _s.a;delete _s.ab;localStorage.setItem(_k,JSON.stringify(_s));}localStorage.removeItem("agP");}catch(e){}</script>
-<script>(function(){var mu=/[?&]uygulama=(araclar|sepet)/.exec(location.search),a=mu?mu[1]:"",st=false;try{st=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}catch(e){}try{if(a)sessionStorage.setItem("bist-app",a);else if(!st)sessionStorage.removeItem("bist-app");if(!a){var sa=sessionStorage.getItem("bist-app");if(sa==="araclar"||sa==="sepet")a=sa;}}catch(e){}if(a)document.documentElement.setAttribute("data-app",a);document.write('<link rel="manifest" href="'+(a?"manifest-"+a+".json":"manifest.json")+'"><link rel="apple-touch-icon" href="'+(a?"icon-"+a+"-192.png":"icon-192.png")+'">');})();</script>
+<script>(function(){var mu=/[?&]uygulama=(araclar|sepet)/.exec(location.search),a=mu?mu[1]:"",st=false;try{st=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}catch(e){}try{if(a)sessionStorage.setItem("bist-app",a);else if(!st)sessionStorage.removeItem("bist-app");if(!a){var sa=sessionStorage.getItem("bist-app");if(sa==="araclar"||sa==="sepet")a=sa;}}catch(e){}if(a)document.documentElement.setAttribute("data-app",a);if(a){document.write('<style>html[data-app]:not(.apph) body{visibility:hidden}</style>');setTimeout(function(){document.documentElement.classList.add("apph")},2500);}document.write('<link rel="manifest" href="'+(a?"manifest-"+a+".json":"manifest.json")+'"><link rel="apple-touch-icon" href="'+(a?"icon-"+a+"-192.png":"icon-192.png")+'">');})();</script>
 <meta name="theme-color" content="#101317">
 <style>html[data-app] h1,html[data-app] #tb,html[data-app] #sgeri,html[data-app] #sbos,html[data-app] #dipbtn{display:none!important}#yenb{display:none;position:fixed;right:14px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:20px;line-height:1;z-index:60;box-shadow:0 2px 10px rgba(0,0,0,.4)}</style>
 <meta name="robots" content="noindex,nofollow">
@@ -842,6 +842,7 @@ if(history.state&&history.state.sk){try{history.replaceState(null,"");}catch(e){
 ac(null);
 (function(){var m=/[?&]s=([a-z]+)/.exec(location.search);if(m&&SK[m[1]]){ac(m[1],true);try{history.replaceState(null,"","?s="+m[1]);}catch(e){}}})();
 if(APP&&SEC!==APPK)ac(APPK,true);
+document.documentElement.classList.add("apph");
 })();
 </script>
 <script>
