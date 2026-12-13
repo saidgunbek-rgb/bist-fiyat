@@ -131,21 +131,39 @@ function testKart(T,ilk,son,hisse,atlanan){var o=testOzet(T),p=function(a){retur
  +'<div class="m3"><div><span>'+KURAL.tut+' günde bitmeyen</span><b>'+p(o.u)+'</b></div><div><span>Ortalama sonuç</span><b class="'+(ort>=0?"pos":"neg")+'">'+(ort>=0?"+":"")+fx(ort,2)+'R</b></div><div><span>Kârda kapanan</span><b>'+p(o.poz)+'</b></div></div>'
  +'<table><tr><th>Yıl</th><th>İşlem</th><th>3R</th><th>Stop</th><th>Ort.</th></tr>'+yy+'</table>'
  +'<div class="nt">R = işlemin riski (giriş ile stop arası). Stop −1R, hedef +3R sayılır. Yalnızca 3R ve stop sayılırsa başabaş için hedefe ulaşma oranı yaklaşık %25 olmalıdır.<br>Giriş, sinyalden sonraki günün açılış fiyatıdır; aynı gün hem stop hem hedef görülürse stop sayılır. '+KURAL.tut+' işlem gününde sonuçlanmayan işlem o günün kapanışıyla sayılır ve ortalamayı etkiler.<br>Fiyatlar TL cinsindendir (enflasyon dahil nominal). Yalnızca bugünkü BIST 100 listesi test edildi, listeden çıkmış hisseler yoktur. Geçmiş sonuç gelecek için garanti değildir.</div></div>'}
-function ciz(d){var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],T=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="";
+function ciz(d,yedek){var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],T=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="";
  Object.keys(d.stocks).forEach(function(k){var v=d.stocks[k],m=v&&v.d;if(!m||m.length<150){bos++;return}if(v.son!==upd||m[m.length-1][0]!==upd){eski++;return}say++;if(m[0][0]<ilk)ilk=m[0][0];
   var H=hazirla(m);T=T.concat(gecmisTest(H));var n=m.length,bul=null;for(var i=n-1;i>=n-1-KURAL.yasMax&&!bul;i--){var s=sinyal(H,i);if(s){s.k=k;s.yas=n-1-i;bul=s}}
   if(bul){var son=m[n-1][4],gec=false;for(var q=bul.i+1;q<n;q++){if(m[q][3]<=bul.stop||m[q][2]>=bul.hedef){gec=true;break}}if(!gec&&son>bul.stop)L.push({a:bul,H:H,ad:v.ad||ad[k]||""})}});
- if(upd<bek)u+='<div class="uy y">Veri güncel değil: son kapanış verisi '+esc(tarihTr(upd))+'. Daha yeni kapanış henüz gelmedi (resmi tatilse normaldir). Sonuçlar bu tarihe göredir.</div>';
+ if(upd<bek&&!yedek)u+='<div class="uy y">Veri güncel değil: son kapanış verisi '+esc(tarihTr(upd))+'. Daha yeni kapanış henüz gelmedi (resmi tatilse normaldir). Sonuçlar bu tarihe göredir.</div>';
  if(eski)u+='<div class="uy y">'+eski+' hissenin verisi bu tarihte değil, bu hisseler taranmadı.</div>';
  if(d.kismi)u+='<div class="uy y">Veri dosyası kısmi güncellenmiş; eksik hisseler olabilir.</div>';
- uy.innerHTML=u;document.getElementById("alt").textContent="BIST 100 · taranan "+say+" hisse · veri tarihi "+upd.slice(8,10)+"."+upd.slice(5,7)+"."+upd.slice(0,4);
+ uy.innerHTML=u;document.getElementById("alt").textContent="BIST 100 · taranan "+say+" hisse · veri tarihi "+upd.slice(8,10)+"."+upd.slice(5,7)+"."+upd.slice(0,4)+(yedek?" · güncelleniyor…":"");
  L.sort(function(x,y){return x.a.yas-y.a.yas||y.a.hacimKat-x.a.hacimKat});
  var h='<div class="card"><details><summary>Aranan yapı</summary><ul><li>Son 15 mumda yeni bir dip: 40 günün en düşük seviyesi ve dipten önceki tepeden en az %15 düşüş</li><li>Dipte fiyat EMA50 altında (düşüş trendi)</li><li>Güçlü yeşil mum: gövde en az 1× ATR, kapanış mumun üst %30\'unda</li><li>Kapanış son 5 mumun tepesini ve EMA20\'yi yukarı kesiyor</li><li>Hacim, 20 günlük ortalamanın en az 1,2 katı</li><li>Stop: dibin altı (0,1×ATR tampon). Risk %3–%12 arası. Hedef: riskin 3 katı</li></ul></details></div>';
  if(L.length){h+='<div class="ks" style="margin:2px 2px 8px">Son '+(KURAL.yasMax+1)+' işlem gününde sinyal veren, stop ya da hedefe henüz değmemiş '+L.length+' aday:</div>';L.forEach(function(x){h+=adayKart(x.a,x.ad,x.H)})}
  else h+='<div class="card"><div class="bos">Son '+(KURAL.yasMax+1)+' işlem gününde kurala uyan aday yok.<br>Bu sinyal seyrek çıkar, bu normaldir.</div></div>';
  h+=testKart(T,tr(ilk),tr(upd),say);
  kok.innerHTML=h;boyla()}
-function yukle(){var kok=document.getElementById("kok");kok.innerHTML='<div class="bos">Veri yükleniyor…</div>';
- fetch("bist100.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}).then(function(d){if(!d||!d.stocks||!d.updated)throw new Error("beklenmeyen biçim");ciz(d)}).catch(function(e){document.getElementById("uy").innerHTML="";kok.innerHTML='<div class="uy k">Veri hazır değil: BIST 100 verisi okunamadı ('+esc(e.message||e)+').</div><button class="bt2" type="button" id="yen">Yeniden dene</button>';document.getElementById("yen").onclick=yukle;boyla()})}
+/* Veri yukleme: hata gostermez, kendi kendini onarir.
+   - Son basarili veri telefonda saklanir (IndexedDB); sayfa acilinca once o gosterilir ("guncelleniyor"), taze veri gelince degisir.
+   - Yarim/bozuk/zaman asimli indirme kabul edilmez; sonsuza kadar artan aralikla (en cok 30 sn) otomatik denenir.
+   - Internet donunce ya da uygulamaya geri donulunce hemen yeniden denenir.
+   - Adres: panelin Hisse analizi sayfasiyla ayni (raw.githubusercontent.com), olmazsa kendi sitesi. */
+var B100=["https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/bist100.json","bist100.json"],YEDEK_AD="donus-v1";
+function gecerli(d){return!!(d&&d.stocks&&d.updated&&Object.keys(d.stocks).length>=50)}
+function oku(n){var u=B100[n%B100.length]+"?t="+Date.now()+"_"+n,ac=window.AbortController?new AbortController():null,zt=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},45000);
+ return fetch(u,{cache:"no-store",signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text()}).then(function(t){clearTimeout(zt);var d=JSON.parse(t);if(!gecerli(d))throw new Error("eksik veri");return d},function(e){clearTimeout(zt);throw e})}
+function yedekAl(){return new Promise(function(c){try{var q=indexedDB.open(YEDEK_AD,1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onerror=function(){c(null)};q.onsuccess=function(){try{var g=q.result.transaction("k").objectStore("k").get("b100");g.onsuccess=function(){c(gecerli(g.result)?g.result:null)};g.onerror=function(){c(null)}}catch(e){c(null)}}}catch(e){c(null)}})}
+function yedekYaz(d){try{var q=indexedDB.open(YEDEK_AD,1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onsuccess=function(){try{q.result.transaction("k","readwrite").objectStore("k").put(d,"b100")}catch(e){}}}catch(e){}}
+var TAZE=false,SONOK=0,DENE_T=null,SAY=0,GORUNEN=false;
+function dene(){clearTimeout(DENE_T);if(TAZE)return;var n=SAY++;
+ oku(n).then(function(d){TAZE=true;SONOK=Date.now();yedekYaz(d);ciz(d,false);GORUNEN=true}).catch(function(){
+  if(!GORUNEN&&SAY===4){var k=document.getElementById("kok");if(k&&!k.querySelector(".tk"))k.innerHTML='<div class="bos">Veri yükleniyor… Bağlantı yavaş, kendiliğinden denemeye devam ediyor.</div>'}
+  DENE_T=setTimeout(dene,Math.min(30000,1000*Math.pow(2,Math.min(n,5))))})}
+function yeniden(){if(document.visibilityState&&document.visibilityState!=="visible")return;if(TAZE&&Date.now()-SONOK>30*60000){TAZE=false;SAY=0}if(!TAZE)dene()}
+function yukle(){document.getElementById("kok").innerHTML='<div class="bos">Veri yükleniyor…</div>';
+ yedekAl().then(function(c){if(c&&!TAZE){ciz(c,true);GORUNEN=true}});dene()}
+window.addEventListener("online",function(){TAZE=false;yeniden()});document.addEventListener("visibilitychange",yeniden);
 yukle();window.addEventListener("resize",boyla);
 </script></body></html>
