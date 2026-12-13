@@ -367,6 +367,11 @@ function stratejiSatirlari(k,V,st){
     var fb=T["Fibonacci (son 1 yıl)"];if(fb)h+=satir("m","📏","FIBONACCI (SON 1 YIL)",esc(fb.txt))}
   return{h:h,ozet:ozet}}
 /* Son mum: yalniz Sepet'teki hisseler (KTLEV, THYAO). Olculen sekil; al/sat onerisi degildir. Geçmiş oranlar 14 hisse / ~10 yil testinden. */
+/* Beklenen son kapanmis islem gunu (Turkiye saati, hafta sonu haric; 18:30'dan sonra bugun). Resmi tatil bilinmez: tatilde satir 'hazir degil' der, eski mum gosterilmez. */
+var GN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+function beklenen(ms){var t=new Date(ms+108e5),dk=t.getUTCHours()*60+t.getUTCMinutes(),g=t.getUTCDay();var x=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()));
+  if(!(g>=1&&g<=5&&dk>=1110))x=new Date(x.getTime()-864e5);while(x.getUTCDay()===0||x.getUTCDay()===6)x=new Date(x.getTime()-864e5);return x.toISOString().slice(0,10)}
+function gunAd(d){return GN[new Date(d+"T12:00:00Z").getUTCDay()]}
 function tr(d){return d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(0,4)}
 function pc(x){return Math.round(x)}
 function mi(d,i){var r=d[i],o=r[1],h=r[2],l=r[3],c=r[4],g=h-l;return{o:o,h:h,l:l,c:c,g:g,b:Math.abs(c-o),u:h-Math.max(o,c),a:Math.min(o,c)-l,y:c>=o,t:r[0]}}
@@ -391,6 +396,8 @@ function teyitSatir(d,i,sn,sonc){/* i: sekil mumu; sonc: sonraki kapanis (varsa)
   return null}
 function mumHtml(k){
   var d=window.__spO&&window.__spO[k];if(!d||d.length<30)return"";var n=d.length-1,m=mi(d,n);if(!(m.g>0))return"";
+  var E=beklenen(Date.now());
+  if(d[n][0]<E)return '<div class="azr a"><i>🕯️</i><div><div class="e">SON MUM · hazır değil</div><div class="v">'+tr(E)+' ('+gunAd(E)+') mumu henüz veriye girmedi</div><div class="s">En son hazır mum '+tr(d[n][0])+' tarihli; eski olduğu için gösterilmiyor. Mum, borsa kapandıktan sonra akşam botuyla gelir ve ekran kendiliğinden yenilenir. Resmi tatil günü ise bu normaldir.</div></div></div>';
   var f=function(x){return SP.fx(x,2)},av=ort20(d,n),kat=av>0?m.b/av:0,uz=kat>=1.5,sn=sekil(d,n),yp=yerP(d,n),renk=m.y?"yeşil":"kırmızı",col=m.y?"g":"k";
   var ad=sn?SAD[sn]:(m.b<=0?"Doji":(uz?"Uzun ":"")+renk+" mum");if(!sn)ad=ad.charAt(0).toUpperCase()+ad.slice(1);
   var cp=(m.c-m.l)/m.g*100,l2=(cp>=99.5?"Günün en yükseğinde kapandı (%100)":cp<=0.5?"Günün en düşüğünde kapandı (%0)":"Kapanış, günün aralığında %"+pc(cp)+" seviyesinde")+" · "+(m.u/m.g<0.005?"üst fitil yok":"üst fitil aralığın %"+pc(m.u/m.g*100)+"'i")+" · "+(m.a/m.g<0.005?"alt fitil yok":"alt fitil aralığın %"+pc(m.a/m.g*100)+"'i");
@@ -408,7 +415,7 @@ function mumHtml(k){
   var neden="";if(!sn){var w=[];w.push("Çekiç ve kayan yıldız için fitil, gövdenin en az 2 katı olmalı"+(m.b>0?"; burada alt fitil "+SP.fx(m.a/m.b,1)+" kat, üst fitil "+SP.fx(m.u/m.b,1)+" kat":"")+".");
     if(p&&p.b>0)w.push(p.y!==m.y?"Yutan mum için bu mumun gövdesi önceki mumun gövdesini aşmalıydı"+(m.y?" (kapanış "+f(m.c)+", önceki açılış "+f(p.o)+")":" (kapanış "+f(m.c)+", önceki açılış "+f(p.o)+")")+".":"Yutan mum için önceki mumla ters renk gerekir.");
     w.push("Yer: "+yerYaz(yp)+".");neden='<details style="margin-top:4px"><summary style="font-size:11px;color:#8b8fa8">ℹ️ Neden "formasyon yok"?</summary><div class="s" style="margin-top:3px;color:#8b8fa8">'+w.join(" ")+'</div></details>'}
-  return '<div class="azr '+col+'"><i>🕯️</i><div style="flex:1;min-width:0"><div class="e">SON MUM · '+tr(m.t)+'</div><div class="v">'+esc(ad)+'</div><div class="s">'+esc(l2)+(l3?"<br>"+esc(l3):"")+'</div>'+(pv?'<div class="s" style="margin-top:4px">'+esc(pv)+'</div>':"")+'<div style="margin-top:4px">'+ch+'</div>'+on+neden+'<div style="margin-top:6px"><div class="e">Son 8 mum</div>'+seritSvg(d,n)+'</div></div><div style="flex:none">'+mumSvg(m,28,56)+'</div></div>'}
+  return '<div class="azr '+col+'"><i>🕯️</i><div style="flex:1;min-width:0"><div class="e">SON MUM · '+tr(m.t)+' ('+gunAd(m.t)+') · ✅ son işlem günü</div><div class="v">'+esc(ad)+'</div><div class="s">'+esc(l2)+(l3?"<br>"+esc(l3):"")+'</div>'+(pv?'<div class="s" style="margin-top:4px">'+esc(pv)+'</div>':"")+'<div style="margin-top:4px">'+ch+'</div>'+on+neden+'<div style="margin-top:6px"><div class="e">Son 8 mum</div>'+seritSvg(d,n)+'</div></div><div style="flex:none">'+mumSvg(m,28,56)+'</div></div>'}
 
 function kartHtml(k,g){
   var a=!!S.acik[k],st=str(k),V=R[k],ad=ADI[k]||(FON[k]&&FON[k][1].replace(/\s*\(hisse\)/,""))||k,s=fiyat(k),fd=grup(k)===2?4:2;
@@ -456,7 +463,7 @@ function goster(on){try{if(window.__spYenile)window.__spYenile()}catch(e){}docum
 var m=/[?&]bol=(analiz)/.exec(location.search);if(m)goster(true);
 window.addEventListener("message",function(e){if(e.data&&e.data.bolum&&e.source===parent)goster(e.data.bolum==="analiz")});
 var on=setInterval(function(){if(window.__spYuk){clearInterval(on);setTimeout(baslat,800)}},300);setTimeout(function(){clearInterval(on)},120000);
-window.__azTest={R:R,ciz:ciz,tut:tut,baslat:baslat};
+window.__azTest={R:R,ciz:ciz,tut:tut,baslat:baslat,beklenen:beklenen,mumHtml:mumHtml};setInterval(function(){try{ciz()}catch(e){}},60000);
 })();
 </script>
 </body></html>
