@@ -343,7 +343,7 @@ function tara(k,bit){
     var ok=d&&d.getElementById("konce")&&d.querySelectorAll("details.tum table.tb tr").length>=4;
     if(ok){gor++;if(gor>=2){clearInterval(iv);var r=null,sec=null;try{var se=d.getElementById("tsec");sec=se?se.value:null;r=oku(d);if(r)r.dt=b0||null}catch(e){}pool.removeChild(f);bit(sec===k?r:"yok");return}}
     if(Date.now()-t0>45000){clearInterval(iv);try{pool.removeChild(f)}catch(e){}bit(null)}},300)}
-function sira(){if(!aktif&&!kuyruk.length&&!tamK)geriYukle();while(aktif<2&&kuyruk.length){(function(k){yedekle();aktif++;tara(k,function(r){aktif--;ISL[k]=0;if(!aktif&&!kuyruk.length&&!tamK)geriYukle();if(!r&&!RT[k]){RT[k]=1;ISL[k]=1;kuyruk.push(k);sira();return}
+function sira(){if(!aktif&&!kuyruk.length&&!tamK)geriYukle();while(aktif<3&&kuyruk.length){(function(k){yedekle();aktif++;tara(k,function(r){aktif--;ISL[k]=0;if(!aktif&&!kuyruk.length&&!tamK)geriYukle();if(!r&&!RT[k]){RT[k]=1;ISL[k]=1;kuyruk.push(k);sira();return}
   R[k]=r==="yok"?{ok:0,yok:1}:r?{ok:1,v:r}:{ok:0};if(r&&r!=="yok")onb(k,r);ciz();sira()})})(kuyruk.shift())}}
 /* Fiyat dosyalari (analiz, fon-analiz, altin) inerken 'veri yok' yazma: grup bazinda yuklendi mi bak, en fazla 90 sn bekle */
 function yuklendi(k){if(!window.__spYuk)return false;var f=["analiz.json","altin.json","fon-analiz.json"][grup(k)],e=window.__spEks||[];return e.indexOf(f)<0}
@@ -462,7 +462,7 @@ window.__azBas=function(){baslat();if(document.body.classList.contains("ba"))bek
 function goster(on){try{if(window.__spYenile)window.__spYenile()}catch(e){}document.body.classList.toggle("ba",on);if(on){baslat();bekle()}else{clearInterval(bk);acikTam=null;tamK=false;if(!aktif&&!kuyruk.length)geriYukle()}setTimeout(function(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},80)}
 var m=/[?&]bol=(analiz)/.exec(location.search);if(m)goster(true);
 window.addEventListener("message",function(e){if(e.data&&e.data.bolum&&e.source===parent)goster(e.data.bolum==="analiz")});
-var on=setInterval(function(){if(window.__spYuk){clearInterval(on);setTimeout(baslat,800)}},300);setTimeout(function(){clearInterval(on)},120000);
+var on=setInterval(function(){if(window.__spYuk){clearInterval(on);setTimeout(baslat,50)}},300);setTimeout(function(){clearInterval(on)},120000);
 window.__azTest={R:R,ciz:ciz,tut:tut,baslat:baslat,beklenen:beklenen,mumHtml:mumHtml};setInterval(function(){try{ciz()}catch(e){}},60000);
 })();
 </script>
