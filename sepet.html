@@ -207,13 +207,20 @@ $("yy").onclick=function(){try{var a=JSON.parse($("yb").value);if(!Array.isArray
 if(demo)$("demo").innerHTML='<div class="tas">ÖRNEK VERİ · gerçek kaydınız değildir</div>';
 mk();gzOnb();fl();setm("al");
 /* 13.12.2026: Veri dosyalari tek tek, 4 denemeye kadar (sitede, olmazsa GitHub ham adresinden) alinir. Biri alinamasa da digerleri gosterilir; alinamayan 15 sn arayla arka planda yeniden denenir. */
-var RAWB="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/";
+var B=window.__spB={};var RAWB="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/";
 function al(f,n){n=n||0;return fetch((n%2?RAWB:"")+f+"?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){if(n>=3)return null;return new Promise(function(ok){setTimeout(ok,1200*(n+1))}).then(function(){return al(f,n+1)})})}
-var KAY=[["enpara.json",function(j){window.__EP=j}],["fon-analiz.json",function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s)P[k]=s}}],
- ["altin.json",function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]})})}],
- ["analiz.json",function(j){["FROTO","KTLEV","THYAO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d)P[k]=d.map(function(r){return[r[0],r[4]]});var g=(j.gunici||{})[k];if(g&&P[k]&&P[k].length&&g[0]>P[k][P[k].length-1][0])P[k].push([g[0],g[4]])})}],
+var KAY=[["enpara.json",function(j){window.__EP=j}],["fon-analiz.json",function(j){for(var k in FON){var s=(j.stocks[k]||{}).s;if(s){P[k]=s;if(s.length)B[k]=s[s.length-1][0]}}}],
+ ["altin.json",function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d){P[k]=d.map(function(r){return[r[0],r[4]]});if(d.length)B[k]=d[d.length-1][0]}})}],
+ ["analiz.json",function(j){["FROTO","KTLEV","THYAO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d){P[k]=d.map(function(r){return[r[0],r[4]]});if(d.length)B[k]=d[d.length-1][0]}var g=(j.gunici||{})[k];if(g&&P[k]&&P[k].length&&g[0]>P[k][P[k].length-1][0])P[k].push([g[0],g[4]])})}],
  ["nakit-fon-seri.json",function(j){for(var k in FON){if(j.seri&&j.seri[k]&&!(P[k]&&P[k].length>j.seri[k].length))P[k]=j.seri[k]}}]];
 function topla(L2){return Promise.all(L2.map(function(p){return al(p[0]).then(function(j){if(!j)return p;try{p[1](j);return null}catch(e){return p}})})).then(function(r){return r.filter(Boolean)})}
+var DOS=["analiz.json","altin.json","fon-analiz.json","nakit-fon-seri.json","enpara.json"],UU={},mesgul=0;
+function damga(f){return fetch(f+"?t="+Date.now(),{cache:"no-store",headers:{Range:"bytes=0-900"}}).then(function(r){if(!r.ok&&r.status!==206)throw 0;return r.text()}).then(function(t){var m=t.match(/"updatedAt"\s*:\s*"([^"]+)"/)||t.match(/"guncel"\s*:\s*"([^"]+)"/);return m?m[1]:null}).catch(function(){return null})}
+/* Sepet uzun sure acik kalirsa: dosyalar yenilendi mi bak (kucuk istek); yenilendiyse fiyatlari ve analizleri tazele */
+window.__spYenile=function(){if(mesgul||!window.__spYuk)return;mesgul=1;Promise.all(DOS.map(damga)).then(function(v){var ch=false;DOS.forEach(function(f,i){if(v[i]){if(UU[f]&&UU[f]!==v[i])ch=true;UU[f]=v[i]}});if(!ch){mesgul=0;return}
+  return topla(KAY).then(function(eks){window.__spEks=eks.map(function(p){return p[0]});bugunFiyat();hesap();mesgul=0;try{if(window.__azBas)window.__azBas()}catch(e){}})}).catch(function(){mesgul=0})};
+Promise.all(DOS.map(damga)).then(function(v){DOS.forEach(function(f,i){if(v[i]&&!UU[f])UU[f]=v[i]})});
+setInterval(function(){try{window.__spYenile()}catch(e){}},300000);document.addEventListener("visibilitychange",function(){if(!document.hidden){try{window.__spYenile()}catch(e){}}});
 function bugunFiyat(){try{var E=window.__EP;if(!E)return;[["GRAM","GRAMALTIN"],["GGUM","GRAMGUMUS"]].forEach(function(p){var e=E[p[1]],s=P[p[0]];if(!e||!e.alis||!e.satis||!e.zaman||!s||!s.length)return;var t=e.zaman.slice(0,10);if(t>s[s.length-1][0])s.push([t,Math.round((e.alis+e.satis)/2*100)/100])})}catch(x){}}
 topla(KAY).then(function(eks){window.__spEks=eks.map(function(p){return p[0]});window.__spYuk=true;bugunFiyat();
  if(demo){function z(k,t,a,o){var p=pr(k,t);return{t:"al",k:k,d:t,a:a,f:Math.round(p*100000)/100000}}
@@ -299,7 +306,7 @@ isaret();try{new MutationObserver(isaret).observe(document.body,{childList:true,
 <div id="anlz"></div><div id="azs" aria-hidden="true"></div>
 <script>(function(){
 /* 13.12.2026: Sepet · Analiz sekmesi. Elindeki her kalem icin analiz sayfasinin urettigi degerleri (yeniden hesaplamadan) kart olarak gosterir. */
-var SP=window.__sp,FON=window.FON||{},KEY="sepet-anl-v1",root=document.getElementById("anlz"),pool=document.getElementById("azs");
+var B=window.__spB=window.__spB||{};var SP=window.__sp,FON=window.FON||{},KEY="sepet-anl-v1",root=document.getElementById("anlz"),pool=document.getElementById("azs");
 if(!SP||!root||!pool)return;
 function ST(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return{}}}
 var S=ST();S.acik=S.acik||{};S.str=S.str||{};
@@ -311,10 +318,14 @@ function grup(k){if(k==="GRAM"||k==="GGUM")return 1;if(FON[k]&&/hisse/.test(FON[
 function url(k){var g=grup(k),q="&s="+encodeURIComponent(k)+"&em=1&v="+Date.now();return g===1?"analiz.html?k=altin"+q:g===0?"analiz.html?x=1"+q:"analiz.html?k=fon"+q}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function tut(){var o={},RA=SP.RA,L=SP.L||[];L.forEach(function(x){if(x.t!=="al"&&x.t!=="esit")return;var q=RA&&RA.has(x)?RA.get(x):x.a;if(q>1e-9){var g=o[x.k]||(o[x.k]={a:0,c:0});g.a+=q;g.c+=q*x.f}});return o}
-var R={},RT={},ISL={},kuyruk=[],aktif=0,YED=null,SK=["fon-sec","altin-sec","analiz-sec","hisse-sec"];
+var CK="sepet-anl-c2",STL={},R={},RT={},ISL={},kuyruk=[],aktif=0,YED=null,SK=["fon-sec","altin-sec","analiz-sec","hisse-sec"];
 /* Arka plan okumasi panelin 'en son baktigin kalem' secimini degistirmesin: okumadan once yedekle, bitince geri yukle */
 function yedekle(){if(YED)return;YED={};SK.forEach(function(a){try{YED[a]=localStorage.getItem(a)}catch(e){YED[a]=null}})}
 function geriYukle(){if(!YED)return;SK.forEach(function(a){try{if(YED[a]==null)localStorage.removeItem(a);else localStorage.setItem(a,YED[a])}catch(e){}});YED=null}
+/* Son okunan analiz bu cihazda saklanir; yalniz fiyat dosyasindaki son gunden eski degilse gosterilir (eski veri gosterilmez) */
+function onb(k,r){try{var c=JSON.parse(localStorage.getItem(CK)||"{}")||{};c[k]=r;localStorage.setItem(CK,JSON.stringify(c))}catch(e){}}
+function eski(k){var V=R[k];if(!(V&&V.ok))return false;if(!window.__spYuk||!B[k])return true;return V.v.dt!==B[k]}
+(function(){try{var c=JSON.parse(localStorage.getItem(CK)||"{}")||{};for(var k in c){if(c[k]&&c[k].rows&&c[k].rows.length)R[k]={ok:1,v:c[k]}}}catch(e){}})();
 function renkSin(c){return c==="up"?"g":c==="dn"?"k":"n"}
 function satir(c,ic,e,v,alt){return '<div class="azr '+c+'"><i>'+ic+'</i><div><div class="e">'+esc(e)+'</div><div class="v">'+v+(alt?'<div class="s">'+alt+'</div>':'')+'</div></div></div>'}
 function oku(d){
@@ -327,12 +338,13 @@ function oku(d){
     T[ad]={mt:mt?mt.textContent.replace(/[()]/g,"").trim():"",txt:td[1].innerHTML.replace(/<br\s*\/?>/g," · ").replace(/<[^>]+>/g,"").trim(),cls:sc}});
   return{rows:rows,T:T}}
 function tara(k,bit){
-  var f=document.createElement("iframe");f.style.cssText="width:390px;height:900px;border:0";f.setAttribute("title","tara-"+k);pool.appendChild(f);f.src=url(k);
+  var b0=B[k],f=document.createElement("iframe");f.style.cssText="width:390px;height:900px;border:0";f.setAttribute("title","tara-"+k);pool.appendChild(f);f.src=url(k);
   var t0=Date.now(),gor=0,iv=setInterval(function(){var d=null;try{d=f.contentDocument}catch(e){}
     var ok=d&&d.getElementById("konce")&&d.querySelectorAll("details.tum table.tb tr").length>=4;
-    if(ok){gor++;if(gor>=3){clearInterval(iv);var r=null,sec=null;try{var se=d.getElementById("tsec");sec=se?se.value:null;r=oku(d)}catch(e){}pool.removeChild(f);bit(sec===k?r:"yok");return}}
-    if(Date.now()-t0>45000){clearInterval(iv);try{pool.removeChild(f)}catch(e){}bit(null)}},400)}
-function sira(){if(!aktif&&!kuyruk.length&&!tamK)geriYukle();while(aktif<1&&kuyruk.length){(function(k){yedekle();aktif++;tara(k,function(r){aktif--;ISL[k]=0;if(!aktif&&!kuyruk.length&&!tamK)geriYukle();if(!r&&!RT[k]){RT[k]=1;ISL[k]=1;kuyruk.push(k);sira();return}R[k]=r==="yok"?{ok:0,yok:1}:r?{ok:1,v:r}:{ok:0};ciz();sira()})})(kuyruk.shift())}}
+    if(ok){gor++;if(gor>=2){clearInterval(iv);var r=null,sec=null;try{var se=d.getElementById("tsec");sec=se?se.value:null;r=oku(d);if(r)r.dt=b0||null}catch(e){}pool.removeChild(f);bit(sec===k?r:"yok");return}}
+    if(Date.now()-t0>45000){clearInterval(iv);try{pool.removeChild(f)}catch(e){}bit(null)}},300)}
+function sira(){if(!aktif&&!kuyruk.length&&!tamK)geriYukle();while(aktif<2&&kuyruk.length){(function(k){yedekle();aktif++;tara(k,function(r){aktif--;ISL[k]=0;if(!aktif&&!kuyruk.length&&!tamK)geriYukle();if(!r&&!RT[k]){RT[k]=1;ISL[k]=1;kuyruk.push(k);sira();return}
+  R[k]=r==="yok"?{ok:0,yok:1}:r?{ok:1,v:r}:{ok:0};if(r&&r!=="yok")onb(k,r);ciz();sira()})})(kuyruk.shift())}}
 /* Fiyat dosyalari (analiz, fon-analiz, altin) inerken 'veri yok' yazma: grup bazinda yuklendi mi bak, en fazla 90 sn bekle */
 function yuklendi(k){if(!window.__spYuk)return false;var f=["analiz.json","altin.json","fon-analiz.json"][grup(k)],e=window.__spEks||[];return e.indexOf(f)<0}
 function fiyat(k){var s=SP.son(k);return s==null?null:s}
@@ -359,6 +371,7 @@ function kartHtml(k,g){
   var bos=!SP.P[k]||!SP.P[k].length,yuk=bos&&!yuklendi(k),yok=bos||!!(V&&V.yok),ozet='<span style="color:#8b8fa8;font-weight:400">analiz yükleniyor…</span>',gov="";
   if(yuk){if(window.__spYuk)ozet='<span style="color:#8b8fa8;font-weight:400">fiyat verisi alınamadı · yeniden deneniyor…</span>'}
   else if(yok){ozet='<span style="color:#8b8fa8;font-weight:400">Bu kalem için teknik analiz verisi yok</span>'}
+  else if(V&&V.bek||eski(k)){ozet='<span style="color:#8b8fa8;font-weight:400">veri güncelleniyor…</span>'}
   else if(V&&!V.ok&&!V.yok){ozet='<span style="color:#8b8fa8;font-weight:400">Analiz açılamadı · sekmeye yeniden gir</span>'}
   else if(V&&V.ok){var d=V.v.rows[0],sr=stratejiSatirlari(k,V.v,st);
     ozet='<span style="color:'+(sr.ozet?sr.ozet.c:d.col)+'">'+esc(sr.ozet?sr.ozet.t:d.txt)+'</span>';
@@ -380,7 +393,7 @@ function ciz(z){if(z)lastH="";
   window.scrollTo(0,y)}
 function baslat(){
   var T=tut(),keys=Object.keys(T).filter(function(k){return T[k].a>1e-9});
-  if(window.__spYuk)keys.forEach(function(k){if(SP.P[k]&&SP.P[k].length&&!(R[k]&&(R[k].ok||R[k].yok))&&kuyruk.indexOf(k)<0&&!ISL[k]){ISL[k]=1;kuyruk.push(k)}});
+  if(window.__spYuk)keys.forEach(function(k){if(SP.P[k]&&SP.P[k].length&&(!(R[k]&&(R[k].ok||R[k].yok))||eski(k))&&kuyruk.indexOf(k)<0&&!ISL[k]){ISL[k]=1;kuyruk.push(k)}});
   ciz();sira()}
 function tamAc(k,sessiz){
   var box=document.getElementById("azt-"+k);if(!box)return;acikTam=k;
@@ -394,9 +407,11 @@ root.addEventListener("click",function(e){
   var h=e.target.closest("[data-ac]");if(h){var k2=h.getAttribute("data-ac");if(S.acik[k2]){delete S.acik[k2];if(acikTam===k2)acikTam=null}else S.acik[k2]=1;kaydet();ciz(1)}});
 var bk=null;
 function bekle(){clearInterval(bk);var n=0;bk=setInterval(function(){n++;baslat();if((window.__spYuk&&!(window.__spEks||[]).length)||n>400)clearInterval(bk)},500)}
-function goster(on){document.body.classList.toggle("ba",on);if(on){baslat();bekle()}else{clearInterval(bk);acikTam=null;tamK=false;if(!aktif&&!kuyruk.length)geriYukle()}setTimeout(function(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},80)}
+window.__azBas=function(){baslat();if(document.body.classList.contains("ba"))bekle()};
+function goster(on){try{if(window.__spYenile)window.__spYenile()}catch(e){}document.body.classList.toggle("ba",on);if(on){baslat();bekle()}else{clearInterval(bk);acikTam=null;tamK=false;if(!aktif&&!kuyruk.length)geriYukle()}setTimeout(function(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},80)}
 var m=/[?&]bol=(analiz)/.exec(location.search);if(m)goster(true);
 window.addEventListener("message",function(e){if(e.data&&e.data.bolum&&e.source===parent)goster(e.data.bolum==="analiz")});
+var on=setInterval(function(){if(window.__spYuk){clearInterval(on);setTimeout(baslat,800)}},300);setTimeout(function(){clearInterval(on)},120000);
 window.__azTest={R:R,ciz:ciz,tut:tut,baslat:baslat};
 })();
 </script>
