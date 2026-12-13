@@ -98,4 +98,46 @@ function ciz(){var H=D.hisseler,K=Object.keys(H),gec=K.filter(function(k){return
   document.getElementById("ana").innerHTML=h;}
 document.getElementById("ara").oninput=function(){var q=this.value.trim().toUpperCase(),el=document.getElementById("sonuc");if(!D||!q){el.innerHTML="";return;}var K=Object.keys(D.hisseler).filter(function(k){return k.indexOf(q)===0;}).slice(0,8);el.innerHTML=K.length?K.map(function(k){return satir(k,D.hisseler[k],1);}).join(""):'<div class="card mut">Bu kodla taranmış hisse yok (temettü verisi doğrulanamamış olabilir).</div>';};
 fetch("temettu.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){D=j;ciz();}).catch(function(){document.getElementById("sub").textContent="Veri henüz hazır değil. Temettü botu çalıştıktan sonra burada görünür.";});
-</script></body></html>
+</script><script>
+/* "Önce bunlara bak": sayfanın kendi yazdığı bilgilerden derlenir, hiçbir sayı yeniden hesaplanmaz. Bulunamayan satır gösterilmez. */
+(function(){
+var AY={"Ocak":1,"Şubat":2,"Mart":3,"Nisan":4,"Mayıs":5,"Haziran":6,"Temmuz":7,"Ağustos":8,"Ağusto":8,"Eylül":9,"Ekim":10,"Kasım":11,"Aralık":12};
+function esc(t){return String(t).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function tarih(t){var m=/(\d{1,2}) ([A-Za-zÇĞİÖŞÜçğıöşü]+) (\d{4})/.exec(t||"");if(!m||!AY[m[2]])return null;return m[3]*10000+AY[m[2]]*100+ +m[1]}
+function satir(ic,rk,et,de){return '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:6px 0;border-radius:10px;background:'+rk+'22;border-left:5px solid '+rk+'"><div style="font-size:18px">'+ic+'</div><div><div style="font-size:11.5px;color:#aab4d6">'+et+'</div><div style="font-size:14.5px;font-weight:700;color:#fff;line-height:1.4">'+de+'</div></div></div>'}
+function kart(R,nt){var el=document.getElementById("konce"),s=document.getElementById("sub");
+ if(!R.length){if(el)el.style.display="none";return}
+ if(!el){el=document.createElement("div");el.id="konce";s.parentNode.insertBefore(el,s.nextSibling)}
+ var h='<div style="font-weight:800;font-size:14px;color:#fbbf24;margin-bottom:8px">🎯 ÖNCE BUNLARA BAK</div>';
+ R.forEach(function(r){h+=satir(r[0],r[1],r[2],r[3])});
+ h+='<div style="font-size:11px;line-height:1.45;color:#8b8fa8;margin-top:6px">'+nt+' Bunlar bilgidir, al/sat önerisi değildir.</div>';
+ el.style.cssText="display:block;margin:10px 0;padding:12px;border-radius:14px;background:#10131f;border:2px solid #fbbf24";if(el.innerHTML!==h)el.innerHTML=h}
+function izle(f){var n=0,t=null;function yap(){try{f()}catch(e){}}
+ function plan(){clearTimeout(t);t=setTimeout(yap,150)}
+ try{new MutationObserver(plan).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ yap();[600,1800,4000].forEach(function(ms){setTimeout(yap,ms)})}
+window.__onceKart=function(tip){izle(tip==="temettu"?temettu:nakit)};
+function temettu(){var R=[],H=[].slice.call(document.querySelectorAll("h2")),tk=[],tam=[],tamH=null;
+ [].slice.call(document.querySelectorAll(".card")).forEach(function(k){var h=null;H.forEach(function(x){if(x.compareDocumentPosition(k)&4)h=x});if(!h)return;
+  if(/Üç şartı da sağlayanlar/.test(h.textContent)){tam.push(k);tamH=h}else if(/Takip ettiklerim/.test(h.textContent))tk.push(k)});
+ var hd=H.filter(function(h){return /Üç şartı da sağlayanlar/.test(h.textContent)})[0],say=hd?/\((\d+)\)/.exec(hd.textContent):null;
+ function kod(k){var e=k.querySelector(".ust .k");return e?e.textContent.trim():""}
+ if(hd&&say){var tl=tam.map(kod).filter(Boolean);R.push(["🏆",say[1]==="0"?"#9a9cb4":"#7ee2a8","ÜÇ ŞARTI DA SAĞLAYAN",say[1]==="0"?"şu an yok":say[1]+" hisse"+(tl.length?": "+tl.slice(0,8).map(esc).join(", ")+(tl.length>8?" …":""):"")])}
+ if(tk.length){var c={0:0,1:0,2:0,3:0};tk.forEach(function(k){var u=k.querySelector(".ust .rz"),m=u&&/(\d)\/3/.exec(u.textContent);if(m)c[m[1]]++});
+  var p=[];[3,2,1,0].forEach(function(i){if(c[i])p.push(c[i]+" hisse "+i+"/3")});
+  if(p.length)R.push(["⭐","#fbbf24","TAKİP ETTİKLERİM · "+tk.length+" hisse",p.join(" · ")]);
+  var en=null;tk.forEach(function(k){var o=k.querySelector(".od");if(!o)return;var sp=o.children,d=tarih(sp[0]?sp[0].textContent:"");if(d&&(!en||d>en.d))en={d:d,k:kod(k),t:[].slice.call(sp).map(function(x){return x.textContent.trim()}).join(" · ")}});
+  if(en)R.push(["💰","#60a5fa","EN SON ÖDEME (takip ettiklerim)",esc((en.k?en.k+" · ":"")+en.t)])}
+ kart(R,"Şartlar: temettü ve yıl sonu fiyatı 5 yıl art arda arttı, son 6 yıl her yıl temettü ödendi.")}
+function nakit(){var R=[],ks=[].slice.call(document.querySelectorAll("#ana .kt"));
+ var g={},sira=[];ks.forEach(function(k){var kd=k.querySelector(".k"),y=k.querySelector(".od.yk .t");if(!kd||!y)return;var d=y.textContent.replace("▶","").replace(/\s+/g," ").trim();if(!g[d]){g[d]=[];sira.push(d)}g[d].push(kd.textContent.trim())});
+ sira.sort(function(a,b){return (tarih(a)||0)-(tarih(b)||0)});
+ if(sira.length)R.push(["🗓️","#60a5fa","SIRADAKİ ÖDEME (program gereği)",sira.map(function(d){return esc(d)+" · "+g[d].map(esc).join(", ")}).join("<br>")]);
+ var L=[];ks.forEach(function(k){var kd=k.querySelector(".k"),ch=k.querySelector(".ch"),o=[].slice.call(k.querySelectorAll(".od")).filter(function(x){return !x.classList.contains("yk")})[0];if(!kd||!o)return;
+  var t=o.querySelector(".t"),v=o.querySelector(".vr");L.push("<b>"+esc(kd.textContent.trim())+"</b>"+(ch?" · "+esc(ch.textContent.trim()):"")+" · "+esc(t?t.textContent.trim():"")+(v?" · "+esc(v.textContent.trim()):""))});
+ if(L.length)R.push(["💵","#7ee2a8","SON ÖDEME · fon, sıklık, tarih, verim",L.join("<br>")]);
+ kart(R,"Sıradaki ödemenin tutarı açıklanmadıysa yazılmaz; ≈ işaretli tutarlar yaklaşıktır.")}
+})();
+</script>
+<script>window.__onceKart("temettu")</script>
+</body></html>
