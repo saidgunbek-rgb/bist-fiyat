@@ -1,0 +1,151 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
+<title>Dönüş Tarayıcısı</title>
+<style>
+:root{--bg:#12131c;--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--r:#f87171;--p:#8b7cf6;--ln:#3a3d55}
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:16px}
+h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f0957a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.fr h1{display:none}body.fr{padding-top:4px}
+.sub{font-size:12.5px;color:var(--mut);margin-bottom:12px;line-height:1.5}
+.uy{border-radius:12px;padding:8px 12px;font-size:12.5px;margin:0 0 10px;line-height:1.5}
+.uy.y{background:#3a3414;border:1px solid var(--y);color:var(--y)}.uy.k{background:#3a1c1c;border:1px solid var(--r);color:#fca5a5}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.card h2{font-size:15.5px;margin:0 0 4px}.ks{font-size:12.3px;color:var(--mut);line-height:1.5;margin:0 0 8px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.tk{font-size:18px;font-weight:700}.ad{font-size:12px;color:var(--mut);margin-top:1px}
+.bd{font-size:12px;font-weight:700;padding:5px 10px;border-radius:14px;white-space:nowrap}
+.bd.g{background:#17372a;color:#86efac}.bd.y{background:#3a3414;color:var(--y)}.bd.b{background:#22303f;color:#bfdbfe}
+svg.gr{width:100%;height:auto;display:block;background:#0b0c10;border-radius:10px;margin:8px 0}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}
+.m3 div{background:var(--card2);border-radius:10px;padding:8px 10px}.m3 span{display:block;font-size:11px;color:var(--mut)}.m3 b{font-size:15px}.m3 small{display:block;font-size:11px;font-weight:600}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.chp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chp i{font-style:normal;font-size:12px;padding:5px 9px;border-radius:12px;background:var(--card2);color:#d5dae0}
+.nt{font-size:11.5px;color:var(--mut);line-height:1.55;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}th,td{padding:6px 4px;text-align:right;border-top:1px solid var(--ln)}th{font-size:11px;color:var(--mut);font-weight:400}th:first-child,td:first-child{text-align:left}
+details summary{cursor:pointer;font-size:15px;font-weight:600;padding:2px 0}details ul{margin:8px 0 0;padding-left:18px;font-size:12.8px;line-height:1.6;color:#d5d5e2}
+.bos{text-align:center;color:var(--mut);font-size:13.5px;line-height:1.6;padding:14px 6px}
+button.bt2{background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 14px;font-size:13px}
+</style></head><body>
+<h1>Dönüş Tarayıcısı</h1>
+<div class="sub" id="alt">BIST 100 · günlük kapanış verisi</div>
+<div id="uy"></div>
+<div id="kok"><div class="bos">Veri yükleniyor…</div></div>
+<script>
+/* Mum: [tarih, acilis, yuksek, dusuk, kapanis, hacim]. Ayni kod Node'da test edildi. */
+var KURAL={atrN:14,emaK:20,emaU:50,govde:1.0,kapanisUst:0.7,hacimK:1.2,hacimN:20,kirN:5,dipPen:15,dipKarsi:40,dusus:0.15,minR:0.03,maxR:0.12,tampon:0.1,sicrama:0.12,sicramaPen:60,hedefR:3,tut:40,yasMax:3};
+function emaDizi(a,n){var k=2/(n+1),o=new Array(a.length),e=a[0];o[0]=e;for(var i=1;i<a.length;i++){e=a[i]*k+e*(1-k);o[i]=e}return o}
+function atrDizi(m,n){var o=new Array(m.length),p=0;for(var i=0;i<m.length;i++){var h=m[i][2],l=m[i][3],pc=i?m[i-1][4]:m[i][4],tr=Math.max(h-l,Math.abs(h-pc),Math.abs(l-pc));if(i<n){p+=tr;o[i]=i===n-1?p/n:null}else{o[i]=(o[i-1]*(n-1)+tr)/n}}return o}
+function hazirla(m){var c=m.map(function(x){return x[4]});return{m:m,e20:emaDizi(c,KURAL.emaK),e50:emaDizi(c,KURAL.emaU),atr:atrDizi(m,KURAL.atrN)}}
+// i. mumda sinyal var mi? Varsa {i,giris,stop,hedef,...}, yoksa null
+function sinyal(H,i){var m=H.m,K=KURAL;if(i<K.dipKarsi+65||i>=m.length)return null;
+ var t=m[i],o=t[1],h=t[2],l=t[3],c=t[4],v=t[5],a=H.atr[i-1];if(!a||!(c>o))return null;
+ if(c-o<K.govde*a)return null;if(h-l<=0||(c-l)/(h-l)<K.kapanisUst)return null;
+ if(c<=H.e20[i])return null;
+ var mh=0;for(var k=i-K.kirN;k<i;k++)mh=Math.max(mh,m[k][2]);if(c<=mh)return null;
+ var vs=0;for(k=i-K.hacimN;k<i;k++)vs+=m[k][5];vs/=K.hacimN;if(!(vs>0)||v<K.hacimK*vs)return null;
+ var j=-1,jl=Infinity;for(k=i-K.dipPen;k<i;k++)if(m[k][3]<jl){jl=m[k][3];j=k}
+ var ml=Infinity;for(k=i-K.dipKarsi;k<i;k++)ml=Math.min(ml,m[k][3]);if(jl>ml)return null;
+ if(m[j][4]>=H.e50[j])return null;
+ var mx=0;for(k=j-K.dipKarsi;k<=j;k++)mx=Math.max(mx,m[k][2]);if(1-jl/mx<K.dusus)return null;
+ for(k=i-K.sicramaPen;k<=i;k++){if(Math.abs(m[k][4]/m[k-1][4]-1)>K.sicrama)return null}
+ var lo=jl;for(k=j;k<=i;k++)lo=Math.min(lo,m[k][3]);var stop=lo-K.tampon*a,r=(c-stop)/c;if(r<K.minR||r>K.maxR)return null;
+ return{i:i,tarih:t[0],giris:c,stop:stop,hedef:c+K.hedefR*(c-stop),risk:r,dip:j,dipTarih:m[j][0],dusus:1-jl/mx,hacimKat:v/vs,govdeKat:(c-o)/a}}
+// Gecmis test: bir hisse icin tum islemler
+function gecmisTest(H){var m=H.m,K=KURAL,out=[],i=K.dipKarsi+65;
+ while(i<m.length-1){var s=sinyal(H,i);if(!s){i++;continue}
+  var g=m[i+1][1],risk=g-s.stop;if(!(risk>0)||risk/g>0.15){i++;continue}
+  var hedef=g+K.hedefR*risk,son=Math.min(i+K.tut,m.length-1),R=null,k=i+1,sonuc="sure";
+  for(;k<=son;k++){var x=m[k];if(k>i+1&&x[1]<=s.stop){R=(x[1]-g)/risk;sonuc="stop";break}
+   if(x[3]<=s.stop){R=-1;sonuc="stop";break}
+   if(x[2]>=hedef){R=K.hedefR;sonuc="hedef";break}}
+  if(R===null){k=son;R=Math.max(-1.5,(m[son][4]-g)/risk);sonuc="sure"}
+  out.push({tarih:s.tarih,R:R,sonuc:sonuc,gun:k-i});i=k+1}
+ return out}
+
+
+var FR=/[?&]frame=/.test(location.search);if(FR)document.body.classList.add("fr");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fx(x,d){return Number(x).toLocaleString("tr-TR",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})}
+function yz(x,d){var v=Number(x)*100;return(v>0?"+":"")+v.toLocaleString("tr-TR",{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d})+"%"}
+function tarihTr(s){try{return new Date(s+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"})}catch(e){return s}}
+function boyla(){if(!FR)return;setTimeout(function(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},60)}
+/* Beklenen son kapanis gunu: hafta ici 20:30'dan sonra bugun, degilse bir onceki is gunu (resmi tatiller bilinmez) */
+function beklenenGun(){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g={};p.forEach(function(x){g[x.type]=x.value});
+ var d=new Date(Date.UTC(+g.year,+g.month-1,+g.day)),dk=(+g.hour%24)*60+(+g.minute),w=d.getUTCDay();
+ if(!(w>=1&&w<=5&&dk>=20*60+30))d.setUTCDate(d.getUTCDate()-1);
+ while(d.getUTCDay()===0||d.getUTCDay()===6)d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10)}
+function grafik(H,s){var m=H.m,n=m.length,EX=14,BAR=34,son=n-1,bas=Math.max(0,son-BAR+1);
+ var W=326,Ht=170,sl=(son-bas+1)+EX,st=(W-8)/sl,bw=Math.max(3,st*0.62),lo=Math.min(s.stop,1e12),hi=s.hedef,k;
+ for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3]);hi=Math.max(hi,m[k][2])}lo*=0.995;hi*=1.005;
+ function y(p){return(Ht-6-(p-lo)/(hi-lo)*(Ht-14)).toFixed(1)}function x(i){return(4+(i-bas)*st+st/2).toFixed(1)}
+ var xz=(+x(s.i)+bw/2).toFixed(1),yh=y(s.hedef),yg=y(s.giris),ys=y(s.stop),o="";
+ o+='<rect x="'+xz+'" y="'+yh+'" width="'+(W-4-xz).toFixed(1)+'" height="'+(yg-yh).toFixed(1)+'" fill="#4caf7d" fill-opacity="0.14"/>';
+ o+='<rect x="'+xz+'" y="'+yg+'" width="'+(W-4-xz).toFixed(1)+'" height="'+(ys-yg).toFixed(1)+'" fill="#e0603f" fill-opacity="0.17"/>';
+ o+='<line x1="'+xz+'" x2="'+(W-4)+'" y1="'+yh+'" y2="'+yh+'" stroke="#4caf7d"/><line x1="'+xz+'" x2="'+(W-4)+'" y1="'+yg+'" y2="'+yg+'" stroke="#d8d4cb"/><line x1="'+xz+'" x2="'+(W-4)+'" y1="'+ys+'" y2="'+ys+'" stroke="#e0603f"/>';
+ for(k=bas;k<=son;k++){var c=m[k],up=c[4]>=c[1],col=up?"#5aa469":"#e0603f",top=y(Math.max(c[1],c[4])),bot=y(Math.min(c[1],c[4])),hh=Math.max(1.5,bot-top);
+  o+='<line x1="'+x(k)+'" x2="'+x(k)+'" y1="'+y(c[2])+'" y2="'+y(c[3])+'" stroke="'+col+'"/><rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+top+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+col+'"/>'}
+ o+='<text x="'+(W-6)+'" y="'+(+yh+12)+'" font-size="10" fill="#cfe9d9" text-anchor="end">HEDEF '+fx(s.hedef)+'</text><text x="'+(W-6)+'" y="'+(+yg-4)+'" font-size="10" fill="#e6e2d9" text-anchor="end">GİRİŞ '+fx(s.giris)+'</text><text x="'+(W-6)+'" y="'+(+ys-4)+'" font-size="10" fill="#f4c9bd" text-anchor="end">STOP '+fx(s.stop)+'</text>';
+ return'<svg class="gr" viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+esc(s.k)+' son mumlar, giriş, stop ve hedef bölgesi">'+o+'</svg>'}
+function neden(H,a){var m=H.m,i=a.i,j=a.dip,K=KURAL,n=m.length,pk=j-K.dipKarsi,k,t=m[i];for(k=j-K.dipKarsi;k<=j;k++)if(m[k][2]>m[pk][2])pk=k;
+ var bas=Math.max(0,pk-6),son=n-1,W=326,HP=190,HV=46,sl=son-bas+1,st=(W-8)/sl,bw=Math.max(2.6,st*0.66),lo=a.stop,hi=a.giris,vm=0;
+ for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3]);hi=Math.max(hi,m[k][2]);vm=Math.max(vm,m[k][5])}lo*=0.985;hi*=1.02;
+ function y(p){return+(HP-4-(p-lo)/(hi-lo)*(HP-12)).toFixed(1)}function x(q){return+(4+(q-bas)*st+st/2).toFixed(1)}function yv(v){return+(HP+8+HV-v/vm*HV).toFixed(1)}
+ var o='',e2='',e5='',lb='';
+ [[a.hedef,"#4caf7d","Hedef (3R) "+fx(a.hedef)],[a.giris,"#d8d4cb","Giriş "+fx(a.giris)],[a.stop,"#e0603f","Stop "+fx(a.stop)]].forEach(function(l){if(l[0]>hi)return;o+='<line x1="4" x2="'+(W-4)+'" y1="'+y(l[0])+'" y2="'+y(l[0])+'" stroke="'+l[1]+'" stroke-dasharray="2 3" stroke-opacity=".8"/>';lb+='<text x="6" y="'+(y(l[0])-3)+'" font-size="9" fill="'+l[1]+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke">'+l[2]+'</text>'});
+ for(k=bas;k<=son;k++){var c=m[k],up=c[4]>=c[1],col=up?"#5aa469":"#e0603f",tp=y(Math.max(c[1],c[4])),bt=y(Math.min(c[1],c[4]));
+  o+='<line x1="'+x(k)+'" x2="'+x(k)+'" y1="'+y(c[2])+'" y2="'+y(c[3])+'" stroke="'+col+'" stroke-width=".8"/><rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+tp+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,bt-tp).toFixed(1)+'" fill="'+col+'"/>';
+  o+='<rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+yv(c[5])+'" width="'+bw.toFixed(1)+'" height="'+(HP+8+HV-yv(c[5])).toFixed(1)+'" fill="'+col+'" fill-opacity=".85"/>';
+  e2+=(k>bas?" ":"")+x(k)+","+y(H.e20[k]);e5+=(k>bas?" ":"")+x(k)+","+y(H.e50[k])}
+ o+=lb+'<polyline points="'+e2+'" fill="none" stroke="#facc15" stroke-width="1.1"/><polyline points="'+e5+'" fill="none" stroke="#8b7cf6" stroke-width="1.1"/>';
+ var av="";for(k=i-20;k<=i;k++){var s2=0,q;for(q=k-20;q<k;q++)s2+=m[q][5];av+=(k>i-20?" ":"")+x(k)+","+yv(1.2*s2/20)}
+ o+='<polyline points="'+av+'" fill="none" stroke="#facc15" stroke-width="1" stroke-dasharray="3 2"/>';
+ function et(px,py,no,txt,col,anc){return'<circle cx="'+px+'" cy="'+py+'" r="6" fill="none" stroke="'+col+'"/><text x="'+px+'" y="'+(py+3)+'" font-size="8.5" fill="'+col+'" text-anchor="middle">'+no+'</text><text x="'+(anc==="end"?px-9:px+9)+'" y="'+(py+3)+'" font-size="9.5" fill="'+col+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke" text-anchor="'+(anc||"start")+'">'+txt+'</text>'}
+ o+=et(x(pk),y(m[pk][2])+10,"1","Tepe "+fx(m[pk][2]),"#e6e6ee","start")+et(x(j),y(m[j][3])+11,"2","Dip "+fx(m[j][3]),"#f4c9bd","end")+et(x(i),y(t[2])-9,"3","Sinyal","#86efac","end");
+ var tk=[0,.33,.66,1].map(function(f){var q=Math.round(bas+f*(son-bas));return'<text x="'+Math.min(W-14,Math.max(14,x(q)))+'" y="'+(HP+HV+22)+'" font-size="8.5" fill="#9a9ab0" text-anchor="middle">'+m[q][0].slice(8,10)+'.'+m[q][0].slice(5,7)+'</text>'}).join("");
+ var svg='<svg class="gr" viewBox="0 0 '+W+' '+(HP+HV+28)+'" role="img" aria-label="'+esc(a.k)+' neden listede: tepe, dip, sinyal mumu, EMA ve hacim">'+o+tk+'<text x="6" y="'+(HP+18)+'" font-size="8.5" fill="#9a9ab0">Hacim (kesik çizgi: ortalamanın 1,2 katı)</text><text x="6" y="12" font-size="9" fill="#facc15">EMA20</text><text x="44" y="12" font-size="9" fill="#a99cf8">EMA50</text></svg>'+(a.hedef>hi?'<div class="nt" style="margin:0 0 4px">Hedef ('+fx(a.hedef)+') bu çizimin dışında kaldı; üstteki grafikte görünür.</div>':'');
+ var atr=H.atr[i-1],pos=(t[4]-t[3])/(t[2]-t[3]),mh=0;for(k=i-K.kirN;k<i;k++)mh=Math.max(mh,m[k][2]);
+ var R=[["Düşüş sonrası taze dip","Dip "+tr(m[j][0]).slice(0,5)+": son 40 günün en düşüğü, tepeden "+yz(-a.dusus,0)+" (şart: en az %15)",a.dusus>=K.dusus],
+  ["Dipte düşüş trendi","Dip günü kapanış "+fx(m[j][4])+", EMA50 "+fx(H.e50[j])+" altında",m[j][4]<H.e50[j]],
+  ["Güçlü yeşil mum","Gövde "+fx(a.govdeKat,1)+"×ATR (şart: en az 1,0); kapanış mumun üst %"+fx((1-pos)*100,0)+"'inde (şart: üst %30)",a.govdeKat>=K.govde&&pos>=K.kapanisUst],
+  ["Yukarı kırılım","Kapanış "+fx(t[4])+", son 5 mumun tepesi "+fx(mh)+" ve EMA20 "+fx(H.e20[i])+" üstünde",t[4]>mh&&t[4]>H.e20[i]],
+  ["Hacim desteği","Hacim ortalamanın "+fx(a.hacimKat,1)+" katı (şart: en az 1,2)",a.hacimKat>=K.hacimK],
+  ["Risk aralığı","Stop "+fx(a.stop)+" (dip altı), risk %"+fx(a.risk*100,1)+" (şart: %3–%12)",a.risk>=K.minR&&a.risk<=K.maxR]];
+ var l=R.map(function(r,q){return'<div style="display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--ln)"><b class="'+(r[2]?"pos":"neg")+'" style="width:16px">'+(r[2]?"✓":"✗")+'</b><div><div style="font-size:13px;font-weight:600">'+(q+1)+' · '+r[0]+'</div><div class="nt" style="margin:1px 0 0">'+r[1]+'</div></div></div>'}).join("");
+ return'<details style="margin-top:8px"><summary style="font-size:13.5px;font-weight:600;padding:6px 0">Neden bu listede?</summary>'+svg+l+'</details>'}
+function adayKart(a,ad,H){var m=H.m,n=m.length,son=m[n-1][4],yas=a.yas,gm=son/a.giris-1,gr=son>a.stop?(a.hedef-son)/(son-a.stop):0,bd,bc,nt;
+ if(yas===0){bd="Yeni";bc="g";nt="Kırılım son kapanışta oldu · 2. kapanış teyidi bekleniyor"}
+ else if(son>=a.giris){bd="Teyitli";bc="b";nt="Kırılımdan "+yas+" gün sonra, kapanış girişin üstünde"}
+ else{bd="Geri çekildi";bc="y";nt="Kırılımdan "+yas+" gün sonra, kapanış girişin altında · stopa kadar yer var"}
+ return'<div class="card"><div class="ch"><div><div class="tk">'+esc(a.k)+'</div><div class="ad">'+esc(ad||"")+'</div></div><div class="bd '+bc+'">'+bd+'</div></div>'
+ +'<div class="ad" style="margin-top:6px">'+nt+'</div>'+grafik(H,a)
+ +'<div class="m3"><div><span>Giriş</span><b>'+fx(a.giris)+'</b><small class="'+(gm>=0?"pos":"neg")+'">şimdi '+fx(son)+' ('+yz(gm)+')</small></div><div><span>Stop</span><b class="neg">'+fx(a.stop)+'</b><small class="neg">'+yz(-a.risk)+'</small></div><div><span>Hedef (3R)</span><b class="pos">'+fx(a.hedef)+'</b><small class="pos">'+yz(a.hedef/a.giris-1)+'</small></div></div>'
+ +'<div class="chp"><i>Düşüş '+yz(-a.dusus,0)+'</i><i>Dip: '+a.dipTarih.slice(8,10)+'.'+a.dipTarih.slice(5,7)+'</i><i>Hacim '+fx(a.hacimKat,1)+'×</i><i>Gövde '+fx(a.govdeKat,1)+'×ATR</i>'+(yas>0?'<i>Güncel kalan 1:'+fx(gr,1)+'</i>':'')+'</div>'
+ +'<div class="nt">Sinyal mumu: '+a.tarih.slice(8,10)+'.'+a.tarih.slice(5,7)+'.'+a.tarih.slice(0,4)+'</div>'+neden(H,a)+'</div>'}
+function tr(t){return t.slice(8,10)+'.'+t.slice(5,7)+'.'+t.slice(0,4)}
+function testOzet(T){var n=T.length,h=0,s=0,u=0,sr=0,poz=0,yil={};T.forEach(function(x){if(x.sonuc==="hedef")h++;else if(x.sonuc==="stop")s++;else u++;sr+=x.R;if(x.R>0)poz++;var y=x.tarih.slice(0,4);yil[y]=yil[y]||{n:0,h:0,s:0,r:0};yil[y].n++;yil[y].r+=x.R;if(x.sonuc==="hedef")yil[y].h++;if(x.sonuc==="stop")yil[y].s++});
+ return{n:n,h:h,s:s,u:u,sr:sr,poz:poz,yil:yil}}
+function testKart(T,ilk,son,hisse,atlanan){var o=testOzet(T),p=function(a){return o.n?fx(100*a/o.n,1)+"%":"–"},ort=o.n?o.sr/o.n:0,
+ yy=Object.keys(o.yil).sort().map(function(y){var v=o.yil[y];return"<tr><td>"+y+"</td><td>"+v.n+"</td><td>"+fx(100*v.h/v.n,0)+"%</td><td>"+fx(100*v.s/v.n,0)+"%</td><td class='"+(v.r>=0?"pos":"neg")+"'>"+(v.r>=0?"+":"")+fx(v.r/v.n,2)+"R</td></tr>"}).join("");
+ return'<div class="card"><h2>📊 Geçmiş test</h2><div class="ks">Aynı kural, '+hisse+' hissede '+esc(ilk)+' – '+esc(son)+' arası günlük veriyle çalıştırıldı.</div>'
+ +'<div class="m3"><div><span>İşlem</span><b>'+o.n+'</b></div><div><span>3R\'ye ulaşan</span><b class="pos">'+p(o.h)+'</b></div><div><span>Stop olan</span><b class="neg">'+p(o.s)+'</b></div></div>'
+ +'<div class="m3"><div><span>'+KURAL.tut+' günde bitmeyen</span><b>'+p(o.u)+'</b></div><div><span>Ortalama sonuç</span><b class="'+(ort>=0?"pos":"neg")+'">'+(ort>=0?"+":"")+fx(ort,2)+'R</b></div><div><span>Kârda kapanan</span><b>'+p(o.poz)+'</b></div></div>'
+ +'<table><tr><th>Yıl</th><th>İşlem</th><th>3R</th><th>Stop</th><th>Ort.</th></tr>'+yy+'</table>'
+ +'<div class="nt">R = işlemin riski (giriş ile stop arası). Stop −1R, hedef +3R sayılır. Yalnızca 3R ve stop sayılırsa başabaş için hedefe ulaşma oranı yaklaşık %25 olmalıdır.<br>Giriş, sinyalden sonraki günün açılış fiyatıdır; aynı gün hem stop hem hedef görülürse stop sayılır. '+KURAL.tut+' işlem gününde sonuçlanmayan işlem o günün kapanışıyla sayılır ve ortalamayı etkiler.<br>Fiyatlar TL cinsindendir (enflasyon dahil nominal). Yalnızca bugünkü BIST 100 listesi test edildi, listeden çıkmış hisseler yoktur. Geçmiş sonuç gelecek için garanti değildir.</div></div>'}
+function ciz(d){var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],T=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="";
+ Object.keys(d.stocks).forEach(function(k){var v=d.stocks[k],m=v&&v.d;if(!m||m.length<150){bos++;return}if(v.son!==upd||m[m.length-1][0]!==upd){eski++;return}say++;if(m[0][0]<ilk)ilk=m[0][0];
+  var H=hazirla(m);T=T.concat(gecmisTest(H));var n=m.length,bul=null;for(var i=n-1;i>=n-1-KURAL.yasMax&&!bul;i--){var s=sinyal(H,i);if(s){s.k=k;s.yas=n-1-i;bul=s}}
+  if(bul){var son=m[n-1][4],gec=false;for(var q=bul.i+1;q<n;q++){if(m[q][3]<=bul.stop||m[q][2]>=bul.hedef){gec=true;break}}if(!gec&&son>bul.stop)L.push({a:bul,H:H,ad:v.ad||ad[k]||""})}});
+ if(upd<bek)u+='<div class="uy y">Veri güncel değil: son kapanış verisi '+esc(tarihTr(upd))+'. Daha yeni kapanış henüz gelmedi (resmi tatilse normaldir). Sonuçlar bu tarihe göredir.</div>';
+ if(eski)u+='<div class="uy y">'+eski+' hissenin verisi bu tarihte değil, bu hisseler taranmadı.</div>';
+ if(d.kismi)u+='<div class="uy y">Veri dosyası kısmi güncellenmiş; eksik hisseler olabilir.</div>';
+ uy.innerHTML=u;document.getElementById("alt").textContent="BIST 100 · taranan "+say+" hisse · veri tarihi "+upd.slice(8,10)+"."+upd.slice(5,7)+"."+upd.slice(0,4);
+ L.sort(function(x,y){return x.a.yas-y.a.yas||y.a.hacimKat-x.a.hacimKat});
+ var h='<div class="card"><details><summary>Aranan yapı</summary><ul><li>Son 15 mumda yeni bir dip: 40 günün en düşük seviyesi ve dipten önceki tepeden en az %15 düşüş</li><li>Dipte fiyat EMA50 altında (düşüş trendi)</li><li>Güçlü yeşil mum: gövde en az 1× ATR, kapanış mumun üst %30\'unda</li><li>Kapanış son 5 mumun tepesini ve EMA20\'yi yukarı kesiyor</li><li>Hacim, 20 günlük ortalamanın en az 1,2 katı</li><li>Stop: dibin altı (0,1×ATR tampon). Risk %3–%12 arası. Hedef: riskin 3 katı</li></ul></details></div>';
+ if(L.length){h+='<div class="ks" style="margin:2px 2px 8px">Son '+(KURAL.yasMax+1)+' işlem gününde sinyal veren, stop ya da hedefe henüz değmemiş '+L.length+' aday:</div>';L.forEach(function(x){h+=adayKart(x.a,x.ad,x.H)})}
+ else h+='<div class="card"><div class="bos">Son '+(KURAL.yasMax+1)+' işlem gününde kurala uyan aday yok.<br>Bu sinyal seyrek çıkar, bu normaldir.</div></div>';
+ h+=testKart(T,tr(ilk),tr(upd),say);
+ kok.innerHTML=h;boyla()}
+function yukle(){var kok=document.getElementById("kok");kok.innerHTML='<div class="bos">Veri yükleniyor…</div>';
+ fetch("bist100.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}).then(function(d){if(!d||!d.stocks||!d.updated)throw new Error("beklenmeyen biçim");ciz(d)}).catch(function(e){document.getElementById("uy").innerHTML="";kok.innerHTML='<div class="uy k">Veri hazır değil: BIST 100 verisi okunamadı ('+esc(e.message||e)+').</div><button class="bt2" type="button" id="yen">Yeniden dene</button>';document.getElementById("yen").onclick=yukle;boyla()})}
+yukle();window.addEventListener("resize",boyla);
+</script></body></html>
