@@ -72,9 +72,9 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 .s0{background:linear-gradient(180deg,#2e2850,#231f3d);border:1px solid #5b4fa8}
 #kkutu{border:1px solid #5b4fa8;border-radius:14px;padding:10px 12px 6px;margin-bottom:10px;background:linear-gradient(180deg,#2e2850 0px,#1b1d2a 600px)}#kkutu #karar>.sec.s0{background:none!important;border:0!important;padding:0!important;margin:0 0 10px!important;border-radius:0}#kkutu>details.tum{margin-bottom:6px}
 
-.kd{display:inline-block;font-weight:800;font-size:15px;letter-spacing:.3px;padding:5px 12px;border-radius:10px;border:1.5px solid;margin:4px 0 6px}
-.ka{font-size:12.5px;color:#f4f4fa;margin-bottom:8px;line-height:1.45}
-.kr{font-size:13px;line-height:1.5;color:#ecebf7;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}.kr b{display:block;font-size:12px;color:#fff;opacity:.85;margin-bottom:1px}
+.kd{display:inline-block;font-weight:800;font-size:14px;letter-spacing:.2px;padding:4px 10px;border-radius:9px;border:1.5px solid;margin:3px 0 4px}
+.ka{font-size:12px;color:#f4f4fa;margin-bottom:6px;line-height:1.35}
+.kr{font-size:12px;line-height:1.4;color:#ecebf7;padding:5px 0;border-top:1px solid rgba(255,255,255,.08)}.kr b{display:block;font-size:12px;color:#fff;opacity:.85;margin-bottom:1px}
 .kg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13px;line-height:1.55}
 .kg span{display:block;font-size:12px;color:#fff;opacity:.85;margin-bottom:2px}.kg b{color:#fff}.kg i{font-style:normal;font-size:11px;color:#fff;opacity:.7}
 .kdm{background:rgba(245,185,66,.08);border:1px solid rgba(245,185,66,.35);border-radius:14px;padding:10px 12px;margin-top:10px}.kdt{font-weight:700;font-size:14px;color:#fcd34d;margin-bottom:6px}.kdh{background:#1b1d2a;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:12.5px;line-height:1.55}.kds{display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:12.5px;line-height:1.45}.kds i{font-style:normal;color:#9a9ab0}.kdn{flex:0 0 22px;height:22px;border-radius:50%;background:#f5b94233;border:1px solid #f5b942;color:#fcd34d;text-align:center;line-height:22px;font-weight:700;font-size:12px}.kdn.x{background:#ef535033;border-color:#ef5350;color:#ff8a87}
@@ -464,17 +464,17 @@ function onceKart(){try{var ek=document.getElementById("konce"),kb=document.getE
  if(m)R.push(["🛡️","#ff8a80","RİSK SINIRI",m[1]+" (1 yıllık dip) altında "+m[2]+" kapanış",""]);
  m=/ilk destek bölgesi (\d[\d.]*,\d{2}) – (\d[\d.]*,\d{2})/.exec(T);
  if(m)R.push(["🧱","#60a5fa","GERİ ÇEKİLİRSE DESTEK",m[1]+" – "+m[2],""]);
- var sv=window.__SV,ch=function(t,c){return'<span style="display:inline-block;margin:4px 6px 0 0;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;background:'+c+'44;border:1px solid '+c+'">'+t+'</span>'};
+ var sv=window.__SV,ch=function(t,c){return'<span style="display:inline-block;margin:3px 5px 0 0;padding:1px 7px;border-radius:7px;font-size:11px;font-weight:700;color:#fff;background:'+c+'44;border:1px solid '+c+'">'+t+'</span>'};
  if(sv&&sv.yok)R.push(["📐","#9a9cb4","SEVİYE KIRILIMI","son 10 günde kırılım yok",""]);
  else if(sv){var zt=sv.gun===0?(MUM==="h"?"son haftalık kapanış":"son kapanış"):sv.gun+" "+(MUM==="h"?"hafta":"gün")+" önce";
   var tx=sv.ad+" ("+f2(sv.p)+") "+(sv.don?(sv.up?"üstüne çıkılmıştı":"altına inilmişti"):(sv.up?"üstü":"altı"))+" · "+zt+(sv.don?". Sonra seviyenin "+(sv.up?"altında":"üstünde")+" kapandı.":"");
   R.push(["📐","#fbbf24","SEVİYE KIRILIMI",tx,ch(sv.TY[0],sv.TY[1])+(sv.HC?ch(sv.HC[0],sv.HC[1]):"")]);}
  if(!R.length){if(ek)ek.style.display="none";return;}
- var h='<div style="font-weight:800;font-size:14px;color:#fbbf24;margin-bottom:8px">🎯 ÖNCE BUNLARA BAK</div>';
- R.forEach(function(r){h+='<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:6px 0;border-radius:10px;background:'+r[1]+'22;border-left:5px solid '+r[1]+'"><div style="font-size:18px">'+r[0]+'</div><div><div style="font-size:11.5px;color:#aab4d6">'+r[2]+'</div><div style="font-size:14.5px;font-weight:700;color:#fff;line-height:1.35">'+r[3]+'</div>'+r[4]+'</div></div>';});
- h+='<div style="font-size:11px;line-height:1.45;color:#8b8fa8;margin-top:6px">'+(sv&&!sv.yok?'Kırılım teyidi: kırılımdan sonra seviyenin aynı tarafında kalan kapanış sayısı (3 ve üstü teyitli); trend teyidinden ayrıdır. '+(sv.HC?'Hacim: kırılım günü, önceki 20 günün ortalamasının kaç katı. ':''):'')+'Seviye kırılımı sadece seviyenin geçilip geçilmediğini gösterir.'+(sv&&sv.pv?' Bugünkü yarım mum sayılmaz.':'')+' Bunlar plan seviyeleridir, al/sat önerisi değildir. Ayrıntılar aşağıda.</div>';
+ var h='<div style="font-weight:800;font-size:12.5px;color:#fbbf24;margin-bottom:4px">🎯 ÖNCE BUNLARA BAK</div>';
+ R.forEach(function(r){h+='<div style="display:flex;gap:8px;align-items:flex-start;padding:5px 8px;margin:4px 0;border-radius:9px;background:'+r[1]+'22;border-left:4px solid '+r[1]+'"><div style="font-size:15px;line-height:1.2">'+r[0]+'</div><div><div style="font-size:10.5px;color:#aab4d6">'+r[2]+'</div><div style="font-size:13px;font-weight:700;color:#fff;line-height:1.3">'+r[3]+'</div>'+r[4]+'</div></div>';});
+ h+='<details style="margin-top:4px"><summary style="font-size:11px;color:#8b8fa8;cursor:pointer">ℹ️ Nasıl okunur?</summary><div style="font-size:11px;line-height:1.4;color:#8b8fa8;margin-top:3px">'+(sv&&!sv.yok?'Kırılım teyidi: kırılımdan sonra seviyenin aynı tarafında kalan kapanış sayısı (3 ve üstü teyitli); trend teyidinden ayrıdır. '+(sv.HC?'Hacim: kırılım günü, önceki 20 günün ortalamasının kaç katı. ':''):'')+'Seviye kırılımı sadece seviyenin geçilip geçilmediğini gösterir.'+(sv&&sv.pv?' Bugünkü yarım mum sayılmaz.':'')+' Bunlar plan seviyeleridir, al/sat önerisi değildir. Ayrıntılar aşağıda.</div></details>';
  if(!ek){ek=document.createElement("div");ek.id="konce";kb.parentNode.insertBefore(ek,kb);}
- ek.style.cssText="display:block;margin:10px 0;padding:12px;border-radius:14px;background:#10131f;border:2px solid #fbbf24";ek.innerHTML=h;
+ ek.style.cssText="display:block;margin:8px 0;padding:8px 10px;border-radius:12px;background:#10131f;border:2px solid #fbbf24";ek.innerHTML=h;
 }catch(e){}}
 
 function teyitKart(){var el=document.getElementById("kteyit");if(!el||!CD||!CI)return;

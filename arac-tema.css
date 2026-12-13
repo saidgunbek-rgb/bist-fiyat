@@ -5,7 +5,9 @@ html[data-tema=fon],html.fonmod{--ta:#43209f;--tb:#6d3fd1}
 html[data-tema=nakit]{--ta:#1f5640;--tb:#2d7a58}
 html[data-tema=endeks]{--ta:#0a5a54;--tb:#0d8a80}
 html{background:#2a2fb8}
-body{background:radial-gradient(90% 40% at 85% 0%,rgba(94,234,212,.35),transparent 60%),radial-gradient(80% 40% at 0% 25%,rgba(167,139,250,.35),transparent 60%),linear-gradient(180deg,#3a2fc8 0%,#2f4bb0 40%,#1f6f8a 100%) fixed!important;color:#fff!important}
+body{background:transparent!important;color:#fff!important}
+/* Arka plan ayri sabit katmanda: kaydirirken her karede yeniden cizilmez (takilma onlenir) */
+body::before{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:radial-gradient(90% 40% at 85% 0%,rgba(94,234,212,.35),transparent 60%),radial-gradient(80% 40% at 0% 25%,rgba(167,139,250,.35),transparent 60%),linear-gradient(180deg,#3a2fc8 0%,#2f4bb0 40%,#1f6f8a 100%);will-change:transform;transform:translateZ(0)}
 a{color:#e0e7ff}
 body>a:first-child,a.geri{display:inline-flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;color:#fff;margin-bottom:6px}
 h1{font-size:22px!important;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 3px 12px rgba(0,0,0,.3);margin:4px 0 2px!important}
