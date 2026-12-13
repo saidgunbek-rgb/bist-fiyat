@@ -1,0 +1,77 @@
+# BIST 100 disindaki en likit 150 hisse icin mum verisi: bist250-ek.json (+ bist250-kontrol.json)
+# Liste: BIST 500'den BIST 100 cikarilir, son 60 gunluk islem hacmi (TL) en yuksek 150 hisse secilir (ayda bir yenilenir).
+# Her hissenin gunluk mumu: kapanis en az iki kaynakta ayni olmali (bist100_veri.py ile ayni dogrulama).
+# bist100.yml ve bist100.json'a dokunmaz; ilk calismalarda 150 hissenin 5 yillik verisi birkac calismaya yayilabilir.
+name: BIST 250 ek hisse verisi
+
+on:
+  schedule:
+    - cron: "27 17 * * 1-5"   # hafta ici 20:27 (Turkiye saati), BIST 100 calismasindan sonra
+    - cron: "37 19 * * 1-5"   # hafta ici 22:37: yedek calisma
+    - cron: "47 6 * * 1-5"    # hafta ici 09:47: sabah yedek calismasi (aksam eksik kalan varsa tamamlar)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bist250
+  cancel-in-progress: false
+
+jobs:
+  bist250:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baglanti kopmalarina karsi tekrar deneme
+        run: |
+          mkdir -p /tmp/ag
+          cat > /tmp/ag/sitecustomize.py <<'PY'
+          import time, socket, http.client, urllib.request, urllib.error
+          _asil = urllib.request.urlopen
+          def _tekrarli(*a, **k):
+              for i in range(4):
+                  try:
+                      return _asil(*a, **k)
+                  except urllib.error.HTTPError as e:
+                      if e.code in (429, 500, 502, 503, 504) and i < 3:
+                          time.sleep(5 * (i + 1)); continue
+                      raise
+                  except (socket.timeout, TimeoutError):
+                      raise   # zaman asimi tekrar edilmez (programin kendi denemesi var); ust uste binen denemeler isi 60 dk'ya tasiyordu
+                  except (urllib.error.URLError, ConnectionError, http.client.HTTPException, OSError):
+                      if i == 3:
+                          raise
+                      time.sleep(3 * (i + 1))
+          urllib.request.urlopen = _tekrarli
+          PY
+          echo "PYTHONPATH=/tmp/ag" >> "$GITHUB_ENV"
+
+      - name: borsapy kur
+        continue-on-error: true
+        run: pip install borsapy 2>&1 | tail -1
+
+      - name: BIST 250 ek listesini sec, mum verisini al, dogrula
+        timeout-minutes: 50
+        env:
+          BUTCE_DK: "44"
+          HISSE_SN: "150"
+          SIRALAMA_DK: "14"
+        run: python3 -u bist250_veri.py
+
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          [ -f bist250-kontrol.json ] && git add bist250-kontrol.json
+          [ -f bist250-ek.json ] && git add bist250-ek.json
+          git diff --cached --quiet && exit 0
+          git commit -m "BIST 250 ek hisse verisi"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
