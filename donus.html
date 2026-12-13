@@ -23,6 +23,11 @@ svg.gr{width:100%;height:auto;display:block;background:#0b0c10;border-radius:10p
 .nt{font-size:11.5px;color:var(--mut);line-height:1.55;margin-top:6px}
 table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}th,td{padding:6px 4px;text-align:right;border-top:1px solid var(--ln)}th{font-size:11px;color:var(--mut);font-weight:400}th:first-child,td:first-child{text-align:left}
 details summary{cursor:pointer;font-size:15px;font-weight:600;padding:2px 0}details ul{margin:8px 0 0;padding-left:18px;font-size:12.8px;line-height:1.6;color:#d5d5e2}
+.ac{padding:0}.ac>details>summary{list-style:none;cursor:pointer;padding:12px 14px;display:block;-webkit-tap-highlight-color:transparent}.ac>details>summary::-webkit-details-marker{display:none}
+.ac .ic{padding:0 14px 14px}.chv{display:inline-block;margin-left:8px;color:var(--mut);font-size:13px;transition:transform .15s}.ac>details[open]>summary .chv,.tc>details[open]>summary .chv{transform:rotate(180deg)}
+.ozt{font-size:12.5px;color:#d5d5e2;margin-top:6px;line-height:1.5}.ozt small{color:var(--mut)}
+.tc{padding:0}.tc>details>summary{list-style:none;cursor:pointer;padding:12px 14px;display:block}.tc>details>summary::-webkit-details-marker{display:none}.tc .ic{padding:0 14px 14px}
+.ornek{background:var(--card2);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12.8px;line-height:1.6;color:#d5d5e2}.ornek b{color:#fff}
 .bos{text-align:center;color:var(--mut);font-size:13.5px;line-height:1.6;padding:14px 6px}
 button.bt2{background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 14px;font-size:13px}
 </style></head><body>
@@ -68,7 +73,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function fx(x,d){return Number(x).toLocaleString("tr-TR",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})}
 function yz(x,d){var v=Number(x)*100;return(v>0?"+":"")+v.toLocaleString("tr-TR",{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d})+"%"}
 function tarihTr(s){try{return new Date(s+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"})}catch(e){return s}}
-function boyla(){if(!FR)return;setTimeout(function(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},60)}
+var BT=null;function boyla(){if(!FR)return;clearTimeout(BT);BT=setTimeout(function(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},60)}
+document.addEventListener("toggle",boyla,true);window.addEventListener("load",boyla);try{new ResizeObserver(boyla).observe(document.body)}catch(e){}
 /* Beklenen son kapanis gunu: hafta ici 20:30'dan sonra bugun, degilse bir onceki is gunu (resmi tatiller bilinmez) */
 function beklenenGun(){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g={};p.forEach(function(x){g[x.type]=x.value});
  var d=new Date(Date.UTC(+g.year,+g.month-1,+g.day)),dk=(+g.hour%24)*60+(+g.minute),w=d.getUTCDay();
@@ -91,7 +97,7 @@ function neden(H,a){var m=H.m,i=a.i,j=a.dip,K=KURAL,n=m.length,pk=j-K.dipKarsi,k
  for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3]);hi=Math.max(hi,m[k][2]);vm=Math.max(vm,m[k][5])}lo*=0.985;hi*=1.02;
  function y(p){return+(HP-4-(p-lo)/(hi-lo)*(HP-12)).toFixed(1)}function x(q){return+(4+(q-bas)*st+st/2).toFixed(1)}function yv(v){return+(HP+8+HV-v/vm*HV).toFixed(1)}
  var o='',e2='',e5='',lb='';
- [[a.hedef,"#4caf7d","Hedef (3R) "+fx(a.hedef)],[a.giris,"#d8d4cb","Giriş "+fx(a.giris)],[a.stop,"#e0603f","Stop "+fx(a.stop)]].forEach(function(l){if(l[0]>hi)return;o+='<line x1="4" x2="'+(W-4)+'" y1="'+y(l[0])+'" y2="'+y(l[0])+'" stroke="'+l[1]+'" stroke-dasharray="2 3" stroke-opacity=".8"/>';lb+='<text x="6" y="'+(y(l[0])-3)+'" font-size="9" fill="'+l[1]+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke">'+l[2]+'</text>'});
+ [[a.hedef,"#4caf7d","Hedef "+fx(a.hedef)],[a.giris,"#d8d4cb","Giriş "+fx(a.giris)],[a.stop,"#e0603f","Stop "+fx(a.stop)]].forEach(function(l){if(l[0]>hi)return;o+='<line x1="4" x2="'+(W-4)+'" y1="'+y(l[0])+'" y2="'+y(l[0])+'" stroke="'+l[1]+'" stroke-dasharray="2 3" stroke-opacity=".8"/>';lb+='<text x="6" y="'+(y(l[0])-3)+'" font-size="9" fill="'+l[1]+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke">'+l[2]+'</text>'});
  for(k=bas;k<=son;k++){var c=m[k],up=c[4]>=c[1],col=up?"#5aa469":"#e0603f",tp=y(Math.max(c[1],c[4])),bt=y(Math.min(c[1],c[4]));
   o+='<line x1="'+x(k)+'" x2="'+x(k)+'" y1="'+y(c[2])+'" y2="'+y(c[3])+'" stroke="'+col+'" stroke-width=".8"/><rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+tp+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,bt-tp).toFixed(1)+'" fill="'+col+'"/>';
   o+='<rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+yv(c[5])+'" width="'+bw.toFixed(1)+'" height="'+(HP+8+HV-yv(c[5])).toFixed(1)+'" fill="'+col+'" fill-opacity=".85"/>';
@@ -102,68 +108,90 @@ function neden(H,a){var m=H.m,i=a.i,j=a.dip,K=KURAL,n=m.length,pk=j-K.dipKarsi,k
  function et(px,py,no,txt,col,anc){return'<circle cx="'+px+'" cy="'+py+'" r="6" fill="none" stroke="'+col+'"/><text x="'+px+'" y="'+(py+3)+'" font-size="8.5" fill="'+col+'" text-anchor="middle">'+no+'</text><text x="'+(anc==="end"?px-9:px+9)+'" y="'+(py+3)+'" font-size="9.5" fill="'+col+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke" text-anchor="'+(anc||"start")+'">'+txt+'</text>'}
  o+=et(x(pk),y(m[pk][2])+10,"1","Tepe "+fx(m[pk][2]),"#e6e6ee","start")+et(x(j),y(m[j][3])+11,"2","Dip "+fx(m[j][3]),"#f4c9bd","end")+et(x(i),y(t[2])-9,"3","Sinyal","#86efac","end");
  var tk=[0,.33,.66,1].map(function(f){var q=Math.round(bas+f*(son-bas));return'<text x="'+Math.min(W-14,Math.max(14,x(q)))+'" y="'+(HP+HV+22)+'" font-size="8.5" fill="#9a9ab0" text-anchor="middle">'+m[q][0].slice(8,10)+'.'+m[q][0].slice(5,7)+'</text>'}).join("");
- var svg='<svg class="gr" viewBox="0 0 '+W+' '+(HP+HV+28)+'" role="img" aria-label="'+esc(a.k)+' neden listede: tepe, dip, sinyal mumu, EMA ve hacim">'+o+tk+'<text x="6" y="'+(HP+18)+'" font-size="8.5" fill="#9a9ab0">Hacim (kesik çizgi: ortalamanın 1,2 katı)</text><text x="6" y="12" font-size="9" fill="#facc15">EMA20</text><text x="44" y="12" font-size="9" fill="#a99cf8">EMA50</text></svg>'+(a.hedef>hi?'<div class="nt" style="margin:0 0 4px">Hedef ('+fx(a.hedef)+') bu çizimin dışında kaldı; üstteki grafikte görünür.</div>':'');
+ var svg='<svg class="gr" viewBox="0 0 '+W+' '+(HP+HV+28)+'" role="img" aria-label="'+esc(a.k)+' neden listede: tepe, dip, sinyal mumu, ortalamalar ve hacim">'+o+tk+'<text x="6" y="'+(HP+18)+'" font-size="8.5" fill="#9a9ab0">Hacim (kesik çizgi: ortalamanın 1,2 katı)</text><text x="6" y="12" font-size="9" fill="#facc15">1 ay ort.</text><text x="60" y="12" font-size="9" fill="#a99cf8">2,5 ay ort.</text></svg>'+(a.hedef>hi?'<div class="nt" style="margin:0 0 4px">Hedef ('+fx(a.hedef)+') bu çizimin dışında kaldı; üstteki grafikte görünür.</div>':'');
  var atr=H.atr[i-1],pos=(t[4]-t[3])/(t[2]-t[3]),mh=0;for(k=i-K.kirN;k<i;k++)mh=Math.max(mh,m[k][2]);
  var R=[["Düşüş sonrası taze dip","Dip "+tr(m[j][0]).slice(0,5)+": son 40 günün en düşüğü, tepeden "+yz(-a.dusus,0)+" (şart: en az %15)",a.dusus>=K.dusus],
-  ["Dipte düşüş trendi","Dip günü kapanış "+fx(m[j][4])+", EMA50 "+fx(H.e50[j])+" altında",m[j][4]<H.e50[j]],
-  ["Güçlü yeşil mum","Gövde "+fx(a.govdeKat,1)+"×ATR (şart: en az 1,0); kapanış mumun üst %"+fx((1-pos)*100,0)+"'inde (şart: üst %30)",a.govdeKat>=K.govde&&pos>=K.kapanisUst],
-  ["Yukarı kırılım","Kapanış "+fx(t[4])+", son 5 mumun tepesi "+fx(mh)+" ve EMA20 "+fx(H.e20[i])+" üstünde",t[4]>mh&&t[4]>H.e20[i]],
+  ["Dipte düşüş trendi","Dip günü kapanış "+fx(m[j][4])+", 2,5 aylık ortalama "+fx(H.e50[j])+" altında",m[j][4]<H.e50[j]],
+  ["Güçlü yeşil mum","Gövde "+fx(a.govdeKat,1)+"× günlük hareket (şart: en az 1,0); kapanış mumun üst %"+fx((1-pos)*100,0)+"'inde (şart: üst %30)",a.govdeKat>=K.govde&&pos>=K.kapanisUst],
+  ["Yukarı kırılım","Kapanış "+fx(t[4])+", son 5 mumun tepesi "+fx(mh)+" ve 1 aylık ortalama "+fx(H.e20[i])+" üstünde",t[4]>mh&&t[4]>H.e20[i]],
   ["Hacim desteği","Hacim ortalamanın "+fx(a.hacimKat,1)+" katı (şart: en az 1,2)",a.hacimKat>=K.hacimK],
   ["Risk aralığı","Stop "+fx(a.stop)+" (dip altı), risk %"+fx(a.risk*100,1)+" (şart: %3–%12)",a.risk>=K.minR&&a.risk<=K.maxR]];
  var l=R.map(function(r,q){return'<div style="display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--ln)"><b class="'+(r[2]?"pos":"neg")+'" style="width:16px">'+(r[2]?"✓":"✗")+'</b><div><div style="font-size:13px;font-weight:600">'+(q+1)+' · '+r[0]+'</div><div class="nt" style="margin:1px 0 0">'+r[1]+'</div></div></div>'}).join("");
  return'<details style="margin-top:8px"><summary style="font-size:13.5px;font-weight:600;padding:6px 0">Neden bu listede?</summary>'+svg+l+'</details>'}
-function adayKart(a,ad,H){var m=H.m,n=m.length,son=m[n-1][4],yas=a.yas,gm=son/a.giris-1,gr=son>a.stop?(a.hedef-son)/(son-a.stop):0,bd,bc,nt;
+function adayKart(a,ad,H,ek){var m=H.m,n=m.length,son=m[n-1][4],yas=a.yas,gm=son/a.giris-1,gr=son>a.stop?(a.hedef-son)/(son-a.stop):0,bd,bc,nt;
  if(yas===0){bd="Yeni";bc="g";nt="Kırılım son kapanışta oldu · 2. kapanış teyidi bekleniyor"}
  else if(son>=a.giris){bd="Teyitli";bc="b";nt="Kırılımdan "+yas+" gün sonra, kapanış girişin üstünde"}
  else{bd="Geri çekildi";bc="y";nt="Kırılımdan "+yas+" gün sonra, kapanış girişin altında · stopa kadar yer var"}
- return'<div class="card"><div class="ch"><div><div class="tk">'+esc(a.k)+'</div><div class="ad">'+esc(ad||"")+'</div></div><div class="bd '+bc+'">'+bd+'</div></div>'
- +'<div class="ad" style="margin-top:6px">'+nt+'</div>'+grafik(H,a)
- +'<div class="m3"><div><span>Giriş</span><b>'+fx(a.giris)+'</b><small class="'+(gm>=0?"pos":"neg")+'">şimdi '+fx(son)+' ('+yz(gm)+')</small></div><div><span>Stop</span><b class="neg">'+fx(a.stop)+'</b><small class="neg">'+yz(-a.risk)+'</small></div><div><span>Hedef (3R)</span><b class="pos">'+fx(a.hedef)+'</b><small class="pos">'+yz(a.hedef/a.giris-1)+'</small></div></div>'
- +'<div class="chp"><i>Düşüş '+yz(-a.dusus,0)+'</i><i>Dip: '+a.dipTarih.slice(8,10)+'.'+a.dipTarih.slice(5,7)+'</i><i>Hacim '+fx(a.hacimKat,1)+'×</i><i>Gövde '+fx(a.govdeKat,1)+'×ATR</i>'+(yas>0?'<i>Güncel kalan 1:'+fx(gr,1)+'</i>':'')+'</div>'
- +'<div class="nt">Sinyal mumu: '+a.tarih.slice(8,10)+'.'+a.tarih.slice(5,7)+'.'+a.tarih.slice(0,4)+'</div>'+neden(H,a)+'</div>'}
+ return'<div class="card ac"><details><summary><div class="ch"><div><div class="tk">'+esc(a.k)+'</div><div class="ad">'+esc(ad||"")+'</div></div><div style="white-space:nowrap"><span class="bd '+bc+'">'+bd+'</span><span class="chv">▾</span></div></div>'
+ +'<div class="ozt">Giriş '+fx(a.giris)+' · Stop '+fx(a.stop)+' · Hedef '+fx(a.hedef)+'<br><small>şimdi '+fx(son)+' ('+yz(gm)+')</small></div></summary><div class="ic">'
+ +'<div class="ad">'+nt+'</div>'+grafik(H,a)
+ +'<div class="m3"><div><span>Giriş</span><b>'+fx(a.giris)+'</b><small class="'+(gm>=0?"pos":"neg")+'">şimdi '+fx(son)+' ('+yz(gm)+')</small></div><div><span>Stop</span><b class="neg">'+fx(a.stop)+'</b><small class="neg">'+yz(-a.risk)+'</small></div><div><span>Hedef (3 kat)</span><b class="pos">'+fx(a.hedef)+'</b><small class="pos">'+yz(a.hedef/a.giris-1)+'</small></div></div>'
+ +'<div class="chp">'+(ek?'<i>BIST 100 dışı</i>':'')+'<i>Düşüş '+yz(-a.dusus,0)+'</i><i>Dip: '+a.dipTarih.slice(8,10)+'.'+a.dipTarih.slice(5,7)+'</i><i>Hacim '+fx(a.hacimKat,1)+'×</i><i>Gövde '+fx(a.govdeKat,1)+'× günlük hareket</i>'+(yas>0?'<i>Şimdi: 1 TL riske '+fx(gr,1)+' TL kazanç</i>':'')+'</div>'
+ +'<div class="nt">Sinyal mumu: '+a.tarih.slice(8,10)+'.'+a.tarih.slice(5,7)+'.'+a.tarih.slice(0,4)+'</div>'+neden(H,a)+'</div></details></div>'}
 function tr(t){return t.slice(8,10)+'.'+t.slice(5,7)+'.'+t.slice(0,4)}
 function testOzet(T){var n=T.length,h=0,s=0,u=0,sr=0,poz=0,yil={};T.forEach(function(x){if(x.sonuc==="hedef")h++;else if(x.sonuc==="stop")s++;else u++;sr+=x.R;if(x.R>0)poz++;var y=x.tarih.slice(0,4);yil[y]=yil[y]||{n:0,h:0,s:0,r:0};yil[y].n++;yil[y].r+=x.R;if(x.sonuc==="hedef")yil[y].h++;if(x.sonuc==="stop")yil[y].s++});
  return{n:n,h:h,s:s,u:u,sr:sr,poz:poz,yil:yil}}
-function testKart(T,ilk,son,hisse,atlanan){var o=testOzet(T),p=function(a){return o.n?fx(100*a/o.n,1)+"%":"–"},ort=o.n?o.sr/o.n:0,
- yy=Object.keys(o.yil).sort().map(function(y){var v=o.yil[y];return"<tr><td>"+y+"</td><td>"+v.n+"</td><td>"+fx(100*v.h/v.n,0)+"%</td><td>"+fx(100*v.s/v.n,0)+"%</td><td class='"+(v.r>=0?"pos":"neg")+"'>"+(v.r>=0?"+":"")+fx(v.r/v.n,2)+"R</td></tr>"}).join("");
- return'<div class="card"><h2>📊 Geçmiş test</h2><div class="ks">Aynı kural, '+hisse+' hissede '+esc(ilk)+' – '+esc(son)+' arası günlük veriyle çalıştırıldı.</div>'
- +'<div class="m3"><div><span>İşlem</span><b>'+o.n+'</b></div><div><span>3R\'ye ulaşan</span><b class="pos">'+p(o.h)+'</b></div><div><span>Stop olan</span><b class="neg">'+p(o.s)+'</b></div></div>'
- +'<div class="m3"><div><span>'+KURAL.tut+' günde bitmeyen</span><b>'+p(o.u)+'</b></div><div><span>Ortalama sonuç</span><b class="'+(ort>=0?"pos":"neg")+'">'+(ort>=0?"+":"")+fx(ort,2)+'R</b></div><div><span>Kârda kapanan</span><b>'+p(o.poz)+'</b></div></div>'
- +'<table><tr><th>Yıl</th><th>İşlem</th><th>3R</th><th>Stop</th><th>Ort.</th></tr>'+yy+'</table>'
- +'<div class="nt">R = işlemin riski (giriş ile stop arası). Stop −1R, hedef +3R sayılır. Yalnızca 3R ve stop sayılırsa başabaş için hedefe ulaşma oranı yaklaşık %25 olmalıdır.<br>Giriş, sinyalden sonraki günün açılış fiyatıdır; aynı gün hem stop hem hedef görülürse stop sayılır. '+KURAL.tut+' işlem gününde sonuçlanmayan işlem o günün kapanışıyla sayılır ve ortalamayı etkiler.<br>Fiyatlar TL cinsindendir (enflasyon dahil nominal). Yalnızca bugünkü BIST 100 listesi test edildi, listeden çıkmış hisseler yoktur. Geçmiş sonuç gelecek için garanti değildir.</div></div>'}
-function ciz(d,yedek){var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],T=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="";
- Object.keys(d.stocks).forEach(function(k){var v=d.stocks[k],m=v&&v.d;if(!m||m.length<150){bos++;return}if(v.son!==upd||m[m.length-1][0]!==upd){eski++;return}say++;if(m[0][0]<ilk)ilk=m[0][0];
-  var H=hazirla(m);T=T.concat(gecmisTest(H));var n=m.length,bul=null;for(var i=n-1;i>=n-1-KURAL.yasMax&&!bul;i--){var s=sinyal(H,i);if(s){s.k=k;s.yas=n-1-i;bul=s}}
-  if(bul){var son=m[n-1][4],gec=false;for(var q=bul.i+1;q<n;q++){if(m[q][3]<=bul.stop||m[q][2]>=bul.hedef){gec=true;break}}if(!gec&&son>bul.stop)L.push({a:bul,H:H,ad:v.ad||ad[k]||""})}});
+function grupTablo(T1,T2,tl){var g=function(ad,A){var o=testOzet(A),f=function(x){return o.n?fx(100*x/o.n,0)+"%":"–"},r=o.n?o.sr/o.n:0;return"<tr><td>"+ad+"</td><td>"+o.n+"</td><td>"+f(o.h)+"</td><td>"+f(o.s)+"</td><td class='"+(r>=0?"pos":"neg")+"'>"+tl(r)+"</td></tr>"};
+ return'<table style="margin-bottom:8px"><tr><th>Grup</th><th>İşlem</th><th>Hedef</th><th>Stop</th><th>İşlem başı*</th></tr>'+g("BIST 100",T1)+g("Ek hisseler",T2)+"</table>"}
+function openKeys(){var o={};try{document.querySelectorAll(".ac > details[open] .tk").forEach(function(e){o["a:"+e.textContent.trim()]=1});if(document.querySelector(".tc > details[open]"))o.t=1}catch(e){}return o}
+function reopen(o){try{document.querySelectorAll(".ac > details").forEach(function(d){var e=d.querySelector(".tk");if(e&&o["a:"+e.textContent.trim()])d.open=true});if(o.t){var t=document.querySelector(".tc > details");if(t)t.open=true}}catch(e){}}
+function testKart(T,ilk,son,hisse,T1,T2){var o=testOzet(T),p=function(x){return o.n?fx(100*x/o.n,0)+"%":"–"},ort=o.n?o.sr/o.n:0,tl=function(r){var v=Math.round(r*1000);return(v>0?"+":"")+v.toLocaleString("tr-TR")+" TL"},
+ yy=Object.keys(o.yil).sort().map(function(y){var v=o.yil[y];return"<tr><td>"+y+"</td><td>"+v.n+"</td><td>"+fx(100*v.h/v.n,0)+"%</td><td>"+fx(100*v.s/v.n,0)+"%</td><td class='"+(v.r>=0?"pos":"neg")+"'>"+tl(v.r/v.n)+"</td></tr>"}).join("");
+ return'<div class="card tc"><details><summary><div class="ch"><div><div class="tk" style="font-size:16px">📊 Geçmiş test</div><div class="ad">'+o.n+' işlem · '+p(o.h)+' hedefe ulaştı · '+p(o.s)+' stop oldu</div></div><span class="chv">▾</span></div></summary><div class="ic">'
+ +'<div class="ks">Bu kural geçmişte çalışsaydı ne olurdu? '+hisse+' hissede '+esc(ilk)+' – '+esc(son)+' arası günlük veriyle denendi. Kuralın sinyal verdiği her gün, hisse ertesi gün açılışta alınmış gibi sayıldı.</div>'
+ +'<div class="m3"><div><span>İşlem sayısı</span><b>'+o.n+'</b></div><div><span>Hedefe ulaştı</span><b class="pos">'+p(o.h)+'</b></div><div><span>Stop oldu</span><b class="neg">'+p(o.s)+'</b></div></div>'
+ +'<div class="m3"><div><span>İkisi de olmadı ('+KURAL.tut+' gün)</span><b>'+p(o.u)+'</b></div><div><span>Kârda kapanan</span><b>'+p(o.poz)+'</b></div><div><span>1.000 TL riske, işlem başı</span><b class="'+(ort>=0?"pos":"neg")+'">'+tl(ort)+'</b></div></div>'
+ +(T2&&T2.length&&T1&&T1.length?grupTablo(T1,T2,tl):'')
+ +'<table><tr><th>Yıl</th><th>İşlem</th><th>Hedef</th><th>Stop</th><th>İşlem başı*</th></tr>'+yy+'</table><div class="nt">* Her işlemde 1.000 TL riske girildiyse ortalama sonuç.</div>'
+ +'<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13.5px;font-weight:600;padding:6px 0">Nasıl okunur? (örnekle)</summary><div class="ornek">'
+ +'<b>Risk:</b> stop\'a kadar kaybedebileceğin tutar. Hisseyi 100 TL\'den aldın, stop 94 TL ise hisse başına riskin 6 TL.<br>'
+ +'<b>Hedef:</b> riskin 3 katı kazanç, yani 18 TL. Hedef 118 TL olur.<br>'
+ +'<b>Stop olursa</b> 6 TL kaybedersin, <b>hedefe ulaşırsa</b> 18 TL kazanırsın. Test bunu geçmişteki her sinyal için yapıp sayıyor.<br><br>'
+ +'<b>Başabaş:</b> 4 işlemden 1\'i hedefe ulaşıp 3\'ü stop olursa: 18 − (3 × 6) = 0. Yani ne kâr ne zarar. Hedefe ulaşma oranı %25\'in üstündeyse kural kazandırır, altındaysa kaybettirir.<br><br>'
+ +'<b>"İkisi de olmadı":</b> '+KURAL.tut+' işlem gününde ne stopa ne hedefe değen işlemler. Bunlar o günün kapanışında satılmış sayıldı.<br>'
+ +'<b>"İşlem başı":</b> her işlemde 1.000 TL riske girdiysen (yani stop olursa 1.000 TL kaybedecek şekilde alım yaptıysan) işlem başına ortalama kâr ya da zarar.</div></details>'
+ +'<div class="nt">Dikkat: İkisi de olmayan işlemler sonucu olduğundan iyi gösterebilir, çünkü TL fiyatlar enflasyonla yükselir. Aynı gün hem stop hem hedef görülürse stop sayıldı. Yalnızca bugünkü listedeki hisseler test edildi; listeden çıkmış hisseler yok. Geçmiş sonuç gelecek için garanti değildir.</div></div></details></div>'}
+function ciz(d,yedek){var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],T=[],T1=[],T2=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="",ekSay=0,ekEski=0,acik=openKeys();
+ Object.keys(d.stocks).forEach(function(k){var v=d.stocks[k],m=v&&v.d;if(!m||m.length<150){if(!v||!v.ek)bos++;return}if(v.son!==upd||m[m.length-1][0]!==upd){if(v.ek)ekEski++;else eski++;return}say++;if(v.ek)ekSay++;if(m[0][0]<ilk)ilk=m[0][0];
+  var H=hazirla(m),gt=gecmisTest(H);T=T.concat(gt);if(v.ek)T2=T2.concat(gt);else T1=T1.concat(gt);var n=m.length,bul=null;for(var i=n-1;i>=n-1-KURAL.yasMax&&!bul;i--){var s=sinyal(H,i);if(s){s.k=k;s.yas=n-1-i;bul=s}}
+  if(bul){var son=m[n-1][4],gec=false;for(var q=bul.i+1;q<n;q++){if(m[q][3]<=bul.stop||m[q][2]>=bul.hedef){gec=true;break}}if(!gec&&son>bul.stop)L.push({a:bul,H:H,ad:v.ad||ad[k]||"",ek:!!v.ek})}});
  if(upd<bek&&!yedek)u+='<div class="uy y">Veri güncel değil: son kapanış verisi '+esc(tarihTr(upd))+'. Daha yeni kapanış henüz gelmedi (resmi tatilse normaldir). Sonuçlar bu tarihe göredir.</div>';
  if(eski)u+='<div class="uy y">'+eski+' hissenin verisi bu tarihte değil, bu hisseler taranmadı.</div>';
  if(d.kismi)u+='<div class="uy y">Veri dosyası kısmi güncellenmiş; eksik hisseler olabilir.</div>';
- uy.innerHTML=u;document.getElementById("alt").textContent="BIST 100 · taranan "+say+" hisse · veri tarihi "+upd.slice(8,10)+"."+upd.slice(5,7)+"."+upd.slice(0,4)+(yedek?" · güncelleniyor…":"");
+ uy.innerHTML=u;document.getElementById("alt").textContent=(d.ekn?"BIST 100 + ek hisseler":"BIST 100")+" · taranan "+say+" hisse"+(d.ekn?" (ek: "+ekSay+"/"+d.ekn+")":"")+" · veri tarihi "+upd.slice(8,10)+"."+upd.slice(5,7)+"."+upd.slice(0,4)+(yedek?" · güncelleniyor…":"");
  L.sort(function(x,y){return x.a.yas-y.a.yas||y.a.hacimKat-x.a.hacimKat});
- var h='<div class="card"><details><summary>Aranan yapı</summary><ul><li>Son 15 mumda yeni bir dip: 40 günün en düşük seviyesi ve dipten önceki tepeden en az %15 düşüş</li><li>Dipte fiyat EMA50 altında (düşüş trendi)</li><li>Güçlü yeşil mum: gövde en az 1× ATR, kapanış mumun üst %30\'unda</li><li>Kapanış son 5 mumun tepesini ve EMA20\'yi yukarı kesiyor</li><li>Hacim, 20 günlük ortalamanın en az 1,2 katı</li><li>Stop: dibin altı (0,1×ATR tampon). Risk %3–%12 arası. Hedef: riskin 3 katı</li></ul></details></div>';
- if(L.length){h+='<div class="ks" style="margin:2px 2px 8px">Son '+(KURAL.yasMax+1)+' işlem gününde sinyal veren, stop ya da hedefe henüz değmemiş '+L.length+' aday:</div>';L.forEach(function(x){h+=adayKart(x.a,x.ad,x.H)})}
+ var h='<div class="card"><details><summary>Aranan yapı</summary><ul><li>Son 15 mumda yeni bir dip: 40 günün en düşük seviyesi ve dipten önceki tepeden en az %15 düşüş</li><li>Dipte fiyat 2,5 aylık ortalamanın altında (düşüş trendi)</li><li>Güçlü yeşil mum: gövde en az 1× günlük hareket, kapanış mumun üst %30\'unda</li><li>Kapanış son 5 mumun tepesini ve 1 aylık ortalamayı yukarı kesiyor</li><li>Hacim, 20 günlük ortalamanın en az 1,2 katı</li><li>Stop: dibin altı (günlük hareketin %10\'u kadar tampon). Risk %3–%12 arası. Hedef: riskin 3 katı</li></ul></details></div>';
+ if(L.length){h+='<div class="ks" style="margin:2px 2px 8px">Son '+(KURAL.yasMax+1)+' işlem gününde sinyal veren, stop ya da hedefe henüz değmemiş '+L.length+' aday:</div>';L.forEach(function(x){h+=adayKart(x.a,x.ad,x.H,x.ek)})}
  else h+='<div class="card"><div class="bos">Son '+(KURAL.yasMax+1)+' işlem gününde kurala uyan aday yok.<br>Bu sinyal seyrek çıkar, bu normaldir.</div></div>';
- h+=testKart(T,tr(ilk),tr(upd),say);
- kok.innerHTML=h;boyla()}
+ h+=testKart(T,tr(ilk),tr(upd),say,T1,T2);
+ kok.innerHTML=h;reopen(acik);boyla()}
 /* Veri yukleme: hata gostermez, kendi kendini onarir.
    - Son basarili veri telefonda saklanir (IndexedDB); sayfa acilinca once o gosterilir ("guncelleniyor"), taze veri gelince degisir.
    - Yarim/bozuk/zaman asimli indirme kabul edilmez; sonsuza kadar artan aralikla (en cok 30 sn) otomatik denenir.
    - Internet donunce ya da uygulamaya geri donulunce hemen yeniden denenir.
    - Adres: panelin Hisse analizi sayfasiyla ayni (raw.githubusercontent.com), olmazsa kendi sitesi. */
-var B100=["https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/bist100.json","bist100.json"],YEDEK_AD="donus-v1";
+var B100=["https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/bist100.json","bist100.json"],B250=["https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/bist250-ek.json","bist250-ek.json"],YEDEK_AD="donus-v1";
 function gecerli(d){return!!(d&&d.stocks&&d.updated&&Object.keys(d.stocks).length>=50)}
-function oku(n){var u=B100[n%B100.length]+"?t="+Date.now()+"_"+n,ac=window.AbortController?new AbortController():null,zt=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},45000);
- return fetch(u,{cache:"no-store",signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text()}).then(function(t){clearTimeout(zt);var d=JSON.parse(t);if(!gecerli(d))throw new Error("eksik veri");return d},function(e){clearTimeout(zt);throw e})}
-function yedekAl(){return new Promise(function(c){try{var q=indexedDB.open(YEDEK_AD,1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onerror=function(){c(null)};q.onsuccess=function(){try{var g=q.result.transaction("k").objectStore("k").get("b100");g.onsuccess=function(){c(gecerli(g.result)?g.result:null)};g.onerror=function(){c(null)}}catch(e){c(null)}}}catch(e){c(null)}})}
-function yedekYaz(d){try{var q=indexedDB.open(YEDEK_AD,1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onsuccess=function(){try{q.result.transaction("k","readwrite").objectStore("k").put(d,"b100")}catch(e){}}}catch(e){}}
-var TAZE=false,SONOK=0,DENE_T=null,SAY=0,GORUNEN=false;
+function gecerliEk(d){return!!(d&&d.stocks&&d.updated&&Object.keys(d.stocks).length>=20)}
+function okuAd(L,n,gec){var u=L[n%L.length]+"?t="+Date.now()+"_"+n,ac=window.AbortController?new AbortController():null,zt=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},45000);
+ return fetch(u,{cache:"no-store",signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.text()}).then(function(t){clearTimeout(zt);var d=JSON.parse(t);if(!gec(d))throw new Error("eksik veri");return d},function(e){clearTimeout(zt);throw e})}
+function oku(n){return okuAd(B100,n,gecerli)}function okuEk(n){return okuAd(B250,n,gecerliEk)}
+function yedekAl(key,gec){key=key||"b100";gec=gec||gecerli;return new Promise(function(c){try{var q=indexedDB.open(YEDEK_AD,1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onerror=function(){c(null)};q.onsuccess=function(){try{var g=q.result.transaction("k").objectStore("k").get(key);g.onsuccess=function(){c(gec(g.result)?g.result:null)};g.onerror=function(){c(null)}}catch(e){c(null)}}}catch(e){c(null)}})}
+function yedekYaz(d,key){try{var q=indexedDB.open(YEDEK_AD,1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onsuccess=function(){try{q.result.transaction("k","readwrite").objectStore("k").put(d,key||"b100")}catch(e){}}}catch(e){}}
+var TAZE=false,SONOK=0,DENE_T=null,SAY=0,GORUNEN=false,BD=null,BDY=false,EK=null,EKT=false,EKS=0,EKTM=null;
+function goster(){if(BD)ciz(birles(BD,EK),BDY)}
+/* Ek hisseler (BIST 100 disi): sessiz, ayri yuklenir. Gelmezse sadece BIST 100 taranir; gelince liste kendiliginden genisler. */
+function ekDene(){clearTimeout(EKTM);if(EKT||EKS>=10)return;var n=EKS++;okuEk(n).then(function(e){EKT=true;EK=e;yedekYaz(e,"ek");goster()}).catch(function(){EKTM=setTimeout(ekDene,Math.min(30000,1000*Math.pow(2,Math.min(n,5))))})}
+function birles(d,e){if(!e||!e.stocks)return d;var st={},ad={},k,b=d.stocks;for(k in b)st[k]=b[k];for(k in(d.adlar||{}))ad[k]=d.adlar[k];var ekn=0;
+ for(k in e.stocks){if(b[k])continue;var v=e.stocks[k];if(!v||!v.d)continue;st[k]={d:v.d,son:v.son,ad:v.ad,ek:1};ekn++}
+ for(k in(e.adlar||{}))if(!ad[k])ad[k]=e.adlar[k];return{stocks:st,adlar:ad,updated:d.updated,kismi:d.kismi,ekn:ekn}}
 function dene(){clearTimeout(DENE_T);if(TAZE)return;var n=SAY++;
- oku(n).then(function(d){TAZE=true;SONOK=Date.now();yedekYaz(d);ciz(d,false);GORUNEN=true}).catch(function(){
+ oku(n).then(function(d){TAZE=true;SONOK=Date.now();yedekYaz(d);BD=d;BDY=false;goster();GORUNEN=true}).catch(function(){
   if(!GORUNEN&&SAY===4){var k=document.getElementById("kok");if(k&&!k.querySelector(".tk"))k.innerHTML='<div class="bos">Veri yükleniyor… Bağlantı yavaş, kendiliğinden denemeye devam ediyor.</div>'}
   DENE_T=setTimeout(dene,Math.min(30000,1000*Math.pow(2,Math.min(n,5))))})}
-function yeniden(){if(document.visibilityState&&document.visibilityState!=="visible")return;if(TAZE&&Date.now()-SONOK>30*60000){TAZE=false;SAY=0}if(!TAZE)dene()}
+function yeniden(){if(document.visibilityState&&document.visibilityState!=="visible")return;if(TAZE&&Date.now()-SONOK>30*60000){TAZE=false;SAY=0;EKT=false;EKS=0}if(!TAZE)dene();ekDene()}
 function yukle(){document.getElementById("kok").innerHTML='<div class="bos">Veri yükleniyor…</div>';
- yedekAl().then(function(c){if(c&&!TAZE){ciz(c,true);GORUNEN=true}});dene()}
-window.addEventListener("online",function(){TAZE=false;yeniden()});document.addEventListener("visibilitychange",yeniden);
+ yedekAl().then(function(c){if(c&&!TAZE){BD=c;BDY=true;goster();GORUNEN=true}});yedekAl("ek",gecerliEk).then(function(e){if(e&&!EK){EK=e;goster()}});dene();ekDene()}
+window.addEventListener("online",function(){TAZE=false;EKT=false;EKS=0;yeniden()});document.addEventListener("visibilitychange",yeniden);
 yukle();window.addEventListener("resize",boyla);
 </script></body></html>
