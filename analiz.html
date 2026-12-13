@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><script>if(/[?&]em=1/.test(location.search))document.write("<style>html,body{background:transparent!important}body{padding-top:0!important;margin-top:4px!important;padding-left:0!important;padding-right:0!important;max-width:none!important}.card{padding-left:3px!important;padding-right:3px!important}body>*:not(#pmtop):not(#kart):not(#teyit):not(#kkutu):not(#yorum):not(#kaynak):not(#haberk):not(.g-z):not(.g-g):not(script):not(style){display:none!important}</style>");</script><script>if(/[?&]panel=1/.test(location.search))document.write("<style>html,body{background:transparent!important}body>*:not(#panelk):not(script):not(style){display:none!important}</style>");</script><meta charset="utf-8">
+<!doctype html><html lang="tr"><head><script>if(/[?&]em=1/.test(location.search))document.write("<style>html,body{background:transparent!important}body{padding-top:0!important;margin-top:4px!important;padding-left:0!important;padding-right:0!important;max-width:none!important}.card{padding-left:3px!important;padding-right:3px!important}body>*:not(#pmtop):not(#kart):not(#teyit):not(#kkutu):not(#yorum):not(#kaynak):not(#haberk):not(.g-z):not(.g-g):not(script):not(style){display:none!important}</style>");</script><script>if(/[?&]panel=1/.test(location.search))document.write("<style>html,body{background:transparent!important}body>*:not(#panelk):not(script):not(style){display:none!important}</style>");</script><meta charset="utf-8"><link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
 <title>Analiz</title>
@@ -889,7 +889,7 @@ function fonEk(){if(!FONMOD)return;var el=document.getElementById("fonek");if(!e
     h+='<div style="color:var(--mut)">Değişim: 10 gün '+pc(ch(10))+' · 3 ay '+pc(ch(63))+(n>=250?' · 1 yıl '+pc(ch(250)):'')+'</div></div>';
     el.innerHTML=h;}
   if(FTAH!==null)return yaz();
-  fetch(TAHMIN_URL+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch("fon-tahmin.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();});}).then(function(j){FTAH=j||{};yaz();}).catch(function(){FTAH={};yaz();});}
+  fetch(TAHMIN_URL,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch("fon-tahmin.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();});}).then(function(j){FTAH=j||{};yaz();}).catch(function(){FTAH={};yaz();});}
 /* Fon listesi: her fonun durumu, analiz kartindaki ayni hesapla (1 yillik zirve-dip Fibonacci bolgeleri) sayfada bulunur.
    Siralama "bolgeye yakinlik" = fiyatin 1 yillik aralikta nerede oldugu (0 = dip, 1 = zirve). Oneri degil, verinin siralanmis hali. */
 var FL={t:ls("fl-t")||"tum",d:ls("fl-d")||"tum",s:ls("fl-s")||"yak",n:30},FDUR=null;
@@ -1178,7 +1178,7 @@ function oranCiz(){var kt=document.getElementById("orank"),el=document.getElemen
   var ga=H.stocks.ONS.d,gg=H.stocks.XAG.d,L={};gg.forEach(function(r){L[r[0]]=r[4];});
   var canli={};ga.forEach(function(r){if(L[r[0]]>0&&r[4]>0)canli[r[0]]=r[4]/L[r[0]];});
   var cd=Object.keys(canli).sort();if(cd.length<30)return;
-  Promise.all([fetch("altin-uzun.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;}),fetch("oran.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;})]).then(function(UU){var U=UU[0],OR=UU[1];
+  Promise.all([fetch("altin-uzun.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;}),fetch("oran.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;})]).then(function(UU){var U=UU[0],OR=UU[1];
     var o={};
     if(U&&U.ons_altin&&U.ons_gumus){Object.keys(U.ons_altin).forEach(function(d){var g=U.ons_altin[d],m=U.ons_gumus[d];if(g>0&&m>0&&new Date(d+"T00:00:00Z").getUTCDay()%6!==0&&d<cd[0])o[d]=g/m;});}
     cd.forEach(function(d){o[d]=canli[d];});
@@ -1271,7 +1271,7 @@ function baslat(j){/* KTLEV (11.12.2026): BIST 100 hisse analizi listesinde gost
   document.getElementById("kaynak").innerHTML=j.taslak?"":"Veri: "+trD(j.updated)+" kapanışı · Her günün kapanışı üç kaynakla (Yahoo, borsapy, İş Yatırım) karşılaştırılır. Kaynaklar tutmadığında doğru değer, İş Yatırım'ın temettü düzeltme çarpanı çevredeki doğrulanmış günlerden hesaplanarak bulunur; uydurma değer yazılmaz. Sadece borsanın kapalı olduğu günler grafikte yoktur. Göstergeler TradingView'deki formüllerle bu sayfada hesaplanır.";
   sec(SEC&&j.stocks[SEC]?SEC:ks[0]);setTimeout(panelHaber,30);if(ALTMOD&&!FONMOD)setTimeout(oranCiz,40);
   setTimeout(function(){try{TEST=gecmisTest();}catch(e){TEST=null;}degerlendir();if(TEST)dayanikTest();try{ciz();}catch(e){}},60);}
-function yukle(u,yerel){return fetch(u+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch(yerel+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();});});}
+function yukle(u,yerel){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch(yerel,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();});});}
 var PANEL=/[?&]panel=1/.test(location.search);
 if(!PANEL&&/[?&]dn=1/.test(location.search)){var dn=document.createElement("a");dn.href="index.html";dn.id="dn";dn.textContent="← Panele dön";dn.style.cssText="display:block;position:sticky;top:0;z-index:50;margin:0 0 8px;padding:9px 12px;background:#242739;color:#e6e6ee;border:1px solid #2c2f44;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none";document.body.insertBefore(dn,document.body.firstChild);var og=document.querySelector('a[href="./"]');if(og)og.style.display="none";
   (function(){var t0=Date.now(),kez=0,son=-1;function git(){var k=document.getElementById("kart");if(k&&k.offsetHeight>150&&k.querySelector("canvas")){var y=k.getBoundingClientRect().top+window.pageYOffset-56;if(Math.abs(y-son)>4){window.scrollTo(0,Math.max(0,y));son=y;}kez++;}if(Date.now()-t0<12000&&kez<8)setTimeout(git,kez?600:250);}setTimeout(git,250);
@@ -1294,8 +1294,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     nl.forEach(function(k){if(st[k]){st[k].kp=1;return;}var s=NS[k];if(s&&s.length>=80)st[k]={ad:k,kp:1,hafta:1,d:s.map(function(x){return[x[0],x[1],x[1],x[1],x[1],1];})};});}catch(e){}
   H={stocks:st,updated:r[0]&&r[0].updated};panelHaber();setTimeout(ph_send,60);}).catch(function(){});
 }
+var YUKEL=null;try{if(!PANEL&&!/[?&]em=1/.test(location.search)){YUKEL=document.createElement("div");YUKEL.style.cssText="margin:10px 0;padding:12px;border-radius:12px;background:#10131f;border:1px solid #2c2f44;color:#aab4d6;font-size:14px";YUKEL.textContent="⏳ Veri yükleniyor…";var uy0=document.getElementById("uyari");if(uy0)uy0.parentNode.insertBefore(YUKEL,uy0);}}catch(e){}
+function yukKapat(){try{if(YUKEL&&YUKEL.parentNode)YUKEL.parentNode.removeChild(YUKEL);}catch(e){}}
 var ilk=PANEL?Promise.reject("panel"):HISMOD?Promise.all([yukle(VERI_URL,"analiz.json"),yukle(B100_URL,"bist100.json").catch(function(){return null;})]).then(hisBirles):FONMOD?yukle(FON_URL,"fon-analiz.json").then(fonHazirla):ALTMOD?(window.ALTIN?Promise.resolve(window.ALTIN):yukle(ALTIN_URL,"altin.json")):(window.VERI?Promise.resolve(window.VERI):yukle(VERI_URL,"analiz.json"));
-ilk.then(baslat).catch(function(er){document.documentElement.classList.remove("fonyuk");if(er==="panel")return;document.getElementById("uyari").innerHTML='<div class="warn">'+(FONMOD?"Fon verisine":ALTMOD?"Altın verisine":"Analiz verisine")+' şu an ulaşılamadı. İnternet bağlantını kontrol edip sayfayı yenile.</div>';});
+ilk.then(function(j){yukKapat();return baslat(j);}).catch(function(er){yukKapat();document.documentElement.classList.remove("fonyuk");if(er==="panel")return;document.getElementById("uyari").innerHTML='<div class="warn">'+(FONMOD?"Fon verisine":ALTMOD?"Altın verisine":"Analiz verisine")+' şu an ulaşılamadı. İnternet bağlantını kontrol edip sayfayı yenile.</div>';});
 })();
 </script><script>(function(){try{var q=location.search,L;if(/[?&]k=altin/.test(q))return;
 L=null;
