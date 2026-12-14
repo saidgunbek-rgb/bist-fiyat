@@ -89,7 +89,7 @@ function varMi(t,k){return favOku().some(function(x){return x.t===t&&x.k===k})}
 var REPO="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",DBAD="donus-v1";
 function idbAl(key){return new Promise(function(c){try{var q=indexedDB.open(DBAD,1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onerror=function(){c(null)};q.onsuccess=function(){try{var g=q.result.transaction("k").objectStore("k").get(key);g.onsuccess=function(){c(g.result||null)};g.onerror=function(){c(null)}}catch(e){c(null)}}}catch(e){c(null)}})}
 function idbYaz(key,d){try{var q=indexedDB.open(DBAD,1);q.onupgradeneeded=function(){q.result.createObjectStore("k")};q.onsuccess=function(){try{q.result.transaction("k","readwrite").objectStore("k").put(d,key)}catch(e){}}}catch(e){}}
-function K(ad,gec,key){return{ad:ad,gec:gec,key:key,veri:null,iste:false,n:0,tm:null,yedek:false}}
+function K(ad,gec,key,yd){return{ad:ad,gec:gec,key:key,yd:yd,veri:null,iste:false,n:0,tm:null,yedek:false}}
 function gecH(d){return!!(d&&d.stocks&&d.updated&&Object.keys(d.stocks).length>=50)}
 function gecE(d){return!!(d&&d.stocks&&d.updated&&Object.keys(d.stocks).length>=20)}
 function gecF(d){return!!(d&&d.stocks&&Object.keys(d.stocks).length>=20)}
@@ -98,8 +98,8 @@ function gecA(d){return!!(d&&d.stocks&&d.stocks.GRAM&&d.stocks.GRAM.d&&d.stocks.
 function gecS(d){return!!(d&&d.fon&&Object.keys(d.fon).length>0)}
 function gecL(d){return!!(d&&d.fonlar&&d.fonlar.length>0)}
 function gecEn(d){return!!(d&&d.GRAMALTIN&&d.GRAMALTIN.alis)}
-var S={b100:K("bist100.json",gecH,"b100"),ek:K("bist250-ek.json",gecE,"ek"),fa:K("fon-analiz.json",gecF,"fa"),nf:K("nakit-fon-seri.json",gecN,null),nfa:K("nakit-fon.json",function(d){return!!(d&&d.fonlar)},null),al:K("altin.json",gecA,null),en:K("enpara.json",gecEn,null),bs:K("borclanma-seri.json",gecS,null),ps:K("para-seri.json",gecS,null),bd:K("borclanma.json",gecL,null),pd:K("para.json",gecL,null)};
-function indir(s,n){var L=[REPO+s.ad,s.ad],u=L[n%2]+(n<2?"":"?t="+Date.now()+"_"+n),ac=window.AbortController?new AbortController():null,zt=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},45000);
+var S={b100:K("bist100-son.json",gecH,"b100s","bist100.json"),ek:K("bist250-ek.json",gecE,"ek"),fa:K("fon-analiz.json",gecF,"fa"),nf:K("nakit-fon-seri.json",gecN,null),nfa:K("nakit-fon.json",function(d){return!!(d&&d.fonlar)},null),al:K("altin.json",gecA,null),en:K("enpara.json",gecEn,null),bs:K("borclanma-seri.json",gecS,null),ps:K("para-seri.json",gecS,null),bd:K("borclanma.json",gecL,null),pd:K("para.json",gecL,null)};
+function indir(s,n){var dz=(s.yd&&n>=2)?s.yd:s.ad,L=[REPO+dz,dz],u=L[n%2]+(n<2?"":"?t="+Date.now()+"_"+n),ac=window.AbortController?new AbortController():null,zt=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},45000);
  return fetch(u,{cache:(n<2?"no-cache":"no-store"),signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw new Error("http");return r.text()}).then(function(t){clearTimeout(zt);var d=JSON.parse(t);if(!s.gec(d))throw new Error("eksik");return d},function(e){clearTimeout(zt);throw e})}
 function dene(s){clearTimeout(s.tm);var n=s.n++;if(n>12)return;
  indir(s,n).then(function(d){s.veri=d;s.yedek=false;s.n=0;if(s.key)idbYaz(s.key,d);ciz()}).catch(function(){s.tm=setTimeout(function(){dene(s)},Math.min(30000,1000*Math.pow(2,Math.min(n,5))))})}
