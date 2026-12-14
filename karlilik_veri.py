@@ -249,7 +249,38 @@ def ceyrek(iy_v, yahoo_v, tip):
     return {"v": None, "durum": "yok", "kaynak": []}
 
 
+T0 = time.time()
+
+
+class _Zaman(Exception):
+    pass
+
+
+def _alarm(sn, f):
+    """borsapy bazen takilir: en fazla sn saniye bekle."""
+    import signal
+    def h(signum, frame):
+        raise _Zaman()
+    eski = signal.signal(signal.SIGALRM, h)
+    signal.alarm(sn)
+    try:
+        return f()
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, eski)
+
+
 def borsapy_oran(kod):
+    if time.time() - T0 > 14 * 60:      # toplam sure doluyorsa borsapy atlanir (TradingView ve bilanco yeter)
+        return {}
+    try:
+        return _alarm(20, lambda: _borsapy_oran(kod))
+    except Exception as e:
+        print("borsapy HATA/ZAMAN", kod, type(e).__name__)
+        return {}
+
+
+def _borsapy_oran(kod):
     try:
         import borsapy as bp
         fi = bp.Ticker(kod).fast_info
