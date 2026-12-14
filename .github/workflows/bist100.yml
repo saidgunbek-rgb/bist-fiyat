@@ -59,6 +59,10 @@ jobs:
           HISSE_SN: "150"
         run: python3 -u bist100_veri.py
 
+      - name: Kucuk hizli dosya (bist100-son.json)
+        if: always()
+        run: python3 bist100_son.py
+
       - name: Kaydet
         if: always()
         run: |
@@ -66,6 +70,7 @@ jobs:
           git config user.email "fiyat-bot@users.noreply.github.com"
           git add bist100-kontrol.json
           [ -f bist100.json ] && git add bist100.json
+          [ -f bist100-son.json ] && git add bist100-son.json
           git diff --cached --quiet && exit 0
           git commit -m "BIST 100 verisi"
           for i in 1 2 3; do
