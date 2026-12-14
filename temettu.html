@@ -55,6 +55,18 @@ button{background:transparent;border:1px solid var(--ln);color:var(--tx);border-
 <div class="not">Bilgi amaçlıdır; al/sat önerisi değildir. Tarih, temettünün hak kullanım (ödeme) günüdür. Brüt/net tutarlar hisse başına TL'dir; net, kaynağın stopaj oranından hesaplanır. Bedelsiz bölünmelere göre düzeltilmiştir. Bir yılın temettüsü iki ayrı kaynakla (İş Yatırım, Yahoo) uyuşmuyorsa o yıl "—" görünür ve şart hesabına katılmaz. Geçmiş temettü ve fiyat, gelecekte aynısının olacağı anlamına gelmez.</div>
 <div id="ov"><div class="in" id="det"></div></div>
 <script>
+/* Favoriler ortak yildizi: Araclar > Favorilerim ile ayni liste (gnbk_fav_v1) */
+var GFK="gnbk_fav_v1",GFM=[];
+function gfOku(){try{var a=JSON.parse(localStorage.getItem(GFK)||"[]");if(Array.isArray(a))return a.filter(function(x){return x&&x.t&&x.k})}catch(e){}return GFM.slice()}
+function gfYaz(a){GFM=a.slice();try{localStorage.setItem(GFK,JSON.stringify(a))}catch(e){}}
+function gfVar(t,k){return gfOku().some(function(x){return x.t===t&&x.k===k})}
+function gfSet(t,k,on){var a=gfOku().filter(function(x){return!(x.t===t&&x.k===k)});if(on)a.push({t:t,k:k});gfYaz(a)}
+function gfBtn(t,k){var v=gfVar(t,k);return'<button type="button" data-gf="'+t+':'+k+'" aria-label="Favorilere ekle" style="background:none;border:0;font-size:18px;line-height:1;padding:2px 6px;cursor:pointer;color:'+(v?"#fbbf24":"inherit")+'">'+(v?"★":"☆")+'</button>'}
+function gfCiz(b){var p=b.getAttribute("data-gf").split(":"),v=gfVar(p[0],p.slice(1).join(":"));b.textContent=v?"★":"☆";b.style.color=v?"#fbbf24":"inherit"}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gf]");if(!b)return;e.stopPropagation();e.preventDefault();var p=b.getAttribute("data-gf").split(":"),t=p[0],k=p.slice(1).join(":");gfSet(t,k,!gfVar(t,k));gfCiz(b)},true);
+window.addEventListener("storage",function(){[].forEach.call(document.querySelectorAll("[data-gf]"),gfCiz)});
+</script>
+<script>
 var D=null,SY=0,TAKIP=['FROTO','ISMEN','SAHOL','AKSA','TUPRS','DOAS'];
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function f2(n){return n==null?"—":(+n).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -74,7 +86,7 @@ function satir(k,v,s){var n=(v.tn>=5?1:0)+(v.fn>=5?1:0)+(v.kes?1:0),ac=n==3?"var
   (v.yak||[]).slice(0,1).forEach(function(z){sat+='<div class="od yk"><span>▶ '+gtr(z.t)+'</span><span>brüt '+f2(z.d)+' · net '+(z.n==null?'—':f2(z.n))+' TL</span>'+vr(z.v)+'</div>';});
   if(ol.length)ol.slice(0,2).forEach(function(p){sat+='<div class="od"><span>'+gtr(p[0])+'</span><span>brüt '+f2(p[1])+' · net '+(p[2]==null?'—':f2(p[2]))+' TL</span>'+vr(p[3])+'</div>';});
   else if(v.son)sat+='<div class="od"><span>'+gtr(v.son.t)+'</span><span>brüt '+f2(v.son.d)+' · net '+(v.son.n==null?'—':f2(v.son.n))+' TL</span>'+vr(v.son.v)+'</div>';
-  return'<div class="card kt" style="--ac:'+ac+'"><div data-k="'+esc(k)+'" style="cursor:pointer"><div class="ust"><span class="k">'+esc(k)+'</span><span class="sy"><span>5y fiyat '+rk(v.f5)+'</span><span>temettü/yıl '+rk(v.t5)+'</span></span><span class="rz">'+n+'/3</span></div><div class="ch">'+ch('Temettü '+Math.min(v.tn,10)+' yıl ↑',v.tn>=5)+ch('Fiyat '+Math.min(v.fn,10)+' yıl ↑',v.fn>=5)+ch('6 yıl ödedi',v.kes)+'</div>'+not+sat+'</div></div>';}
+  return'<div class="card kt" style="--ac:'+ac+'"><div data-k="'+esc(k)+'" style="cursor:pointer"><div class="ust"><span class="k">'+esc(k)+'</span>'+gfBtn("h",k)+'<span class="sy"><span>5y fiyat '+rk(v.f5)+'</span><span>temettü/yıl '+rk(v.t5)+'</span></span><span class="rz">'+n+'/3</span></div><div class="ch">'+ch('Temettü '+Math.min(v.tn,10)+' yıl ↑',v.tn>=5)+ch('Fiyat '+Math.min(v.fn,10)+' yıl ↑',v.fn>=5)+ch('6 yıl ödedi',v.kes)+'</div>'+not+sat+'</div></div>';}
 function ac(k){var v=D.hisseler[k];if(!v)return;var ys=Object.keys(v.y).map(Number).sort(function(a,b){return b-a;}).slice(0,9),h='<h2 style="margin-top:0">'+esc(k)+'</h2><div class="sub">Temettü 5 yıl şartı: '+(v.tn>=5?"✓":"✗")+' ('+Math.min(v.tn,10)+' yıl) · Fiyat 5 yıl şartı: '+(v.fn>=5?"✓":"✗")+' ('+Math.min(v.fn,10)+' yıl) · Son 6 yıl kesintisiz ödeme: '+(v.kes?"✓":"✗")+'<br>Kaynak uyumu: '+v.uyum[0]+' temettü eşleşti'+(v.uyum[1]?', <b class="neg">'+v.uyum[1]+' eşleşmedi</b>':"")+'</div>';
   if(v.yak&&v.yak.length){h+='<h2>Kesinleşen yaklaşan temettüler</h2><table class="dt">';v.yak.forEach(function(z){h+='<tr class="ac"><td>'+gtr(z.t)+'</td><td>brüt '+f2(z.d)+'</td><td>net '+(z.n==null?'—':f2(z.n))+'</td><td>'+(z.v==null?'—':'%'+f2(z.v))+'</td></tr>';});h+='</table>';}
   h+='<h2>Yıl yıl temettü</h2><table class="dt"><tr><th>Tarih</th><th>Brüt TL</th><th>Net TL</th><th>Verim</th></tr>';

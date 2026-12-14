@@ -58,6 +58,18 @@ h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f09
 <div id="ana"></div>
 <div class="not">Bilgi amaçlıdır; al/sat önerisi değildir. Bu fonlar kâr payını fona eklemez, yatırımcının hesabına nakit öder; ödeme günü fon fiyatı dağıtılan tutar kadar düşer. Aracı kurum/banka ödemeyi hesabınıza yansıtır (Enpara'da fonun satışta olduğunu ve ödemenin vadesiz hesaba yattığını uygulamadan teyit edin). "Sıradaki" tarihler fon izahnamesindeki programdır; tutar ve oran ödeme gününe yakın açıklanır. Oran = pay başına tutar / ödemeden önceki son fon fiyatı. Doğrulanamayan bilgi "—" gösterilir.</div>
 <script>
+/* Favoriler ortak yildizi: Araclar > Favorilerim ile ayni liste (gnbk_fav_v1) */
+var GFK="gnbk_fav_v1",GFM=[];
+function gfOku(){try{var a=JSON.parse(localStorage.getItem(GFK)||"[]");if(Array.isArray(a))return a.filter(function(x){return x&&x.t&&x.k})}catch(e){}return GFM.slice()}
+function gfYaz(a){GFM=a.slice();try{localStorage.setItem(GFK,JSON.stringify(a))}catch(e){}}
+function gfVar(t,k){return gfOku().some(function(x){return x.t===t&&x.k===k})}
+function gfSet(t,k,on){var a=gfOku().filter(function(x){return!(x.t===t&&x.k===k)});if(on)a.push({t:t,k:k});gfYaz(a)}
+function gfBtn(t,k){var v=gfVar(t,k);return'<button type="button" data-gf="'+t+':'+k+'" aria-label="Favorilere ekle" style="background:none;border:0;font-size:18px;line-height:1;padding:2px 6px;cursor:pointer;color:'+(v?"#fbbf24":"inherit")+'">'+(v?"★":"☆")+'</button>'}
+function gfCiz(b){var p=b.getAttribute("data-gf").split(":"),v=gfVar(p[0],p.slice(1).join(":"));b.textContent=v?"★":"☆";b.style.color=v?"#fbbf24":"inherit"}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gf]");if(!b)return;e.stopPropagation();e.preventDefault();var p=b.getAttribute("data-gf").split(":"),t=p[0],k=p.slice(1).join(":");gfSet(t,k,!gfVar(t,k));gfCiz(b)},true);
+window.addEventListener("storage",function(){[].forEach.call(document.querySelectorAll("[data-gf]"),gfCiz)});
+</script>
+<script>
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 function gtr(s){var p=String(s).split("-");return +p[2]+" "+AY[+p[1]-1]+" "+p[0];}
@@ -115,7 +127,7 @@ function buyume(){
  R.sort(function(a,c){return (c.g==null?-1e9:c.g)-(a.g==null?-1e9:a.g);});
  var h=tabs();
  R.forEach(function(r){var f=r.f;
-  h+='<div class="r3"><b style="color:'+RK[r.k]+'">'+r.k+'</b><div><div class="m">Büyüme'+(r.t?'<span class="tg">'+(r.t.indexOf("çıkış")==0?"çıkıştan beri":"veri başlangıcından")+' · '+r.yl.toLocaleString("tr-TR",{maximumFractionDigits:1})+' yıl</span>':'')+'</div>';
+  h+='<div class="r3"><div style="display:flex;flex-direction:column;align-items:flex-start"><b style="color:'+RK[r.k]+'">'+r.k+'</b>'+gfBtn("f",r.k)+'</div><div><div class="m">Büyüme'+(r.t?'<span class="tg">'+(r.t.indexOf("çıkış")==0?"çıkıştan beri":"veri başlangıcından")+' · '+r.yl.toLocaleString("tr-TR",{maximumFractionDigits:1})+' yıl</span>':'')+'</div>';
   if(r.g==null)h+='<strong>—</strong><small>fiyat verisi yok</small>';
   else h+='<strong>'+yz(r.g)+'</strong><small>'+(r.yo!=null?"yıllık ort. "+yz(r.yo):"&nbsp;")+'</small><div class="bar"><i style="width:'+(mx?Math.max(2,Math.abs(r.g)/mx*100):0).toFixed(0)+'%"></i></div>';
   h+='</div><div>'+son12Html(f).replace('<strong>','<strong style="color:'+RK[r.k]+'">')+'<div class="m" style="margin-top:3px">Yıllık tahmin <b style="color:var(--tx)">'+(f.yillik_tahmin!=null?pc(f.yillik_tahmin,1):(f.degisken?"tutar değişken":"—"))+'</b></div></div></div>';});
@@ -132,7 +144,7 @@ function hesap(){var el=document.getElementById("b4i"),tu=sg("nk-tutar",100000);
 function tlr(n){return Math.round(n).toLocaleString("tr-TR")+" TL";}
 function hesapCiz(tu){var R=kodlar().map(function(k){var f=KD.fonlar[k],s=sonOran(f);return {k:k,f:f,s:s,y:s?tu*s.o/100*f.adet:-1};}).sort(function(a,c){return c.y-a.y;});
  var h='<div class="hd"><span></span><span>Sıklık</span><span>Her ödeme</span><span>Yıllık</span></div>';
- R.forEach(function(r){h+='<div class="hc"><b style="color:'+RK[r.k]+'">'+r.k+'</b><span class="m">'+esc(r.f.sik)+'</span><span class="n">'+(r.s?(r.s.y?"≈ ":"")+tlr(tu*r.s.o/100):"—")+'</span><strong>'+(r.s?tlr(r.y):"—")+'</strong></div>';});
+ R.forEach(function(r){h+='<div class="hc"><div style="display:flex;flex-direction:column;align-items:flex-start"><b style="color:'+RK[r.k]+'">'+r.k+'</b>'+gfBtn("f",r.k)+'</div><span class="m">'+esc(r.f.sik)+'</span><span class="n">'+(r.s?(r.s.y?"≈ ":"")+tlr(tu*r.s.o/100):"—")+'</span><strong>'+(r.s?tlr(r.y):"—")+'</strong></div>';});
  h+='<div class="m" style="margin-top:8px">Son ödeme oranı × yıllık ödeme sayısı. <b>Tahmindir</b>; fonlar tutarı her dönem değiştirir. Kâr payı fon fiyatından düşer, ek getiri anlamına gelmez.</div>';
  document.getElementById("hcs").innerHTML=h;}
 function istikrar(){var h='<div class="m">2025\'ten beri bulunan ödemeler (soldan sağa eskiden yeniye).</div>';
