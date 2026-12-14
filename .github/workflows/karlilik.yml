@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - run: pip install borsapy 2>&1 | tail -1
+        continue-on-error: true
       - run: python3 karlilik_veri.py
       - name: Kaydet
         if: always()
