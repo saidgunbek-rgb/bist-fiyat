@@ -132,7 +132,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 <details class="grp g-y"><summary class="gl">👆 Grafiği kullanma</summary><div class="yk">Grafikte: dokun = o noktanın fiyatı ve günün değerleri · basılı tut ve gezdir = artı imleci (yatay çizgi fiyatı gösterir) · sağa/sola kaydır = geçmişe git · iki parmak = yakınlaş/uzaklaş · sağdaki fiyat ekseninde yukarı/aşağı kaydır = mumları uzat/kısalt (yatayda grafiğin her yerinde) · çift dokun = sıfırla</div></details>
 <div id="pmtop"></div>
 <div class="card" id="kart">
-  <div class="hd"><b id="ad"></b><span><span class="pr" id="fiyat"></span> <button class="yb" id="yatay" title="Yatay tam ekran">⤢ Yatay</button><button class="yb" id="kapat">✕ Kapat</button></span></div>
+  <div class="hd"><b id="ad"></b><span><span class="pr" id="fiyat"></span> <button class="yb" id="gfav" title="Favorilere ekle" style="display:none">☆ Favori</button><button class="yb" id="yatay" title="Yatay tam ekran">⤢ Yatay</button><button class="yb" id="kapat">✕ Kapat</button></span></div>
   <div class="ta" id="ta"></div>
   <div id="fonek"></div>
   <div class="lg" id="lg"></div>
@@ -915,7 +915,7 @@ function fonListe(){var el=document.getElementById("fonliste");if(!el||!H)return
   h+='</div><div style="margin-top:6px;font-size:11px;color:var(--mut);line-height:1.45">Durum, her fonun son kesin fiyatı ve 1 yıllık zirve–dip aralığındaki Fibonacci bölgelerinden hesaplanır (kartla aynı). Dibe yakınlık: fiyatın 1 yıllık aralıktaki yeri. Öneri değildir, seçim senin.</div>';el.innerHTML=h;}
 document.addEventListener("click",function(e){if(!FONMOD||!e.target.closest)return;var b=e.target.closest("button[data-fl]");
   if(b){var p=b.getAttribute("data-fl").split(":");if(p[0]==="n")FL.n+=30;else{FL[p[0]]=p[1];ls("fl-"+p[0],p[1]);FL.n=30;}fonListe();return;}
-  var f=e.target.closest("button[data-fs]");if(f){var k=f.getAttribute("data-fs"),i=FAV.indexOf(k);if(i>=0)FAV.splice(i,1);else FAV.push(k);try{localStorage.setItem("fon-fav",JSON.stringify(FAV));}catch(x){}butonlar();fonListe();return;}
+  var f=e.target.closest("button[data-fs]");if(f){var k=f.getAttribute("data-fs"),i=FAV.indexOf(k);if(i>=0)FAV.splice(i,1);else FAV.push(k);try{localStorage.setItem("fon-fav",JSON.stringify(FAV));}catch(x){}try{gfSet("f",k,FAV.indexOf(k)>=0);}catch(x){}butonlar();fonListe();return;}
   var r=e.target.closest("[data-fr]");if(r){sec(r.getAttribute("data-fr"));fonListe();var c=document.getElementById("kart");if(c)setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"start"});},60);}});
 /* ---------- Hisse analizi modu (analiz.html?k=hisse) ----------
    Liste = analiz.json (seçtiğin hisseler: portföy + kütüphane) + bist100.json (BIST 100). Her satırdaki durum ve trend,
@@ -966,7 +966,7 @@ function hisAra(){var el=document.getElementById("hissonuc"),q=(document.getElem
 document.addEventListener("input",function(e){if(HISMOD&&e.target&&e.target.id==="hisara")hisAra();});
 document.addEventListener("click",function(e){if(!HISMOD||!e.target.closest)return;var git=function(k){sec(k);hisListe();var c=document.getElementById("kart");if(c)setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"start"});},60);};
   var b=e.target.closest("button[data-hl]");if(b){var p=b.getAttribute("data-hl").split(":");if(p[0]==="n")HL.n+=30;else{HL[p[0]]=p[1];ls("hl-"+p[0],p[1]);HL.n=30;}hisListe();return;}
-  var tg=function(k){var i=HFAV.indexOf(k);if(i>=0)HFAV.splice(i,1);else HFAV.push(k);try{localStorage.setItem("hisse-fav",JSON.stringify(HFAV));}catch(x){}butonlar();hisListe();};
+  var tg=function(k){var i=HFAV.indexOf(k);if(i>=0)HFAV.splice(i,1);else HFAV.push(k);try{localStorage.setItem("hisse-fav",JSON.stringify(HFAV));}catch(x){}try{gfSet("h",k,HFAV.indexOf(k)>=0);}catch(x){}butonlar();hisListe();};
   var f=e.target.closest("button[data-hs]");if(f){tg(f.getAttribute("data-hs"));return;}
   if(e.target.closest("#hfavtog")){tg(SEC);return;}
   var a=e.target.closest("button[data-hk]");if(a){var i=document.getElementById("hisara");if(i){i.value="";i.blur();}document.getElementById("hissonuc").innerHTML="";git(a.getAttribute("data-hk"));return;}
@@ -976,7 +976,7 @@ function fonAra(){var el=document.getElementById("fonsonuc"),q=(document.getElem
   el.innerHTML=r.length?r.slice(0,20).map(function(k){var s=H.stocks[k];return'<button data-fk="'+esc(k)+'" style="text-align:left"><b>'+esc(k)+'</b> <span style="font-size:12px;opacity:.75">'+esc(s.tur||"")+' · '+esc((s.ad||"").slice(0,40))+'</span></button>';}).join("")+(r.length>20?'<span style="font-size:12px;color:var(--mut);align-self:center">+'+(r.length-20)+' fon daha, aramayı daralt</span>':""):'<span style="font-size:12px;color:var(--mut)">Eşleşen fon yok.</span>';}
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="fonara")fonAra();});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-fk]");if(!b||!FONMOD)return;var k=b.getAttribute("data-fk"),i=document.getElementById("fonara");if(i){i.value="";i.blur();}document.getElementById("fonsonuc").innerHTML="";sec(k);var c=document.getElementById("kart");if(c)setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"start"});},60);});
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#favtog");if(!b||!FONMOD)return;var i=FAV.indexOf(SEC);if(i>=0)FAV.splice(i,1);else FAV.push(SEC);try{localStorage.setItem("fon-fav",JSON.stringify(FAV));}catch(x){}butonlar();fonListe();});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#favtog");if(!b||!FONMOD)return;var i=FAV.indexOf(SEC);if(i>=0)FAV.splice(i,1);else FAV.push(SEC);try{localStorage.setItem("fon-fav",JSON.stringify(FAV));}catch(x){}try{gfSet("f",SEC,FAV.indexOf(SEC)>=0);}catch(x){}butonlar();fonListe();});
 function ALTN(k){return !!(H&&H.stocks[k]&&H.stocks[k].grup==="altin");}
 /* Altin/gumus: hacim verisi guvenilir degil (vadeli kontrat), bu yuzden hacim profili fiyatta gecirilen gun sayisina gore (her gun 1) hesaplanir */
 var HABER=null;
@@ -1303,6 +1303,19 @@ var YUKEL=null;try{if(!PANEL&&!/[?&]em=1/.test(location.search)){YUKEL=document.
 function yukKapat(){try{if(YUKEL&&YUKEL.parentNode)YUKEL.parentNode.removeChild(YUKEL);}catch(e){}}
 var ilk=PANEL?Promise.reject("panel"):HISMOD?Promise.all([yukle(VERI_URL,"analiz.json"),yukle(B100_URL,"bist100.json").catch(function(){return null;})]).then(hisBirles):FONMOD?yukle(FON_URL,"fon-analiz.json").then(fonHazirla):ALTMOD?(window.ALTIN?Promise.resolve(window.ALTIN):yukle(ALTIN_URL,"altin.json")):(window.VERI?Promise.resolve(window.VERI):yukle(VERI_URL,"analiz.json"));
 ilk.then(function(j){yukKapat();return baslat(j);}).catch(function(er){yukKapat();document.documentElement.classList.remove("fonyuk");if(er==="panel")return;document.getElementById("uyari").innerHTML='<div class="warn">'+(FONMOD?"Fon verisine":ALTMOD?"Altın verisine":"Analiz verisine")+' şu an ulaşılamadı. İnternet bağlantını kontrol edip sayfayı yenile.</div>';});
+/* Favoriler (Araçlar sayfasındaki liste) ile ortak anahtar */
+var GFK="gnbk_fav_v1",GFM=[];
+function gfOku(){try{var a=JSON.parse(localStorage.getItem(GFK)||"[]");if(Array.isArray(a))return a.filter(function(x){return x&&x.t&&x.k})}catch(e){}return GFM.slice()}
+function gfYaz(a){GFM=a.slice();try{localStorage.setItem(GFK,JSON.stringify(a))}catch(e){}}
+function gfVar(t,k){return gfOku().some(function(x){return x.t===t&&x.k===k})}
+function gfSet(t,k,on){var a=gfOku().filter(function(x){return!(x.t===t&&x.k===k)});if(on)a.push({t:t,k:k});gfYaz(a);gfGuncelle()}
+function gfTip(){try{if(!H||!H.stocks||!SEC||!H.stocks[SEC])return null;if(FONMOD)return"f";if(ALTMOD)return(SEC==="GRAM"||SEC==="GGUM")?"a":null;if(HISMOD&&!ENDK(SEC)&&B100.indexOf(SEC)>=0)return"h"}catch(e){}return null}
+function gfGuncelle(){var b=document.getElementById("gfav");if(!b)return;var t=gfTip();if(!t){b.style.display="none";return}var v=gfVar(t,SEC);b.style.display="";b.textContent=v?"★ Favoride":"☆ Favori";b.style.color=v?"#fbbf24":"";b.style.borderColor=v?"#f59e0b":""}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#gfav");if(!b)return;var t=gfTip();if(!t)return;gfSet(t,SEC,!gfVar(t,SEC))});
+try{var _gs=sec;sec=function(){var r=_gs.apply(this,arguments);try{gfGuncelle()}catch(e){}return r}}catch(e){}
+window.addEventListener("storage",function(){try{gfGuncelle()}catch(e){}});
+setInterval(function(){try{gfGuncelle()}catch(e){}},1500);
+
 })();
 </script><script>(function(){try{var q=location.search,L;if(/[?&]k=altin/.test(q))return;
 L=null;
