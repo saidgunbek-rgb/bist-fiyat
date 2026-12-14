@@ -1,0 +1,273 @@
+# BIST 30 karlilik verisi -> karlilik.json
+# Kaynak 1 (ana): Is Yatirim MaliTablo (KAP bilancolari). Kaynak 2: Yahoo fundamentals. Kaynak 3: TradingView tarayici.
+# Kural: bir rakam ancak ikinci bir kaynakla (tolerans icinde) tutarsa "dogrulandi" sayilir.
+#   Ikinci kaynak yoksa "tek" (sayfada sari etiket), kaynaklar celisiyorsa "celisiyor" (sayfada rakam GOSTERILMEZ).
+# BIST 30 listesi donemsel degisir (1 Ocak, 1 Nisan, 1 Temmuz, 1 Ekim). Degisince asagidaki BIST30 satirini guncelle.
+import json, os, sys, time, datetime, urllib.request, urllib.error, http.cookiejar, calendar
+
+BIST30 = ("AEFES AKBNK ASELS ASTOR BIMAS EKGYO ENKAI EREGL FROTO GARAN GUBRF ISCTR KCHOL KRDMD MGROS "
+          "PETKM PGSUS SAHOL SASA SISE TAVHL TCELL THYAO TOASO TRALT TRMET TTKOM TUPRS VAKBN YKBNK").split()
+BIST30 = os.environ.get("BIST30", "").replace(" ", "").split(",") if os.environ.get("BIST30") else BIST30
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+      "Accept-Language": "tr-TR,tr;q=0.9"}
+KALEMLER = {"3C": "satis", "3D": "brut", "3DF": "faal", "3Z": "net", "3L": "net_alt", "2O": "ozk", "2N": "ozk_alt"}
+TOL = {"mutlak": 0.06, "marj_pp": 3.0, "roe_pp": 4.0, "buyume_pp": 10.0}
+
+
+def sayi(x):
+    if isinstance(x, dict):
+        x = x.get("raw")
+    try:
+        x = float(x)
+    except Exception:
+        return None
+    return x if x == x else None
+
+
+def get_json(url, data=None, deneme=3, zaman=40, ek=None):
+    son = None
+    for i in range(deneme):
+        try:
+            h = dict(UA)
+            if ek:
+                h.update(ek)
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=zaman))
+        except urllib.error.HTTPError as e:
+            son = e
+            if e.code in (400, 404):
+                break
+        except Exception as e:
+            son = e
+        time.sleep(2 + 3 * i)
+    raise son
+
+
+# ---------------- Kaynak 1: Is Yatirim ----------------
+def maliyet(kod, grup, donemler):
+    """donemler: [(yil, ay)] x4  ->  {kalem: [v1..v4]} (birikimli, yil basindan o doneme kadar)"""
+    q = "&".join("year%d=%d&period%d=%d" % (i + 1, y, i + 1, p) for i, (y, p) in enumerate(donemler))
+    u = ("https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo"
+         "?companyCode=%s&exchange=TRY&financialGroup=%s&%s&_=%d") % (kod, grup, q, int(time.time() * 1000))
+    j = get_json(u)
+    d = {}
+    for x in (j.get("value") or []):
+        k = KALEMLER.get(x.get("itemCode"))
+        if k:
+            d[k] = [sayi(x.get("value%d" % i)) for i in (1, 2, 3, 4)]
+    return d
+
+
+def aday_donemler(simdi=None):
+    now = simdi or datetime.datetime.now()
+    son = (now.month - 2) // 3 * 3          # en gec acikllanmis olabilecek donem sonu (bir ay payi)
+    out = []
+    for y in (now.year, now.year - 1):
+        for p in (12, 9, 6, 3):
+            if (y, p) <= (now.year, son):
+                out.append((y, p))
+    return out[:4]
+
+
+def onceki_donem(p):
+    return {3: None, 6: 3, 9: 6, 12: 9}[p]
+
+
+def toplam12(v, p):
+    """v=[bu yil p, gecen yil 12, gecen yil p, ...] -> son 12 ay"""
+    if v is None or v[0] is None:
+        return None
+    if p == 12:
+        return v[0]
+    if v[1] is None or v[2] is None:
+        return None
+    return v[1] + v[0] - v[2]
+
+
+def is_yatirim(kod, fetch=maliyet, simdi=None):
+    for grup in ("XI_29", "UFRS"):
+        for (y, p) in aday_donemler(simdi):
+            try:
+                A = fetch(kod, grup, [(y, p), (y - 1, 12), (y - 1, p), (y - 2, 12)])
+            except Exception as e:
+                print("Is Yatirim HATA", kod, grup, y, p, str(e)[:100])
+                break
+            net = A.get("net") or A.get("net_alt")
+            ozk = A.get("ozk") or A.get("ozk_alt")
+            if not net or not ozk or not net[0] or not ozk[0]:
+                continue
+            r = {"y": y, "p": p, "grup": grup}
+            ltm = {}
+            for k in ("satis", "brut", "faal"):
+                ltm[k] = toplam12(A.get(k), p)
+            ltm["net"] = toplam12(net, p)
+            ltm["ozk"] = ozk[0]
+            r["ltm"] = ltm
+            # ayni donem (bu yil birikimli) oranlari: birim sorunu olmayan, tek bilancodan
+            ytd = {k: (A.get(k) or [None])[0] for k in ("satis", "brut", "faal")}
+            ytd["net"] = net[0]
+            r["ytd"] = ytd
+            # son ceyrek
+            pp = onceki_donem(p)
+            try:
+                if pp:
+                    B = fetch(kod, grup, [(y, pp), (y - 1, pp), (y, pp), (y - 1, pp)])
+                    bn = B.get("net") or B.get("net_alt") or [None, None]
+                    q_simdi = net[0] - bn[0] if bn[0] is not None else None
+                    q_gecen = net[2] - bn[1] if (net[2] is not None and bn[1] is not None) else None
+                else:
+                    q_simdi, q_gecen = net[0], net[2]
+                r["net_q"], r["net_q_ly"] = q_simdi, q_gecen
+            except Exception as e:
+                print("Is Yatirim ceyrek HATA", kod, str(e)[:100])
+                r["net_q"] = r["net_q_ly"] = None
+            return r
+    return None
+
+
+# ---------------- Kaynak 2: Yahoo ----------------
+def yahoo(kod, y, p):
+    try:
+        p2 = int(time.time()); p1 = p2 - 3 * 365 * 86400
+        tipler = ("trailingNetIncomeCommonStockholders,trailingTotalRevenue,trailingGrossProfit,trailingOperatingIncome,"
+                  "quarterlyNetIncomeCommonStockholders")
+        u = ("https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/%s.IS"
+             "?type=%s&period1=%d&period2=%d") % (kod, tipler, p1, p2)
+        j = get_json(u)
+        out = {}
+        for r in j["timeseries"]["result"]:
+            t = r["meta"]["type"][0]
+            L = [x for x in (r.get(t) or []) if x and x.get("asOfDate")]
+            if L:
+                out[t] = sorted(L, key=lambda z: z["asOfDate"])
+        hedef = datetime.date(y, p, calendar.monthrange(y, p)[1])
+
+        def en_yakin(L, tarih, gun=12):
+            if not L:
+                return None
+            best = min(L, key=lambda z: abs((datetime.date.fromisoformat(z["asOfDate"]) - tarih).days))
+            if abs((datetime.date.fromisoformat(best["asOfDate"]) - tarih).days) > gun:
+                return None
+            if (best.get("currencyCode") or "TRY") != "TRY":
+                return None
+            return sayi(best.get("reportedValue"))
+        res = {"net": en_yakin(out.get("trailingNetIncomeCommonStockholders"), hedef),
+               "satis": en_yakin(out.get("trailingTotalRevenue"), hedef),
+               "brut": en_yakin(out.get("trailingGrossProfit"), hedef),
+               "faal": en_yakin(out.get("trailingOperatingIncome"), hedef)}
+        ly = datetime.date(y - 1, p, calendar.monthrange(y - 1, p)[1])
+        res["net_q"] = en_yakin(out.get("quarterlyNetIncomeCommonStockholders"), hedef)
+        res["net_q_ly"] = en_yakin(out.get("quarterlyNetIncomeCommonStockholders"), ly)
+        return res
+    except Exception as e:
+        print("Yahoo HATA", kod, str(e)[:100])
+        return {}
+
+
+# ---------------- Kaynak 3: TradingView ----------------
+TV_ADAY = {"brut_marj": ["gross_margin_ttm"], "faal_marj": ["operating_margin_ttm"], "net_marj": ["net_margin_ttm"],
+           "roe": ["return_on_equity_fq"], "net": ["net_income_ttm"], "satis": ["total_revenue_ttm", "revenue_ttm"]}
+
+
+def tradingview(kodlar):
+    out = {k: {} for k in kodlar}
+    tani = {}
+    for ad, adaylar in TV_ADAY.items():
+        for kolon in adaylar:
+            try:
+                body = json.dumps({"symbols": {"tickers": ["BIST:" + k for k in kodlar]}, "columns": [kolon]}).encode()
+                j = get_json("https://scanner.tradingview.com/turkey/scan", data=body, deneme=2, zaman=30,
+                             ek={"Content-Type": "application/json"})
+                dolu = 0
+                for row in j.get("data", []):
+                    k = row["s"].split(":")[1]
+                    v = sayi((row.get("d") or [None])[0])
+                    if v is not None:
+                        out.setdefault(k, {})[ad] = v
+                        dolu += 1
+                tani[ad] = {"kolon": kolon, "dolu": dolu}
+                if dolu:
+                    break
+            except Exception as e:
+                tani[ad] = {"kolon": kolon, "hata": str(e)[:80]}
+    return out, tani
+
+
+# ---------------- Birlestirme ----------------
+def oran(a, b):
+    return a / b * 100 if (a is not None and b) else None
+
+
+def yakin(a, b, tip):
+    if a is None or b is None:
+        return False
+    if tip == "mutlak":
+        return abs(a - b) <= TOL["mutlak"] * max(abs(a), abs(b), 1)
+    return abs(a - b) <= TOL[tip]
+
+
+def karar(deger, digerler, tip):
+    """deger: ana kaynak rakami; digerler: [(kaynak, rakam)]  ->  {v, durum, kaynak}"""
+    if deger is None:
+        return {"v": None, "durum": "yok", "kaynak": []}
+    mevcut = [(k, v) for k, v in digerler if v is not None]
+    if not mevcut:
+        return {"v": deger, "durum": "tek", "kaynak": ["Is Yatirim"]}
+    ok = [k for k, v in mevcut if yakin(deger, v, tip)]
+    if ok:
+        return {"v": deger, "durum": "dogrulandi", "kaynak": ["Is Yatirim"] + ok}
+    return {"v": deger, "durum": "celisiyor", "kaynak": ["Is Yatirim"], "diger": {k: v for k, v in mevcut}}
+
+
+def hisse(kod, iy, yh, tv):
+    L = iy["ltm"]
+    net, satis, brut, faal, ozk = L["net"], L["satis"], L["brut"], L["faal"], L["ozk"]
+    yh = yh or {}
+    tv = tv or {}
+    d = {}
+    d["net_ltm"] = karar(net, [("Yahoo", yh.get("net")), ("TradingView", tv.get("net"))], "mutlak")
+    d["satis_ltm"] = karar(satis, [("Yahoo", yh.get("satis")), ("TradingView", tv.get("satis"))], "mutlak")
+    for ad, pay in (("brut_marj", brut), ("faal_marj", faal), ("net_marj", net)):
+        v = oran(pay, satis)
+        y_pay = {"brut_marj": "brut", "faal_marj": "faal", "net_marj": "net"}[ad]
+        y_oran = oran(yh.get(y_pay), yh.get("satis"))
+        d[ad] = karar(v, [("Yahoo", y_oran), ("TradingView", tv.get(ad))], "marj_pp")
+    d["roe"] = karar(oran(net, ozk), [("TradingView", tv.get("roe"))], "roe_pp")
+    d["net_q"] = karar(iy.get("net_q"), [("Yahoo", yh.get("net_q"))], "mutlak")
+    q, ql = iy.get("net_q"), iy.get("net_q_ly")
+    yq, yql = yh.get("net_q"), yh.get("net_q_ly")
+    buy = (q / ql - 1) * 100 if (q is not None and ql and ql > 0) else None
+    ybuy = (yq / yql - 1) * 100 if (yq is not None and yql and yql > 0) else None
+    d["net_q_yoy"] = karar(buy, [("Yahoo", ybuy)], "buyume_pp")
+    return {"donem": "%d/%d" % (iy["y"], iy["p"]), "grup": iy["grup"], "deger": d,
+            "ham": {"net_ltm": net, "satis_ltm": satis, "ozk": ozk, "net_q": q, "net_q_ly": ql}}
+
+
+def main():
+    sonuc = {"stocks": {}, "hata": []}
+    tv, tani = tradingview(BIST30)
+    sonuc["tradingview_tani"] = tani
+    for kod in BIST30:
+        try:
+            iy = is_yatirim(kod)
+            if not iy:
+                sonuc["hata"].append(kod)
+                continue
+            yh = yahoo(kod, iy["y"], iy["p"])
+            sonuc["stocks"][kod] = hisse(kod, iy, yh, tv.get(kod))
+        except Exception as e:
+            print("HATA", kod, e)
+            sonuc["hata"].append(kod)
+        time.sleep(0.4)
+    simdi = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3)))
+    sonuc["updated"] = simdi.strftime("%Y-%m-%d %H:%M")
+    sonuc["updatedAt"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    sonuc["liste"] = BIST30
+    if os.path.exists("karlilik.json") and len(sonuc["stocks"]) < 10:
+        print("Cok az hisse okundu; eski dosya korunuyor")
+        sys.exit(0)
+    json.dump(sonuc, open("karlilik.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("yazildi:", len(sonuc["stocks"]), "hisse; hata:", sonuc["hata"])
+
+
+if __name__ == "__main__":
+    main()

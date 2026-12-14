@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karlılık · BIST 30</title>
+<style>
+:root{--bg:#12131c;--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--r:#f87171;--p:#8b7cf6;--ln:#3a3d55}
+*{box-sizing:border-box}body{margin:0 auto;max-width:720px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:14px}
+a.geri{font-size:13.5px;color:var(--p);text-decoration:none}
+h1{font-size:21px;margin:6px 0 2px}.sub{font-size:12.3px;color:var(--mut);line-height:1.5;margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{font:inherit;font-size:12.3px;padding:7px 11px;border-radius:14px;border:0;background:var(--card2);color:#cfd3e8}.chips button.on{background:var(--p);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:12.6px}th{font-size:10.5px;color:var(--mut);font-weight:400;padding:4px 2px;text-align:right;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}td{padding:8px 2px;text-align:right;border-top:1px solid var(--ln)}
+tr.h{cursor:pointer}td small{display:block;font-size:10px;color:var(--mut)}
+.g{color:var(--g)}.y{color:var(--y)}.r{color:var(--r)}.m{color:var(--mut)}
+.tk{display:inline-block;font-size:9.5px;margin-left:2px;vertical-align:super}
+.tk.ok{color:var(--g)}.tk.tek{color:var(--y)}
+tr.d td{padding:0;border-top:0}.dt{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:2px 0 8px}
+.m3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.m3 div{background:var(--card2);border-radius:10px;padding:7px 8px;font-size:10.8px;color:var(--mut);text-align:left}.m3 b{display:block;font-size:14px;color:var(--tx);margin-top:1px}
+.nt{font-size:11.3px;color:var(--mut);line-height:1.55;margin-top:10px}.warn{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
+</style></head><body>
+<a class="geri" id="geri" href="./">‹ Panele dön</a>
+<h1>📊 Karlılık · BIST 30</h1>
+<div class="sub" id="sub">Yükleniyor…</div>
+<div class="chips" id="chips"></div>
+<div id="app"></div>
+<div class="nt" id="not"></div>
+<script>
+(function(){
+var RAW="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/karlilik.json",D=null,SIRA="roe",AC={};
+var AD={AEFES:"Anadolu Efes",AKBNK:"Akbank",ASELS:"Aselsan",ASTOR:"Astor Enerji",BIMAS:"BİM",EKGYO:"Emlak Konut",ENKAI:"Enka İnşaat",EREGL:"Ereğli Demir Çelik",FROTO:"Ford Otosan",GARAN:"Garanti BBVA",GUBRF:"Gübre Fabrikaları",ISCTR:"İş Bankası",KCHOL:"Koç Holding",KRDMD:"Kardemir",MGROS:"Migros",PETKM:"Petkim",PGSUS:"Pegasus",SAHOL:"Sabancı Holding",SASA:"Sasa Polyester",SISE:"Şişecam",TAVHL:"TAV Havalimanları",TCELL:"Turkcell",THYAO:"Türk Hava Yolları",TOASO:"Tofaş",TRALT:"Türk Altın",TRMET:"TR Anadolu Metal",TTKOM:"Türk Telekom",TUPRS:"Tüpraş",VAKBN:"VakıfBank",YKBNK:"Yapı Kredi"};
+function $(i){return document.getElementById(i)}
+function fx(n,d){return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+/* Bir rakam yalnızca "doğrulandı" (2 kaynak tuttu) ya da "tek" (tek kaynak) ise gösterilir. Kaynaklar çelişiyorsa ya da veri yoksa "—". */
+function gor(x){return x&&x.v!=null&&(x.durum==="dogrulandi"||x.durum==="tek")}
+function tik(x){return x.durum==="dogrulandi"?'<span class="tk ok">✓</span>':'<span class="tk tek" title="Tek kaynak">●</span>'}
+function mlr(x){if(!gor(x))return'<span class="m">—</span>';var v=x.v/1e9;return fx(v,Math.abs(v)<10?2:1)+tik(x)}
+function yz(x,d){if(!gor(x))return'<span class="m">—</span>';return'<span class="'+(x.v>0?"g":x.v<0?"r":"")+'">'+(x.v>0?"+":x.v<0?"−":"")+"%"+fx(Math.abs(x.v),d==null?1:d)+'</span>'+tik(x)}
+function pc(x,esik){if(!gor(x))return'<span class="m">—</span>';var c=esik?(x.v>=esik[1]?"g":x.v>=esik[0]?"y":"r"):"";return'<span class="'+c+'">%'+fx(x.v,1)+'</span>'+tik(x)}
+function deger(k,t){var s=D.stocks[k];return s&&s.deger[t]&&gor(s.deger[t])?s.deger[t].v:null}
+function sirala(keys){var t={roe:"roe",net:"net_ltm",marj:"net_marj",ceyrek:"net_q_yoy"}[SIRA];
+  return keys.slice().sort(function(a,b){var x=deger(a,t),y=deger(b,t);if(x==null&&y==null)return a<b?-1:1;if(x==null)return 1;if(y==null)return-1;return y-x})}
+function ayrinti(k){var s=D.stocks[k].deger,h=s;
+  function kutu(ad,v){return'<div>'+ad+'<b>'+v+'</b></div>'}
+  return'<tr class="d"><td colspan="5"><div class="dt"><div class="m3">'
+   +kutu("Satış gelirleri (12 ay)",mlr(h.satis_ltm)+(gor(h.satis_ltm)?" mlr":""))
+   +kutu("Brüt marj",pc(h.brut_marj,[15,30]))+kutu("Faaliyet marjı",pc(h.faal_marj,[8,15]))
+   +kutu("Net marj",pc(h.net_marj,[5,12]))+kutu("Son çeyrek net kâr",mlr(h.net_q)+(gor(h.net_q)?" mlr":""))
+   +kutu("Geçen yılın aynı çeyreğine göre",yz(h.net_q_yoy,0))
+   +'</div><div class="nt" style="margin-top:8px">Bilanço dönemi: '+D.stocks[k].donem+' · Bankalarda satış ve marj kalemleri yoktur.</div></div></td></tr>'}
+function render(){
+  if(!D||!D.stocks){$("app").innerHTML='<div class="warn">Karlılık verisi henüz hazır değil. Veri botu ilk çalıştırıldığında burası dolar.</div>';return}
+  var keys=sirala(Object.keys(D.stocks)),h='<table><tr><th>Hisse</th><th>Net kâr<br>12 ay, mlr TL</th><th>Net marj</th><th>ROE</th><th>Son çeyrek<br>net kâr, mlr TL</th></tr>';
+  keys.forEach(function(k){var s=D.stocks[k].deger;
+    h+='<tr class="h" data-k="'+k+'"><td><b>'+k+'</b><small>'+(AD[k]||"")+'</small></td><td>'+mlr(s.net_ltm)+'</td><td>'+pc(s.net_marj,[5,12])+'</td><td>'+pc(s.roe,[8,15])+'</td><td>'+mlr(s.net_q)+'</td></tr>';
+    if(AC[k])h+=ayrinti(k)});
+  $("app").innerHTML=h+'</table>';
+  Array.prototype.forEach.call(document.querySelectorAll("tr.h"),function(tr){tr.onclick=function(){AC[tr.dataset.k]=!AC[tr.dataset.k];render()}});
+  var yok=(D.liste||[]).filter(function(k){return!D.stocks[k]});
+  $("not").innerHTML='<b>✓</b> iki ayrı kaynak aynı rakamı verdi. <b style="color:#facc15">●</b> tek kaynak var, teyit edilemedi. <b>—</b> kaynaklar çelişti ya da veri yok; yanlış rakam göstermemek için boş bırakılır.<br>Rakamlar TL, enflasyon muhasebeli (TMS 29) bilançolardan alınır. Son 12 ay = son dört çeyreğin toplamı. Kaynaklar: İş Yatırım (KAP bilançoları), Yahoo, TradingView.'+(yok.length?'<br>Okunamayan: '+yok.join(", "):"")}
+function chips(){var L=[["roe","ROE"],["net","Net kâr"],["marj","Net marj"],["ceyrek","Çeyrek değişim"]];
+  $("chips").innerHTML=L.map(function(x){return'<button data-s="'+x[0]+'" class="'+(SIRA===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("");
+  Array.prototype.forEach.call($("chips").children,function(b){b.onclick=function(){SIRA=b.dataset.s;chips();render()}})}
+function yukle(u,n){return fetch(u,{cache:n?"no-store":"no-cache"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()})}
+if(/[?&]frame=2/.test(location.search))$("geri").style.display="none";
+chips();
+yukle("karlilik.json?v="+Date.now(),0).catch(function(){return yukle(RAW+"?v="+Date.now(),1)}).then(function(d){D=d;
+  $("sub").textContent="Son bilanço dönemi ve rakamlar "+(d.updated||"")+" tarihli veri botundan · hisseye dokununca ayrıntı açılır";render()}).catch(function(){$("sub").textContent="";render()});
+})();
+</script></body></html>
