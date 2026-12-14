@@ -224,13 +224,13 @@ function alC(f){var K="sepet-veri-v1";return damga(f).then(function(st){if(!st||
     return alT(f).then(function(t){if(t==null)return null;var j=JSON.parse(t),s2=stp(t.slice(0,900));if(s2){try{c.put(f,new Response(t,{headers:{"x-st":s2}}))}catch(e){}}return j})})})}).catch(function(){return al(f)})}
 var KAY=[["enpara.json",function(j){window.__EP=j}],["fon-analiz.json",function(j){window.__FA=j.stocks;for(var k in FON){var s=(j.stocks[k]||{}).s;if(s){P[k]=s;if(s.length)B[k]=s[s.length-1][0]}}}],
  ["altin.json",function(j){["GRAM","GGUM"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d){P[k]=d.map(function(r){return[r[0],r[4]]});if(d.length)B[k]=d[d.length-1][0]}})}],
- ["analiz.json",function(j){["FROTO","KTLEV","THYAO"].forEach(function(k){var d=(j.stocks[k]||{}).d;if(d){P[k]=d.map(function(r){return[r[0],r[4]]});if(d.length)B[k]=d[d.length-1][0];(window.__spO=window.__spO||{})[k]=d.slice(-90).map(function(r){return[r[0],r[1],r[2],r[3],r[4]]})}var g=(j.gunici||{})[k];if(g&&P[k]&&P[k].length&&g[0]>P[k][P[k].length-1][0])P[k].push([g[0],g[4]])})}],
+ ["analiz.json",function(j){Object.keys(window.HIS||{FROTO:1,KTLEV:1,THYAO:1}).forEach(function(k){var d=(j.stocks[k]||{}).d;if(d){P[k]=d.map(function(r){return[r[0],r[4]]});if(d.length)B[k]=d[d.length-1][0];(window.__spO=window.__spO||{})[k]=d.slice(-90).map(function(r){return[r[0],r[1],r[2],r[3],r[4]]})}var g=(j.gunici||{})[k];if(g&&P[k]&&P[k].length&&g[0]>P[k][P[k].length-1][0])P[k].push([g[0],g[4]])})}],
  ["nakit-fon-seri.json",function(j){for(var k in FON){if(j.seri&&j.seri[k]&&!(P[k]&&P[k].length>j.seri[k].length))P[k]=j.seri[k]}}]];
 function topla(L2){return Promise.all(L2.map(function(p){return alC(p[0]).then(function(j){if(!j)return p;try{p[1](j);(window.__spOk=window.__spOk||{})[p[0]]=1;return null}catch(e){return p}})})).then(function(r){return r.filter(Boolean)})}
 var DOS=["analiz.json","altin.json","fon-analiz.json","nakit-fon-seri.json","enpara.json"],UU={},mesgul=0;
 /* 14.12.2026: Arama ile hisse/fon ekleme. Hisse: BIST 100 (bist100-son.json). Fon: fon-analiz.json'daki fonlar. */
 window.HIS=window.HIS||{KTLEV:1,FROTO:1,THYAO:1};Object.keys(EKV).forEach(function(k){if(EKV[k].h)HIS[k]=1});
-var EKH=["bist100-son.json",function(j){window.__EKH=j;Object.keys(EKV).forEach(function(k){if(!EKV[k].h)return;var d=(j.stocks[k]||{}).d;if(d&&d.length){P[k]=d.map(function(r){return[r[0],r[4]]});B[k]=d[d.length-1][0]}})}];
+var EKH=["bist100-son.json",function(j){window.__EKH=j;Object.keys(EKV).forEach(function(k){if(!EKV[k].h)return;var d=(j.stocks[k]||{}).d;if(d&&d.length&&!(P[k]&&P[k].length)){P[k]=d.map(function(r){return[r[0],r[4]]});B[k]=d[d.length-1][0]}})}];
 function ekHaz(){if(KAY.indexOf(EKH)<0){KAY.push(EKH);DOS.push("bist100-son.json")}}
 if(Object.keys(EKV).some(function(k){return EKV[k].h}))ekHaz();
 function ekYaz(){try{localStorage.setItem("sepet-ek-varlik",JSON.stringify(EKV))}catch(e){}}
