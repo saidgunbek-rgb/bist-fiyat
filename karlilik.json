@@ -2,81 +2,93 @@
  "stocks": {
   "AEFES": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 8154527083.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 12054058000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 5976469000.0,
-      "TradingView": 8875873000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 310088599259.0,
-     "durum": "dogrulandi",
+    "satis_ytd": {
+     "v": 251648315000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP"
      ]
     },
     "brut_marj": {
-     "v": 38.190841355662265,
+     "v": 37.92420585053391,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 10.724138276436433,
+     "v": 12.120392302249272,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 2.6297410167566238,
+     "v": 4.790041212872814,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 5.659431423114601,
+     "v": 11.154395413637085,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_q": {
-     "v": 4778791000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 4373559000.0
-     }
-    },
-    "net_q_yoy": {
-     "v": -34.06776237528687,
+     "v": 4373559000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": -35.81840735823558,
+     "durum": "dogrulandi",
+     "kaynak": [
       "Yahoo"
      ]
+    },
+    "pddd": {
+     "v": 0.6361270956729124,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 10.293529019346229,
+     "durum": "celisiyor",
+     "kaynak": [
+      "TradingView"
+     ],
+     "diger": {
+      "TradingView": 10.293529019346229,
+      "Yahoo": 15.385999221948612
+     }
     }
    },
    "ham": {
-    "net_ltm": 8154527083.0,
-    "satis_ltm": 310088599259.0,
+    "net_ytd": 12054058000.0,
+    "satis_ytd": 251648315000.0,
     "ozk": 144087391000.0,
     "net_q": 4778791000.0,
     "net_q_ly": 7248034000.0
@@ -84,77 +96,82 @@
   },
   "AKBNK": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "UFRS",
    "deger": {
-    "net_ltm": {
-     "v": 64309061000.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 45978000000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 157952006000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 891742630000.0
-     }
-    },
-    "brut_marj": {
-     "v": 0.0,
-     "durum": "tek",
-     "kaynak": [
-      "Is Yatirim"
-     ]
-    },
-    "faal_marj": {
+    "satis_ytd": {
      "v": null,
      "durum": "yok",
      "kaynak": []
     },
+    "brut_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "faal_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
     "net_marj": {
-     "v": 40.714304698352485,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 20.384824960574942
-     }
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     },
     "roe": {
-     "v": 19.472370389210862,
+     "v": 18.56245723040774,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
      "v": 11600000000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo"
+      "Yahoo",
+      "KAP"
      ]
     },
     "net_q_yoy": {
-     "v": -17.525773195876294,
+     "v": -17.519908987485778,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 0.8856712025143978,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 4.534129333915772,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 64309061000.0,
-    "satis_ltm": 157952006000.0,
+    "net_ytd": 45978000000.0,
+    "satis_ytd": 121797000000.0,
     "ozk": 330258000000.0,
     "net_q": 11600000000.0,
     "net_q_ly": 14065000000.0
@@ -162,83 +179,92 @@
   },
   "ASELS": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 48588453949.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 26470603000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 41305565000.0,
-      "TradingView": 43576635000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 257919947596.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 151486106000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 233722835000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 31.966869603333727,
+     "v": 31.353533504914306,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 25.713501292611358,
+     "v": 25.948749385636727,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 18.838579335130706,
+     "v": 17.47394774277187,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 14.505100306303492,
+     "v": 10.536350936002302,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 12031297000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 11227027000.0
-     }
-    },
-    "net_q_yoy": {
-     "v": 80.83172423474568,
+     "v": 11227027000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": 81.60501110219111,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 4.8,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 37.09594717620836,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 48588453949.0,
-    "satis_ltm": 257919947596.0,
+    "net_ytd": 26470603000.0,
+    "satis_ytd": 151486106000.0,
     "ozk": 334974960000.0,
     "net_q": 12031297000.0,
     "net_q_ly": 6653311000.0
@@ -246,83 +272,95 @@
   },
   "ASTOR": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 5036593622.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 1677318569.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 3171728322.0,
-      "TradingView": 4252406932.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 48618922143.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 33622133145.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 45032408375.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 39.00946521030735,
+     "v": 41.30079877476495,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 30.36048578284912,
+     "v": 32.54200857457226,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 10.359328014689757,
+     "v": 4.988733349446737,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 12.321923589399459,
+     "v": 5.471367566635058,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": -2968720053.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": -3176124858.0
-     }
-    },
-    "net_q_yoy": {
-     "v": -180.26146535554201,
+     "v": -3176124858.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": -189.19384579288882,
+     "durum": "dogrulandi",
+     "kaynak": [
       "Yahoo"
      ]
+    },
+    "pddd": {
+     "v": 3.869915181713882,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 37.19871388673754,
+     "durum": "celisiyor",
+     "kaynak": [
+      "TradingView"
+     ],
+     "diger": {
+      "TradingView": 37.19871388673754,
+      "borsapy": 31.4,
+      "Yahoo": 49.62108383064721
+     }
     }
    },
    "ham": {
-    "net_ltm": 5036593622.0,
-    "satis_ltm": 48618922143.0,
+    "net_ytd": 1677318569.0,
+    "satis_ytd": 33622133145.0,
     "ozk": 40875059689.0,
     "net_q": -2968720053.0,
     "net_q_ly": 3698811179.0
@@ -330,85 +368,93 @@
   },
   "BIMAS": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 34716185078.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 26151834000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 30185375000.0,
-      "TradingView": 32246057000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 951662077118.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 720477782000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 889203555000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 19.317956034009836,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 16.1593046037698
-     }
-    },
-    "faal_marj": {
-     "v": 2.812910254348694,
+     "v": 19.34459583376854,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
+      "TradingView"
+     ]
+    },
+    "faal_marj": {
+     "v": 2.5402418308022163,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 3.6479529775037376,
+     "v": 3.6297904881125125,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 15.660030206249113,
+     "v": 15.72901359864917,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 11217358000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 10385559000.0
-     }
-    },
-    "net_q_yoy": {
-     "v": 54.669911547132344,
+     "v": 10385559000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": 51.762527881301644,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 2.070998858228439,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 14.29250269826243,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 34716185078.0,
-    "satis_ltm": 951662077118.0,
+    "net_ytd": 26151834000.0,
+    "satis_ytd": 720477782000.0,
     "ozk": 221686578000.0,
     "net_q": 11217358000.0,
     "net_q_ly": 7252450000.0
@@ -416,61 +462,52 @@
   },
   "EKGYO": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": -1546330990.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 4285288000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": -1684681000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 94064524225.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 70242998000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 103730027000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 33.67486223098472,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 29.7391892127821
-     }
-    },
-    "faal_marj": {
-     "v": 28.150289287236337,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 24.0311746954428
-     }
-    },
-    "net_marj": {
-     "v": -1.6439045460977562,
+     "v": 34.99419828293775,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
+      "TradingView"
+     ]
+    },
+    "faal_marj": {
+     "v": 31.494564056050113,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "KAP",
+      "TradingView"
+     ]
+    },
+    "net_marj": {
+     "v": 6.10066216137301,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": -0.9428439030126164,
+     "v": 3.4838230534788925,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
@@ -478,20 +515,34 @@
      "v": 1303381000.0,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
      ]
     },
     "net_q_yoy": {
      "v": 51.602997674859516,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
      ]
+    },
+    "pddd": {
+     "v": 0.34196266334281655,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": null,
+     "durum": "yok",
+     "kaynak": []
     }
    },
    "ham": {
-    "net_ltm": -1546330990.0,
-    "satis_ltm": 94064524225.0,
+    "net_ytd": 4285288000.0,
+    "satis_ytd": 70242998000.0,
     "ozk": 164007105000.0,
     "net_q": 1303381000.0,
     "net_q_ly": 859733000.0
@@ -499,57 +550,52 @@
   },
   "ENKAI": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 40573801956.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 21869395000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 31775030000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 215821284115.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 130222567000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 177763114000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 21.65201968036673,
+     "v": 20.598474302844913,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 15.51549473737594,
+     "v": 14.00415797363294,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 18.799722243511592,
+     "v": 16.79385954663296,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 9.39676365718537,
+     "v": 6.753176556750791,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
@@ -557,20 +603,40 @@
      "v": 3422270000.0,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
      ]
     },
     "net_q_yoy": {
      "v": -68.0480067431873,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
      ]
+    },
+    "pddd": {
+     "v": 1.0459530403344597,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 13.853997340032512,
+     "durum": "celisiyor",
+     "kaynak": [
+      "TradingView"
+     ],
+     "diger": {
+      "TradingView": 13.853997340032512,
+      "borsapy": 11.1
+     }
     }
    },
    "ham": {
-    "net_ltm": 40573801956.0,
-    "satis_ltm": 215821284115.0,
+    "net_ytd": 21869395000.0,
+    "satis_ytd": 130222567000.0,
     "ozk": 431784851000.0,
     "net_q": 3422270000.0,
     "net_q_ly": 10710662000.0
@@ -578,78 +644,93 @@
   },
   "EREGL": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 9395591758.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 11143436000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 307654570061.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 195858799000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 256853496000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 9.413874542236618,
+     "v": 9.04803822472127,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 5.1841286072356025,
+     "v": 4.851410326477086,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 3.0539418790811705,
+     "v": 5.689525340140578,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 2.788234923272504,
+     "v": 4.4092333540704205,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
      "v": 2210474000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo"
+      "Yahoo",
+      "KAP"
      ]
     },
     "net_q_yoy": {
      "v": 239.46866884637652,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
+     ]
+    },
+    "pddd": {
+     "v": 0.602025582696133,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 22.5,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 9395591758.0,
-    "satis_ltm": 307654570061.0,
+    "net_ytd": 11143436000.0,
+    "satis_ytd": 195858799000.0,
     "ozk": 336972745000.0,
     "net_q": 2210474000.0,
     "net_q_ly": 651157000.0
@@ -657,83 +738,92 @@
   },
   "FROTO": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 32501719096.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 19263850000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 24237237000.0,
-      "TradingView": 29975014000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 957137625862.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 679783558000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 851622849000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 7.289268875744645,
+     "v": 6.878220640929358,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 3.5919216862922543,
+     "v": 3.000839128856953,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 3.39572055447396,
+     "v": 2.8338211145730594,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 16.58357566064374,
+     "v": 13.105502226787685,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 8927137000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 8351383000.0
-     }
-    },
-    "net_q_yoy": {
-     "v": -24.697347366219002,
+     "v": 8351383000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": -23.37706234101653,
+     "durum": "dogrulandi",
+     "kaynak": [
       "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 1.1190451726279835,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 6.858843844019621,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy"
      ]
     }
    },
    "ham": {
-    "net_ltm": 32501719096.0,
-    "satis_ltm": 957137625862.0,
+    "net_ytd": 19263850000.0,
+    "satis_ytd": 679783558000.0,
     "ozk": 195987402000.0,
     "net_q": 8927137000.0,
     "net_q_ly": 11855010000.0
@@ -741,77 +831,82 @@
   },
   "GARAN": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "UFRS",
    "deger": {
-    "net_ltm": {
-     "v": 123755633000.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 97193000000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 249531594000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 1191291748000.0
-     }
-    },
-    "brut_marj": {
-     "v": 0.0,
-     "durum": "tek",
-     "kaynak": [
-      "Is Yatirim"
-     ]
-    },
-    "faal_marj": {
+    "satis_ytd": {
      "v": null,
      "durum": "yok",
      "kaynak": []
     },
+    "brut_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "faal_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
     "net_marj": {
-     "v": 49.59517591187271,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 22.547524563882593
-     }
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     },
     "roe": {
-     "v": 23.793852332941114,
+     "v": 24.915723928251904,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
-     ]
-    },
-    "net_q": {
-     "v": 33489000000.0,
-     "durum": "dogrulandi",
-     "kaynak": [
-      "Is Yatirim",
+      "KAP",
+      "TradingView",
       "Yahoo"
      ]
     },
-    "net_q_yoy": {
-     "v": 10.045347003154582,
+    "net_q": {
+     "v": 33181000000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": 8.868692171402316,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 1.1087142345496004,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 4.7,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 123755633000.0,
-    "satis_ltm": 249531594000.0,
+    "net_ytd": 97193000000.0,
+    "satis_ytd": 192819000000.0,
     "ozk": 520116000000.0,
     "net_q": 33489000000.0,
     "net_q_ly": 30432000000.0
@@ -819,87 +914,93 @@
   },
   "GUBRF": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 8796387020.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 7474337617.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 7513527202.0,
-      "TradingView": 8232739260.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 75551948667.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 58062424941.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 70056187513.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 23.5895586883579,
+     "v": 24.05654550286758,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 16.042898069277935,
+     "v": 16.715009663929564,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 11.64283274647307,
+     "v": 12.872933957882454,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 20.752072669444473,
-     "durum": "celisiyor",
+     "v": 23.510864484290877,
+     "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 26.2260809241976
-     }
+      "KAP",
+      "TradingView",
+      "Yahoo"
+     ]
     },
     "net_q": {
-     "v": 2708662531.0,
-     "durum": "celisiyor",
+     "v": 2443692923.0,
+     "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 2443692923.0
-     }
+      "Yahoo",
+      "KAP"
+     ]
     },
     "net_q_yoy": {
-     "v": 22.2246393537773,
-     "durum": "celisiyor",
+     "v": 0.9919761322302323,
+     "durum": "yahoo",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 0.9919761322302323
-     }
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 2.1177308009500586,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 10.903564921558827,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "Yahoo"
+     ]
     }
    },
    "ham": {
-    "net_ltm": 8796387020.0,
-    "satis_ltm": 75551948667.0,
+    "net_ytd": 7474337617.0,
+    "satis_ytd": 58062424941.0,
     "ozk": 42387992564.0,
     "net_q": 2708662531.0,
     "net_q_ly": 2216134607.0
@@ -907,77 +1008,82 @@
   },
   "ISCTR": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "UFRS",
    "deger": {
-    "net_ltm": {
-     "v": 63872598352.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 40433951479.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 150156348812.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 1349557082000.0
-     }
-    },
-    "brut_marj": {
-     "v": 0.0,
-     "durum": "tek",
-     "kaynak": [
-      "Is Yatirim"
-     ]
-    },
-    "faal_marj": {
+    "satis_ytd": {
      "v": null,
      "durum": "yok",
      "kaynak": []
     },
+    "brut_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "faal_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
     "net_marj": {
-     "v": 42.53739442743797,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 11.04523024436261
-     }
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     },
     "roe": {
-     "v": 13.972418371689251,
+     "v": 11.793478498592737,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
-     ]
-    },
-    "net_q": {
-     "v": 10420987495.0,
-     "durum": "dogrulandi",
-     "kaynak": [
-      "Is Yatirim",
+      "KAP",
+      "TradingView",
       "Yahoo"
      ]
     },
-    "net_q_yoy": {
-     "v": -26.67464114898186,
+    "net_q": {
+     "v": 10349000000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": -26.545531975299873,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 0.6154316205274816,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 4.4,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 63872598352.0,
-    "satis_ltm": 150156348812.0,
+    "net_ytd": 40433951479.0,
+    "satis_ytd": 111431866282.0,
     "ozk": 457133451439.0,
     "net_q": 10420987495.0,
     "net_q_ly": 14211982946.0
@@ -985,80 +1091,95 @@
   },
   "KCHOL": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 65107030846.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 56374000000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 2598456723324.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 2002352000000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 3475628000000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 26.438571137185683,
-     "durum": "celisiyor",
+     "v": 26.58508593893581,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
+      "KAP"
      ],
      "diger": {
       "TradingView": 18.5550640056991
      }
     },
     "faal_marj": {
-     "v": 8.480726141788525,
+     "v": 9.285330451389166,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 2.5056038171270263,
+     "v": 2.8153891024155593,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 7.643554261731178,
+     "v": 8.824397249713348,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
-     ]
-    },
-    "net_q": {
-     "v": 36068000000.0,
-     "durum": "dogrulandi",
-     "kaynak": [
-      "Is Yatirim",
+      "KAP",
+      "TradingView",
       "Yahoo"
      ]
     },
-    "net_q_yoy": {
-     "v": 247.44244292457375,
+    "net_q": {
+     "v": 34937000000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": 252.0100755667506,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 0.5336138481513555,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 7.231238304187907,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 65107030846.0,
-    "satis_ltm": 2598456723324.0,
+    "net_ytd": 56374000000.0,
+    "satis_ytd": 2002352000000.0,
     "ozk": 851790000000.0,
     "net_q": 36068000000.0,
     "net_q_ly": 10381000000.0
@@ -1066,80 +1187,94 @@
   },
   "KRDMD": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 3920901216.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 4501880173.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 4628946677.0,
-      "TradingView": 4567698148.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 55425705530.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 41454579317.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 70845581731.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 9.421150264246352,
+     "v": 8.676459614981551,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 4.209775028911571,
+     "v": 3.374093955469002,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 7.074156618318107,
+     "v": 10.859789792038333,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 4.994792697424614,
+     "v": 7.64652715419021,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 412100644.0,
-     "durum": "celisiyor",
+     "v": -1239048792.0,
+     "durum": "yahoo",
      "kaynak": [
-      "Is Yatirim"
+      "Yahoo"
      ],
      "diger": {
-      "Yahoo": -1239048792.0
+      "Is Yatirim (turetilmis)": 412100644.0
      }
     },
     "net_q_yoy": {
      "v": null,
      "durum": "yok",
      "kaynak": []
+    },
+    "pddd": {
+     "v": 0.37774272521699953,
+     "durum": "celisiyor",
+     "kaynak": [
+      "TradingView"
+     ],
+     "diger": {
+      "TradingView": 0.37774272521699953,
+      "KAP ozkaynagi": 0.46450997604429684
+     }
+    },
+    "fk": {
+     "v": 8.41856969989559,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "Yahoo"
+     ]
     }
    },
    "ham": {
-    "net_ltm": 3920901216.0,
-    "satis_ltm": 55425705530.0,
+    "net_ytd": 4501880173.0,
+    "satis_ytd": 41454579317.0,
     "ozk": 78499778740.0,
     "net_q": 412100644.0,
     "net_q_ly": -618161866.0
@@ -1147,80 +1282,94 @@
   },
   "MGROS": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 5667138016.0,
+    "net_ytd": {
+     "v": 4593208000.0,
+     "durum": "kap",
+     "kaynak": [
+      "KAP"
+     ]
+    },
+    "satis_ytd": {
+     "v": 398013958000.0,
+     "durum": "kap",
+     "kaynak": [
+      "KAP"
+     ]
+    },
+    "brut_marj": {
+     "v": 23.559230804664395,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
-    "satis_ltm": {
-     "v": 528629602278.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 494820628000.0
-     }
-    },
-    "brut_marj": {
-     "v": 23.655388235378847,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 19.1504502112228
-     }
-    },
     "faal_marj": {
-     "v": -2.6635149710355095,
+     "v": -2.964386992679287,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 1.0720432589432856,
+     "v": 1.1540318895047394,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 5.57868116436122,
+     "v": 6.028685115543696,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 3582258000.0,
+     "v": 3525948000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo"
+      "Yahoo",
+      "KAP"
      ]
     },
     "net_q_yoy": {
-     "v": -31.380572484633575,
+     "v": -31.177594873260283,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
       "Yahoo"
      ]
+    },
+    "pddd": {
+     "v": 0.7168082684263619,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 13.399076415045664,
+     "durum": "celisiyor",
+     "kaynak": [
+      "TradingView"
+     ],
+     "diger": {
+      "TradingView": 13.399076415045664,
+      "Yahoo": 17.496005211610075
+     }
     }
    },
    "ham": {
-    "net_ltm": 5667138016.0,
-    "satis_ltm": 528629602278.0,
+    "net_ytd": 4593208000.0,
+    "satis_ytd": 398013958000.0,
     "ozk": 101585623000.0,
     "net_q": 3582258000.0,
     "net_q_ly": 5220472000.0
@@ -1228,80 +1377,90 @@
   },
   "PETKM": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": -2695867153.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 3830891000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": -5586022000.0,
-      "TradingView": -1893861000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 128959983978.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 100941340000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 120726770000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 1.1453786100438592,
+     "v": 3.297523096087292,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": -8.685813241812188,
+     "v": -6.231520207677053,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": -2.09046796520997,
+     "v": 3.7951655882515527,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": -3.454288266872806,
-     "durum": "dogrulandi",
+     "v": 6.544833792838671,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
-     ]
-    },
-    "net_q": {
-     "v": -571757000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
+      "KAP"
      ],
      "diger": {
-      "Yahoo": -6195739000.0
+      "TradingView": -2.61142677244935,
+      "Yahoo": -7.157522666360173
+     }
+    },
+    "net_q": {
+     "v": -6195739000.0,
+     "durum": "yahoo",
+     "kaynak": [
+      "Yahoo"
+     ],
+     "diger": {
+      "Is Yatirim (turetilmis)": -571757000.0
      }
     },
     "net_q_yoy": {
      "v": null,
      "durum": "yok",
      "kaynak": []
+    },
+    "pddd": {
+     "v": 0.47038532687154744,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": null,
+     "durum": "yok",
+     "kaynak": []
     }
    },
    "ham": {
-    "net_ltm": -2695867153.0,
-    "satis_ltm": 128959983978.0,
+    "net_ytd": 3830891000.0,
+    "satis_ytd": 100941340000.0,
     "ozk": 78044070000.0,
     "net_q": -571757000.0,
     "net_q_ly": -1818989000.0
@@ -1309,81 +1468,88 @@
   },
   "PGSUS": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 2488020367.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": -1279203000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": -855650148.0,
-      "TradingView": -855650680.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 227828793851.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 150626803000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 190349262549.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 11.612371182240658,
+     "v": 10.959673624620446,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 5.7240307568536775,
+     "v": 6.2135574901632875,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 1.0920570332418846,
+     "v": -0.8492532368226656,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 1.8886477199452891,
+     "v": -1.2947181415615656,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
      "v": 11272632000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo"
+      "Yahoo",
+      "KAP"
      ]
     },
     "net_q_yoy": {
-     "v": 4.09834710659851,
+     "v": 4.098327880451724,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
       "Yahoo"
      ]
+    },
+    "pddd": {
+     "v": 0.5856429900828968,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": null,
+     "durum": "zarar",
+     "kaynak": []
     }
    },
    "ham": {
-    "net_ltm": 2488020367.0,
-    "satis_ltm": 227828793851.0,
+    "net_ytd": -1279203000.0,
+    "satis_ytd": 150626803000.0,
     "ozk": 131735545000.0,
     "net_q": 11272632000.0,
     "net_q_ly": 10828829000.0
@@ -1391,85 +1557,96 @@
   },
   "SAHOL": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 25310770760.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 19571708000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 224841373037.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 146353047000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 1268358858000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 136.70227053070886,
-     "durum": "tek",
+     "v": 149.76932116760096,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
+      "KAP"
      ]
     },
     "faal_marj": {
-     "v": 50.24945681167304,
-     "durum": "celisiyor",
+     "v": 52.84496058356749,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
+      "KAP"
      ],
      "diger": {
       "TradingView": 7.217606879465981
      }
     },
     "net_marj": {
-     "v": 11.257167850435982,
-     "durum": "celisiyor",
+     "v": 13.372941938134025,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
+      "KAP"
      ],
      "diger": {
       "TradingView": 1.8723530553962153
      }
     },
     "roe": {
-     "v": 5.72154841769983,
+     "v": 5.89896298830757,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 5071791000.0,
-     "durum": "celisiyor",
+     "v": 4264146000.0,
+     "durum": "yahoo",
      "kaynak": [
-      "Is Yatirim"
+      "Yahoo"
      ],
      "diger": {
-      "Yahoo": 4264146000.0
+      "Is Yatirim (turetilmis)": 5071791000.0
      }
     },
     "net_q_yoy": {
-     "v": 550.0804302602352,
-     "durum": "celisiyor",
+     "v": 384.2153912539886,
+     "durum": "yahoo",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 384.2153912539886
-     }
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 0.3503572807668174,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 6.462310285127749,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "Yahoo"
+     ]
     }
    },
    "ham": {
-    "net_ltm": 25310770760.0,
-    "satis_ltm": 224841373037.0,
+    "net_ytd": 19571708000.0,
+    "satis_ytd": 146353047000.0,
     "ozk": 442376240000.0,
     "net_q": 5071791000.0,
     "net_q_ly": 780179000.0
@@ -1477,78 +1654,87 @@
   },
   "SASA": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": -15602577295.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": -1381590000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": -10256302000.0,
-      "TradingView": -12118392000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 82191076014.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 66339047000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 66711395999.99999
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 10.332143509781403,
+     "v": 12.439388826312202,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 5.376614351961123,
+     "v": 7.189216932826907,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": -18.983298493795527,
-     "durum": "dogrulandi",
+     "v": -2.0826196071221825,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
-     ]
+      "KAP"
+     ],
+     "diger": {
+      "TradingView": -18.1654001064526
+     }
     },
     "roe": {
-     "v": -7.253808772360699,
+     "v": -0.8564217284809222,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": -1873584000.0,
+     "v": -1910359000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo"
+      "Yahoo",
+      "KAP"
      ]
     },
     "net_q_yoy": {
      "v": null,
      "durum": "yok",
      "kaynak": []
+    },
+    "pddd": {
+     "v": 0.31973520713958675,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": null,
+     "durum": "zarar",
+     "kaynak": []
     }
    },
    "ham": {
-    "net_ltm": -15602577295.0,
-    "satis_ltm": 82191076014.0,
+    "net_ytd": -1381590000.0,
+    "satis_ytd": 66339047000.0,
     "ozk": 215094963000.0,
     "net_q": -1873584000.0,
     "net_q_ly": -1436967000.0
@@ -1556,82 +1742,96 @@
   },
   "SISE": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 10198329077.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 5369034000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 264004427621.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 195404604000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 234483197000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 26.07113582231644,
+     "v": 26.125874188716658,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": -0.15340992976883844,
+     "v": 0.5407989261092334,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 3.8629386517867563,
+     "v": 2.7476496920205626,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 3.6897809950108664,
+     "v": 2.5900399258469853,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 3591000.0,
-     "durum": "celisiyor",
+     "v": -295265000.0,
+     "durum": "yahoo",
      "kaynak": [
-      "Is Yatirim"
+      "Yahoo"
      ],
      "diger": {
-      "Yahoo": -295265000.0
+      "Is Yatirim (turetilmis)": 3591000.0
      }
     },
     "net_q_yoy": {
-     "v": -99.83608585248822,
+     "v": -115.55785991629479,
+     "durum": "yahoo",
+     "kaynak": [
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 0.3287684116321544,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 7.566888581836452,
      "durum": "celisiyor",
      "kaynak": [
-      "Is Yatirim"
+      "TradingView"
      ],
      "diger": {
-      "Yahoo": -115.55785991629479
+      "TradingView": 7.566888581836452,
+      "Yahoo": 11.479097648436385
      }
     }
    },
    "ham": {
-    "net_ltm": 10198329077.0,
-    "satis_ltm": 264004427621.0,
+    "net_ytd": 5369034000.0,
+    "satis_ytd": 195404604000.0,
     "ozk": 276393886000.0,
     "net_q": 3591000.0,
     "net_q_ly": 2190781000.0
@@ -1639,57 +1839,52 @@
   },
   "TAVHL": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 9091396642.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 9615263000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 8406653000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 119028517571.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 77774984000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 99051641000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 39.16237087737795,
+     "v": 38.23469639029434,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 20.73928377649088,
+     "v": 23.52490872900726,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 7.63799871453244,
+     "v": 12.36292507626874,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 9.449383021497724,
+     "v": 13.325169793999514,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
@@ -1697,20 +1892,35 @@
      "v": 9087111000.0,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
      ]
     },
     "net_q_yoy": {
      "v": 52.612595969511446,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
+     ]
+    },
+    "pddd": {
+     "v": 1.0702819791260487,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 12.359069871958308,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
    "ham": {
-    "net_ltm": 9091396642.0,
-    "satis_ltm": 119028517571.0,
+    "net_ytd": 9615263000.0,
+    "satis_ytd": 77774984000.0,
     "ozk": 96211537000.0,
     "net_q": 9087111000.0,
     "net_q_ly": 5954365000.0
@@ -1718,80 +1928,91 @@
   },
   "TCELL": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 21966999530.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 17499506000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 296746945037.0,
-     "durum": "dogrulandi",
+    "satis_ytd": {
+     "v": 222771852000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP"
      ]
     },
     "brut_marj": {
-     "v": 28.358610077521547,
+     "v": 27.858850856974517,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 22.112110060920262,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 15.1117098124034
-     }
-    },
-    "net_marj": {
-     "v": 7.402603429417288,
+     "v": 20.798082694935804,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
+      "TradingView"
+     ]
+    },
+    "net_marj": {
+     "v": 7.855348798734231,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 6.5913123045331705,
+     "v": 7.001090222542077,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 7304837000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 6737029000.0
-     }
-    },
-    "net_q_yoy": {
-     "v": -3.2694849134106807,
+     "v": 6737029000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": -3.78781885053715,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 0.5211464882943058,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 9.06377663369366,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 21966999530.0,
-    "satis_ltm": 296746945037.0,
+    "net_ytd": 17499506000.0,
+    "satis_ytd": 222771852000.0,
     "ozk": 333272018000.0,
     "net_q": 7304837000.0,
     "net_q_ly": 7551740000.0
@@ -1799,57 +2020,52 @@
   },
   "THYAO": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 146218895515.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 80330000000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 112059000000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 1478021196737.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 981030000000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 1132505000000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 12.522273882512769,
+     "v": 11.251541746939441,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 5.647068149175657,
+     "v": 3.9780638716451078,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 9.89288217501919,
+     "v": 8.188332670764401,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 12.881394210024165,
+     "v": 9.435738048735653,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
@@ -1857,20 +2073,35 @@
      "v": 61466000000.0,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
      ]
     },
     "net_q_yoy": {
      "v": 9.660844587964522,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
+     ]
+    },
+    "pddd": {
+     "v": 0.4150454939126549,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 4.0800886767883116,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
    "ham": {
-    "net_ltm": 146218895515.0,
-    "satis_ltm": 1478021196737.0,
+    "net_ytd": 80330000000.0,
+    "satis_ytd": 981030000000.0,
     "ozk": 1135117000000.0,
     "net_q": 61466000000.0,
     "net_q_ly": 56051000000.0
@@ -1878,81 +2109,94 @@
   },
   "TOASO": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 17555985990.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 10972737000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 15524542000.0,
-      "TradingView": 12712439000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 444838084906.0,
-     "durum": "dogrulandi",
+    "satis_ytd": {
+     "v": 293540755000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP"
      ]
     },
     "brut_marj": {
-     "v": 7.565403695619155,
+     "v": 7.769673413833115,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 2.396294125142751,
+     "v": 1.8915458604717426,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 3.9466013782767284,
+     "v": 3.7380625392204907,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 24.1216847221294,
+     "v": 20.10185415607781,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 4682205000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 4331820000.0
-     }
-    },
-    "net_q_yoy": {
-     "v": 177.79109386875095,
+     "v": 4331820000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": 176.3313511327377,
+     "durum": "dogrulandi",
+     "kaynak": [
       "Yahoo"
      ]
+    },
+    "pddd": {
+     "v": 1.9719577045868106,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 10.590012153440131,
+     "durum": "celisiyor",
+     "kaynak": [
+      "TradingView"
+     ],
+     "diger": {
+      "TradingView": 10.590012153440131,
+      "Yahoo": 8.889151126004233
+     }
     }
    },
    "ham": {
-    "net_ltm": 17555985990.0,
-    "satis_ltm": 444838084906.0,
+    "net_ytd": 10972737000.0,
+    "satis_ytd": 293540755000.0,
     "ozk": 72780928000.0,
     "net_q": 4682205000.0,
     "net_q_ly": 1685513000.0
@@ -1960,61 +2204,52 @@
   },
   "TRALT": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 4662990361.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 5482827000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 5024470000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 27160731258.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 23432408000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 22625771000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 53.51541005258748,
+     "v": 53.05881922165234,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 28.082944809349947,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 35.4338201336874
-     }
-    },
-    "net_marj": {
-     "v": 17.16813261287488,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 22.2068454595426
-     }
-    },
-    "roe": {
-     "v": 8.4641121736965,
+     "v": 28.785313058734722,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
+      "TradingView"
+     ]
+    },
+    "net_marj": {
+     "v": 23.398478722289234,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "KAP",
+      "TradingView"
+     ]
+    },
+    "roe": {
+     "v": 13.269671509541677,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "KAP",
       "TradingView"
      ]
     },
@@ -2022,20 +2257,35 @@
      "v": 2647876000.0,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
      ]
     },
     "net_q_yoy": {
      "v": -28.588546393323465,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
+     ]
+    },
+    "pddd": {
+     "v": 2.020222473125175,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 22.134235902675773,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
    "ham": {
-    "net_ltm": 4662990361.0,
-    "satis_ltm": 27160731258.0,
+    "net_ytd": 5482827000.0,
+    "satis_ytd": 23432408000.0,
     "ozk": 55091311000.0,
     "net_q": 2647876000.0,
     "net_q_ly": 3707915000.0
@@ -2043,84 +2293,88 @@
   },
   "TRMET": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 1149881853.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 2015127000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 2092092000.0
-     }
+      "KAP"
+     ]
     },
-    "satis_ltm": {
-     "v": 27873274833.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 24028682000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 23240999000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 50.747001870958805,
+     "v": 51.551462539643246,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 25.8074853783723,
-     "durum": "celisiyor",
+     "v": 27.160986191419074,
+     "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 32.5470561743065
-     }
+      "KAP",
+      "TradingView"
+     ]
     },
     "net_marj": {
-     "v": 4.1253920104092705,
-     "durum": "celisiyor",
+     "v": 8.386340124689319,
+     "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 9.00173008914118
-     }
+      "KAP",
+      "TradingView"
+     ]
     },
     "roe": {
-     "v": 3.730056228752106,
-     "durum": "celisiyor",
+     "v": 8.715720951059652,
+     "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 8.18576711076804
-     }
+      "KAP",
+      "TradingView"
+     ]
     },
     "net_q": {
      "v": 843987000.0,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
      ]
     },
     "net_q_yoy": {
      "v": -59.31453578086201,
      "durum": "tek",
      "kaynak": [
-      "Is Yatirim"
+      "KAP (turetilmis)"
+     ]
+    },
+    "pddd": {
+     "v": 1.3239231978061694,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 18.726591760299627,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
    "ham": {
-    "net_ltm": 1149881853.0,
-    "satis_ltm": 27873274833.0,
+    "net_ytd": 2015127000.0,
+    "satis_ytd": 24028682000.0,
     "ozk": 30827467000.0,
     "net_q": 843987000.0,
     "net_q_ly": 2074419000.0
@@ -2128,80 +2382,94 @@
   },
   "TTKOM": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 26679021765.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 25785418000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 322683274162.0,
-     "durum": "celisiyor",
+    "satis_ytd": {
+     "v": 236510418000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 300576060000.0
-     }
+      "KAP"
+     ]
     },
     "brut_marj": {
-     "v": 39.78725379132748,
+     "v": 39.828404937325004,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 18.55271282017072,
+     "v": 18.669818595475146,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 8.267866326286889,
+     "v": 10.902444897797272,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 9.295566414593694,
+     "v": 11.978953234410177,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
-     "v": 8633273000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 7678158000.0
-     }
-    },
-    "net_q_yoy": {
-     "v": -38.53947704607842,
+     "v": 7678158000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": -42.217214851811804,
+     "durum": "dogrulandi",
+     "kaynak": [
       "Yahoo"
      ]
+    },
+    "pddd": {
+     "v": 0.5073028905013297,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 5.627982218838787,
+     "durum": "celisiyor",
+     "kaynak": [
+      "TradingView"
+     ],
+     "diger": {
+      "TradingView": 5.627982218838787,
+      "Yahoo": 6.9366749993693935
+     }
     }
    },
    "ham": {
-    "net_ltm": 26679021765.0,
-    "satis_ltm": 322683274162.0,
+    "net_ytd": 25785418000.0,
+    "satis_ytd": 236510418000.0,
     "ozk": 287008027000.0,
     "net_q": 8633273000.0,
     "net_q_ly": 14046859000.0
@@ -2209,79 +2477,90 @@
   },
   "TUPRS": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "XI_29",
    "deger": {
-    "net_ltm": {
-     "v": 129692301387.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 121300937000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 1430126968748.0,
-     "durum": "dogrulandi",
+    "satis_ytd": {
+     "v": 1174095037000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP"
      ]
     },
     "brut_marj": {
-     "v": 14.588206336227918,
+     "v": 15.55798621436469,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "faal_marj": {
-     "v": 10.9861484767011,
+     "v": 12.276401522681848,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "net_marj": {
-     "v": 9.068586511625517,
+     "v": 10.331441082481978,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
       "TradingView"
      ]
     },
     "roe": {
-     "v": 24.803032748917584,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 29.090805476778
-     }
-    },
-    "net_q": {
-     "v": 71453253000.0,
+     "v": 30.930965890901785,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo"
+      "KAP",
+      "TradingView"
+     ]
+    },
+    "net_q": {
+     "v": 68676738000.0,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "Yahoo",
+      "KAP"
      ]
     },
     "net_q_yoy": {
-     "v": 334.6622727525455,
+     "v": 335.28135640315793,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 1.2077274733489032,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 5.084959534516193,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 129692301387.0,
-    "satis_ltm": 1430126968748.0,
+    "net_ytd": 121300937000.0,
+    "satis_ytd": 1174095037000.0,
     "ozk": 522888885000.0,
     "net_q": 71453253000.0,
     "net_q_ly": 16438798000.0
@@ -2289,83 +2568,79 @@
   },
   "VAKBN": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "UFRS",
    "deger": {
-    "net_ltm": {
-     "v": 73634312000.0,
-     "durum": "celisiyor",
+    "net_ytd": {
+     "v": 45540000000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 80555893000.0,
-      "TradingView": 80555583000.0
-     }
-    },
-    "satis_ltm": {
-     "v": 236176040000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 1317317140000.0
-     }
-    },
-    "brut_marj": {
-     "v": 0.0,
-     "durum": "tek",
-     "kaynak": [
-      "Is Yatirim"
+      "KAP"
      ]
     },
-    "faal_marj": {
+    "satis_ytd": {
      "v": null,
      "durum": "yok",
      "kaynak": []
     },
+    "brut_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "faal_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
     "net_marj": {
-     "v": 31.17772319325872,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 22.059612355375815
-     }
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     },
     "roe": {
-     "v": 20.62493333632106,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 24.7758096103457
-     }
-    },
-    "net_q": {
-     "v": 15432000000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "Yahoo": 18133000000.0
-     }
-    },
-    "net_q_yoy": {
-     "v": 29.756999915916914,
+     "v": 17.007641114123736,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "KAP",
+      "Yahoo"
+     ]
+    },
+    "net_q": {
+     "v": 18133000000.0,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "Yahoo",
+      "KAP"
+     ]
+    },
+    "net_q_yoy": {
+     "v": 29.99498171911965,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 0.773329922417862,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 3.511861445093058,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 73634312000.0,
-    "satis_ltm": 236176040000.0,
+    "net_ytd": 45540000000.0,
+    "satis_ytd": 169853000000.0,
     "ozk": 357016000000.0,
     "net_q": 15432000000.0,
     "net_q_ly": 11893000000.0
@@ -2373,77 +2648,80 @@
   },
   "YKBNK": {
    "donem": "2026/9",
+   "ay": 9,
    "grup": "UFRS",
    "deger": {
-    "net_ltm": {
-     "v": 50955151000.0,
-     "durum": "dogrulandi",
+    "net_ytd": {
+     "v": 41675000000.0,
+     "durum": "kap",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo",
-      "TradingView"
+      "KAP"
      ]
     },
-    "satis_ltm": {
-     "v": 215329073000.0,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 859334419000.0
-     }
-    },
-    "brut_marj": {
-     "v": 0.0,
-     "durum": "tek",
-     "kaynak": [
-      "Is Yatirim"
-     ]
-    },
-    "faal_marj": {
+    "satis_ytd": {
      "v": null,
      "durum": "yok",
      "kaynak": []
     },
+    "brut_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "faal_marj": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
     "net_marj": {
-     "v": 23.6638510026001,
-     "durum": "celisiyor",
-     "kaynak": [
-      "Is Yatirim"
-     ],
-     "diger": {
-      "TradingView": 14.384697111847888
-     }
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     },
     "roe": {
-     "v": 17.20289634403665,
+     "v": 18.759783615405304,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "TradingView"
+      "KAP",
+      "TradingView",
+      "Yahoo"
      ]
     },
     "net_q": {
      "v": 10665000000.0,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
-      "Yahoo"
+      "Yahoo",
+      "KAP"
      ]
     },
     "net_q_yoy": {
      "v": -29.192670296109412,
      "durum": "dogrulandi",
      "kaynak": [
-      "Is Yatirim",
+      "Yahoo"
+     ]
+    },
+    "pddd": {
+     "v": 0.8943043400443129,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 5.1986801002140295,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
       "Yahoo"
      ]
     }
    },
    "ham": {
-    "net_ltm": 50955151000.0,
-    "satis_ltm": 215329073000.0,
+    "net_ytd": 41675000000.0,
+    "satis_ytd": 167858000000.0,
     "ozk": 296201000000.0,
     "net_q": 10665000000.0,
     "net_q_ly": 15062000000.0
@@ -2475,10 +2753,22 @@
   "satis": {
    "kolon": "total_revenue_ttm",
    "dolu": 30
+  },
+  "fk": {
+   "kolon": "price_earnings_ttm",
+   "dolu": 26
+  },
+  "pddd": {
+   "kolon": "price_book_fq",
+   "dolu": 30
+  },
+  "mc": {
+   "kolon": "market_cap_basic",
+   "dolu": 30
   }
  },
- "updated": "2026-12-14 21:24",
- "updatedAt": "2026-12-14T18:24:53Z",
+ "updated": "2026-12-14 22:09",
+ "updatedAt": "2026-12-14T19:09:30Z",
  "liste": [
   "AEFES",
   "AKBNK",
