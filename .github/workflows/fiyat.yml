@@ -22,7 +22,7 @@ jobs:
   guncelle:
     runs-on: ubuntu-latest
     env:
-      HISSELER: "THYAO,FROTO,SASA,LILAK"
+      HISSELER: "THYAO,FROTO,SASA"
     steps:
       - uses: actions/checkout@v4
 
