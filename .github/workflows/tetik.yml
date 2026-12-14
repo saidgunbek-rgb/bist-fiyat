@@ -39,6 +39,24 @@ jobs:
             echo "-> $1 baslatiliyor"
             gh workflow run "$1" --ref main || echo "UYARI: $1 baslatilamadi"
           }
+          # ---- Gece bekcisi: Temettu (02:30) ve Nakit kar payi (02:45) botlarini GitHub'in kendi zamanlayicisi atlarsa bugunun guncellemesi gelmemis demektir; sabah burada baslatilir ----
+          if [ "$H" -ge 7 ]; then
+            BUGUN=$(TZ=Europe/Istanbul date +%F)
+            for uc in temettu.yml:temettu.json:02:30 nakit-fon.yml:nakit-fon.json:02:45; do
+              WF=${uc%%:*}; KALAN=${uc#*:}; JS=${KALAN%%:*}; SAAT=${KALAN#*:}
+              GUNCEL=$(python3 -c "import json;print(json.load(open('$JS')).get('guncel',''))" 2>/dev/null || echo "")
+              echo "$WF: guncel='$GUNCEL', beklenen en az '$BUGUN $SAAT'"
+              if [ "$GUNCEL" \< "$BUGUN $SAAT" ]; then
+                SON=$(gh run list --workflow "$WF" --limit 1 --json status,createdAt --jq '.[0] | "\(.status) \(.createdAt)"' 2>/dev/null || echo "")
+                DURUM=${SON%% *}; ZAMAN=${SON#* }
+                YAS=999999
+                if [ -n "$ZAMAN" ] && [ "$ZAMAN" != "$SON" ]; then YAS=$(( ( $(date +%s) - $(date -d "$ZAMAN" +%s 2>/dev/null || echo 0) ) / 60 )); fi
+                if [ "$DURUM" = "in_progress" ] || [ "$DURUM" = "queued" ]; then echo "$WF zaten calisiyor, atlandi."
+                elif [ "$YAS" -lt 100 ]; then echo "$WF $YAS dk once calisti, tekrar denenmedi."
+                else baslat "$WF"; fi
+              fi
+            done
+          fi
           if [ "$GUN" -ge 6 ]; then echo "Hafta sonu, bir sey baslatilmadi."; exit 0; fi
           if [ "$H" -ge 9 ] && [ "$H" -le 18 ]; then baslat enpara.yml; fi
           if [ "$H" -ge 10 ] && [ "$H" -le 17 ]; then baslat analiz.yml; fi
