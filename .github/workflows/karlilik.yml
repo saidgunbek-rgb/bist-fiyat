@@ -1,0 +1,33 @@
+# BIST 30 karlilik verisi (net kar, marjlar, ROE, son ceyrek). Her aksam bir kez, kutuphane bilancosundan sonra.
+# Kaynaklar: Is Yatirim (KAP bilancolari), Yahoo, TradingView. Bir rakam ancak ikinci bir kaynakla tutarsa "dogrulandi" sayilir.
+# BIST 30 listesi degisince karlilik_veri.py icindeki BIST30 satirini guncelle (donem: 1 Ocak, 1 Nisan, 1 Temmuz, 1 Ekim).
+name: Karlilik verisi
+
+on:
+  schedule:
+    - cron: "10 19 * * 1-5"   # 22:10 Turkiye saati, hafta ici
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: karlilik
+  cancel-in-progress: false
+
+jobs:
+  karlilik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 karlilik_veri.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add karlilik.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Karlilik verisi"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
