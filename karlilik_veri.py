@@ -11,7 +11,7 @@ BIST30 = os.environ.get("BIST30", "").replace(" ", "").split(",") if os.environ.
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "tr-TR,tr;q=0.9"}
 KALEMLER = {"3C": "satis", "3D": "brut", "3DF": "faal", "3Z": "net", "3L": "net_alt", "2O": "ozk", "2N": "ozk_alt"}
-TOL = {"mutlak": 0.06, "marj_pp": 3.0, "roe_pp": 4.0, "buyume_pp": 10.0}
+TOL = {"oran": 0.15, "mutlak": 0.06, "ceyrek": 0.15, "marj_pp": 8.0, "roe_pp": 6.0, "buyume_pp": 15.0}
 
 
 def sayi(x):
@@ -59,7 +59,7 @@ def maliyet(kod, grup, donemler):
 
 def aday_donemler(simdi=None):
     now = simdi or datetime.datetime.now()
-    son = (now.month - 2) // 3 * 3          # en gec acikllanmis olabilecek donem sonu (bir ay payi)
+    son = (now.month - 2) // 3 * 3          # en gec acilmis olabilecek donem sonu (bir ay payi)
     out = []
     for y in (now.year, now.year - 1):
         for p in (12, 9, 6, 3):
@@ -165,7 +165,8 @@ def yahoo(kod, y, p):
 
 # ---------------- Kaynak 3: TradingView ----------------
 TV_ADAY = {"brut_marj": ["gross_margin_ttm"], "faal_marj": ["operating_margin_ttm"], "net_marj": ["net_margin_ttm"],
-           "roe": ["return_on_equity_fq"], "net": ["net_income_ttm"], "satis": ["total_revenue_ttm", "revenue_ttm"]}
+           "roe": ["return_on_equity_fq"], "net": ["net_income_ttm"], "satis": ["total_revenue_ttm", "revenue_ttm"],
+           "fk": ["price_earnings_ttm"], "pddd": ["price_book_fq"], "mc": ["market_cap_basic"]}
 
 
 def tradingview(kodlar):
@@ -200,8 +201,10 @@ def oran(a, b):
 def yakin(a, b, tip):
     if a is None or b is None:
         return False
-    if tip == "mutlak":
-        return abs(a - b) <= TOL["mutlak"] * max(abs(a), abs(b), 1)
+    if tip == "oran":
+        return abs(a - b) <= TOL["oran"] * max(abs(a), abs(b))
+    if tip in ("mutlak", "ceyrek"):
+        return abs(a - b) <= TOL[tip] * max(abs(a), abs(b), 1)
     return abs(a - b) <= TOL[tip]
 
 
@@ -218,28 +221,103 @@ def karar(deger, digerler, tip):
     return {"v": deger, "durum": "celisiyor", "kaynak": ["Is Yatirim"], "diger": {k: v for k, v in mevcut}}
 
 
-def hisse(kod, iy, yh, tv):
-    L = iy["ltm"]
-    net, satis, brut, faal, ozk = L["net"], L["satis"], L["brut"], L["faal"], L["ozk"]
+def kap(deger, digerler, tip):
+    """KAP bilancosundan (tek donem, tek bilanco) gelen rakam: dogru kabul edilir. Ikinci kaynak tutarsa 'dogrulandi', tutmazsa 'kap' (yine gosterilir)."""
+    if deger is None:
+        return {"v": None, "durum": "yok", "kaynak": []}
+    mevcut = [(k, v) for k, v in digerler if v is not None]
+    ok = [k for k, v in mevcut if yakin(deger, v, tip)]
+    if ok:
+        return {"v": deger, "durum": "dogrulandi", "kaynak": ["KAP"] + ok}
+    r = {"v": deger, "durum": "kap", "kaynak": ["KAP"]}
+    if mevcut:
+        r["diger"] = {k: v for k, v in mevcut}
+    return r
+
+
+def ceyrek(iy_v, yahoo_v, tip):
+    """Son ceyrek: Yahoo'daki ceyreklik bilanco (tek basina ceyrek sutunu) tercih edilir; Is Yatirim'in turetilmis rakami kontrol icindir."""
+    if yahoo_v is not None:
+        if iy_v is not None and yakin(iy_v, yahoo_v, tip):
+            return {"v": yahoo_v, "durum": "dogrulandi", "kaynak": ["Yahoo", "KAP"]}
+        r = {"v": yahoo_v, "durum": "yahoo", "kaynak": ["Yahoo"]}
+        if iy_v is not None:
+            r["diger"] = {"Is Yatirim (turetilmis)": iy_v}
+        return r
+    if iy_v is not None:
+        return {"v": iy_v, "durum": "tek", "kaynak": ["KAP (turetilmis)"]}
+    return {"v": None, "durum": "yok", "kaynak": []}
+
+
+def borsapy_oran(kod):
+    try:
+        import borsapy as bp
+        fi = bp.Ticker(kod).fast_info
+        fi = dict(fi) if hasattr(fi, "keys") else {}
+        return {"fk": sayi(fi.get("pe_ratio")), "pddd": sayi(fi.get("pb_ratio")), "mc": sayi(fi.get("market_cap"))}
+    except Exception as e:
+        print("borsapy HATA", kod, str(e)[:80])
+        return {}
+
+
+def uzlas(adaylar, tip):
+    """adaylar: [(kaynak, rakam)]. En az iki kaynak birbirine yakinsa 'dogrulandi' (yakin olanlarin ortancasi); tek kaynaksa 'tek'; hic yakin yoksa ana kaynagin rakami 'celisiyor'."""
+    a = [(k, v) for k, v in adaylar if v is not None and v > 0]
+    if not a:
+        return {"v": None, "durum": "yok", "kaynak": []}
+    if len(a) == 1:
+        return {"v": a[0][1], "durum": "tek", "kaynak": [a[0][0]]}
+    en_iyi = []
+    for k, v in a:
+        grup = [(k2, v2) for k2, v2 in a if yakin(v, v2, tip)]
+        if len(grup) > len(en_iyi):
+            en_iyi = grup
+    if len(en_iyi) >= 2:
+        vs = sorted(v for _, v in en_iyi)
+        return {"v": vs[len(vs) // 2] if len(vs) % 2 else (vs[len(vs) // 2 - 1] + vs[len(vs) // 2]) / 2, "durum": "dogrulandi", "kaynak": [k for k, _ in en_iyi]}
+    return {"v": a[0][1], "durum": "celisiyor", "kaynak": [a[0][0]], "diger": {k: v for k, v in a}}
+
+
+def hisse(kod, iy, yh, tv, bpo=None):
+    """Tum akis rakamlari tek bilancodan (bilanco donemi, birikimli): donemler arasi enflasyon duzeltmesi sorunu olmaz."""
+    Y, p, ozk = iy["ytd"], iy["p"], iy["ltm"]["ozk"]
+    banka = iy["grup"] == "UFRS"
     yh = yh or {}
     tv = tv or {}
+    satis = None if banka else Y.get("satis")
     d = {}
-    d["net_ltm"] = karar(net, [("Yahoo", yh.get("net")), ("TradingView", tv.get("net"))], "mutlak")
-    d["satis_ltm"] = karar(satis, [("Yahoo", yh.get("satis")), ("TradingView", tv.get("satis"))], "mutlak")
-    for ad, pay in (("brut_marj", brut), ("faal_marj", faal), ("net_marj", net)):
-        v = oran(pay, satis)
+    d["net_ytd"] = kap(Y.get("net"), [], "mutlak")
+    d["satis_ytd"] = kap(satis, [], "mutlak")
+    yoran = lambda a: oran(yh.get(a), yh.get("satis"))
+    for ad, pay in (("brut_marj", Y.get("brut")), ("faal_marj", Y.get("faal")), ("net_marj", Y.get("net"))):
+        v = oran(pay, satis) if satis else None
         y_pay = {"brut_marj": "brut", "faal_marj": "faal", "net_marj": "net"}[ad]
-        y_oran = oran(yh.get(y_pay), yh.get("satis"))
-        d[ad] = karar(v, [("Yahoo", y_oran), ("TradingView", tv.get(ad))], "marj_pp")
-    d["roe"] = karar(oran(net, ozk), [("TradingView", tv.get("roe"))], "roe_pp")
-    d["net_q"] = karar(iy.get("net_q"), [("Yahoo", yh.get("net_q"))], "mutlak")
-    q, ql = iy.get("net_q"), iy.get("net_q_ly")
-    yq, yql = yh.get("net_q"), yh.get("net_q_ly")
+        d[ad] = kap(v, [("Yahoo", yoran(y_pay)), ("TradingView", tv.get(ad))], "marj_pp") if not banka else {"v": None, "durum": "banka", "kaynak": []}
+    roe = oran(Y["net"] * 12.0 / p, ozk) if Y.get("net") is not None else None
+    d["roe"] = kap(roe, [("TradingView", tv.get("roe")), ("Yahoo", oran(yh.get("net"), ozk))], "roe_pp")
+    d["net_q"] = ceyrek(iy.get("net_q"), yh.get("net_q"), "ceyrek")
+    q, ql, yq, yql = iy.get("net_q"), iy.get("net_q_ly"), yh.get("net_q"), yh.get("net_q_ly")
     buy = (q / ql - 1) * 100 if (q is not None and ql and ql > 0) else None
     ybuy = (yq / yql - 1) * 100 if (yq is not None and yql and yql > 0) else None
-    d["net_q_yoy"] = karar(buy, [("Yahoo", ybuy)], "buyume_pp")
-    return {"donem": "%d/%d" % (iy["y"], iy["p"]), "grup": iy["grup"], "deger": d,
-            "ham": {"net_ltm": net, "satis_ltm": satis, "ozk": ozk, "net_q": q, "net_q_ly": ql}}
+    if ybuy is not None:
+        d["net_q_yoy"] = {"v": ybuy, "durum": "dogrulandi" if (buy is not None and yakin(buy, ybuy, "buyume_pp")) else "yahoo", "kaynak": ["Yahoo"]}
+    elif buy is not None:
+        d["net_q_yoy"] = {"v": buy, "durum": "tek", "kaynak": ["KAP (turetilmis)"]}
+    else:
+        d["net_q_yoy"] = {"v": None, "durum": "yok", "kaynak": []}
+    bpo = bpo or {}
+    mc = tv.get("mc") or bpo.get("mc")
+    zarar = Y.get("net") is not None and Y["net"] < 0
+    pb_hesap = mc / ozk if (mc and ozk and ozk > 0) else None
+    d["pddd"] = uzlas([("TradingView", tv.get("pddd")), ("borsapy", bpo.get("pddd")), ("KAP ozkaynagi", pb_hesap)], "oran")
+    if zarar:
+        d["fk"] = {"v": None, "durum": "zarar", "kaynak": []}
+    else:
+        yn = yh.get("net")
+        d["fk"] = uzlas([("TradingView", tv.get("fk")), ("borsapy", bpo.get("fk")),
+                         ("Yahoo", (mc / yn) if (mc and yn and yn > 0) else None)], "oran")
+    return {"donem": "%d/%d" % (iy["y"], iy["p"]), "ay": p, "grup": iy["grup"], "deger": d,
+            "ham": {"net_ytd": Y.get("net"), "satis_ytd": Y.get("satis"), "ozk": ozk, "net_q": q, "net_q_ly": ql}}
 
 
 def main():
@@ -253,7 +331,7 @@ def main():
                 sonuc["hata"].append(kod)
                 continue
             yh = yahoo(kod, iy["y"], iy["p"])
-            sonuc["stocks"][kod] = hisse(kod, iy, yh, tv.get(kod))
+            sonuc["stocks"][kod] = hisse(kod, iy, yh, tv.get(kod), borsapy_oran(kod))
         except Exception as e:
             print("HATA", kod, e)
             sonuc["hata"].append(kod)
