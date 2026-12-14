@@ -12,6 +12,8 @@ function bizim(u) {
   return (u.origin === self.location.origin && u.pathname.indexOf(new URL("./", self.location).pathname) === 0) ||
          (u.host === "raw.githubusercontent.com" && u.pathname.indexOf("/saidgunbek-rgb/bist-fiyat/") === 0);
 }
+/* Tarayicinin kendi onbellegi (GitHub Pages ~10 dk tutar) yeni yuklenen dosyayi gizlemesin: her seferinde sunucuya "degisti mi?" diye sorar (degismediyse kucuk 304 cevabi) */
+function taze(r) { try { return new Request(r, { cache: "no-cache" }); } catch (e) { return r; } }
 function anahtar(u) { return u.origin + u.pathname; }   // ?t=... gibi ekler atilir
 self.addEventListener("fetch", function (e) {
   var r = e.request; if (r.method !== "GET") return;
@@ -30,7 +32,7 @@ self.addEventListener("fetch", function (e) {
       });
     }
     var sure = setTimeout(kayittan, 8000);
-    fetch(r).then(function (res) {
+    fetch(taze(r)).then(function (res) {
       if (res && res.ok && (res.type === "basic" || res.type === "cors")) {
         var kopya = res.clone();
         kopya.blob().then(function (b) {
