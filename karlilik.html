@@ -23,6 +23,7 @@ tr.d td{padding:0;border-top:0}#wrap{position:relative}#gah{position:absolute;le
 .m3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.m3 div{background:var(--card2);border-radius:10px;padding:7px 8px;font-size:10.8px;color:var(--mut);text-align:left}.m3 b{display:block;font-size:14px;color:var(--tx);margin-top:1px}
 .nt{font-size:11.3px;color:var(--mut);line-height:1.55;margin-top:10px}#uyari .warn{margin-bottom:8px}.warn{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
 .stab{display:flex;gap:6px;margin:10px 0 4px}.stab button{flex:1;font:inherit;font-size:13px;padding:9px 6px;border-radius:12px;border:0;background:var(--card2);color:#cfd3e8}.stab button.on{background:var(--p);color:#fff}
+.gaac{width:100%;font:inherit;font-size:13.5px;font-weight:600;padding:11px;border-radius:12px;border:1px solid var(--p);background:var(--card2);color:var(--tx);cursor:pointer}
 </style></head><body>
 <a class="geri" id="geri" href="./">‹ Panele dön</a>
 <h1>📊 Karlılık · BIST</h1>
@@ -69,7 +70,7 @@ var AY=9;function ayrinti(k){var s=D.stocks[k].deger,h=s,banka=D.stocks[k].grup=
    +kutu("Net kâr ("+AY+" ay)",mlr(h.net_ytd)+(gor(h.net_ytd)?" mlr":""))+kutu("Son çeyrek net kâr",mlr(h.net_q)+(gor(h.net_q)?" mlr":""))
    +kutu("Geçen yılın aynı çeyreğine göre",yz(h.net_q_yoy,0))+kutu("Defter değeri",dfv(h,k)!=null?fx(dfv(h,k),2)+" TL":"—")
    +'</div><div class="nt" style="margin-top:8px">Bilanço dönemi: '+D.stocks[k].donem+(banka?' · Bankalarda satış, marj ve FAVÖK kalemleri yoktur.':'')+' · Özkaynak kârlılığı, bilanço dönemi net kârının yıla çevrilmesiyle hesaplanır.</div>'
-   +'<div class="gab"><div class="gal">📈 Grafik analizi · '+k+'</div><div class="gay" id="gay" data-k="'+k+'" style="height:'+(GA.hazir&&GA.k===k?GA.h:140)+'px"><div class="gyk">Grafik hazırlanıyor…</div></div></div>'}
+   +(GA.acik===k?'<div class="gab"><div class="gal">📈 Grafik analizi · '+k+'</div><div class="gay" id="gay" data-k="'+k+'" style="height:'+(GA.hazir&&GA.k===k?GA.h:140)+'px"><div class="gyk">Grafik hazırlanıyor…</div></div></div>':'<div class="gab"><button class="gaac" data-ga="'+k+'">📈 Grafik analizini aç · '+k+'</button></div>')}
 var BX=null;function dfv(s,k){var v=s.defter&&gor(s.defter)?s.defter.v:null,a=null,c=D.stocks[k].ham&&D.stocks[k].ham.fiyat;if(c&&s.pddd&&gor(s.pddd)&&s.pddd.v>0)a=c/s.pddd.v;
   /* bilançodan hesaplanan defter, kapanış÷PD/DD ile %5 içinde tutuyorsa kullanılır; tutmuyorsa (hisse sayısı/sınıf farkı) kapanış÷PD/DD */
   if(v!=null&&a!=null&&Math.abs(v/a-1)>0.05)v=a;if(v==null)v=a;return v}
@@ -103,7 +104,8 @@ function uyar(d){var h="";
   fetch("karlilik-hata.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(e){
     $("uyari").innerHTML=h+'<div class="warn">Son güncelleme denemesi başarısız ('+(e.zaman||"")+'). Aşağıdaki rakamlar son doğru veridir; tarihine bak.</div>'}).catch(function(){$("uyari").innerHTML=h})}
 /* Grafik analizi: tek bir analiz.html (em=1) cercevesi sayfa acilinca arka planda yuklenir; hisseye dokununca yalniz hisse degistirilir (ani). */
-var GA={hazir:false,k:null,h:600,yuklendi:false};
+var GA={hazir:false,k:null,h:600,yuklendi:false,acik:null};
+document.addEventListener("click",function(e){var b=e.target.closest(".gaac");if(!b)return;e.stopPropagation();GA.acik=b.dataset.ga;render()});
 function gaYukle(k){if(GA.yuklendi)return;GA.yuklendi=true;$("gaf").src="analiz.html?k=hisse&em=1&s="+encodeURIComponent(k||"THYAO")+"&v="+Date.now()}
 function gaKonum(){var p=$("gay"),g=$("gah"),w=$("wrap");if(!p){g.className="";return}
   var k=p.getAttribute("data-k");gaYukle(k);
@@ -123,7 +125,7 @@ $("s1").onclick=function(){sekme(1)};$("s2").onclick=function(){sekme(2)};
 if(/[?&]sekme=deger/.test(location.search))sekme(2);
 function yukle(u,n){return fetch(u,{cache:n?"no-store":"no-cache"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()})}
 if(/[?&]frame=2/.test(location.search))$("geri").style.display="none";
-gaYukle("THYAO");
+
    /* grafik analizi en bastan arka planda hazirlanir */
 chips();
 yukle("karlilik.json?v="+Date.now(),0).catch(function(){return yukle(RAW+"?v="+Date.now(),1)}).then(function(d){D=d;
