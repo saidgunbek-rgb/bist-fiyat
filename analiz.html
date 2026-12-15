@@ -40,7 +40,7 @@ h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f09
 .lg i{font-style:normal;color:var(--tx)}
 canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 #eks{position:absolute;top:0;right:0;width:58px;bottom:22px;touch-action:none;cursor:ns-resize}
-.card.tam canvas{touch-action:none}
+.card.tam canvas{touch-action:none}canvas.tut{outline:2px solid rgba(124,108,255,.6);outline-offset:-2px;border-radius:6px}
 .wtt{font-size:11.5px;color:var(--mut);padding:6px 4px 0}
 .bx{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.55}
 .bx h3{margin:0 0 6px;font-size:14.5px}
@@ -185,11 +185,12 @@ function yatayKapat(){var k=document.getElementById("kart");TAM=false;DONDUR=fal
   try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();}catch(e){}
   CROSS=-1;setTimeout(ciz,60);}
 document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&TAM)yatayKapat();else ciz();});
-var VIEW=null,PS={k:1},CPY=null,CPF=null,BASILI=null;
+var RAFV=0,LASTR=null;function cizSoon(){if(RAFV)return;RAFV=requestAnimationFrame(function(){RAFV=0;ciz();});}
+var VIEW=null,PS={k:1,o:0,lk:null},CPY=null,CPF=null,BASILI=null;
 /* Grafigin son hali (kaydirma, yakinlastirma, dikey olcek) her hisse ve mum tipi icin ayri saklanir; sayfa tekrar acilinca ayni yerden devam eder.
    Sag kenar "sondan kac mum" olarak saklanir: en sondaysan yeni gun eklenince de en son mum sagda kalir. Donem dugmesi ya da cift dokunus sifirlar. */
 function GK(){return "analiz-gor-"+SEC+"-"+MUM;}
-function grafikVeri(sifirla){CD=MUM==="h"?haftalik(D):D;CI=MUM==="h"?hesapla(CD):IND;CROSS=-1;CPY=null;VIEW=null;PS.k=1;
+function grafikVeri(sifirla){CD=MUM==="h"?haftalik(D):D;CI=MUM==="h"?hesapla(CD):IND;CROSS=-1;CPY=null;VIEW=null;PS.k=1;PS.o=0;PS.lk=null;
   if(sifirla){ls(GK(),"");return;}
   try{var o=JSON.parse(ls(GK())||"null");if(o&&o.n){var L=CD.length;sinirla(Math.min(o.n,L),L-1-Math.max(0,o.s||0));}if(o&&o.k>0)PS.k=Math.max(0.15,Math.min(6,o.k));}catch(e){}}
 function gorKaydet(){var v=VIEW||PS.k!==1?JSON.stringify(VIEW?{n:VIEW.n,s:CD.length-1-VIEW.e,k:PS.k}:{k:PS.k}):"";if(ls(GK())!==v&&!(v===""&&!ls(GK())))ls(GK(),v);}
@@ -250,7 +251,10 @@ function uyumsuzluk(d,rsi,n){var a=Math.max(3,n-60),dipler=[],tepeler=[],i,j;
   return o;}
 
 /* ---------- Cizim ---------- */
-function hazirla(cv,yuk){var r=window.devicePixelRatio||1,w=cv.clientWidth;cv.width=w*r;cv.height=yuk*r;cv.style.height=yuk+"px";var x=cv.getContext("2d");x.setTransform(r,0,0,r,0,0);return{x:x,w:w,h:yuk};}
+function hazirla(cv,yuk){var r=window.devicePixelRatio||1,w=cv.clientWidth,W=Math.floor(w*r),H=Math.floor(yuk*r);var x=cv.getContext("2d");
+  /* boyut ayni kaldikca tuval yeniden olusturulmaz (her harekette bellek ayirmak telefonda takiliyordu); durum x.reset() ile sifirlanir */
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}else if(x.reset){x.reset();}else{cv.width=W;}
+  cv.style.height=yuk+"px";x.setTransform(r,0,0,r,0,0);return{x:x,w:w,h:yuk};}
 var EKS=58; /* sag fiyat ekseni genisligi */
 function gorunen(){if(VIEW)return{a:Math.max(0,VIEW.e-VIEW.n+1),b:VIEW.e};var n=CD.length,k=MUM==="h"?Math.ceil(DON/5):DON,a=Math.max(0,n-k);return{a:a,b:n-1};}
 var MGN="#ff3df2";
@@ -279,6 +283,9 @@ function ciz(){
   if(ACIK.e5)ekle(CI.ema[5]);if(ACIK.e13)ekle(CI.ema[13]);if(ACIK.e39)ekle(CI.ema[39]);if(ACIK.e55)ekle(CI.ema[55]);if(ACIK.e89)ekle(CI.ema[89]);if(ACIK.e144)ekle(CI.ema[144]);if(ACIK.st)ekle(CI.st);
   var pad=(pmx-pmn)*0.06;pmx+=pad;pmn-=pad*(ACIK.hac?3.2:1);
   if(PS.k!==1){var orta_=(pmx+pmn)/2,yar_=(pmx-pmn)/2*PS.k;pmx=orta_+yar_;pmn=orta_-yar_;}
+  /* Basili tutup kaydirinca fiyat araligi KILITLENIR: yatay kaydirmada mumlar ve formasyonlar dikeyde oynamaz. Hic mum gorunmuyorsa kilit kendiliginden acilir. */
+  if(PS.lk){var lc=PS.lk.c+PS.o,lh=PS.lk.h*PS.k;if(hi<lc-lh||lo>lc+lh){PS.lk=null;PS.o=0;}else{pmx=lc+lh;pmn=lc-lh;}}
+  LASTR={mx:pmx,mn:pmn,hh:HH};
   function Y(p){return 8+(pmx-p)/(pmx-pmn)*(HH-8);}
   function X(i){return (i-a+0.5)*bw;}
   x.clearRect(0,0,C.w,C.h);
@@ -1125,6 +1132,11 @@ var GI=null;function sec(k){SEC=k;haberCiz();ls(SECK,k);var s=H.stocks[k];ALT=AL
   document.getElementById("ad").textContent=FONMOD?k+" · "+(s.ad||""):ALT?s.ad:(ENDK(k)?(s.ad||k)+" · Endeks":k+(s.ad?" · "+s.ad:""));document.getElementById("fiyat").textContent=(s.birim==="$"?"$":"")+f2(D[D.length-1][4])+(s.birim==="$"?"":(ENDK(k)?" puan":" TL"));
   var kn=document.getElementById("kaynak");if(kn){if(!KAYNAK_BIST)KAYNAK_BIST=kn.innerHTML;kn.innerHTML=(GI?"<b style=\"color:#fbbf24\">GÜN İÇİ · kesinleşmedi:</b> bugünkü mum tek kaynaktan (Yahoo), akşam kesin değerle değişir. ":"")+(FONMOD?"Veri: "+trD(s.son)+" · TEFAS günlük fon fiyatı (kaynak: tefas.gov.tr). Fonun günde tek fiyatı var; açılış/yüksek/düşük/hacim yoktur, bu yüzden mumlar bir önceki fiyattan yeni fiyata çizilir ve zarar kes mesafesi günlük fiyat değişiminden hesaplanır. Fiyat bir gün gecikmeli açıklanır; bölgeler ve durum sadece kesinleşmiş fiyattan hesaplanır, bugünkü tahmin ayrıca gösterilir. Tahmin kesin değildir.":ALT?"Veri: "+trD(s.son)+" · Ons fiyatları Yahoo'nun sürekli vadeli kontratından (altın GC=F, gümüş SI=F); gram = ons × dolar/TL ÷ 31,1035. Veriler ikinci bir kaynakla karşılaştırılır (altın: PAXG, gümüş: SLV, dolar/TL: Avrupa Merkez Bankası kuru). Son gün, piyasa açıkken gün içi değerdir. Hacim verisi kullanılmaz; hacim profili fiyatta geçen gün sayısıyla hesaplanır.":KAYNAK_BIST);}
   butonlar();ciz();ozet();degerlendir();fonEk();}
+/* 15.12.2026: Karlilik sayfasina gomulu (em=1) analizde hisse, sayfa yeniden yuklenmeden mesajla degistirilir; veri hazir olunca bildirilir. */
+if(/[?&]em=1/.test(location.search)&&window.parent!==window){(function(){function hz(){return typeof H!=="undefined"&&H&&H.stocks&&SEC&&H.stocks[SEC]}
+  (function bk(n){if(hz()){try{parent.postMessage({anHazir:1,k:SEC},"*")}catch(x){}}else if(n<600)setTimeout(function(){bk(n+1)},200)})(0);
+  window.addEventListener("message",function(e){var d=e.data;if(e.source!==window.parent||!d||!d.secK)return;var k=String(d.secK).toUpperCase();
+    (function dn(n){if(hz()&&H.stocks[k]){if(SEC!==k){try{sec(k)}catch(x){}}window.scrollTo(0,0);try{parent.postMessage({anSecildi:k},"*")}catch(x){}}else if(n<600)setTimeout(function(){dn(n+1)},200)})(0)})})()}
 document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
   if(b.id==="yatay"){yatayAc();return;}if(b.id==="kapat"){yatayKapat();return;}
   if(b.dataset.k){sec(b.dataset.k);}
@@ -1148,28 +1160,34 @@ function basla(e){if(!CD)return;var cv=hedef(e),t=e.touches;
     DK={tip:"pinch",d0:d,n0:v.n,e0:v.e,oran:Math.max(0,Math.min(1,orta/genislik(cv)))};CROSS=-1;return;}
   var p=t?t[0]:e,v2=gorunum(),x0=konum(cv,p);DK={tip:"tek",cv:cv,x0:x0,y0:konumY(cv,p),e0:v2.e,n0:v2.n,k0:PS.k,oynadi:false,yon:null,eksen:cv.id==="cv"&&x0>genislik(cv)};
   /* basili tut (0,8 sn kipirdatmadan; kisa duraksamalar sayfa kaydirmayi bozmasin): arti imleci acilir; sonra parmakla yukari-asagi-saga-sola gezdirilir */
-  clearTimeout(BASILI);if(t&&!DK.eksen){var dk=DK;BASILI=setTimeout(function(){if(DK===dk&&!dk.oynadi){dk.tip="arti";imlec(cv,dk.x0,dk.y0);try{navigator.vibrate&&navigator.vibrate(12);}catch(_){}}},800);}}
+  clearTimeout(BASILI);if(t&&!DK.eksen){var dk=DK;BASILI=setTimeout(function(){if(DK===dk&&!dk.oynadi){dk.tip="tut";tutBasla(dk,cv);}},350);}}
+/* Basili tut (0,35 sn kipirdatmadan) -> grafik parmakla her yone kayar: sag-sol zamani, yukari-asagi fiyat araligini kaydirir. Olcek degismez. */
+function tutBasla(dk,cv){CROSS=-1;CPY=null;cv.classList.add("tut");
+  if(cv.id==="cv"&&LASTR){if(!PS.lk){var kk=PS.k||1;PS.lk={c:(LASTR.mx+LASTR.mn)/2-PS.o,h:(LASTR.mx-LASTR.mn)/2/kk};}
+    dk.o0=PS.o;dk.pp=(LASTR.mx-LASTR.mn)/Math.max(1,LASTR.hh-8);dk.y=true;}
+  try{navigator.vibrate&&navigator.vibrate(14);}catch(_){}ciz();}
+function tutBitir(){["cv","wt","rsi","eks"].forEach(function(i){var c=document.getElementById(i);if(c)c.classList.remove("tut");});}
 function imlec(cv,px,py){var i=cubuk(cv,px),g=gorunen();CROSS=i>=g.a&&i<=g.b?i:-1;CPY=cv.id==="cv"?py:null;ciz();}
 function hareket(e){if(!DK||!CD)return;var cv=hedef(e),t=e.touches;
   if(DK.tip==="pinch"&&t&&t.length===2){var d=Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);if(d<10)return;
-    var n=DK.n0*DK.d0/d,sol=DK.e0-DK.n0+1+DK.oran*DK.n0;sinirla(n,sol-DK.oran*n+n-1);ciz();return;}
-  if(DK.tip==="arti"){if(e.cancelable)e.preventDefault();var pp=t?t[0]:e;imlec(cv,konum(cv,pp),konumY(cv,pp));return;}
+    var n=DK.n0*DK.d0/d,sol=DK.e0-DK.n0+1+DK.oran*DK.n0;sinirla(n,sol-DK.oran*n+n-1);cizSoon();return;}
+  if(DK.tip==="tut"){if(e.cancelable)e.preventDefault();var pp=t?t[0]:e,bwT=genislik(cv)/(DK.n0+2);sinirla(DK.n0,DK.e0-(konum(cv,pp)-DK.x0)/bwT);if(DK.y)PS.o=DK.o0+(konumY(cv,pp)-DK.y0)*DK.pp;cizSoon();return;}
   if(DK.tip!=="tek")return;var p=t?t[0]:e,dx=konum(cv,p)-DK.x0,dy=konumY(cv,p)-DK.y0;
   if(!DK.yon&&Math.max(Math.abs(dx),Math.abs(dy))>6){DK.oynadi=true;clearTimeout(BASILI);
     DK.yon=DK.eksen?"y":Math.abs(dx)>=Math.abs(dy)?"x":(TAM&&cv.id==="cv"?"y":"sayfa");}
-  if(DK.yon==="x"){var bw=genislik(cv)/(DK.n0+2);CROSS=-1;CPY=null;sinirla(DK.n0,DK.e0-dx/bw);ciz();}
-  else if(DK.yon==="y"){CROSS=-1;PS.k=Math.max(0.15,Math.min(6,DK.k0*Math.exp(dy/160)));ciz();}}
-function bitis(e){clearTimeout(BASILI);if(!DK)return;var cv=hedef(e);
+  if(DK.yon==="x"){var bw=genislik(cv)/(DK.n0+2);CROSS=-1;CPY=null;sinirla(DK.n0,DK.e0-dx/bw);cizSoon();}
+  else if(DK.yon==="y"){CROSS=-1;PS.k=Math.max(0.15,Math.min(6,DK.k0*Math.exp(dy/160)));cizSoon();}}
+function bitis(e){clearTimeout(BASILI);tutBitir();if(!DK)return;var cv=hedef(e);
   if(DK.tip==="tek"&&!DK.oynadi){var simdi=Date.now();
-    if(simdi-SONTAP<300){VIEW=null;PS.k=1;CROSS=-1;CPY=null;SONTAP=0;ciz();}
+    if(simdi-SONTAP<300){VIEW=null;PS.k=1;PS.o=0;PS.lk=null;CROSS=-1;CPY=null;SONTAP=0;ciz();}
     else{SONTAP=simdi;var i=cubuk(cv,DK.x0),g=gorunen();if(i>=g.a&&i<=g.b&&CROSS!==i){CROSS=i;CPY=cv.id==="cv"?DK.y0:null;}else{CROSS=-1;CPY=null;}ciz();}}
   DK=null;}
 ["cv","wt","rsi","eks"].forEach(function(id){var c=document.getElementById(id);
-  c.addEventListener("touchstart",basla,{passive:true});c.addEventListener("touchmove",hareket,{passive:false});c.addEventListener("touchend",bitis,{passive:true});c.addEventListener("touchcancel",function(){clearTimeout(BASILI);DK=null;},{passive:true});
+  c.addEventListener("touchstart",basla,{passive:true});c.addEventListener("touchmove",hareket,{passive:false});c.addEventListener("touchend",bitis,{passive:true});c.addEventListener("touchcancel",function(){clearTimeout(BASILI);tutBitir();DK=null;},{passive:true});
   c.addEventListener("mousedown",basla);c.addEventListener("mousemove",function(e){if(DK){hareket(e);return;}if(id==="eks")return;imlec(c,konum(c,e),konumY(c,e));});
   c.addEventListener("mouseup",function(e){if(DK&&DK.oynadi){DK=null;}else DK=null;});
   c.addEventListener("mouseleave",function(){DK=null;CROSS=-1;CPY=null;ciz();});
-  c.addEventListener("wheel",function(e){if(!CD)return;e.preventDefault();if(id==="eks"){PS.k=Math.max(0.15,Math.min(6,PS.k*(e.deltaY>0?1.1:0.9)));ciz();return;}var v=gorunum();sinirla(v.n*(e.deltaY>0?1.15:0.87),v.e);ciz();},{passive:false});});
+  c.addEventListener("wheel",function(e){if(!CD)return;e.preventDefault();if(id==="eks"){PS.k=Math.max(0.15,Math.min(6,PS.k*(e.deltaY>0?1.1:0.9)));ciz();return;}var v=gorunum();sinirla(v.n*(e.deltaY>0?1.15:0.87),v.e);cizSoon();},{passive:false});});
 document.addEventListener("touchstart",function(e){if((CROSS>=0||CPY!=null)&&!e.target.closest("canvas")&&!e.target.closest("#eks")){CROSS=-1;CPY=null;ciz();}},{passive:true});
 window.addEventListener("resize",function(){if(TAM){var k=document.getElementById("kart");DONDUR=DONDUR&&window.innerHeight>window.innerWidth;k.classList.toggle("dondur",DONDUR);}ciz();});
 
