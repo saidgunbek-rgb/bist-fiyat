@@ -375,25 +375,33 @@ def _borsapy_oran(kod):
         return {}
 
 
-def uzlas(adaylar, tip):
-    """adaylar: [(kaynak, rakam)]. En az iki kaynak birbirine yakinsa 'dogrulandi' (yakin olanlarin ortancasi); tek kaynaksa 'tek'; hic yakin yoksa ana kaynagin rakami 'celisiyor'."""
+def aile(k):
+    return k.split()[0]      # kaynak ailesi: TradingView, Yahoo, KAP, borsapy (ayni aileden iki aday birbirini dogrulamaz)
+
+
+def uzlas(adaylar, tip, oncelik=None):
+    """adaylar: [(kaynak, rakam)]. En az iki FARKLI kaynak ailesi birbirine yakinsa 'dogrulandi' (yakin olanlarin ortancasi).
+    Tek aile varsa 'tek'. Aileler tutmuyorsa: oncelik verilmisse o kaynagin rakami 'tek' (sari nokta) olarak yazilir
+    (FAVOK icin kullanici istegi: en yakin dogru deger), verilmemisse 'celisiyor' (gosterilmez)."""
     a = [(k, v) for k, v in adaylar if v is not None and v > 0]
     if not a:
         return {"v": None, "durum": "yok", "kaynak": []}
-    if len(a) == 1:
-        return {"v": a[0][1], "durum": "tek", "kaynak": [a[0][0]]}
+    if len({aile(k) for k, _ in a}) == 1:
+        vs = sorted(v for _, v in a)
+        return {"v": vs[len(vs) // 2] if len(vs) % 2 else vs[0], "durum": "tek", "kaynak": [aile(a[0][0])]}
     en_iyi = []
     for k, v in a:
         grup = [(k2, v2) for k2, v2 in a if yakin(v, v2, tip)]
-        if len(grup) > len(en_iyi):
+        if (len({aile(z) for z, _ in grup}), len(grup)) > (len({aile(z) for z, _ in en_iyi}), len(en_iyi)):
             en_iyi = grup
-    if len(en_iyi) >= 2:
+    if len({aile(k) for k, _ in en_iyi}) >= 2:
         vs = sorted(v for _, v in en_iyi)
         orta = vs[len(vs) // 2] if len(vs) % 2 else (vs[len(vs) // 2 - 1] + vs[len(vs) // 2]) / 2
-        if len({k.split()[0] for k, _ in en_iyi}) >= 2:       # farkli kaynak ailesi (TradingView, Yahoo, KAP, borsapy)
-            return {"v": orta, "durum": "dogrulandi", "kaynak": [k for k, _ in en_iyi]}
-        return {"v": orta, "durum": "tek", "kaynak": [en_iyi[0][0].split()[0]]}   # ayni aileden iki aday birbirini dogrulamaz
-    return {"v": a[0][1], "durum": "celisiyor", "kaynak": [a[0][0]], "diger": {k: v for k, v in a}}
+        return {"v": orta, "durum": "dogrulandi", "kaynak": [k for k, _ in en_iyi]}
+    diger = {k: v for k, v in a}
+    if oncelik and oncelik in diger:
+        return {"v": diger[oncelik], "durum": "tek", "kaynak": [oncelik], "diger": diger, "not": "kaynaklar tutmadi"}
+    return {"v": a[0][1], "durum": "celisiyor", "kaynak": [a[0][0]], "diger": diger}
 
 
 def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
@@ -447,11 +455,11 @@ def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
         d["favok"] = {"v": None, "durum": "banka", "kaynak": []}
         d["fd_favok"] = {"v": None, "durum": "banka", "kaynak": []}
     else:
-        d["favok"] = uzlas([("TradingView", tv.get("favok")), ("Yahoo", yh.get("favok")), ("Yahoo ozet", ya2.get("favok"))], "oran")
+        d["favok"] = uzlas([("TradingView", tv.get("favok")), ("Yahoo", yh.get("favok")), ("Yahoo ozet", ya2.get("favok"))], "oran", oncelik="TradingView")
         ev, yf = tv.get("ev"), yh.get("favok")
         d["fd_favok"] = uzlas([("TradingView", tv.get("fd_favok")),
                                ("Yahoo FAVOK ile", (ev / yf) if (ev and yf and yf > 0) else None),
-                               ("Yahoo ozet", ya2.get("fd_favok"))], "oran")
+                               ("Yahoo ozet", ya2.get("fd_favok"))], "oran", oncelik="TradingView")
     return {"donem": "%d/%d" % (iy["y"], iy["p"]), "ay": p, "grup": iy["grup"], "deger": d,
             "ham": {"net_ytd": Y.get("net"), "satis_ytd": Y.get("satis"), "ozk": ozk, "net_q": q, "net_q_ly": ql}}
 
