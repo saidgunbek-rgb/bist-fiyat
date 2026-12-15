@@ -70,7 +70,7 @@ var AY=9;function ayrinti(k){var s=D.stocks[k].deger,h=s,banka=D.stocks[k].grup=
    +kutu("Geçen yılın aynı çeyreğine göre",yz(h.net_q_yoy,0))+kutu("Defter değeri",dfv(h,k)!=null?fx(dfv(h,k),2)+" TL":"—")
    +'</div><div class="nt" style="margin-top:8px">Bilanço dönemi: '+D.stocks[k].donem+(banka?' · Bankalarda satış, marj ve FAVÖK kalemleri yoktur.':'')+' · Özkaynak kârlılığı, bilanço dönemi net kârının yıla çevrilmesiyle hesaplanır.</div>'
    +'<div class="gab"><div class="gal">📈 Grafik analizi · '+k+'</div><div class="gay" id="gay" data-k="'+k+'" style="height:'+(GA.hazir&&GA.k===k?GA.h:140)+'px"><div class="gyk">Grafik hazırlanıyor…</div></div></div>'}
-var BX=null;function dfv(s,k){var v=s.defter&&gor(s.defter)?s.defter.v:null,a=null;if(BX&&s.pddd&&gor(s.pddd)&&s.pddd.v>0){var r=BX.stocks&&BX.stocks[k]&&BX.stocks[k].d;if(r&&r.length)a=r[r.length-1][4]/s.pddd.v}
+var BX=null;function dfv(s,k){var v=s.defter&&gor(s.defter)?s.defter.v:null,a=null,c=D.stocks[k].ham&&D.stocks[k].ham.fiyat;if(c&&s.pddd&&gor(s.pddd)&&s.pddd.v>0)a=c/s.pddd.v;
   /* bilançodan hesaplanan defter, kapanış÷PD/DD ile %5 içinde tutuyorsa kullanılır; tutmuyorsa (hisse sayısı/sınıf farkı) kapanış÷PD/DD */
   if(v!=null&&a!=null&&Math.abs(v/a-1)>0.05)v=a;if(v==null)v=a;return v}
 function satir(k,i,coklu){var s=D.stocks[k].deger,banka=D.stocks[k].grup==="UFRS";
@@ -124,7 +124,7 @@ if(/[?&]sekme=deger/.test(location.search))sekme(2);
 function yukle(u,n){return fetch(u,{cache:n?"no-store":"no-cache"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()})}
 if(/[?&]frame=2/.test(location.search))$("geri").style.display="none";
 gaYukle("THYAO");
-yukle("bist100.json",0).catch(function(){return yukle("https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/bist100.json",0)}).then(function(b){BX=b;if(D)render()}).catch(function(){});   /* grafik analizi en bastan arka planda hazirlanir */
+   /* grafik analizi en bastan arka planda hazirlanir */
 chips();
 yukle("karlilik.json?v="+Date.now(),0).catch(function(){return yukle(RAW+"?v="+Date.now(),1)}).then(function(d){D=d;
   $("sub").textContent="Son bilanço dönemi ve rakamlar "+(d.updated||"")+" tarihli veri botundan · hisseye dokununca ayrıntı açılır";render();uyar(d)}).catch(function(){$("sub").textContent="";render()});

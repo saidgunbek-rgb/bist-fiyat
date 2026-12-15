@@ -28,7 +28,7 @@ function $(i){return document.getElementById(i)}
 function fx(n,d){return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function gor(x){return x&&x.v!=null&&(x.durum==="dogrulandi"||x.durum==="kap"||x.durum==="tek")}
 function dv(s,t){var x=s.deger[t];return x&&gor(x)?x.v:null}
-function defter(k,s){var d=s.deger.defter,v=d&&gor(d)?d.v:null,p=dv(s,"pddd"),r=B&&B.stocks&&B.stocks[k]&&B.stocks[k].d,c=r&&r.length?r[r.length-1][4]:null,a=p>0&&c>0?c/p:null;
+function defter(k,s){var d=s.deger.defter,v=d&&gor(d)?d.v:null,p=dv(s,"pddd"),c=s.ham&&s.ham.fiyat,a=p>0&&c>0?c/p:null;
  /* bilançodan hesaplanan defter, kapanış÷PD/DD ile %5 içinde tutuyorsa kullanılır; tutmuyorsa kapanış÷PD/DD */
  if(v!=null&&a!=null&&Math.abs(v/a-1)>0.05)v=a;if(v==null)v=a;return v}
 function tik(x){return x&&x.durum==="dogrulandi"?'<span class="tk ok">✓</span>':x&&x.durum==="tek"?'<span class="tk tek">●</span>':""}
@@ -71,7 +71,7 @@ var RAW="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/";
 function ilk(a){return yukle(a+"?v="+Date.now()).catch(function(){return yukle(RAW+a+"?v="+Date.now())})}
 if(/[?&]frame=2/.test(location.search)){$("geri").style.display="none";document.querySelector("h1").style.display="none"}
 chips();
-Promise.all([ilk("karlilik.json"),ilk("temettu.json").catch(function(){return null}),ilk("bist100.json").catch(function(){return null})]).then(function(r){K=r[0];T=r[1];B=r[2];
+Promise.all([ilk("karlilik.json"),ilk("temettu.json").catch(function(){return null})]).then(function(r){K=r[0];T=r[1];
  /* sigorta: UFRS grubunda banka olmayanlar */ ["ANSGR","TURSG"].forEach(function(k){if(K.stocks[k])K.stocks[k].sigorta=true});
  $("sub").textContent="BIST 100 içinde, değer yatırımcısının ölçütlerine uyanlar · bilanço "+(K.updated||"")+" · ölçüte dokununca eşiği değiştirirsin";render()}).catch(function(){$("sub").textContent="Veri şu an okunamadı."});
 })();
