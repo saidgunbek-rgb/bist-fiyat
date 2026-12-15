@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Değer yatırımcısı taraması</title>
+<style>
+:root{--bg:#12131c;--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--r:#f87171;--p:#8b7cf6;--ln:#3a3d55}
+*{box-sizing:border-box}body{margin:0 auto;max-width:720px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:14px}
+a.geri{font-size:13.5px;color:var(--p);text-decoration:none}
+h1{font-size:21px;margin:6px 0 2px}.sub{font-size:12.3px;color:var(--mut);line-height:1.5;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 12px 10px;margin-top:10px}
+.ch{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.ch button{font:inherit;font-size:12.3px;padding:7px 11px;border-radius:999px;border:1px solid var(--p);background:var(--card2);color:var(--tx)}
+.tabs{display:inline-flex;gap:4px;background:var(--card2);border-radius:10px;padding:3px;margin:4px 0 6px}.tabs button{font:inherit;font-size:12.5px;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:var(--mut)}.tabs button.on{background:var(--p);color:#fff}.tabs b{font-weight:600;opacity:.85;margin-left:3px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th{color:var(--mut);font-weight:500;text-align:right;padding:4px 3px;border-bottom:1px solid var(--ln);font-size:10.5px}th:first-child,td:first-child{text-align:left}
+td{padding:7px 3px;border-bottom:1px solid var(--ln);text-align:right;vertical-align:top}td small{display:block;color:var(--mut);font-size:10px;font-weight:400}tr.h{cursor:pointer}
+.g{color:var(--g)}.m{color:var(--mut)}.tk{font-size:9px;margin-left:2px}.tk.ok{color:var(--g)}.tk.tek{color:var(--y)}
+tr.d td{padding:0;border-top:0}.dt{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 2px 10px;text-align:left}.dt div{background:var(--card2);border-radius:9px;padding:7px 9px;font-size:11px;color:var(--mut)}.dt b{display:block;font-size:13px;color:var(--tx);margin-top:2px;font-weight:600}
+.nt{font-size:11px;color:var(--mut);line-height:1.5;margin-top:8px}
+</style></head><body>
+<a class="geri" id="geri" href="index.html">‹ Panele dön</a>
+<h1>🔎 Değer yatırımcısı taraması</h1>
+<div class="sub" id="sub">BIST 100 içinde, değer yatırımcısının ölçütlerine uyanlar · ölçüte dokununca eşiği değiştirirsin</div>
+<div class="card"><div class="ch" id="ch"></div><div id="tabs"></div><div id="tb"></div></div>
+<div class="nt">Sadece doğrulanmış (✓) veya KAP bilançosundan gelen veriler sayılır; zarar edenler dışarıda kalır. Defter değeri = hisse başına özkaynak. Borç: KAP bilançosu, TradingView ile doğrulanır; ✓ iki kaynak tuttu demektir, kaynaklar tutmazsa KAP rakamı yazılır. Bankalarda borç oranı hesaplanmaz. Tavsiye değildir: ucuz görünen her hisse fırsat olmayabilir.</div>
+<script>
+(function(){
+var K=null,T=null,B=null,TAB="s",AC={};
+var OPT={fk:[8,10,15],pd:[1,1.5,2],roe:[10,15,20],tm:[0,3,5]},SEC={fk:1,pd:1,roe:1,tm:1};
+function $(i){return document.getElementById(i)}
+function fx(n,d){return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function gor(x){return x&&x.v!=null&&(x.durum==="dogrulandi"||x.durum==="kap"||x.durum==="tek")}
+function dv(s,t){var x=s.deger[t];return x&&gor(x)?x.v:null}
+function defter(k,s){var d=s.deger.defter;if(d&&gor(d))return d.v;var p=dv(s,"pddd"),r=B&&B.stocks&&B.stocks[k]&&B.stocks[k].d,c=r&&r.length?r[r.length-1][4]:null;return p>0&&c>0?c/p:null}
+function tik(x){return x&&x.durum==="dogrulandi"?'<span class="tk ok">✓</span>':x&&x.durum==="tek"?'<span class="tk tek">●</span>':""}
+function mlr(x){if(!gor(x))return"—";var v=x.v/1e9;return fx(v,Math.abs(v)<10?2:1)+" mlr TL"}
+function chips(){var e=[["fk","F/K ≤ ",1],["pd","PD/DD ≤ ",1],["roe","ROE ≥ %",1],["tm","Temettü ≥ ",1]];
+ $("ch").innerHTML=e.map(function(z){var v=OPT[z[0]][SEC[z[0]]];return'<button data-k="'+z[0]+'">'+z[1]+(z[0]==="pd"?fx(v,1):v)+(z[0]==="tm"?"/5 yıl":"")+'</button>'}).join("")}
+function temettu(k){var h=T&&T.hisseler&&T.hisseler[k];if(!h||!h.y)return{n:null,v:null};var Y=new Date().getFullYear(),n=0,v=null;
+ for(var y=Y-4;y<=Y;y++){var r=h.y[y];if(r&&r.t>0)n++}
+ for(var y=Y;y>=Y-1;y--){var r=h.y[y];if(r&&r.v){v=r.v;break}}
+ return{n:n,v:v}}
+function uygun(k,s){var fk=dv(s,"fk"),pd=dv(s,"pddd"),roe=dv(s,"roe"),t=temettu(k);
+ if(!(fk!=null&&fk>0&&fk<=OPT.fk[SEC.fk]))return false;
+ if(!(pd!=null&&pd<=OPT.pd[SEC.pd]))return false;
+ if(!(roe!=null&&roe>=OPT.roe[SEC.roe]))return false;
+ if(OPT.tm[SEC.tm]>0&&!(t.n!=null&&t.n>=OPT.tm[SEC.tm]))return false;
+ return true}
+function nbf(s){var x=s.deger.nb_favok,n=s.deger.net_borc;if(n&&gor(n)&&n.v<0)return'<span class="g">net nakit</span>'+tik(n);if(x&&gor(x))return fx(x.v,1)+"x"+tik(x);return'<span class="m">—</span>'}
+function ayr(k,s,banka){var d=s.deger;function kt(a,v){return'<div>'+a+'<b>'+v+'</b></div>'}
+ var h=kt("Defter değeri (hisse başına)",defter(k,s)!=null?fx(defter(k,s),2)+" TL":"—")+kt("Özkaynak",s.ham&&s.ham.ozk?fx(s.ham.ozk/1e9,1)+" mlr TL":"—");
+ if(!banka)h+=kt("Finansal borç",mlr(d.borc)+tik(d.borc))+kt("Nakit + finansal yatırım",mlr(d.nakit)+tik(d.nakit))+kt("Net borç",mlr(d.net_borc)+tik(d.net_borc))+kt("Net borç / özkaynak",gor(d.nb_ozk)?"%"+fx(d.nb_ozk.v,0)+tik(d.nb_ozk):"—");
+ return'<div class="dt">'+h+'</div>'}
+function satir(k,s,banka){var d=s.deger,t=temettu(k),e=(s.endeks||[]),et=e.indexOf("BIST30")>=0?"BIST 30":e.indexOf("BIST50")>=0?"BIST 50":"BIST 100",ss=s.grup==="UFRS"&&!banka?"":"";
+ var tm=t.n==null?"—":t.n+"/5"+'<small>'+(t.v?"%"+fx(t.v,2):"—")+"</small>";
+ return'<tr class="h" data-k="'+k+'"><td><b>'+k+'</b><small>'+et+(s.sigorta?" · sigorta":"")+'</small></td><td>'+fx(dv(s,"fk"),1)+tik(d.fk)+'</td><td>'+fx(dv(s,"pddd"),2)+tik(d.pddd)+(defter(k,s)!=null?'<small>defter '+fx(defter(k,s),2)+'</small>':'')+'</td><td class="g">%'+fx(dv(s,"roe"),1)+tik(d.roe)+'</td>'+(banka?"":'<td>'+nbf(s)+'</td>')+'<td>'+tm+'</td></tr>'+(AC[k]?'<tr class="d"><td colspan="'+(banka?5:6)+'">'+ayr(k,s,banka)+'</td></tr>':"")}
+function render(){if(!K)return;var L={s:[],b:[]};
+ Object.keys(K.stocks).forEach(function(k){var s=K.stocks[k];if(!uygun(k,s))return;(s.grup==="UFRS"?L.b:L.s).push(k)});
+ function srt(a){return a.sort(function(x,y){return dv(K.stocks[x],"fk")-dv(K.stocks[y],"fk")})}
+ srt(L.s);srt(L.b);
+ $("tabs").innerHTML='<div class="tabs"><button data-t="s" class="'+(TAB==="s"?"on":"")+'">Şirketler <b>'+L.s.length+'</b></button><button data-t="b" class="'+(TAB==="b"?"on":"")+'">Bankalar ve sigorta <b>'+L.b.length+'</b></button></div>';
+ var banka=TAB==="b",A=banka?L.b:L.s;
+ $("tb").innerHTML=A.length?'<table><tr><th>Hisse</th><th>F/K</th><th>PD/DD<br>defter (TL)</th><th>ROE</th>'+(banka?"":'<th>Net borç<br>/ FAVÖK</th>')+'<th>Temettü<br>5 yıl / verim</th></tr>'+A.map(function(k){return satir(k,K.stocks[k],banka)}).join("")+'</table>'+(banka?'<div class="nt">Bankalarda borç oranı hesaplanmaz: mevduat ve borçlanma faaliyetin kendisi. Bankalar kendi aralarında karşılaştırılır.</div>':""):'<div class="nt" style="margin:10px 0">Bu ölçütlere uyan hisse yok. Ölçütlerden birine dokunup eşiği gevşetebilirsin.</div>';
+ chips();hb()}
+function hb(){if(parent!==window)setTimeout(function(){parent.postMessage({dgH:document.body.offsetHeight+30},"*")},30)}
+document.addEventListener("click",function(e){var c=e.target.closest("[data-k]"),t=e.target.closest("[data-t]");
+ if(t){TAB=t.dataset.t;render();return}
+ if(c&&c.parentNode&&c.parentNode.id==="ch"){var z=c.dataset.k;SEC[z]=(SEC[z]+1)%3;render();return}
+ var r=e.target.closest("tr.h");if(r){var k=r.dataset.k;AC[k]=!AC[k];render()}});
+function yukle(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()})}
+var RAW="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/";
+function ilk(a){return yukle(a+"?v="+Date.now()).catch(function(){return yukle(RAW+a+"?v="+Date.now())})}
+if(/[?&]frame=2/.test(location.search)){$("geri").style.display="none";document.querySelector("h1").style.display="none"}
+chips();
+Promise.all([ilk("karlilik.json"),ilk("temettu.json").catch(function(){return null}),ilk("bist100.json").catch(function(){return null})]).then(function(r){K=r[0];T=r[1];B=r[2];
+ /* sigorta: UFRS grubunda banka olmayanlar */ ["ANSGR","TURSG"].forEach(function(k){if(K.stocks[k])K.stocks[k].sigorta=true});
+ $("sub").textContent="BIST 100 içinde, değer yatırımcısının ölçütlerine uyanlar · bilanço "+(K.updated||"")+" · ölçüte dokununca eşiği değiştirirsin";render()}).catch(function(){$("sub").textContent="Veri şu an okunamadı."});
+})();
+</script></body></html>

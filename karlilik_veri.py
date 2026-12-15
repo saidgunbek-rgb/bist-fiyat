@@ -11,7 +11,8 @@ BIST30_SABIT = list(BIST30)
 BIST30 = os.environ.get("BIST30", "").replace(" ", "").split(",") if os.environ.get("BIST30") else BIST30
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "tr-TR,tr;q=0.9"}
-KALEMLER = {"3C": "satis", "3D": "brut", "3DF": "faal", "3Z": "net", "3L": "net_alt", "2O": "ozk", "2N": "ozk_alt"}
+KALEMLER = {"3C": "satis", "3D": "brut", "3DF": "faal", "3Z": "net", "3L": "net_alt", "2O": "ozk", "2N": "ozk_alt",
+            "1AA": "nakit", "1AB": "fyat", "2AA": "borc_k", "2BA": "borc_u"}   # son dort: bilanco (donem sonu) nakit, finansal yatirim, kisa/uzun vadeli finansal borc
 YEDEK = "--yedek" in sys.argv      # ana calistirma aksayinca is akisi bunu acar: borsapy yok, ucuncu kaynak taramasi
 TOL = {"oran": 0.15, "mutlak": 0.06, "ceyrek": 0.15, "marj_pp": 8.0, "roe_pp": 6.0, "buyume_pp": 15.0}
 
@@ -104,6 +105,8 @@ def is_yatirim(kod, fetch=maliyet, simdi=None):
             ltm["net"] = toplam12(net, p)
             ltm["ozk"] = ozk[0]
             r["ltm"] = ltm
+            if grup == "XI_29":      # bankalarda (UFRS) borc/nakit kalemleri farkli: orada hesaplanmaz
+                r["bs"] = {k: (A.get(k) or [None])[0] for k in ("nakit", "fyat", "borc_k", "borc_u")}
             # ayni donem (bu yil birikimli) oranlari: birim sorunu olmayan, tek bilancodan
             ytd = {k: (A.get(k) or [None])[0] for k in ("satis", "brut", "faal")}
             ytd["net"] = net[0]
@@ -176,7 +179,8 @@ TV_ADAY = {"brut_marj": ["gross_margin_ttm"], "faal_marj": ["operating_margin_tt
            "roe": ["return_on_equity_fq"], "net": ["net_income_ttm"], "satis": ["total_revenue_ttm", "revenue_ttm"],
            "fk": ["price_earnings_ttm"], "pddd": ["price_book_fq"], "mc": ["market_cap_basic"],
            "favok": ["ebitda_ttm", "ebitda"], "ev": ["enterprise_value_current", "enterprise_value_fq"],
-           "fd_favok": ["enterprise_value_to_ebitda_ttm", "enterprise_value_ebitda_ttm"]}
+           "fd_favok": ["enterprise_value_to_ebitda_ttm", "enterprise_value_ebitda_ttm"],
+           "fiyat": ["close"], "borc": ["total_debt"], "nakit": ["cash_n_short_term_invest_fq", "cash_n_short_term_invest"], "netborc": ["net_debt"]}
 
 
 def tradingview(kodlar):
@@ -460,8 +464,40 @@ def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
         d["fd_favok"] = uzlas([("TradingView", tv.get("fd_favok")),
                                ("Yahoo FAVOK ile", (ev / yf) if (ev and yf and yf > 0) else None),
                                ("Yahoo ozet", ya2.get("fd_favok"))], "oran", oncelik="TradingView")
+    # DEFTER DEGERI (hisse basina ozkaynak, TL) = KAP ana ortaklik ozkaynagi / hisse sayisi; hisse sayisi = TradingView piyasa degeri / fiyat
+    fy = tv.get("fiyat")
+    if mc and fy and ozk and ozk > 0:
+        d["defter"] = {"v": ozk * fy / mc, "durum": "dogrulandi" if d["pddd"]["durum"] == "dogrulandi" else "kap", "kaynak": ["KAP", "TradingView"]}
+    else:
+        d["defter"] = {"v": None, "durum": "yok", "kaynak": []}
+    # BORC (bilanco donem sonu, KAP): toplam finansal borc (kisa + uzun vadeli, kiralama dahil), nakit (+ finansal yatirimlar), net borc.
+    # Ikinci kaynak TradingView; tutarsa 'dogrulandi', tutmazsa KAP rakami 'kap' (resmi bilanco) olarak yazilir.
+    BORC = ("borc", "nakit", "net_borc", "nb_ozk", "nb_favok")
+    bs = iy.get("bs") or {}
+    if banka:
+        for k in BORC:
+            d[k] = {"v": None, "durum": "banka", "kaynak": []}
+    else:
+        bk, bu, nk, fyt = bs.get("borc_k"), bs.get("borc_u"), bs.get("nakit"), bs.get("fyat")
+        borc = (bk + bu) if (bk is not None and bu is not None) else None
+        nakit = (nk + (fyt or 0.0)) if nk is not None else None
+        net = (borc - nakit) if (borc is not None and nakit is not None) else None
+        d["borc"] = kap(borc, [("TradingView", tv.get("borc"))], "oran")
+        d["nakit"] = kap(nakit, [("TradingView", tv.get("nakit"))], "oran")
+        d["net_borc"] = kap(net, [("TradingView", tv.get("netborc"))], "oran")
+        nd = d["net_borc"]["durum"]
+        if net is not None and ozk:
+            d["nb_ozk"] = {"v": net / ozk * 100.0, "durum": "dogrulandi" if nd == "dogrulandi" else "kap", "kaynak": ["KAP"]}
+        else:
+            d["nb_ozk"] = {"v": None, "durum": "yok", "kaynak": []}
+        fv = d["favok"].get("v")
+        if net is not None and fv and fv > 0:
+            ok = nd == "dogrulandi" and d["favok"]["durum"] == "dogrulandi"
+            d["nb_favok"] = {"v": net / fv, "durum": "dogrulandi" if ok else "tek", "kaynak": ["KAP", d["favok"]["kaynak"][0] if d["favok"]["kaynak"] else "?"]}
+        else:
+            d["nb_favok"] = {"v": None, "durum": "yok", "kaynak": []}
     return {"donem": "%d/%d" % (iy["y"], iy["p"]), "ay": p, "grup": iy["grup"], "deger": d,
-            "ham": {"net_ytd": Y.get("net"), "satis_ytd": Y.get("satis"), "ozk": ozk, "net_q": q, "net_q_ly": ql}}
+            "ham": {"fiyat": fy, "net_ytd": Y.get("net"), "satis_ytd": Y.get("satis"), "ozk": ozk, "net_q": q, "net_q_ly": ql}}
 
 
 def tv_adlar(kodlar):
@@ -546,6 +582,8 @@ def paralel(isler, f, bitis, adet=6, is_siniri=120):
 def yenilenmeli(kayit, simdi):
     if not kayit or not kayit.get("iy"):
         return True
+    if kayit["iy"].get("grup") == "XI_29" and "bs" not in kayit["iy"]:
+        return True        # borc/nakit kalemleri sonradan eklendi: eski onbellek kayitlari bir kez yenilenir
     yas = simdi - kayit.get("t", 0)
     en_yeni = aday_donemler()[0]
     if [kayit["iy"].get("y"), kayit["iy"].get("p")] != list(en_yeni) and yas > 20 * 3600:
