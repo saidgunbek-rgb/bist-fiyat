@@ -1,7 +1,7 @@
 {
  "bist": {
-  "b": 10888.3,
-  "d": "2026-12-14",
+  "b": null,
+  "d": "2026-12-15",
   "gunler": {
    "2026-12-01": true,
    "2026-12-02": true,
@@ -14,16 +14,21 @@
    "2026-12-11": true,
    "2026-12-14": true
   },
-  "kaynaklar": [
-   "yahoo",
-   "borsapy"
-  ],
-  "teyit": true
+  "kaynaklar": [],
+  "teyit": false
  },
  "deneme": {
+  "fiyat|2026-12-15": {
+   "n": 0,
+   "son": null
+  },
   "fon|2026-12-14": {
    "n": 1,
    "son": "2026-12-15T07:04"
+  },
+  "fon|2026-12-15": {
+   "n": 1,
+   "son": "2026-12-15T21:53"
   },
   "kap|2026-12-12 12": {
    "n": 1,
@@ -37,9 +42,21 @@
    "n": 1,
    "son": "2026-12-15T14:57"
   },
+  "kap|2026-12-15 20": {
+   "n": 0,
+   "son": null
+  },
   "karne|2026-12-14": {
    "n": 1,
    "son": "2026-12-15T07:04"
+  },
+  "karne|2026-12-15": {
+   "n": 0,
+   "son": null
+  },
+  "kutuphane|2026-12-15": {
+   "n": 1,
+   "son": "2026-12-15T21:53"
   }
  },
  "enf": {
@@ -47,48 +64,48 @@
   "t": "2026-12-15",
   "y": 30.08
  },
- "islem_gunu": "2026-12-14",
+ "islem_gunu": "2026-12-15",
  "kaynaklar": {
   "fiyat": {
    "deneme": 0,
-   "durum": "ok",
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "Teyit edilemeyen: THYAO, FROTO, SASA",
    "saat": "2026-12-14T16:59:56Z",
    "veri": "2026-12-14"
   },
   "fon": {
    "deneme": 1,
-   "durum": "ok",
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
-   "saat": "2026-12-15T06:59:01Z",
+   "not": "Bugünün fon taraması yok",
+   "saat": "2026-12-15T14:53:50Z",
    "veri": "2026-12-15"
   },
   "kap": {
-   "deneme": 1,
+   "deneme": 0,
    "durum": "deneniyor",
    "maks": 4,
    "not": "Son KAP taraması gecikti",
-   "saat": "2026-12-15 09:47",
-   "veri": "2026-12-15 09:47"
+   "saat": "2026-12-15 14:58",
+   "veri": "2026-12-15 14:58"
   },
   "karne": {
-   "deneme": 1,
+   "deneme": 0,
    "durum": "deneniyor",
    "maks": 4,
-   "not": "SASA fiyatı uyuşmuyor · seans kapanınca (18:15 sonrası) yeniden hesaplanacak",
+   "not": "bugünün hesabı yok",
    "saat": "2026-12-15T04:05:27Z",
    "veri": "2026-12-15"
   },
   "kutuphane": {
-   "deneme": 0,
-   "durum": "ok",
+   "deneme": 1,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
-   "saat": "2026-12-14T17:31:13Z",
-   "veri": "2026-12-14"
+   "not": "bugünün verisi yok",
+   "saat": "2026-12-15T13:53:08Z",
+   "veri": "2026-12-15"
   }
  },
- "kontrolAt": "2026-12-15T11:57:50Z"
+ "kontrolAt": "2026-12-15T18:53:33Z"
 }
