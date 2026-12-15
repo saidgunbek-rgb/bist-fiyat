@@ -70,7 +70,9 @@ var AY=9;function ayrinti(k){var s=D.stocks[k].deger,h=s,banka=D.stocks[k].grup=
    +kutu("Geçen yılın aynı çeyreğine göre",yz(h.net_q_yoy,0))+kutu("Defter değeri",dfv(h,k)!=null?fx(dfv(h,k),2)+" TL":"—")
    +'</div><div class="nt" style="margin-top:8px">Bilanço dönemi: '+D.stocks[k].donem+(banka?' · Bankalarda satış, marj ve FAVÖK kalemleri yoktur.':'')+' · Özkaynak kârlılığı, bilanço dönemi net kârının yıla çevrilmesiyle hesaplanır.</div>'
    +'<div class="gab"><div class="gal">📈 Grafik analizi · '+k+'</div><div class="gay" id="gay" data-k="'+k+'" style="height:'+(GA.hazir&&GA.k===k?GA.h:140)+'px"><div class="gyk">Grafik hazırlanıyor…</div></div></div>'}
-var BX=null;function dfv(s,k){var v=s.defter&&gor(s.defter)?s.defter.v:null;if(v==null&&BX&&s.pddd&&gor(s.pddd)&&s.pddd.v>0){var r=BX.stocks&&BX.stocks[k]&&BX.stocks[k].d;if(r&&r.length)v=r[r.length-1][4]/s.pddd.v}return v}
+var BX=null;function dfv(s,k){var v=s.defter&&gor(s.defter)?s.defter.v:null,a=null;if(BX&&s.pddd&&gor(s.pddd)&&s.pddd.v>0){var r=BX.stocks&&BX.stocks[k]&&BX.stocks[k].d;if(r&&r.length)a=r[r.length-1][4]/s.pddd.v}
+  /* bilançodan hesaplanan defter, kapanış÷PD/DD ile %5 içinde tutuyorsa kullanılır; tutmuyorsa (hisse sayısı/sınıf farkı) kapanış÷PD/DD */
+  if(v!=null&&a!=null&&Math.abs(v/a-1)>0.05)v=a;if(v==null)v=a;return v}
 function satir(k,i,coklu){var s=D.stocks[k].deger,banka=D.stocks[k].grup==="UFRS";
   return'<tr class="h" data-k="'+k+'"><td><b>'+k+'</b>'+(coklu?' <i class="rk2">'+(i+1)+'</i>':'')+'<small>'+(AD[k]||D.stocks[k].ad||"")+'</small></td><td>'+mlr(s.net_ytd)+'</td>'+(banka?'':'<td>'+pc(s.net_marj,[5,12])+'</td>')+'<td>'+pc(s.roe,[8,15])+'</td><td>'+carp(s.fk,[8,15])+'</td><td>'+carp(s.pddd,[1,2])+'</td>'+(banka?'':'<td>'+carp(s.fd_favok,[6,10])+'</td>')+'</tr>'+(AC[k]?'<tr class="d"><td colspan="'+(banka?5:7)+'"><div class="dt">'+ayrinti(k)+'</div></td></tr>':"")}
 function tablo(L,banka,coklu){if(!L.length)return"";
