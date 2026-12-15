@@ -18,7 +18,7 @@ tr.h{cursor:pointer}td small{display:block;font-size:10px;color:var(--mut)}
 .g{color:var(--g)}.y{color:var(--y)}.r{color:var(--r)}.m{color:var(--mut)}
 .tk{display:inline-block;font-size:9.5px;margin-left:2px;vertical-align:super}
 .tk.ok{color:var(--g)}.tk.tek{color:var(--y)}
-tr.d td{padding:0;border-top:0}.dt{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:2px 0 8px}
+tr.d td{padding:0;border-top:0}#wrap{position:relative}#gah{position:absolute;left:0;top:0;width:100%;visibility:hidden;pointer-events:none;z-index:2}#gah.on{visibility:visible;pointer-events:auto}#gaf{width:100%;height:600px;border:0;display:block;background:transparent}.gab{margin-top:10px;padding-top:8px;border-top:1px solid var(--ln)}.gal{font-size:13px;font-weight:600;margin-bottom:6px}.gay{position:relative;min-height:120px}.gay .gyk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12.5px}.dt{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:2px 0 8px}
 .m3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.m3 div{background:var(--card2);border-radius:10px;padding:7px 8px;font-size:10.8px;color:var(--mut);text-align:left}.m3 b{display:block;font-size:14px;color:var(--tx);margin-top:1px}
 .nt{font-size:11.3px;color:var(--mut);line-height:1.55;margin-top:10px}#uyari .warn{margin-bottom:8px}.warn{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
 </style></head><body>
@@ -26,7 +26,7 @@ tr.d td{padding:0;border-top:0}.dt{background:var(--card);border:1px solid var(-
 <h1>📊 Karlılık · BIST</h1>
 <div class="sub" id="sub">Yükleniyor…</div><div id="uyari"></div>
 <div class="chips" id="chips"></div><div class="chips f" id="chips2"></div>
-<div id="app"></div>
+<div id="wrap"><div id="app"></div><div id="gah"><iframe id="gaf" title="Grafik analizi" scrolling="no"></iframe></div></div>
 <div class="nt" id="not"></div>
 <script>
 (function(){
@@ -64,7 +64,8 @@ var AY=9;function ayrinti(k){var s=D.stocks[k].deger,h=s,banka=D.stocks[k].grup=
    +kutu("Net marj",pc(h.net_marj,[5,12]))+kutu("FAVÖK (12 ay)",mlr(h.favok)+(gor(h.favok)?" mlr":"")))
    +kutu("Net kâr ("+AY+" ay)",mlr(h.net_ytd)+(gor(h.net_ytd)?" mlr":""))+kutu("Son çeyrek net kâr",mlr(h.net_q)+(gor(h.net_q)?" mlr":""))
    +kutu("Geçen yılın aynı çeyreğine göre",yz(h.net_q_yoy,0))
-   +'</div><div class="nt" style="margin-top:8px">Bilanço dönemi: '+D.stocks[k].donem+(banka?' · Bankalarda satış, marj ve FAVÖK kalemleri yoktur.':'')+' · Özkaynak kârlılığı, bilanço dönemi net kârının yıla çevrilmesiyle hesaplanır.</div>'}
+   +'</div><div class="nt" style="margin-top:8px">Bilanço dönemi: '+D.stocks[k].donem+(banka?' · Bankalarda satış, marj ve FAVÖK kalemleri yoktur.':'')+' · Özkaynak kârlılığı, bilanço dönemi net kârının yıla çevrilmesiyle hesaplanır.</div>'
+   +'<div class="gab"><div class="gal">📈 Grafik analizi · '+k+'</div><div class="gay" id="gay" data-k="'+k+'" style="height:'+(GA.hazir&&GA.k===k?GA.h:140)+'px"><div class="gyk">Grafik hazırlanıyor…</div></div></div>'}
 function satir(k,i,coklu){var s=D.stocks[k].deger,banka=D.stocks[k].grup==="UFRS";
   return'<tr class="h" data-k="'+k+'"><td><b>'+k+'</b>'+(coklu?' <i class="rk2">'+(i+1)+'</i>':'')+'<small>'+(AD[k]||D.stocks[k].ad||"")+'</small></td><td>'+mlr(s.net_ytd)+'</td>'+(banka?'':'<td>'+pc(s.net_marj,[5,12])+'</td>')+'<td>'+pc(s.roe,[8,15])+'</td><td>'+carp(s.fk,[8,15])+'</td><td>'+carp(s.pddd,[1,2])+'</td>'+(banka?'':'<td>'+carp(s.fd_favok,[6,10])+'</td>')+'</tr>'+(AC[k]?'<tr class="d"><td colspan="'+(banka?5:7)+'"><div class="dt">'+ayrinti(k)+'</div></td></tr>':"")}
 function tablo(L,banka,coklu){if(!L.length)return"";
@@ -78,10 +79,10 @@ function render(){
   var h=(say.BIST100>say.BIST30?'<div class="en">'+[["BIST30","BIST 30"],["BIST50","BIST 50"],["BIST100","BIST 100"]].filter(function(e){return say[e[0]]}).map(function(e){return'<button data-e="'+e[0]+'" class="'+(EN===e[0]?"on":"")+'">'+e[1]+' · '+say[e[0]]+'</button>'}).join("")+'</div>':"")+'<div class="sg"><button data-g="s" class="'+(GR==="s"?"on":"")+'">🏭 Şirketler · '+sk.length+'</button><button data-g="b" class="'+(GR==="b"?"on":"")+'">🏦 Bankalar · '+bk.length+'</button></div>'
    +'<div class="say">'+(coklu?'Seçili ölçütlerin ortalama sırasına göre · ':'')+'dokunduğun satırın altında ayrıntı açılır'+(GR==="b"?' · bankalarda F/K ve PD/DD asıl ölçüttür':'')+'</div>'+tablo(L,GR==="b",coklu);
   if(!L.length)h+='<div class="warn">Seçtiğin süzgeçlere uyan hisse yok.</div>';
-  $("app").innerHTML=h;
+  $("app").innerHTML=h;setTimeout(gaKonum,0);
   Array.prototype.forEach.call(document.querySelectorAll(".sg button"),function(b){b.onclick=function(){GR=b.dataset.g;render()}});
   Array.prototype.forEach.call(document.querySelectorAll(".en button"),function(b){b.onclick=function(){EN=b.dataset.e;render()}});
-  Array.prototype.forEach.call(document.querySelectorAll("tr.h"),function(t){t.onclick=function(){AC[t.dataset.k]=!AC[t.dataset.k];render()}});
+  Array.prototype.forEach.call(document.querySelectorAll("tr.h"),function(t){t.onclick=function(){var z=t.dataset.k,ac=!AC[z];AC={};if(ac)AC[z]=true;render();if(ac)setTimeout(function(){var y=document.querySelector('tr.h[data-k="'+z+'"]');if(y&&y.getBoundingClientRect().top<0)y.scrollIntoView({block:"start"})},30)}});
   var yok=(D.liste||[]).filter(function(k){return!D.stocks[k]});
   $("not").innerHTML='Rakamlar KAP bilançolarından (İş Yatırım) alınır. Hepsi tek bir bilançonun '+AY+' aylık (yılbaşından bu yana) rakamıdır; bu yüzden enflasyon düzeltmesi nedeniyle dönemler arası sapma olmaz. Özkaynak kârlılığı = '+AY+' aylık net kâr, yıla çevrilip özkaynağa bölünür. Son çeyrek rakamları Yahoo\'daki çeyreklik bilançodandır.<br><b style="color:#4ade80">✓</b> ikinci bir kaynak da aynı sonucu verdi. <b style="color:#facc15">●</b> yalnızca tek kaynaktan türetildi. İşaretsiz rakamlar KAP bilançosundandır. Renkler: yeşil iyi, sarı orta, kırmızı zayıf. F/K ve PD/DD (piyasa değeri / defter değeri), TradingView, borsapy ve bilanço verisinden hesaplanır, en az iki kaynağın tuttuğu değer yazılır. F/K 8 altı ucuz, 8–15 makul, 15 üstü pahalı. PD/DD 1 altı ucuz, 1–2 makul, 2 üstü pahalı. Bankalarda PD/DD, havayolunda F/K daha anlamlıdır. FAVÖK (faiz, vergi ve amortisman öncesi kâr) 12 aylıktır; TradingView ve Yahoo\'dan alınır. İki kaynak tutarsa ✓, tutmazsa TradingView değeri sarı ● ile yazılır (en yakın değer, doğrulanmamış). FD/FAVÖK (firma değeri / FAVÖK) 6 altı ucuz, 6–10 makul, 10 üstü pahalıdır; bankalarda yoktur.'+(yok.length?'<br>Okunamayan: '+yok.join(", "):"")}
 function chips(){var L=[["roe","Özkaynak kârlılığı"],["net","Net kâr"],["marj","Net marj"],["ceyrek","Çeyrek değişim"],["fk","F/K"],["pddd","PD/DD"],["fdf","FD/FAVÖK"]],
@@ -94,8 +95,23 @@ function uyar(d){var h="";
   if(d&&d.yedek)h+='<div class="warn">Ana veri botu aksadı, yedek arama (üçüncü kaynak taraması) devreye girdi ve doğrulanan rakamları yazdı. Zaman: '+d.yedek.zaman+'.</div>';
   fetch("karlilik-hata.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(e){
     $("uyari").innerHTML=h+'<div class="warn">Son güncelleme denemesi başarısız ('+(e.zaman||"")+'). Aşağıdaki rakamlar son doğru veridir; tarihine bak.</div>'}).catch(function(){$("uyari").innerHTML=h})}
+/* Grafik analizi: tek bir analiz.html (em=1) cercevesi sayfa acilinca arka planda yuklenir; hisseye dokununca yalniz hisse degistirilir (ani). */
+var GA={hazir:false,k:null,h:600,yuklendi:false};
+function gaYukle(k){if(GA.yuklendi)return;GA.yuklendi=true;$("gaf").src="analiz.html?k=hisse&em=1&s="+encodeURIComponent(k||"THYAO")+"&v="+Date.now()}
+function gaKonum(){var p=$("gay"),g=$("gah"),w=$("wrap");if(!p){g.className="";return}
+  var k=p.getAttribute("data-k");gaYukle(k);
+  if(GA.hazir&&GA.k!==k){try{$("gaf").contentWindow.postMessage({secK:k},"*")}catch(e){}}
+  var ok=GA.hazir&&GA.k===k;p.style.height=(ok?GA.h:140)+"px";var yk=p.querySelector(".gyk");if(yk)yk.style.display=ok?"none":"";
+  var a=p.getBoundingClientRect(),b=w.getBoundingClientRect();g.style.top=(a.top-b.top)+"px";g.style.left=(a.left-b.left)+"px";g.style.width=a.width+"px";
+  $("gaf").style.height=GA.h+"px";g.className=ok?"on":""}
+window.addEventListener("message",function(e){var f=$("gaf");if(!f||e.source!==f.contentWindow||!e.data)return;var d=e.data;
+  if(d.anH){GA.h=Math.max(300,Math.min(6000,+d.anH));gaKonum()}
+  if(d.anHazir){GA.hazir=true;GA.k=d.k||GA.k;gaKonum()}
+  if(d.anSecildi){GA.k=d.anSecildi;gaKonum()}});
+window.addEventListener("resize",function(){setTimeout(gaKonum,50)});
 function yukle(u,n){return fetch(u,{cache:n?"no-store":"no-cache"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()})}
 if(/[?&]frame=2/.test(location.search))$("geri").style.display="none";
+gaYukle("THYAO");   /* grafik analizi en bastan arka planda hazirlanir */
 chips();
 yukle("karlilik.json?v="+Date.now(),0).catch(function(){return yukle(RAW+"?v="+Date.now(),1)}).then(function(d){D=d;
   $("sub").textContent="Son bilanço dönemi ve rakamlar "+(d.updated||"")+" tarihli veri botundan · hisseye dokununca ayrıntı açılır";render();uyar(d)}).catch(function(){$("sub").textContent="";render()});
