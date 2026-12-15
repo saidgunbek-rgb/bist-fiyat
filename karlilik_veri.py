@@ -129,7 +129,7 @@ def yahoo(kod, y, p):
     try:
         p2 = int(time.time()); p1 = p2 - 3 * 365 * 86400
         tipler = ("trailingNetIncomeCommonStockholders,trailingTotalRevenue,trailingGrossProfit,trailingOperatingIncome,"
-                  "quarterlyNetIncomeCommonStockholders")
+                  "quarterlyNetIncomeCommonStockholders,quarterlyStockholdersEquity,trailingEBITDA")
         u = ("https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/%s.IS"
              "?type=%s&period1=%d&period2=%d") % (kod, tipler, p1, p2)
         j = get_json(u)
@@ -155,6 +155,8 @@ def yahoo(kod, y, p):
                "brut": en_yakin(out.get("trailingGrossProfit"), hedef),
                "faal": en_yakin(out.get("trailingOperatingIncome"), hedef)}
         ly = datetime.date(y - 1, p, calendar.monthrange(y - 1, p)[1])
+        res["ozk"] = en_yakin(out.get("quarterlyStockholdersEquity"), hedef)
+        res["favok"] = en_yakin(out.get("trailingEBITDA"), hedef)
         res["net_q"] = en_yakin(out.get("quarterlyNetIncomeCommonStockholders"), hedef)
         res["net_q_ly"] = en_yakin(out.get("quarterlyNetIncomeCommonStockholders"), ly)
         return res
@@ -166,7 +168,9 @@ def yahoo(kod, y, p):
 # ---------------- Kaynak 3: TradingView ----------------
 TV_ADAY = {"brut_marj": ["gross_margin_ttm"], "faal_marj": ["operating_margin_ttm"], "net_marj": ["net_margin_ttm"],
            "roe": ["return_on_equity_fq"], "net": ["net_income_ttm"], "satis": ["total_revenue_ttm", "revenue_ttm"],
-           "fk": ["price_earnings_ttm"], "pddd": ["price_book_fq"], "mc": ["market_cap_basic"]}
+           "fk": ["price_earnings_ttm"], "pddd": ["price_book_fq"], "mc": ["market_cap_basic"],
+           "favok": ["ebitda_ttm", "ebitda"], "ev": ["enterprise_value_current", "enterprise_value_fq"],
+           "fd_favok": ["enterprise_value_to_ebitda_ttm", "enterprise_value_ebitda_ttm"]}
 
 
 def tradingview(kodlar):
@@ -340,13 +344,28 @@ def hisse(kod, iy, yh, tv, bpo=None):
     mc = tv.get("mc") or bpo.get("mc")
     zarar = Y.get("net") is not None and Y["net"] < 0
     pb_hesap = mc / ozk if (mc and ozk and ozk > 0) else None
-    d["pddd"] = uzlas([("TradingView", tv.get("pddd")), ("borsapy", bpo.get("pddd")), ("KAP ozkaynagi", pb_hesap)], "oran")
-    if zarar:
+    yozk = yh.get("ozk")
+    pb_yahoo = mc / yozk if (mc and yozk and yozk > 0) else None
+    d["pddd"] = uzlas([("TradingView", tv.get("pddd")), ("borsapy", bpo.get("pddd")), ("KAP ozkaynagi", pb_hesap),
+                       ("Yahoo ozkaynagi", pb_yahoo)], "oran")
+    ltm = iy["ltm"].get("net")
+    yn = yh.get("net")
+    fk_adaylar = [("TradingView", tv.get("fk")), ("borsapy", bpo.get("fk")),
+                  ("Yahoo", (mc / yn) if (mc and yn and yn > 0) else None),
+                  ("KAP 12 ay", (mc / ltm) if (mc and ltm and ltm > 0) else None)]
+    d["fk"] = uzlas(fk_adaylar, "oran")
+    # Zarar: hicbir kaynak pozitif F/K vermiyorsa ve bilancodaki 12 aylik net kar eksiyse F/K anlamsizdir
+    if zarar or (d["fk"]["durum"] == "yok" and ltm is not None and ltm <= 0):
         d["fk"] = {"v": None, "durum": "zarar", "kaynak": []}
+    # FAVOK (12 ay) ve FD/FAVOK: banka degil. Iki bagimsiz kaynak: TradingView ve Yahoo. Firma degeri (FD) TradingView'dan.
+    if banka:
+        d["favok"] = {"v": None, "durum": "banka", "kaynak": []}
+        d["fd_favok"] = {"v": None, "durum": "banka", "kaynak": []}
     else:
-        yn = yh.get("net")
-        d["fk"] = uzlas([("TradingView", tv.get("fk")), ("borsapy", bpo.get("fk")),
-                         ("Yahoo", (mc / yn) if (mc and yn and yn > 0) else None)], "oran")
+        d["favok"] = uzlas([("TradingView", tv.get("favok")), ("Yahoo", yh.get("favok"))], "oran")
+        ev, yf = tv.get("ev"), yh.get("favok")
+        d["fd_favok"] = uzlas([("TradingView", tv.get("fd_favok")),
+                               ("Yahoo FAVOK ile", (ev / yf) if (ev and yf and yf > 0) else None)], "oran")
     return {"donem": "%d/%d" % (iy["y"], iy["p"]), "ay": p, "grup": iy["grup"], "deger": d,
             "ham": {"net_ytd": Y.get("net"), "satis_ytd": Y.get("satis"), "ozk": ozk, "net_q": q, "net_q_ly": ql}}
 
