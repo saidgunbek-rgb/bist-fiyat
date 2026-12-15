@@ -1,4 +1,4 @@
-# BIST 30 karlilik verisi -> karlilik.json
+# BIST 30 / 50 / 100 karlilik verisi -> karlilik.json (bilanco onbellegi: karlilik-onbellek.json)
 # Kaynak 1 (ana): Is Yatirim MaliTablo (KAP bilancolari). Kaynak 2: Yahoo fundamentals. Kaynak 3: TradingView tarayici.
 # Kural: bir rakam ancak ikinci bir kaynakla (tolerans icinde) tutarsa "dogrulandi" sayilir.
 #   Ikinci kaynak yoksa "tek" (sayfada sari etiket), kaynaklar celisiyorsa "celisiyor" (sayfada rakam GOSTERILMEZ).
@@ -240,22 +240,28 @@ def endeks_uyeleri():
 
 
 # ---------------- Ucuncu arama: Yahoo quoteSummary (ana calistirma eksik birakirsa) ----------------
+import threading
 _YC = {"op": None, "crumb": None}
+_YC_KILIT = threading.Lock()
 
 
 def yahoo_ozet(kod):
     """Yahoo'nun hazir oranlari: PD/DD, F/K, FAVOK, FD/FAVOK. Cerez ve crumb gerekir; olmazsa bos doner."""
     try:
-        if not _YC["crumb"]:
-            op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-            try:
-                op.open(urllib.request.Request("https://fc.yahoo.com", headers=UA), timeout=20)
-            except urllib.error.HTTPError:
-                pass
-            crumb = op.open(urllib.request.Request("https://query1.finance.yahoo.com/v1/test/getcrumb", headers=UA), timeout=20).read().decode().strip()
-            if not crumb or "<" in crumb:
-                return {}
-            _YC["op"], _YC["crumb"] = op, crumb
+        with _YC_KILIT:
+          if _YC.get("olmadi"):
+              return {}
+          if not _YC["crumb"]:
+              _YC["olmadi"] = True      # crumb alinamazsa her hissede tekrar denenmesin; basarirsa asagida geri alinir
+              op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+              try:
+                  op.open(urllib.request.Request("https://fc.yahoo.com", headers=UA), timeout=20)
+              except urllib.error.HTTPError:
+                  pass
+              crumb = op.open(urllib.request.Request("https://query1.finance.yahoo.com/v1/test/getcrumb", headers=UA), timeout=20).read().decode().strip()
+              if not crumb or "<" in crumb:
+                  return {}
+              _YC["op"], _YC["crumb"], _YC["olmadi"] = op, crumb, False
         u = ("https://query1.finance.yahoo.com/v10/finance/quoteSummary/%s.IS?modules=financialData,defaultKeyStatistics,summaryDetail&crumb=%s"
              % (kod, urllib.parse.quote(_YC["crumb"])))
         j = json.load(_YC["op"].open(urllib.request.Request(u, headers=UA), timeout=25))
@@ -462,14 +468,13 @@ def tv_adlar(kodlar):
 
 
 def evren_sirasi(eu):
-    """Okunacak hisseler: once BIST30, sonra BIST50'ye ozgu olanlar, sonra BIST100'e ozgu olanlar. Listeler dogrulanmadiysa yalniz BIST30."""
+    """Okunacak hisseler: once BIST30, sonra BIST50'ye ozgu, sonra BIST100'e ozgu. Listeler dogrulanmadiysa yalniz BIST30."""
     try:
-        if YEDEK or not all(eu.get(a, {}).get("durum") == "dogrulandi" for a in ENDEKSLER):
+        if not all(eu.get(a, {}).get("durum") == "dogrulandi" for a in ENDEKSLER):
             return list(BIST30), {}
         u = {a: set(eu[a]["hisseler"]) for a in ENDEKSLER}
         s = list(BIST30) + sorted(u["BIST50"] - set(BIST30)) + sorted(u["BIST100"] - u["BIST50"])
-        uye = {k: [a for a in ENDEKSLER if k in u[a]] for k in s}
-        return s, uye
+        return s, {k: [a for a in ENDEKSLER if k in u[a]] for k in s}
     except Exception:
         return list(BIST30), {}
 
@@ -482,65 +487,180 @@ def eksik(h):
     return [m for m in ANAHTAR if h["deger"][m]["durum"] not in ("dogrulandi", "zarar", "banka")]
 
 
-def main():
-    t_basla = time.time()
-    sonuc = {"stocks": {}, "hata": [], "atlanan": []}
+# ---------------- Calistirma plani ----------------
+# Bilanco verisi (Is Yatirim + Yahoo bilanco) yalniz ceyrekte bir degisir; her gun 100 hissenin bilancosunu bastan indirmek
+# hem yavas hem kirilgan. Bu yuzden bilanco karlilik-onbellek.json'da saklanir ve yalniz gerektiginde yenilenir:
+#   - onbellekte yoksa, ya da yeni bilanco donemi beklenirken 20 saatten eskiyse, ya da 5 gunden eskiyse.
+# Fiyata bagli oranlar (F/K, PD/DD, FD/FAVOK) her calistirmada TradingView'dan 100 hisse icin TOPLU ve taze alinir.
+# Yenileme paralel (6 is parcacigi) ve sure butceli yapilir; butce dolarsa kalanlar onbellekle hesaplanir. Sonuc:
+# calistirma her zaman ~birkac dakikada biter, hicbir hisse bos kalmaz, bilanco en gec 5 gunde (bilanco doneminde 1 gunde) tazelenir.
+ONBELLEK = "karlilik-onbellek.json"
+BUTCE_BILANCO = 12 * 60      # saniye: bilanco yenileme
+BUTCE_OZET = 17 * 60         # saniye: Yahoo hazir oranlari (yalniz eksik kalanlar)
+BUTCE_BORSAPY = 20 * 60      # saniye: borsapy (yalniz BIST30'da F/K veya PD/DD hala dogrulanmadiysa)
+
+
+def paralel(isler, f, bitis, adet=6, is_siniri=120):
+    """isler listesini adet is parcacigiyla calistirir. 'bitis' zamanindan sonra yeni is baslatmaz; tek bir is
+    'is_siniri' saniyeden uzun surerse beklenmez (takilan baglanti calistirmayi uzatamaz; is parcaciklari daemon)."""
+    import queue
+    q, sonuc, kilit, aktif = queue.Queue(), {}, threading.Lock(), {}
+    for i in isler:
+        q.put(i)
+
+    def isci(n):
+        while time.time() < bitis:
+            try:
+                i = q.get_nowait()
+            except queue.Empty:
+                break
+            aktif[n] = time.time()
+            try:
+                r = f(i)
+            except Exception as e:
+                print("HATA", i, str(e)[:80])
+                r = None
+            with kilit:
+                sonuc[i] = r
+            aktif.pop(n, None)
+        aktif.pop(n, None)
+    ts = [threading.Thread(target=isci, args=(n,), daemon=True) for n in range(adet)]
+    for t in ts:
+        t.start()
+    while time.time() < bitis and any(t.is_alive() for t in ts):
+        if q.empty() and all(time.time() - s > is_siniri for s in list(aktif.values())):
+            break        # kuyruk bitti, kalanlar takili: bekleme
+        time.sleep(0.5)
+    with kilit:
+        return dict(sonuc)
+
+
+def yenilenmeli(kayit, simdi):
+    if not kayit or not kayit.get("iy"):
+        return True
+    yas = simdi - kayit.get("t", 0)
+    en_yeni = aday_donemler()[0]
+    if [kayit["iy"].get("y"), kayit["iy"].get("p")] != list(en_yeni) and yas > 20 * 3600:
+        return True
+    return yas > 5 * 86400
+
+
+def oku_json(ad):
     try:
-        sonuc["endeks_uyeleri"] = endeks_uyeleri()
+        return json.load(open(ad, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def main():
+    t0 = time.time()
+    eski = oku_json("karlilik.json")
+    ob = oku_json(ONBELLEK).get("hisse", {})
+    sonuc = {"stocks": {}, "hata": [], "onceki_veri": []}
+
+    # 1) Endeks listeleri. Bugun dogrulanamazsa onceki dogrulanmis listeler kullanilir (BIST 50/100 bir gunluk aksamada kaybolmaz).
+    try:
+        eu = endeks_uyeleri()
     except Exception as e:
         print("Endeks uyeleri HATA", str(e)[:80])
-        sonuc["endeks_uyeleri"] = {}
-    evren, uye = evren_sirasi(sonuc["endeks_uyeleri"])
+        eu = {}
+    if not all(eu.get(a, {}).get("durum") == "dogrulandi" for a in ENDEKSLER):
+        e0 = eski.get("endeks_uyeleri") or {}
+        if all(e0.get(a, {}).get("durum") == "dogrulandi" for a in ENDEKSLER) and set(e0["BIST30"]["hisseler"]) == set(BIST30_SABIT):
+            eu = e0
+            sonuc["endeks_kaynagi"] = "onceki calistirma"
+    sonuc["endeks_uyeleri"] = eu
+    evren, uye = evren_sirasi(eu)
+
+    # 2) Fiyata bagli veriler: TradingView, 100 hisse toplu (birkac istek)
     tv, tani = tradingview(evren)
     sonuc["tradingview_tani"] = tani
     adlar = tv_adlar(evren) if len(evren) > len(BIST30) else {}
+
+    # 3) Bilanco: yalniz gerekenler, paralel ve butceli. BIST30 once.
+    simdi = time.time()
+    yenile = [k for k in evren if yenilenmeli(ob.get(k), simdi)]
+    yenile.sort(key=lambda k: (k not in BIST30, k in ob, ob.get(k, {}).get("t", 0)))
+
+    def bilanco(kod):
+        iy = is_yatirim(kod)
+        if not iy:
+            return None
+        return {"iy": iy, "yh": yahoo(kod, iy["y"], iy["p"]), "t": time.time()}
+    taze = paralel(yenile, bilanco, t0 + BUTCE_BILANCO, adet=2 if YEDEK else 4)   # kaynaklari bogmamak icin olculu
+    for k, r in taze.items():
+        if r:
+            ob[k] = r
+    sonuc["bilanco_yenilenen"] = sorted(k for k, r in taze.items() if r)
+    sonuc["bilanco_yenilenemeyen"] = sorted(k for k in yenile if not taze.get(k))
+
+    # 4) Hesap (hizli, ag yok)
+    def hesapla(kod, bpo=None, ya2=None):
+        r = ob[kod]
+        h = hisse(kod, r["iy"], r.get("yh") or {}, tv.get(kod), bpo or {}, ya2 or {})
+        h["endeks"] = uye.get(kod) or ["BIST30"]
+        h["bilanco_tarihi"] = datetime.datetime.fromtimestamp(r["t"], datetime.timezone(datetime.timedelta(hours=3))).strftime("%Y-%m-%d")
+        if adlar.get(kod) or r.get("ad"):
+            h["ad"] = adlar.get(kod) or r.get("ad")
+            r["ad"] = h["ad"]
+        return h
+    H = {k: hesapla(k) for k in evren if k in ob and ob[k].get("iy")}
+
+    # 5) Ucuncu kaynak: dogrulanamayanlar icin Yahoo hazir oranlari (paralel, butceli)
+    ek = [k for k in H if eksik(H[k])]
+    ozet = paralel(ek, yahoo_ozet, t0 + BUTCE_OZET, adet=4)
     ucuncu = {}
-    for kod in evren:
-        ana = kod in BIST30
-        if not ana and time.time() - t_basla > 25 * 60:     # sure doldu: BIST30 asla kesilmez, ek hisseler yarida birakilir
-            sonuc["atlanan"].append(kod)
-            continue
-        try:
-            iy = is_yatirim(kod)
-            if not iy:
-                sonuc["hata"].append(kod)
-                continue
-            yh = yahoo(kod, iy["y"], iy["p"])
-            bpo = borsapy_oran(kod) if (ana and not YEDEK) else {}
-            h = hisse(kod, iy, yh, tv.get(kod), bpo)
-            ek = eksik(h)
-            if ek and time.time() - t_basla < 20 * 60:      # ucuncu arama: Yahoo'nun hazir oranlari
-                ya2 = yahoo_ozet(kod)
-                if ya2:
-                    h2 = hisse(kod, iy, yh, tv.get(kod), bpo, ya2)
-                    cozulen = [m for m in ek if h2["deger"][m]["durum"] == "dogrulandi"]
-                    if cozulen:
-                        ucuncu[kod] = cozulen
-                    h = h2
-            h["endeks"] = uye.get(kod) or ["BIST30"]
-            if adlar.get(kod):
-                h["ad"] = adlar[kod]
-            sonuc["stocks"][kod] = h
-        except Exception as e:
-            print("HATA", kod, e)
-            sonuc["hata"].append(kod)
-        time.sleep(0.4 if ana else 0.15)
+    for k, ya2 in ozet.items():
+        if ya2:
+            h2 = hesapla(k, ya2=ya2)
+            coz = [m for m in eksik(H[k]) if h2["deger"][m]["durum"] == "dogrulandi"]
+            if coz:
+                ucuncu[k] = coz
+            H[k] = h2
+            H[k]["_ya2"] = ya2
     sonuc["ucuncu_arama"] = ucuncu
-    simdi = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3)))
-    sonuc["updated"] = simdi.strftime("%Y-%m-%d %H:%M")
+
+    # 6) Dorduncu kaynak: BIST30'da F/K veya PD/DD hala dogrulanmadiysa borsapy (yalniz o hisseler, ana is parcaciginda)
+    if not YEDEK:
+        for k in [k for k in BIST30 if k in H and any(m in ("fk", "pddd") for m in eksik(H[k]))]:
+            if time.time() - t0 > BUTCE_BORSAPY:
+                break
+            bpo = borsapy_oran(k)
+            if bpo:
+                H[k] = hesapla(k, bpo=bpo, ya2=H[k].get("_ya2"))
+    for h in H.values():
+        h.pop("_ya2", None)
+
+    # 7) Bilancosu hic okunamayan hisse: onceki calistirmanin dogru verisi korunur (bos satir yok)
+    for k in evren:
+        if k in H:
+            sonuc["stocks"][k] = H[k]
+        elif k in (eski.get("stocks") or {}) and (eski["stocks"][k].get("deger")):
+            sonuc["stocks"][k] = eski["stocks"][k]
+            sonuc["onceki_veri"].append(k)
+        else:
+            sonuc["hata"].append(k)
+
+    zt = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3)))
+    sonuc["updated"] = zt.strftime("%Y-%m-%d %H:%M")
     sonuc["updatedAt"] = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
     sonuc["liste"] = evren
+    sonuc["sure_sn"] = int(time.time() - t0)
     if YEDEK:
         sonuc["yedek"] = {"zaman": sonuc["updated"], "neden": os.environ.get("YEDEK_NEDEN", "ana calistirma tamamlanamadi")}
-    asgari = 10 if YEDEK else 25
-    if sum(1 for k in sonuc["stocks"] if k in BIST30) < asgari:
-        print("Cok az BIST30 hissesi okundu; eski dosya korunuyor")
+    if sum(1 for k in BIST30 if k in H) < (10 if YEDEK else 25):
+        print("Cok az BIST30 hissesi hesaplanabildi; eski dosya korunuyor")
         sys.exit(3)          # is akisi bunu 'ana calistirma basarisiz' sayar ve yedek aramayi baslatir
+    json.dump({"hisse": ob}, open(ONBELLEK, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(sonuc, open("karlilik.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if os.path.exists("karlilik-hata.json"):
         os.remove("karlilik-hata.json")
-    print("yazildi:", len(sonuc["stocks"]), "hisse; hata:", sonuc["hata"], "; atlanan:", len(sonuc["atlanan"]), "; ucuncu arama:", ucuncu)
+    print("yazildi: %d hisse, %d sn; bilanco yenilenen %d, yenilenemeyen %d; onceki veri %s; hata %s; ucuncu %d"
+          % (len(sonuc["stocks"]), sonuc["sure_sn"], len(sonuc["bilanco_yenilenen"]), len(sonuc["bilanco_yenilenemeyen"]),
+             sonuc["onceki_veri"], sonuc["hata"], len(ucuncu)))
+    sys.stdout.flush()
 
 
 if __name__ == "__main__":
     main()
+    os._exit(0)      # takili kalan daemon baglanti varsa beklemeden cik
