@@ -1,6 +1,8 @@
-# BIST 30 karlilik verisi (net kar, marjlar, ROE, son ceyrek). Her aksam bir kez, kutuphane bilancosundan sonra.
-# Kaynaklar: Is Yatirim (KAP bilancolari), Yahoo, TradingView. Bir rakam ancak ikinci bir kaynakla tutarsa "dogrulandi" sayilir.
-# BIST 30 listesi degisince karlilik_veri.py icindeki BIST30 satirini guncelle (donem: 1 Ocak, 1 Nisan, 1 Temmuz, 1 Ekim).
+# BIST 30 karlilik verisi (net kar, marjlar, ozkaynak karliligi, F/K, PD/DD, FAVOK). Hafta ici her aksam bir kez.
+# Kaynaklar: Is Yatirim (KAP bilancolari), Yahoo, TradingView, borsapy. Bir rakam ancak ikinci bir kaynakla tutarsa "dogrulandi" sayilir.
+# Ana calistirma aksarsa: 2. adim "yedek arama" otomatik baslar (borsapy olmadan, Yahoo'nun hazir oranlariyla ucuncu tarama).
+# Ikisi de basarisiz olursa karlilik-hata.json yazilir (sayfada uyari) ve is akisi kirmizi biter (GitHub e-posta yollar). Eski dogru veri korunur.
+# BIST30 listesi degisince karlilik_veri.py icindeki BIST30 satirini guncelle (donem: 1 Ocak, 1 Nisan, 1 Temmuz, 1 Ekim).
 name: Karlilik verisi
 
 on:
@@ -18,18 +20,37 @@ concurrency:
 jobs:
   karlilik:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - run: pip install borsapy 2>&1 | tail -1
         continue-on-error: true
-      - run: python3 karlilik_veri.py
+      - name: Ana calistirma
+        id: ana
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python3 karlilik_veri.py
+      - name: Yedek arama (ana calistirma aksarsa)
+        id: yedek
+        if: steps.ana.outcome != 'success'
+        continue-on-error: true
+        timeout-minutes: 14
+        env:
+          YEDEK_NEDEN: "Ana calistirma tamamlanamadi; yedek arama devreye girdi"
+        run: python3 karlilik_veri.py --yedek
+      - name: Hata durumunu yaz (ikisi de basarisiz)
+        if: steps.ana.outcome != 'success' && steps.yedek.outcome != 'success'
+        run: |
+          python3 -c "import json,datetime;z=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).strftime('%Y-%m-%d %H:%M');json.dump({'zaman':z,'mesaj':'Ana calistirma ve yedek arama basarisiz oldu. Sayfada son dogru veri duruyor.'},open('karlilik-hata.json','w'),ensure_ascii=False)"
       - name: Kaydet
         if: always()
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
-          git add karlilik.json || true
+          git add -A -- karlilik.json karlilik-hata.json || true
           git diff --cached --quiet && exit 0
           git commit -m "Karlilik verisi"
           for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
+      - name: Basarisiz isaretle
+        if: steps.ana.outcome != 'success' && steps.yedek.outcome != 'success'
+        run: exit 1
