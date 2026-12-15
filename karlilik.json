@@ -71,19 +71,33 @@
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 10.293529019346229,
-     "durum": "celisiyor",
+     "v": 11.2,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 48849758000.0,
+     "durum": "tek",
      "kaynak": [
       "TradingView"
-     ],
-     "diger": {
-      "TradingView": 10.293529019346229,
-      "Yahoo": 15.385999221948612
-     }
+     ]
+    },
+    "fd_favok": {
+     "v": 5.658519994797108,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -151,22 +165,34 @@
      ]
     },
     "pddd": {
-     "v": 0.8856712025143978,
+     "v": 0.8856685207751545,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 4.534129333915772,
+     "v": 4.541238752628333,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "Yahoo"
+      "Yahoo",
+      "KAP 12 ay"
      ]
+    },
+    "favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "fd_favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     }
    },
    "ham": {
@@ -244,21 +270,37 @@
      ]
     },
     "pddd": {
-     "v": 4.8,
+     "v": 4.782267617854182,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 37.09594717620836,
+     "v": 35.197973588104176,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "Yahoo"
+      "Yahoo",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 63644431000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 26.10511048484352,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
@@ -337,25 +379,36 @@
      ]
     },
     "pddd": {
-     "v": 3.869915181713882,
+     "v": 3.8601486260684954,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 37.19871388673754,
-     "durum": "celisiyor",
+     "v": 31.3241111320297,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 15282687240.0,
+     "durum": "tek",
      "kaynak": [
       "TradingView"
-     ],
-     "diger": {
-      "TradingView": 37.19871388673754,
-      "borsapy": 31.4,
-      "Yahoo": 49.62108383064721
-     }
+     ]
+    },
+    "fd_favok": {
+     "v": 10.350120329557958,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -434,21 +487,37 @@
      ]
     },
     "pddd": {
-     "v": 2.070998858228439,
+     "v": 2.0410932161589184,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 14.29250269826243,
+     "v": 13.846251349131215,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "Yahoo"
+      "Yahoo",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 56055620000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 8.456759946924144,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
@@ -536,8 +605,22 @@
     },
     "fk": {
      "v": null,
-     "durum": "yok",
+     "durum": "zarar",
      "kaynak": []
+    },
+    "favok": {
+     "v": 25466723000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 4.1318694888619945,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -623,15 +706,26 @@
      ]
     },
     "fk": {
-     "v": 13.853997340032512,
-     "durum": "celisiyor",
+     "v": 11.213407242355299,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 33758088000.000004,
+     "durum": "tek",
      "kaynak": [
       "TradingView"
-     ],
-     "diger": {
-      "TradingView": 13.853997340032512,
-      "borsapy": 11.1
-     }
+     ]
+    },
+    "fd_favok": {
+     "v": 8.219379003188806,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -710,21 +804,37 @@
      ]
     },
     "pddd": {
-     "v": 0.602025582696133,
+     "v": 0.6168098305270067,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 22.5,
+     "v": 22.576055654173302,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "Yahoo"
+      "Yahoo",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 27796818000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 9.861704685406798,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
@@ -809,15 +919,31 @@
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 6.858843844019621,
+     "v": 6.74791248598883,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "borsapy"
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 47099840000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 7.034009799268957,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
@@ -886,22 +1012,34 @@
      ]
     },
     "pddd": {
-     "v": 1.1087142345496004,
+     "v": 1.1095746297596358,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 4.7,
+     "v": 4.693740297685169,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "Yahoo"
+      "Yahoo",
+      "KAP 12 ay"
      ]
+    },
+    "favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "fd_favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     }
    },
    "ham": {
@@ -980,21 +1118,37 @@
      ]
     },
     "pddd": {
-     "v": 2.1177308009500586,
+     "v": 2.1679176852469646,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 10.903564921558827,
+     "v": 10.796078919440689,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "Yahoo"
+      "Yahoo",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 13848234970.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 6.835653298493967,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
@@ -1063,22 +1217,34 @@
      ]
     },
     "pddd": {
-     "v": 0.6154316205274816,
+     "v": 0.6407557572842443,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 4.4,
+     "v": 4.57762499723059,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "Yahoo"
+      "Yahoo",
+      "KAP 12 ay"
      ]
+    },
+    "favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "fd_favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     }
    },
    "ham": {
@@ -1159,21 +1325,37 @@
      ]
     },
     "pddd": {
-     "v": 0.5336138481513555,
+     "v": 0.5395129408973122,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "KAP ozkaynagi"
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 7.231238304187907,
+     "v": 7.183409835375761,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
       "borsapy",
-      "Yahoo"
+      "Yahoo",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 325369000000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 3.9379735504519484,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
@@ -1253,22 +1435,35 @@
      "kaynak": []
     },
     "pddd": {
-     "v": 0.37774272521699953,
-     "durum": "celisiyor",
-     "kaynak": [
-      "TradingView"
-     ],
-     "diger": {
-      "TradingView": 0.37774272521699953,
-      "KAP ozkaynagi": 0.46450997604429684
-     }
-    },
-    "fk": {
-     "v": 8.41856969989559,
+     "v": 0.4,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "Yahoo"
+      "borsapy",
+      "KAP ozkaynagi"
+     ]
+    },
+    "fk": {
+     "v": 8.959768393730657,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "Yahoo",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 8623677000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 4.265160781648014,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
@@ -1348,23 +1543,37 @@
      ]
     },
     "pddd": {
-     "v": 0.7168082684263619,
+     "v": 0.7051943097400702,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 13.399076415045664,
-     "durum": "celisiyor",
+     "v": 13.3,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 9772129000.0,
+     "durum": "tek",
      "kaynak": [
       "TradingView"
-     ],
-     "diger": {
-      "TradingView": 13.399076415045664,
-      "Yahoo": 17.496005211610075
-     }
+     ]
+    },
+    "fd_favok": {
+     "v": 7.854754096164715,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -1445,17 +1654,33 @@
      "kaynak": []
     },
     "pddd": {
-     "v": 0.47038532687154744,
+     "v": 0.4760682289122031,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
      "v": null,
-     "durum": "yok",
+     "durum": "zarar",
      "kaynak": []
+    },
+    "favok": {
+     "v": 478698000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 182.51139587380771,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -1534,17 +1759,33 @@
      ]
     },
     "pddd": {
-     "v": 0.5856429900828968,
+     "v": 0.5835225563001998,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
      "v": null,
      "durum": "zarar",
      "kaynak": []
+    },
+    "favok": {
+     "v": 33326556930.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 7.7141916726649375,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -1628,20 +1869,34 @@
      ]
     },
     "pddd": {
-     "v": 0.3503572807668174,
+     "v": 0.3512661487606116,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 6.462310285127749,
+     "v": 6.255459304911253,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "Yahoo"
+      "borsapy",
+      "Yahoo",
+      "KAP 12 ay"
      ]
+    },
+    "favok": {
+     "v": null,
+     "durum": "yok",
+     "kaynak": []
+    },
+    "fd_favok": {
+     "v": null,
+     "durum": "yok",
+     "kaynak": []
     }
    },
    "ham": {
@@ -1723,13 +1978,29 @@
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
      "v": null,
      "durum": "zarar",
      "kaynak": []
+    },
+    "favok": {
+     "v": 12014029000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 17.099828208838183,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -1810,23 +2081,37 @@
      ]
     },
     "pddd": {
-     "v": 0.3287684116321544,
+     "v": 0.3237969152400137,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 7.566888581836452,
-     "durum": "celisiyor",
+     "v": 8.775504987364705,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 16811371000.0,
+     "durum": "tek",
      "kaynak": [
       "TradingView"
-     ],
-     "diger": {
-      "TradingView": 7.566888581836452,
-      "Yahoo": 11.479097648436385
-     }
+     ]
+    },
+    "fd_favok": {
+     "v": 15.638125925482223,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -1903,15 +2188,32 @@
      ]
     },
     "pddd": {
-     "v": 1.0702819791260487,
+     "v": 1.0798950946105155,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
+      "borsapy",
       "KAP ozkaynagi"
      ]
     },
     "fk": {
-     "v": 12.359069871958308,
+     "v": 11.4,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 31378457000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 6.026106402204545,
      "durum": "tek",
      "kaynak": [
       "TradingView"
@@ -1994,19 +2296,37 @@
      ]
     },
     "pddd": {
-     "v": 0.5211464882943058,
+     "v": 0.5168363177853114,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 9.06377663369366,
+     "v": 8.194241874973653,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "Yahoo"
+      "borsapy",
+      "Yahoo",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 126654164000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 2.2280577494791247,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
@@ -2084,15 +2404,31 @@
      ]
     },
     "pddd": {
-     "v": 0.4150454939126549,
+     "v": 0.4,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
+      "borsapy",
       "KAP ozkaynagi"
      ]
     },
     "fk": {
-     "v": 4.0800886767883116,
+     "v": 3.031751036600969,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 144562000000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 7.288457547626624,
      "durum": "tek",
      "kaynak": [
       "TradingView"
@@ -2175,23 +2511,37 @@
      ]
     },
     "pddd": {
-     "v": 1.9719577045868106,
+     "v": 1.8980505662142697,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 10.590012153440131,
-     "durum": "celisiyor",
+     "v": 7.860566765011414,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "borsapy",
+      "Yahoo",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 14466905000.0,
+     "durum": "tek",
      "kaynak": [
       "TradingView"
-     ],
-     "diger": {
-      "TradingView": 10.590012153440131,
-      "Yahoo": 8.889151126004233
-     }
+     ]
+    },
+    "fd_favok": {
+     "v": 13.626564562358016,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -2268,15 +2618,32 @@
      ]
     },
     "pddd": {
-     "v": 2.020222473125175,
+     "v": 2.0010803854168584,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
+      "borsapy",
       "KAP ozkaynagi"
      ]
     },
     "fk": {
-     "v": 22.134235902675773,
+     "v": 23.64194075352068,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 9257286000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 9.588143096043485,
      "durum": "tek",
      "kaynak": [
       "TradingView"
@@ -2357,15 +2724,31 @@
      ]
     },
     "pddd": {
-     "v": 1.3239231978061694,
+     "v": 1.3033653926807647,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
+      "borsapy",
       "KAP ozkaynagi"
      ]
     },
     "fk": {
-     "v": 18.726591760299627,
+     "v": 35.072261870585415,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 8984646000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 5.15905999524077,
      "durum": "tek",
      "kaynak": [
       "TradingView"
@@ -2452,19 +2835,33 @@
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 5.627982218838787,
-     "durum": "celisiyor",
+     "v": 5.483709208631098,
+     "durum": "dogrulandi",
+     "kaynak": [
+      "TradingView",
+      "borsapy",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 124060122000.0,
+     "durum": "tek",
      "kaynak": [
       "TradingView"
-     ],
-     "diger": {
-      "TradingView": 5.627982218838787,
-      "Yahoo": 6.9366749993693935
-     }
+     ]
+    },
+    "fd_favok": {
+     "v": 2.16752983146349,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
     }
    },
    "ham": {
@@ -2542,19 +2939,37 @@
      ]
     },
     "pddd": {
-     "v": 1.2077274733489032,
+     "v": 1.2121547756173858,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 5.084959534516193,
+     "v": 4.940331986694812,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "Yahoo"
+      "borsapy",
+      "Yahoo",
+      "KAP 12 ay"
+     ]
+    },
+    "favok": {
+     "v": 185402197000.0,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
+     ]
+    },
+    "fd_favok": {
+     "v": 2.3910695359235685,
+     "durum": "tek",
+     "kaynak": [
+      "TradingView"
      ]
     }
    },
@@ -2622,20 +3037,34 @@
      ]
     },
     "pddd": {
-     "v": 0.773329922417862,
+     "v": 0.7783513206373387,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 3.511861445093058,
+     "v": 3.6676253023537333,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "Yahoo"
+      "borsapy",
+      "Yahoo",
+      "KAP 12 ay"
      ]
+    },
+    "favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "fd_favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     }
    },
    "ham": {
@@ -2703,20 +3132,34 @@
      ]
     },
     "pddd": {
-     "v": 0.8943043400443129,
+     "v": 0.8982993273298816,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "KAP ozkaynagi"
+      "borsapy",
+      "KAP ozkaynagi",
+      "Yahoo ozkaynagi"
      ]
     },
     "fk": {
-     "v": 5.1986801002140295,
+     "v": 5.210944079127545,
      "durum": "dogrulandi",
      "kaynak": [
       "TradingView",
-      "Yahoo"
+      "borsapy",
+      "Yahoo",
+      "KAP 12 ay"
      ]
+    },
+    "favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
+    },
+    "fd_favok": {
+     "v": null,
+     "durum": "banka",
+     "kaynak": []
     }
    },
    "ham": {
@@ -2765,10 +3208,22 @@
   "mc": {
    "kolon": "market_cap_basic",
    "dolu": 30
+  },
+  "favok": {
+   "kolon": "ebitda_ttm",
+   "dolu": 24
+  },
+  "ev": {
+   "kolon": "enterprise_value_current",
+   "dolu": 30
+  },
+  "fd_favok": {
+   "kolon": "enterprise_value_ebitda_ttm",
+   "dolu": 24
   }
  },
- "updated": "2026-12-14 22:09",
- "updatedAt": "2026-12-14T19:09:30Z",
+ "updated": "2026-12-15 06:28",
+ "updatedAt": "2026-12-15T03:28:30Z",
  "liste": [
   "AEFES",
   "AKBNK",
