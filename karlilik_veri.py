@@ -261,6 +261,9 @@ def yahoo_ozet(kod):
         j = json.load(_YC["op"].open(urllib.request.Request(u, headers=UA), timeout=25))
         r = j["quoteSummary"]["result"][0]
         g = lambda m, a: sayi((r.get(m) or {}).get(a))
+        # Yahoo bazi hisselerde bilanco paralarini USD verir; fiyat TL oldugu icin F/K, FAVOK ve FD/FAVOK karisik birimle hesaplanir. Yalniz TL bilancolu olanlar kullanilir.
+        if str((r.get("financialData") or {}).get("financialCurrency") or "").upper() != "TRY":
+            return {}
         return {"pddd": g("defaultKeyStatistics", "priceToBook"), "fk": g("summaryDetail", "trailingPE"),
                 "favok": g("financialData", "ebitda"), "fd_favok": g("defaultKeyStatistics", "enterpriseToEbitda")}
     except Exception as e:
