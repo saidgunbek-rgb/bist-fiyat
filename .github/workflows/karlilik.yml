@@ -1,5 +1,6 @@
 # BIST 30 karlilik verisi (net kar, marjlar, ozkaynak karliligi, F/K, PD/DD, FAVOK). Hafta ici her aksam bir kez.
 # Kaynaklar: Is Yatirim (KAP bilancolari), Yahoo, TradingView, borsapy. Bir rakam ancak ikinci bir kaynakla tutarsa "dogrulandi" sayilir.
+# Bilanco verisi karlilik-onbellek.json'da saklanir, yalniz gerektiginde yenilenir; fiyata bagli oranlar her gun taze. Calistirma birkac dakika surer.
 # Ana calistirma aksarsa: 2. adim "yedek arama" otomatik baslar (borsapy olmadan, Yahoo'nun hazir oranlariyla ucuncu tarama).
 # Ikisi de basarisiz olursa karlilik-hata.json yazilir (sayfada uyari) ve is akisi kirmizi biter (GitHub e-posta yollar). Eski dogru veri korunur.
 # BIST30 listesi degisince karlilik_veri.py icindeki BIST30 satirini guncelle (donem: 1 Ocak, 1 Nisan, 1 Temmuz, 1 Ekim).
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   karlilik:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - run: pip install borsapy 2>&1 | tail -1
@@ -28,13 +29,13 @@ jobs:
       - name: Ana calistirma
         id: ana
         continue-on-error: true
-        timeout-minutes: 33
+        timeout-minutes: 25
         run: python3 karlilik_veri.py
       - name: Yedek arama (ana calistirma aksarsa)
         id: yedek
         if: steps.ana.outcome != 'success'
         continue-on-error: true
-        timeout-minutes: 14
+        timeout-minutes: 22
         env:
           YEDEK_NEDEN: "Ana calistirma tamamlanamadi; yedek arama devreye girdi"
         run: python3 karlilik_veri.py --yedek
@@ -49,6 +50,7 @@ jobs:
           git config user.email "fiyat-bot@users.noreply.github.com"
           git add -A karlilik.json || true
           git add -A karlilik-hata.json || true
+          git add -A karlilik-onbellek.json || true
           git diff --cached --quiet && exit 0
           git commit -m "Karlilik verisi"
           for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
