@@ -7,6 +7,7 @@ import json, os, sys, time, datetime, urllib.request, urllib.error, http.cookiej
 
 BIST30 = ("AEFES AKBNK ASELS ASTOR BIMAS EKGYO ENKAI EREGL FROTO GARAN GUBRF ISCTR KCHOL KRDMD MGROS "
           "PETKM PGSUS SAHOL SASA SISE TAVHL TCELL THYAO TOASO TRALT TRMET TTKOM TUPRS VAKBN YKBNK").split()
+BIST30_SABIT = list(BIST30)
 BIST30 = os.environ.get("BIST30", "").replace(" ", "").split(",") if os.environ.get("BIST30") else BIST30
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "tr-TR,tr;q=0.9"}
@@ -197,6 +198,42 @@ def tradingview(kodlar):
     return out, tani
 
 
+# ---------------- Endeks uyeleri (BIST 30 / 50 / 100) ----------------
+ENDEKSLER = {"BIST30": ("XU030", 30), "BIST50": ("XU050", 50), "BIST100": ("XU100", 100)}
+
+
+def endeks_uyeleri():
+    """TradingView tarayicisindan endeks uyeleri. Liste ancak tutarliysa 'dogrulandi' yazilir:
+    BIST30 listesi bu dosyadaki BIST30 ile birebir ayni, adetler beklenene yakin ve BIST30 < BIST50 < BIST100 olmali."""
+    sonuc, ham = {}, {}
+    for ad, (kod, adet) in ENDEKSLER.items():
+        sonuc[ad] = {"durum": "dogrulanamadi", "hisseler": [], "yontem": None}
+        govdeler = (("symbolset", {"symbols": {"symbolset": ["SYML:BIST;" + kod]}, "columns": ["name"], "range": [0, 300]}),
+                    ("groups", {"symbols": {"query": {"types": []}, "tickers": [], "groups": [{"type": "index", "values": ["BIST:" + kod]}]},
+                                "columns": ["name"], "range": [0, 300]}))
+        for yontem, govde in govdeler:
+            try:
+                j = get_json("https://scanner.tradingview.com/turkey/scan", data=json.dumps(govde).encode(), deneme=2, zaman=30,
+                             ek={"Content-Type": "application/json"})
+                L = sorted({r["s"].split(":")[1] for r in j.get("data", []) if r.get("s", "").startswith("BIST:")})
+            except Exception as e:
+                print("Endeks HATA", ad, yontem, str(e)[:80])
+                continue
+            if adet <= len(L) <= adet + 3:
+                ham[ad] = set(L)
+                sonuc[ad] = {"durum": "ham", "hisseler": L, "yontem": yontem}
+                break
+    ok = all(a in ham for a in ENDEKSLER)
+    ok = ok and ham["BIST30"] == set(BIST30_SABIT) and ham["BIST30"] <= ham["BIST50"] <= ham["BIST100"]
+    for ad in ENDEKSLER:
+        if ad in ham and ok:
+            sonuc[ad]["durum"] = "dogrulandi"
+        elif ad in ham:
+            sonuc[ad]["durum"] = "dogrulanamadi"
+            sonuc[ad]["not"] = "Listeler birbiriyle ya da BIST30 listesiyle tutmadi; kullanma"
+    return sonuc
+
+
 # ---------------- Birlestirme ----------------
 def oran(a, b):
     return a / b * 100 if (a is not None and b) else None
@@ -374,6 +411,11 @@ def main():
     sonuc = {"stocks": {}, "hata": []}
     tv, tani = tradingview(BIST30)
     sonuc["tradingview_tani"] = tani
+    try:
+        sonuc["endeks_uyeleri"] = endeks_uyeleri()
+    except Exception as e:
+        print("Endeks uyeleri HATA", str(e)[:80])
+        sonuc["endeks_uyeleri"] = {}
     for kod in BIST30:
         try:
             iy = is_yatirim(kod)
