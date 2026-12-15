@@ -20,7 +20,7 @@ concurrency:
 jobs:
   karlilik:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: pip install borsapy 2>&1 | tail -1
@@ -28,7 +28,7 @@ jobs:
       - name: Ana calistirma
         id: ana
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 33
         run: python3 karlilik_veri.py
       - name: Yedek arama (ana calistirma aksarsa)
         id: yedek
@@ -47,7 +47,8 @@ jobs:
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
-          git add -A -- karlilik.json karlilik-hata.json || true
+          git add -A karlilik.json || true
+          git add -A karlilik-hata.json || true
           git diff --cached --quiet && exit 0
           git commit -m "Karlilik verisi"
           for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
