@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-15 09:59",
+ "zaman": "2026-12-15 10:03",
  "faktor": {
   "000001.SS:k": "ok",
   "ASML.AS:k": "ok",
@@ -891,9 +891,21 @@
     "IGV:s",
     "XLI:a"
    ],
-   "mae": 1.467,
-   "kor": 0.626,
-   "sd": 2.14,
+   "mae": 1.518,
+   "kor": 0.586,
+   "sd": 2.089,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "CPT": {
+   "tur": "tema",
+   "faktor": [
+    "SMH:s",
+    "XU100.IS:k",
+    "XLI:a"
+   ],
+   "mae": 1.368,
+   "kor": 0.757,
+   "sd": 3.128,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "GZG": {
@@ -903,9 +915,9 @@
     "IBB:s",
     "MOO:s"
    ],
-   "mae": 0.364,
-   "kor": 0.792,
-   "sd": 0.729,
+   "mae": 0.382,
+   "kor": 0.783,
+   "sd": 0.721,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "ECA": {
@@ -915,69 +927,9 @@
     "EEM:a",
     "GLD:s"
    ],
-   "mae": 0.826,
-   "kor": 0.828,
-   "sd": 1.452,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "CPT": {
-   "tur": "tema",
-   "faktor": [
-    "SMH:s",
-    "XU100.IS:k",
-    "^GSPC:a"
-   ],
-   "mae": 1.376,
-   "kor": 0.753,
-   "sd": 3.057,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "TGE": {
-   "tur": "tema",
-   "faktor": [
-    "XLE:a",
-    "MOO:a",
-    "BLOK:a"
-   ],
-   "mae": 0.746,
-   "kor": 0.729,
-   "sd": 1.204,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "AFS": {
-   "tur": "tema",
-   "faktor": [
-    "XLV:a",
-    "ICLN:s",
-    "ESPO:s"
-   ],
-   "mae": 0.556,
-   "kor": 0.77,
-   "sd": 1.13,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "SSK": {
-   "tur": "tema",
-   "faktor": [
-    "XLV:a",
-    "ESPO:s",
-    "BLOK:s"
-   ],
-   "mae": 0.345,
-   "kor": 0.797,
-   "sd": 0.713,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "GBG": {
-   "tur": "tema",
-   "faktor": [
-    "^NDX:a",
-    "VGK:s",
-    "ESPO:s"
-   ],
-   "mae": 1.016,
-   "kor": 0.498,
-   "sd": 1.471,
+   "mae": 0.829,
+   "kor": 0.831,
+   "sd": 1.439,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "YIT": {
@@ -987,33 +939,57 @@
     "SOXX:a",
     "XU100.IS:k"
    ],
-   "mae": 1.418,
+   "mae": 1.43,
    "kor": 0.711,
-   "sd": 3.154,
+   "sd": 3.143,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
-  "RPM": {
+  "AFS": {
    "tur": "tema",
    "faktor": [
-    "IBB:s",
-    "ESPO:s",
-    "ITA:a"
+    "XLV:a",
+    "ICLN:s",
+    "ESPO:s"
    ],
-   "mae": 0.625,
-   "kor": 0.525,
-   "sd": 0.76,
+   "mae": 0.541,
+   "kor": 0.755,
+   "sd": 1.072,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
-  "EBD": {
+  "TGE": {
    "tur": "tema",
    "faktor": [
+    "XLE:a",
     "BLOK:a",
-    "MOO:a",
-    "ESPO:a"
+    "XLI:a"
    ],
-   "mae": 0.96,
-   "kor": 0.406,
-   "sd": 0.976,
+   "mae": 0.67,
+   "kor": 0.725,
+   "sd": 1.189,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "GBG": {
+   "tur": "tema",
+   "faktor": [
+    "^NDX:a",
+    "VGK:s",
+    "ESPO:s"
+   ],
+   "mae": 1.031,
+   "kor": 0.504,
+   "sd": 1.497,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "SSK": {
+   "tur": "tema",
+   "faktor": [
+    "XLV:a",
+    "ESPO:s",
+    "BLOK:s"
+   ],
+   "mae": 0.348,
+   "kor": 0.788,
+   "sd": 0.698,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "DVT": {
@@ -1021,12 +997,48 @@
    "faktor": [
     "^NDX:a",
     "XU100.IS:k",
-    "ICLN:s"
+    "BLOK:s"
    ],
-   "mae": 0.44,
-   "kor": 0.898,
-   "sd": 1.837,
-   "durum": "tahmin yazildi"
+   "mae": 0.473,
+   "kor": 0.895,
+   "sd": 1.819,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
+  },
+  "EBD": {
+   "tur": "tema",
+   "faktor": [
+    "BLOK:a",
+    "ESPO:a",
+    "MOO:a"
+   ],
+   "mae": 0.946,
+   "kor": 0.411,
+   "sd": 1.002,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "RPM": {
+   "tur": "tema",
+   "faktor": [
+    "IBB:s",
+    "ESPO:s",
+    "XLV:a"
+   ],
+   "mae": 0.474,
+   "kor": 0.673,
+   "sd": 0.763,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "TEJ": {
+   "tur": "tema",
+   "faktor": [
+    "XLK:a",
+    "XU100.IS:k",
+    "SOXX:s"
+   ],
+   "mae": 0.48,
+   "kor": 0.923,
+   "sd": 2.065,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "ARE": {
    "tur": "tema",
@@ -1035,9 +1047,21 @@
     "IGV:a",
     "XLK:a"
    ],
-   "mae": 0.719,
-   "kor": 0.546,
-   "sd": 1.146,
+   "mae": 0.763,
+   "kor": 0.498,
+   "sd": 1.142,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "BVV": {
+   "tur": "tema",
+   "faktor": [
+    "^NDX:a",
+    "^GSPC:a",
+    "XLF:a"
+   ],
+   "mae": 0.973,
+   "kor": 0.792,
+   "sd": 1.583,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "BTE": {
@@ -1047,45 +1071,57 @@
     "XU100.IS:k",
     "XLF:s"
    ],
-   "mae": 0.797,
-   "kor": 0.511,
-   "sd": 1.215,
+   "mae": 0.806,
+   "kor": 0.515,
+   "sd": 1.218,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
-  "TEJ": {
+  "IJC": {
+   "tur": "tema",
+   "faktor": [
+    "SMH:a",
+    "XU100.IS:k",
+    "ITA:a"
+   ],
+   "mae": 0.905,
+   "kor": 0.904,
+   "sd": 2.955,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
+  },
+  "OJT": {
    "tur": "tema",
    "faktor": [
     "XLK:a",
     "XU100.IS:k",
-    "XLF:a"
+    "^NDX:s"
    ],
-   "mae": 0.42,
-   "kor": 0.937,
-   "sd": 2.106,
-   "durum": "tahmin yazildi"
+   "mae": 0.602,
+   "kor": 0.874,
+   "sd": 2.187,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
-  "BVV": {
+  "TFF": {
    "tur": "tema",
    "faktor": [
     "^NDX:a",
-    "^GSPC:a",
-    "XLF:a"
+    "XLK:a",
+    "CIBR:a"
    ],
-   "mae": 1.008,
-   "kor": 0.797,
-   "sd": 1.557,
+   "mae": 0.825,
+   "kor": 0.812,
+   "sd": 1.963,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "YTV": {
    "tur": "tema",
    "faktor": [
-    "MOO:s",
+    "MOO:a",
     "XU100.IS:k",
-    "XLE:a"
+    "URA:s"
    ],
-   "mae": 0.654,
-   "kor": 0.604,
-   "sd": 1.006,
+   "mae": 0.45,
+   "kor": 0.819,
+   "sd": 1.038,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "GZL": {
@@ -1095,34 +1131,46 @@
     "XU100.IS:k",
     "XLE:a"
    ],
-   "mae": 0.672,
-   "kor": 0.469,
-   "sd": 0.892,
+   "mae": 0.681,
+   "kor": 0.474,
+   "sd": 0.917,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
-  "OJT": {
+  "IRT": {
    "tur": "tema",
    "faktor": [
     "XLK:a",
     "XU100.IS:k",
-    "^NDX:s"
+    "SMH:s"
    ],
-   "mae": 0.594,
-   "kor": 0.877,
-   "sd": 2.215,
-   "durum": "tahmin yazildi"
+   "mae": 1.214,
+   "kor": 0.591,
+   "sd": 2.059,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
-  "IJC": {
+  "MET": {
    "tur": "tema",
    "faktor": [
-    "SMH:a",
+    "^NDX:a",
     "XU100.IS:k",
-    "XLV:a"
+    "BLOK:s"
    ],
-   "mae": 1.009,
-   "kor": 0.903,
-   "sd": 3.042,
-   "durum": "tahmin yazildi"
+   "mae": 0.77,
+   "kor": 0.764,
+   "sd": 1.811,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "YZC": {
+   "tur": "tema",
+   "faktor": [
+    "^NDX:a",
+    "BLOK:s",
+    "XU100.IS:k"
+   ],
+   "mae": 0.616,
+   "kor": 0.92,
+   "sd": 2.362,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "YJK": {
    "tur": "tema",
@@ -1143,82 +1191,82 @@
     "URA:s",
     "VGK:a"
    ],
-   "mae": 0.298,
-   "kor": 0.86,
+   "mae": 0.301,
+   "kor": 0.864,
    "sd": 0.772,
-   "durum": "tahmin yazildi"
-  },
-  "TFF": {
-   "tur": "tema",
-   "faktor": [
-    "^NDX:a",
-    "XLK:a",
-    "CIBR:a"
-   ],
-   "mae": 0.815,
-   "kor": 0.815,
-   "sd": 2.007,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "YZC": {
-   "tur": "tema",
-   "faktor": [
-    "^NDX:a",
-    "BLOK:s",
-    "XU100.IS:k"
-   ],
-   "mae": 0.614,
-   "kor": 0.919,
-   "sd": 2.347,
-   "durum": "tahmin yazildi"
-  },
-  "AFV": {
-   "tur": "tema",
-   "faktor": [
-    "VGK:a",
-    "XU100.IS:k",
-    "XLK:s"
-   ],
-   "mae": 0.384,
-   "kor": 0.87,
-   "sd": 0.949,
-   "durum": "tahmin yazildi"
-  },
-  "MET": {
-   "tur": "tema",
-   "faktor": [
-    "^NDX:a",
-    "XU100.IS:k",
-    "BLOK:s"
-   ],
-   "mae": 0.745,
-   "kor": 0.76,
-   "sd": 1.796,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "AFA": {
    "tur": "tema",
    "faktor": [
     "^GSPC:a",
-    "^NDX:s",
-    "XLF:s"
+    "VGK:s",
+    "IGV:s"
    ],
-   "mae": 0.396,
-   "kor": 0.932,
-   "sd": 1.537,
-   "durum": "tahmin yazildi"
+   "mae": 0.371,
+   "kor": 0.928,
+   "sd": 1.558,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
-  "IRT": {
+  "YAY": {
    "tur": "tema",
    "faktor": [
-    "XLK:a",
-    "XU100.IS:k",
-    "SMH:s"
+    "SMH:a",
+    "SOXX:s",
+    "XLV:a"
    ],
-   "mae": 1.179,
-   "kor": 0.596,
-   "sd": 2.06,
+   "mae": 1.258,
+   "kor": 0.901,
+   "sd": 4.085,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
+  },
+  "AFV": {
+   "tur": "tema",
+   "faktor": [
+    "VGK:a",
+    "BLOK:s",
+    "GLD:s"
+   ],
+   "mae": 0.473,
+   "kor": 0.804,
+   "sd": 0.963,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "RUT": {
+   "tur": "tema",
+   "faktor": [
+    "^NDX:a",
+    "BLOK:s",
+    "ESPO:s"
+   ],
+   "mae": 0.952,
+   "kor": 0.642,
+   "sd": 1.4,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "TMG": {
+   "tur": "tema",
+   "faktor": [
+    "^GSPC:a",
+    "VGK:s",
+    "XLI:a"
+   ],
+   "mae": 0.301,
+   "kor": 0.94,
+   "sd": 1.305,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
+  },
+  "GMD": {
+   "tur": "tema",
+   "faktor": [
+    "XU100.IS:k",
+    "ESPO:a",
+    "ICLN:s"
+   ],
+   "mae": 0.254,
+   "kor": 0.851,
+   "sd": 0.53,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "GBV": {
    "tur": "tema",
@@ -1227,22 +1275,10 @@
     "^GSPC:s",
     "XU100.IS:k"
    ],
-   "mae": 1.053,
-   "kor": 0.692,
-   "sd": 2.171,
+   "mae": 1.031,
+   "kor": 0.69,
+   "sd": 2.157,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "TMG": {
-   "tur": "tema",
-   "faktor": [
-    "^GSPC:a",
-    "XLF:s",
-    "XLI:a"
-   ],
-   "mae": 0.311,
-   "kor": 0.935,
-   "sd": 1.287,
-   "durum": "tahmin yazildi"
   },
   "GUH": {
    "tur": "tema",
@@ -1256,42 +1292,6 @@
    "sd": 3.465,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
-  "GMD": {
-   "tur": "tema",
-   "faktor": [
-    "XU100.IS:k",
-    "ESPO:a",
-    "ICLN:s"
-   ],
-   "mae": 0.255,
-   "kor": 0.846,
-   "sd": 0.522,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "JET": {
-   "tur": "tema",
-   "faktor": [
-    "ITA:s",
-    "IGV:s",
-    "SOXX:s"
-   ],
-   "mae": 0.71,
-   "kor": 0.688,
-   "sd": 1.379,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "RUT": {
-   "tur": "tema",
-   "faktor": [
-    "^NDX:a",
-    "URA:s",
-    "SMH:a"
-   ],
-   "mae": 1.013,
-   "kor": 0.641,
-   "sd": 1.405,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
   "DFC": {
    "tur": "tema",
    "faktor": [
@@ -1299,46 +1299,22 @@
     "XU100.IS:k",
     "XLE:a"
    ],
-   "mae": 0.485,
-   "kor": 0.602,
-   "sd": 0.995,
+   "mae": 0.506,
+   "kor": 0.604,
+   "sd": 1.017,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "ZTG": {
-   "tur": "tema",
-   "faktor": [
-    "MOO:s",
-    "TRY=X:k",
-    "^GSPC:s"
-   ],
-   "mae": 0.335,
-   "kor": 0.688,
-   "sd": 0.662,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "YAY": {
-   "tur": "tema",
-   "faktor": [
-    "SMH:a",
-    "SOXX:s",
-    "XLV:a"
-   ],
-   "mae": 1.254,
-   "kor": 0.902,
-   "sd": 4.191,
-   "durum": "tahmin yazildi"
   },
   "GBC": {
    "tur": "tema",
    "faktor": [
     "^NDX:a",
-    "BOTZ:a",
-    "XLE:a"
+    "XLI:a",
+    "ICLN:s"
    ],
-   "mae": 0.502,
-   "kor": 0.908,
-   "sd": 1.414,
-   "durum": "tahmin yazildi"
+   "mae": 0.478,
+   "kor": 0.914,
+   "sd": 1.401,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "MTV": {
    "tur": "tema",
@@ -1347,10 +1323,34 @@
     "XU100.IS:k",
     "XLF:a"
    ],
-   "mae": 0.491,
-   "kor": 0.934,
-   "sd": 1.804,
-   "durum": "tahmin yazildi"
+   "mae": 0.525,
+   "kor": 0.936,
+   "sd": 1.856,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
+  },
+  "JET": {
+   "tur": "tema",
+   "faktor": [
+    "ITA:s",
+    "IGV:s",
+    "SOXX:s"
+   ],
+   "mae": 0.678,
+   "kor": 0.701,
+   "sd": 1.381,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "ZTG": {
+   "tur": "tema",
+   "faktor": [
+    "MOO:s",
+    "SOXX:s",
+    "TRY=X:k"
+   ],
+   "mae": 0.347,
+   "kor": 0.669,
+   "sd": 0.662,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "RTG": {
    "tur": "tema",
@@ -1359,9 +1359,9 @@
     "XU100.IS:k",
     "SOXX:a"
    ],
-   "mae": 1.35,
-   "kor": 0.715,
-   "sd": 2.766,
+   "mae": 1.359,
+   "kor": 0.722,
+   "sd": 2.805,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "GPT": {
@@ -1371,10 +1371,34 @@
     "XU100.IS:k",
     "ICLN:s"
    ],
-   "mae": 0.723,
-   "kor": 0.863,
-   "sd": 1.923,
-   "durum": "tahmin yazildi"
+   "mae": 0.719,
+   "kor": 0.867,
+   "sd": 1.948,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
+  },
+  "HOA": {
+   "tur": "tema",
+   "faktor": [
+    "^NDX:a",
+    "XLK:s",
+    "CIBR:a"
+   ],
+   "mae": 1.019,
+   "kor": 0.848,
+   "sd": 1.708,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "NTI": {
+   "tur": "tema",
+   "faktor": [
+    "SMH:a",
+    "XLK:s",
+    "XLV:a"
+   ],
+   "mae": 2.067,
+   "kor": 0.472,
+   "sd": 2.114,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "TAR": {
    "tur": "tema",
@@ -1383,9 +1407,9 @@
     "XU100.IS:k",
     "VGK:s"
    ],
-   "mae": 0.357,
-   "kor": 0.77,
-   "sd": 0.801,
+   "mae": 0.397,
+   "kor": 0.759,
+   "sd": 0.86,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "BCK": {
@@ -1395,34 +1419,34 @@
     "BLOK:s",
     "XU100.IS:k"
    ],
-   "mae": 0.705,
-   "kor": 0.874,
-   "sd": 1.822,
-   "durum": "tahmin yazildi"
+   "mae": 0.716,
+   "kor": 0.872,
+   "sd": 1.789,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "IEV": {
    "tur": "tema",
    "faktor": [
     "VGK:a",
     "XU100.IS:k",
-    "ITA:a"
+    "XLI:s"
    ],
-   "mae": 0.423,
-   "kor": 0.937,
-   "sd": 1.369,
-   "durum": "tahmin yazildi"
+   "mae": 0.57,
+   "kor": 0.883,
+   "sd": 1.367,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
-  "NTI": {
+  "VCY": {
    "tur": "tema",
    "faktor": [
-    "SMH:a",
-    "XLK:s",
-    "XLV:a"
+    "^NDX:a",
+    "XU100.IS:k",
+    "EEM:s"
    ],
-   "mae": 2.083,
-   "kor": 0.498,
-   "sd": 2.221,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+   "mae": 0.729,
+   "kor": 0.862,
+   "sd": 1.982,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "TMZ": {
    "tur": "tema",
@@ -1431,82 +1455,9 @@
     "XU100.IS:k",
     "MOO:s"
    ],
-   "mae": 0.485,
-   "kor": 0.75,
-   "sd": 0.954,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "HOA": {
-   "tur": "tema",
-   "faktor": [
-    "^NDX:a",
-    "XLK:s",
-    "CIBR:a"
-   ],
-   "mae": 1.043,
-   "kor": 0.847,
-   "sd": 1.698,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "MTS": {
-   "tur": "tema",
-   "faktor": [
-    "ICLN:a",
-    "^STOXX50E:e",
-    "MOO:s"
-   ],
-   "mae": 0.488,
-   "kor": 0.864,
-   "sd": 1.227,
-   "ek": "Asya/Avrupa",
-   "durum": "tahmin yazildi"
-  },
-  "VCY": {
-   "tur": "tema",
-   "faktor": [
-    "^NDX:a",
-    "XU100.IS:k",
-    "BLOK:s"
-   ],
-   "mae": 0.66,
-   "kor": 0.878,
-   "sd": 1.93,
-   "durum": "tahmin yazildi"
-  },
-  "YLC": {
-   "tur": "tema",
-   "faktor": [
-    "MOO:s",
-    "XU100.IS:k",
-    "XLF:a"
-   ],
-   "mae": 0.467,
-   "kor": 0.81,
-   "sd": 0.893,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "IVY": {
-   "tur": "tema",
-   "faktor": [
-    "BLOK:a",
-    "SOXX:s",
-    "XLF:s"
-   ],
-   "mae": 0.896,
-   "kor": 0.873,
-   "sd": 2.133,
-   "durum": "tahmin yazildi"
-  },
-  "PIL": {
-   "tur": "tema",
-   "faktor": [
-    "BOTZ:a",
-    "SLV:s",
-    "ICLN:s"
-   ],
-   "mae": 0.94,
-   "kor": 0.69,
-   "sd": 1.956,
+   "mae": 0.489,
+   "kor": 0.751,
+   "sd": 0.958,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "DTZ": {
@@ -1516,22 +1467,59 @@
     "XU100.IS:k",
     "XLK:s"
    ],
-   "mae": 0.468,
-   "kor": 0.931,
-   "sd": 2.009,
-   "durum": "tahmin yazildi"
+   "mae": 0.482,
+   "kor": 0.933,
+   "sd": 2.042,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "DYN": {
    "tur": "tema",
    "faktor": [
     "^NDX:a",
-    "XU100.IS:k",
-    "URA:a"
+    "SLV:s",
+    "ICLN:s"
    ],
-   "mae": 0.464,
-   "kor": 0.854,
-   "sd": 1.477,
-   "durum": "tahmin yazildi"
+   "mae": 0.69,
+   "kor": 0.778,
+   "sd": 1.51,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "YLC": {
+   "tur": "tema",
+   "faktor": [
+    "MOO:s",
+    "XU100.IS:k",
+    "XLF:a"
+   ],
+   "mae": 0.462,
+   "kor": 0.81,
+   "sd": 0.898,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "ZFB": {
+   "tur": "tema",
+   "faktor": [
+    "BOTZ:a",
+    "BLOK:s",
+    "^NDX:a"
+   ],
+   "mae": 0.741,
+   "kor": 0.885,
+   "sd": 2.254,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
+  },
+  "MTS": {
+   "tur": "tema",
+   "faktor": [
+    "ICLN:a",
+    "^STOXX50E:e",
+    "MOO:s"
+   ],
+   "mae": 0.443,
+   "kor": 0.887,
+   "sd": 1.241,
+   "ek": "Asya/Avrupa",
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "GZH": {
    "tur": "tema",
@@ -1546,17 +1534,29 @@
    "ek": "Asya/Avrupa",
    "durum": "tahmin yazildi"
   },
-  "ZFB": {
+  "IVY": {
+   "tur": "tema",
+   "faktor": [
+    "BLOK:a",
+    "^NDX:a",
+    "SOXX:s"
+   ],
+   "mae": 0.808,
+   "kor": 0.883,
+   "sd": 2.036,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
+  },
+  "PIL": {
    "tur": "tema",
    "faktor": [
     "BOTZ:a",
-    "BLOK:s",
-    "^NDX:a"
+    "SLV:s",
+    "ICLN:s"
    ],
-   "mae": 0.757,
-   "kor": 0.886,
-   "sd": 2.266,
-   "durum": "tahmin yazildi"
+   "mae": 0.929,
+   "kor": 0.677,
+   "sd": 1.912,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "OLD": {
    "tur": "tema",
@@ -1565,22 +1565,22 @@
     "ICLN:a",
     "XLI:a"
    ],
-   "mae": 0.382,
-   "kor": 0.862,
-   "sd": 1.329,
-   "durum": "tahmin yazildi"
+   "mae": 0.386,
+   "kor": 0.863,
+   "sd": 1.324,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "YJH": {
    "tur": "tema",
    "faktor": [
     "ICLN:a",
     "BLOK:s",
-    "VGK:s"
+    "CIBR:a"
    ],
-   "mae": 0.884,
-   "kor": 0.892,
-   "sd": 2.43,
-   "durum": "tahmin yazildi"
+   "mae": 0.8,
+   "kor": 0.899,
+   "sd": 2.39,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "DHT": {
    "tur": "tema",
@@ -1589,9 +1589,9 @@
     "IGV:s",
     "ITA:a"
    ],
-   "mae": 0.533,
-   "kor": 0.775,
-   "sd": 1.234,
+   "mae": 0.54,
+   "kor": 0.772,
+   "sd": 1.216,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "AOY": {
@@ -1601,9 +1601,9 @@
     "VGK:s",
     "SOXX:a"
    ],
-   "mae": 0.898,
-   "kor": 0.817,
-   "sd": 2.139,
+   "mae": 0.923,
+   "kor": 0.815,
+   "sd": 2.155,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "HTK": {
@@ -1613,21 +1613,21 @@
     "ITA:a",
     "IGV:s"
    ],
-   "mae": 0.681,
-   "kor": 0.773,
-   "sd": 1.323,
+   "mae": 0.664,
+   "kor": 0.769,
+   "sd": 1.315,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "FLY": {
    "tur": "tema",
    "faktor": [
     "XLI:s",
-    "VGK:a",
-    "XU100.IS:k"
+    "IBB:a",
+    "^NDX:s"
    ],
-   "mae": 0.726,
-   "kor": 0.719,
-   "sd": 1.168,
+   "mae": 0.855,
+   "kor": 0.595,
+   "sd": 1.153,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "GZZ": {
@@ -1642,30 +1642,6 @@
    "sd": 1.449,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
-  "EVM": {
-   "tur": "tema",
-   "faktor": [
-    "EEM:a",
-    "^GSPC:s",
-    "^NDX:s"
-   ],
-   "mae": 1.114,
-   "kor": 0.551,
-   "sd": 1.309,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "MTD": {
-   "tur": "tema",
-   "faktor": [
-    "URA:a",
-    "XLF:s",
-    "SOXX:s"
-   ],
-   "mae": 1.179,
-   "kor": 0.584,
-   "sd": 1.602,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
   "AFT": {
    "tur": "tema",
    "faktor": [
@@ -1673,10 +1649,10 @@
     "SMH:s",
     "BLOK:a"
    ],
-   "mae": 1.111,
-   "kor": 0.895,
-   "sd": 3.608,
-   "durum": "tahmin yazildi"
+   "mae": 1.162,
+   "kor": 0.891,
+   "sd": 3.555,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "YTD": {
    "tur": "tema",
@@ -1694,24 +1670,36 @@
    "tur": "tema",
    "faktor": [
     "XLK:a",
-    "EEM:s",
-    "CIBR:a"
+    "SMH:s",
+    "XU100.IS:k"
    ],
-   "mae": 0.907,
-   "kor": 0.864,
-   "sd": 2.638,
-   "durum": "tahmin yazildi"
+   "mae": 0.834,
+   "kor": 0.876,
+   "sd": 2.575,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
-  "URA": {
+  "MTD": {
    "tur": "tema",
    "faktor": [
-    "URA:s",
-    "VGK:a",
-    "^GSPC:a"
+    "URA:a",
+    "XLF:s",
+    "SOXX:s"
    ],
-   "mae": 1.277,
-   "kor": 0.649,
-   "sd": 2.272,
+   "mae": 1.228,
+   "kor": 0.571,
+   "sd": 1.543,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "EVM": {
+   "tur": "tema",
+   "faktor": [
+    "EEM:a",
+    "^GSPC:s",
+    "^NDX:s"
+   ],
+   "mae": 1.17,
+   "kor": 0.53,
+   "sd": 1.297,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "DRT": {
@@ -1721,33 +1709,45 @@
     "XU100.IS:k",
     "BOTZ:a"
    ],
-   "mae": 0.556,
-   "kor": 0.897,
+   "mae": 0.557,
+   "kor": 0.896,
    "sd": 2.24,
-   "durum": "tahmin yazildi"
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
+  },
+  "URA": {
+   "tur": "tema",
+   "faktor": [
+    "URA:a",
+    "IBB:a",
+    "XU100.IS:k"
+   ],
+   "mae": 1.215,
+   "kor": 0.719,
+   "sd": 2.28,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "YZT": {
    "tur": "tema",
    "faktor": [
-    "SMH:a",
-    "XU100.IS:k",
-    "XLK:s"
+    "XLK:a",
+    "SMH:s",
+    "XU100.IS:k"
    ],
-   "mae": 0.932,
-   "kor": 0.897,
-   "sd": 3.05,
-   "durum": "tahmin yazildi"
+   "mae": 0.874,
+   "kor": 0.908,
+   "sd": 3.018,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   },
   "RFM": {
    "tur": "tema",
    "faktor": [
-    "GLD:a",
+    "SLV:a",
     "XLE:a",
     "MOO:a"
    ],
-   "mae": 0.788,
-   "kor": 0.609,
-   "sd": 1.305,
+   "mae": 0.711,
+   "kor": 0.624,
+   "sd": 1.276,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "SGK": {
@@ -1757,9 +1757,9 @@
     "ESPO:s",
     "XU100.IS:k"
    ],
-   "mae": 0.399,
-   "kor": 0.825,
-   "sd": 0.877,
+   "mae": 0.432,
+   "kor": 0.806,
+   "sd": 0.895,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "ZIH": {
@@ -1767,11 +1767,11 @@
    "faktor": [
     "XLI:s",
     "VGK:a",
-    "CIBR:a"
+    "IGV:s"
    ],
-   "mae": 0.656,
-   "kor": 0.732,
-   "sd": 1.154,
+   "mae": 0.606,
+   "kor": 0.736,
+   "sd": 1.155,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "ZTS": {
@@ -1781,14 +1781,14 @@
     "XU100.IS:k",
     "SMH:s"
    ],
-   "mae": 0.965,
-   "kor": 0.862,
-   "sd": 2.698,
-   "durum": "tahmin yazildi"
+   "mae": 0.97,
+   "kor": 0.865,
+   "sd": 2.714,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-16)"
   }
  },
  "son_tarih": {
-  "000001.SS:k": "2026-12-14",
+  "000001.SS:k": "2026-12-15",
   "ASML.AS:k": "2026-12-11",
   "BLOK:k": "2026-12-14",
   "BLOK:a": "2026-12-14",
@@ -1836,19 +1836,19 @@
   "XLV:k": "2026-12-14",
   "XLV:a": "2026-12-14",
   "XU100.IS:k": "2026-12-14",
-  "^BSESN:k": "2026-12-14",
+  "^BSESN:k": "2026-12-15",
   "^FCHI:k": "2026-12-14",
   "^FTSE:k": "2026-12-14",
   "^GDAXI:k": "2026-12-14",
   "^GSPC:k": "2026-12-14",
   "^GSPC:a": "2026-12-14",
-  "^HSI:k": "2026-12-14",
-  "^KS11:k": "2026-12-14",
-  "^N225:k": "2026-12-14",
+  "^HSI:k": "2026-12-15",
+  "^KS11:k": "2026-12-15",
+  "^N225:k": "2026-12-15",
   "^NDX:k": "2026-12-14",
   "^NDX:a": "2026-12-14",
   "^STOXX50E:k": "2026-12-14",
-  "^TWII:k": "2026-12-14",
+  "^TWII:k": "2026-12-15",
   "^NDX:s": "2026-12-14",
   "^GSPC:s": "2026-12-14",
   "QQQ:s": "2026-12-14",
