@@ -494,7 +494,7 @@ def main():
     ucuncu = {}
     for kod in evren:
         ana = kod in BIST30
-        if not ana and time.time() - t_basla > 22 * 60:     # sure doldu: BIST30 asla kesilmez, ek hisseler yarida birakilir
+        if not ana and time.time() - t_basla > 25 * 60:     # sure doldu: BIST30 asla kesilmez, ek hisseler yarida birakilir
             sonuc["atlanan"].append(kod)
             continue
         try:
