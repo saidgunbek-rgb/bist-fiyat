@@ -130,6 +130,8 @@ def is_yatirim(kod, fetch=maliyet, simdi=None):
             ltm = {}
             for k in ("satis", "brut", "faal"):
                 ltm[k] = toplam12(A.get(k), p)
+            am = A.get("amort") if (A.get("amort") and A["amort"][0] is not None) else A.get("amort2")
+            ltm["amort"] = toplam12(am, p)
             ltm["net"] = toplam12(net, p)
             ltm["ozk"] = ozk[0]
             r["ltm"] = ltm
@@ -525,7 +527,18 @@ def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
             d["nb_favok"] = {"v": net / fv, "durum": "dogrulandi" if ok else "tek", "kaynak": ["KAP", d["favok"]["kaynak"][0] if d["favok"]["kaynak"] else "?"]}
         else:
             d["nb_favok"] = {"v": None, "durum": "yok", "kaynak": []}
-    return {"donem": "%d/%d" % (iy["y"], iy["p"]), "ay": p, "grup": iy["grup"], "deger": d,
+    # grafik icin: son donem net borc / FAVOK, gecmis yillarla AYNI yontemle (KAP: faaliyet kari + amortisman, son 12 ay)
+    nbk = None
+    L = iy.get("ltm") or {}
+    if iy["grup"] == "XI_29" and L.get("faal") is not None and L.get("amort") is not None:
+        bs2 = iy.get("bs") or {}
+        try:
+            n2 = (bs2["borc_k"] + bs2["borc_u"]) - (bs2["nakit"] + (bs2.get("fyat") or 0.0))
+            f2 = L["faal"] + abs(L["amort"])
+            nbk = n2 / f2 if f2 > 0 else None
+        except Exception:
+            nbk = None
+    return {"donem": "%d/%d" % (iy["y"], iy["p"]), "ay": p, "grup": iy["grup"], "deger": d, "nb_favok_kap": nbk,
             "ham": {"fiyat": fy, "net_ytd": Y.get("net"), "satis_ytd": Y.get("satis"), "ozk": ozk, "net_q": q, "net_q_ly": ql},
             "gecmis": iy.get("gecmis") or []}
 
@@ -612,7 +625,7 @@ def paralel(isler, f, bitis, adet=6, is_siniri=120):
 def yenilenmeli(kayit, simdi):
     if not kayit or not kayit.get("iy"):
         return True
-    if kayit["iy"].get("grup") == "XI_29" and ("bs" not in kayit["iy"] or "gecmis" not in kayit["iy"]):
+    if kayit["iy"].get("grup") == "XI_29" and ("bs" not in kayit["iy"] or "gecmis" not in kayit["iy"] or "amort" not in (kayit["iy"].get("ltm") or {})):
         return True        # borc/nakit kalemleri sonradan eklendi: eski onbellek kayitlari bir kez yenilenir
     yas = simdi - kayit.get("t", 0)
     en_yeni = aday_donemler()[0]

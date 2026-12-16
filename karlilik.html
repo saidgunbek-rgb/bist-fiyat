@@ -77,7 +77,7 @@ function nbGraf(k){var S=D.stocks[k],d=S.deger;if(S.grup==="UFRS"||!d||!d.net_bo
   var P=(S.gecmis||[]).map(function(g){return{e:String(g.y),fv:g.nb_favok,oz:g.nb_ozk,tl:g.net==null?null:g.net/1e9}});
   var pd=String(S.donem||""),son=parseInt(pd.split("/")[1]||"0",10);
   P=P.filter(function(x){return x.e!==pd.split("/")[0]||son!==12});
-  P.push({e:pd,son:son!==12,fv:gor(d.nb_favok)?d.nb_favok.v:null,oz:gor(d.nb_ozk)?d.nb_ozk.v:null,tl:gor(d.net_borc)?d.net_borc.v/1e9:null});
+  P.push({e:pd,son:son!==12,fv:S.nb_favok_kap!=null?S.nb_favok_kap:(gor(d.nb_favok)?d.nb_favok.v:null),oz:gor(d.nb_ozk)?d.nb_ozk.v:null,tl:gor(d.net_borc)?d.net_borc.v/1e9:null});
   if(P.length<2)return"";
   var W=6,bw=Math.min(40,Math.floor(300/Math.max(P.length,1))-12),st=Math.floor(310/P.length),mx=0;
   P.forEach(function(x){if(x[NBV]!=null&&x[NBV]>mx)mx=x[NBV]});if(!mx)mx=1;
@@ -94,7 +94,7 @@ function nbGraf(k){var S=D.stocks[k],d=S.deger;if(S.grup==="UFRS"||!d||!d.net_bo
        tl:"TL rakamı enflasyon nedeniyle yıllar geçtikçe kendiliğinden büyür; tek başına artış borçlanma anlamına gelmeyebilir (milyar TL)."};
   return'<div class="gab nbg"><div class="gal">📉 Net borç · yıllara göre</div><div class="nbt">'+B("fv","Net borç / FAVÖK")+B("oz","Net borç / özkaynak")+B("tl","Net borç (mlr TL)")+'</div>'
    +'<svg viewBox="0 0 330 155" width="100%" style="display:block"><line x1="6" y1="130" x2="324" y2="130" stroke="#3a3d55"/><g text-anchor="middle" fill="#e6e6ee" font-family="Roboto,Arial">'+o+'</g></svg>'
-   +'<div class="nt" style="margin-top:4px">Kırmızı: net borç · yeşil: net nakit'+(P[P.length-1].son?' · kesikli çizgiden sonraki sütun yıl sonu değil, son bilanço dönemi ('+pd+')':'')+'. '+NT[NBV]+' Geçmiş yıllar yıl sonu bilançolarından (KAP, tek kaynak ●); son sütun TradingView ile de doğrulanır (✓).</div></div>'}
+   +'<div class="nt" style="margin-top:4px">Kırmızı: net borç · yeşil: net nakit'+(P[P.length-1].son?' · kesikli çizgiden sonraki sütun yıl sonu değil, son bilanço dönemi ('+pd+')':'')+'. '+NT[NBV]+' Geçmiş yıllar yıl sonu bilançolarından (KAP, tek kaynak ●); son sütun da aynı yöntemle (son 12 ay) hesaplanır, yıllar birbirine tutarlı olsun diye. Panelin başka yerlerindeki FD/FAVÖK ve Net borç / FAVÖK rakamları TradingView FAVÖK\'ünü kullanır, küçük farklar olabilir.</div></div>'}
 document.addEventListener("click",function(e){var b=e.target.closest(".nbb");if(!b)return;e.stopPropagation();NBV=b.dataset.nb;render()});
 var BX=null;function dfv(s,k){var v=s.defter&&gor(s.defter)?s.defter.v:null,a=null,c=D.stocks[k].ham&&D.stocks[k].ham.fiyat;if(c&&s.pddd&&gor(s.pddd)&&s.pddd.v>0)a=c/s.pddd.v;
   /* bilançodan hesaplanan defter, kapanış÷PD/DD ile %5 içinde tutuyorsa kullanılır; tutmuyorsa (hisse sayısı/sınıf farkı) kapanış÷PD/DD */
