@@ -850,12 +850,27 @@
   }
  },
  "kap_ve_bilanco": {
-  "updatedAt": "2026-12-16 05:58",
+  "updatedAt": "2026-12-16 19:03",
   "hisseler": {
    "THYAO": {
+    "bilanco_yorum_hata": "<urlopen error timed out>",
     "kap_kaynak": "borsapy",
     "kap_adet": 20,
     "kap_icerik": [
+     [
+      "2026-12-16 09:00",
+      "Pay Alım Satım Bildirimi",
+      "pdf",
+      672,
+      ""
+     ],
+     [
+      "2026-12-16 08:57",
+      "Kamuyu Aydınlatma Platformu Duyurusu",
+      "pdf",
+      856,
+      ""
+     ],
      [
       "2026-12-14 08:51",
       "Kamuyu Aydınlatma Platformu Duyurusu",
@@ -867,7 +882,6 @@
     "bilanco_kontrol": {
      "d": "2026/9",
      "kaynak": [],
-     "tv_onceki": "2026/6",
      "bizim": {
       "kar": 146218895515.0,
       "ozkaynak": 1135117000000.0
@@ -887,10 +901,7 @@
         23252000000.0
        ]
       },
-      "onceki_ceyrek_ozkaynak": [
-       "2026/6",
-       1018517000000.0
-      ]
+      "onceki_ceyrek_hata": "<urlopen error timed out>"
      }
     }
    }
