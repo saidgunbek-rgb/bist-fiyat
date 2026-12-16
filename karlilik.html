@@ -24,6 +24,7 @@ tr.d td{padding:0;border-top:0}#wrap{position:relative}#gah{position:absolute;le
 .nt{font-size:11.3px;color:var(--mut);line-height:1.55;margin-top:10px}#uyari .warn{margin-bottom:8px}.warn{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
 .stab{display:flex;gap:6px;margin:10px 0 4px}.stab button{flex:1;font:inherit;font-size:13px;padding:9px 6px;border-radius:12px;border:0;background:var(--card2);color:#cfd3e8}.stab button.on{background:var(--p);color:#fff}
 .gaac{width:100%;font:inherit;font-size:13.5px;font-weight:600;padding:11px;border-radius:12px;border:1px solid var(--p);background:var(--card2);color:var(--tx);cursor:pointer}
+.nbt{display:flex;gap:5px;margin:2px 0 6px;flex-wrap:wrap}.nbb{font:inherit;font-size:11px;padding:6px 10px;border-radius:12px;border:0;background:var(--card2);color:#cfd3e8;cursor:pointer}.nbb.on{background:var(--p);color:#fff}
 </style></head><body>
 <a class="geri" id="geri" href="./">‹ Panele dön</a>
 <h1>📊 Karlılık · BIST</h1>
@@ -70,7 +71,31 @@ var AY=9;function ayrinti(k){var s=D.stocks[k].deger,h=s,banka=D.stocks[k].grup=
    +kutu("Net kâr ("+AY+" ay)",mlr(h.net_ytd)+(gor(h.net_ytd)?" mlr":""))+kutu("Son çeyrek net kâr",mlr(h.net_q)+(gor(h.net_q)?" mlr":""))
    +kutu("Geçen yılın aynı çeyreğine göre",yz(h.net_q_yoy,0))+kutu("Defter değeri",dfv(h,k)!=null?fx(dfv(h,k),2)+" TL":"—")
    +'</div><div class="nt" style="margin-top:8px">Bilanço dönemi: '+D.stocks[k].donem+(banka?' · Bankalarda satış, marj ve FAVÖK kalemleri yoktur.':'')+' · Özkaynak kârlılığı, bilanço dönemi net kârının yıla çevrilmesiyle hesaplanır.</div>'
-   +(GA.acik===k?'<div class="gab"><div class="gal">📈 Grafik analizi · '+k+'</div><div class="gay" id="gay" data-k="'+k+'" style="height:'+(GA.hazir&&GA.k===k?GA.h:140)+'px"><div class="gyk">Grafik hazırlanıyor…</div></div></div>':'<div class="gab"><button class="gaac" data-ga="'+k+'">📈 Grafik analizini aç · '+k+'</button></div>')}
+   +nbGraf(k)+(GA.acik===k?'<div class="gab"><div class="gal">📈 Grafik analizi · '+k+'</div><div class="gay" id="gay" data-k="'+k+'" style="height:'+(GA.hazir&&GA.k===k?GA.h:140)+'px"><div class="gyk">Grafik hazırlanıyor…</div></div></div>':'<div class="gab"><button class="gaac" data-ga="'+k+'">📈 Grafik analizini aç · '+k+'</button></div>')}
+var NBV="fv";
+function nbGraf(k){var S=D.stocks[k],d=S.deger;if(S.grup==="UFRS"||!d||!d.net_borc)return"";
+  var P=(S.gecmis||[]).map(function(g){return{e:String(g.y),fv:g.nb_favok,oz:g.nb_ozk,tl:g.net==null?null:g.net/1e9}});
+  var pd=String(S.donem||""),son=parseInt(pd.split("/")[1]||"0",10);
+  P=P.filter(function(x){return x.e!==pd.split("/")[0]||son!==12});
+  P.push({e:pd,son:son!==12,fv:gor(d.nb_favok)?d.nb_favok.v:null,oz:gor(d.nb_ozk)?d.nb_ozk.v:null,tl:gor(d.net_borc)?d.net_borc.v/1e9:null});
+  if(P.length<2)return"";
+  var W=6,bw=Math.min(40,Math.floor(300/Math.max(P.length,1))-12),st=Math.floor(310/P.length),mx=0;
+  P.forEach(function(x){if(x[NBV]!=null&&x[NBV]>mx)mx=x[NBV]});if(!mx)mx=1;
+  var fm=NBV==="fv"?function(v){return fx(v,1)+"x"}:NBV==="oz"?function(v){return"%"+fx(v,0)}:function(v){return fx(v,1)},o="";
+  P.forEach(function(x,i){var v=x[NBV],cx=14+i*st,m=cx+bw/2;
+    if(v==null)o+='<text x="'+m+'" y="124" fill="#9a9ab0" font-size="10">yok</text>';
+    else if(v>0){var h=Math.max(4,v/mx*95);o+='<rect x="'+cx+'" y="'+(130-h)+'" width="'+bw+'" height="'+h+'" rx="4" fill="#f87171"/><text x="'+m+'" y="'+(130-h-6)+'" font-size="10.5">'+fm(v)+'</text>'}
+    else o+='<rect x="'+cx+'" y="118" width="'+bw+'" height="12" rx="4" fill="#4ade80"/><text x="'+m+'" y="111" fill="#4ade80" font-size="9.5">net nakit</text>';
+    o+='<text x="'+m+'" y="147" fill="#9a9ab0" font-size="10">'+x.e+'</text>';
+    if(x.son&&i>0)o+='<line x1="'+(cx-6)+'" y1="20" x2="'+(cx-6)+'" y2="135" stroke="#3a3d55" stroke-dasharray="3 3"/>'});
+  var B=function(z,t){return'<button class="nbb'+(NBV===z?" on":"")+'" data-nb="'+z+'">'+t+'</button>'},
+   NT={fv:"Net borcun yıllık FAVÖK'e oranı: borcu kaç yıllık FAVÖK'le kapatabileceği. Yükseliyorsa şirket borçlanarak büyüyor. 3x üstü dikkat gerektirir.",
+       oz:"Net borcun özkaynağa oranı. Enflasyondan etkilenmez, yıllar arasında güvenle karşılaştırılır.",
+       tl:"TL rakamı enflasyon nedeniyle yıllar geçtikçe kendiliğinden büyür; tek başına artış borçlanma anlamına gelmeyebilir (milyar TL)."};
+  return'<div class="gab nbg"><div class="gal">📉 Net borç · yıllara göre</div><div class="nbt">'+B("fv","Net borç / FAVÖK")+B("oz","Net borç / özkaynak")+B("tl","Net borç (mlr TL)")+'</div>'
+   +'<svg viewBox="0 0 330 155" width="100%" style="display:block"><line x1="6" y1="130" x2="324" y2="130" stroke="#3a3d55"/><g text-anchor="middle" fill="#e6e6ee" font-family="Roboto,Arial">'+o+'</g></svg>'
+   +'<div class="nt" style="margin-top:4px">Kırmızı: net borç · yeşil: net nakit'+(P[P.length-1].son?' · kesikli çizgiden sonraki sütun yıl sonu değil, son bilanço dönemi ('+pd+')':'')+'. '+NT[NBV]+' Geçmiş yıllar yıl sonu bilançolarından (KAP, tek kaynak ●); son sütun TradingView ile de doğrulanır (✓).</div></div>'}
+document.addEventListener("click",function(e){var b=e.target.closest(".nbb");if(!b)return;e.stopPropagation();NBV=b.dataset.nb;render()});
 var BX=null;function dfv(s,k){var v=s.defter&&gor(s.defter)?s.defter.v:null,a=null,c=D.stocks[k].ham&&D.stocks[k].ham.fiyat;if(c&&s.pddd&&gor(s.pddd)&&s.pddd.v>0)a=c/s.pddd.v;
   /* bilançodan hesaplanan defter, kapanış÷PD/DD ile %5 içinde tutuyorsa kullanılır; tutmuyorsa (hisse sayısı/sınıf farkı) kapanış÷PD/DD */
   if(v!=null&&a!=null&&Math.abs(v/a-1)>0.05)v=a;if(v==null)v=a;return v}

@@ -10,14 +10,28 @@ h1{font-size:21px;margin:6px 0 2px}.sub{font-size:12.3px;color:var(--mut);line-h
 .ch{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.ch button{font:inherit;font-size:12.3px;padding:7px 11px;border-radius:999px;border:1px solid var(--p);background:var(--card2);color:var(--tx)}
 .tabs{display:inline-flex;gap:4px;background:var(--card2);border-radius:10px;padding:3px;margin:4px 0 6px}.tabs button{font:inherit;font-size:12.5px;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:var(--mut)}.tabs button.on{background:var(--p);color:#fff}.tabs b{font-weight:600;opacity:.85;margin-left:3px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}th{color:var(--mut);font-weight:500;text-align:right;padding:4px 3px;border-bottom:1px solid var(--ln);font-size:10.5px}th:first-child,td:first-child{text-align:left}
-td{padding:7px 3px;border-bottom:1px solid var(--ln);text-align:right;vertical-align:top}td small{display:block;color:var(--mut);font-size:10px;font-weight:400}tr.h{cursor:pointer}
+td{padding:7px 3px;border-bottom:1px solid var(--ln);text-align:right;vertical-align:top}td small{display:block;color:var(--mut);font-size:9.5px;font-weight:400;white-space:nowrap}td:not(:first-child){white-space:nowrap}td{vertical-align:middle}tr.h{cursor:pointer}
 .g{color:var(--g)}.m{color:var(--mut)}.tk{font-size:9px;margin-left:2px}.tk.ok{color:var(--g)}.tk.tek{color:var(--y)}
 tr.d td{padding:0;border-top:0}.dt{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 2px 10px;text-align:left}.dt div{background:var(--card2);border-radius:9px;padding:7px 9px;font-size:11px;color:var(--mut)}.dt b{display:block;font-size:13px;color:var(--tx);margin-top:2px;font-weight:600}
 .nt{font-size:11px;color:var(--mut);line-height:1.5;margin-top:8px}
+details.bilgi{background:var(--card);border:1px solid var(--p);border-radius:14px;padding:0 12px;margin-top:10px}details.bilgi summary{list-style:none;cursor:pointer;padding:11px 0;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center}details.bilgi summary::-webkit-details-marker{display:none}details.bilgi summary:after{content:"▾";color:var(--p);font-size:14px}details.bilgi[open] summary:after{content:"▴"}
+.bt{font-size:12.3px;line-height:1.55;color:#d6d8e6;padding-bottom:12px}.bt p{margin:0 0 8px}.bt ul{margin:0 0 8px;padding-left:0;list-style:none}.bt li{margin:0 0 6px;padding-left:12px;position:relative}.bt li:before{content:"•";position:absolute;left:0;color:var(--p)}.bt b{color:var(--tx)}.bt .dk{background:#3a3414;border-radius:9px;padding:8px 10px;color:#f3e3a0;margin:0}
 </style></head><body>
 <a class="geri" id="geri" href="index.html">‹ Panele dön</a>
 <h1>🔎 Değer yatırımcısı taraması</h1>
 <div class="sub" id="sub">BIST 100 içinde, değer yatırımcısının ölçütlerine uyanlar · ölçüte dokununca eşiği değiştirirsin</div>
+<details class="bilgi" id="bilgi"><summary>💡 Değer yatırımcısı nedir?</summary><div class="bt">
+<p>Değer yatırımcısı, bir hisseyi <b>gerçek değerinin altında fiyatlandığı için</b> alır. Şirketin kârına, varlıklarına ve borcuna bakar ve şunu sorar: “Bu şirketi bu fiyata almak ucuz mu?” Kısa vadeli fiyat hareketiyle pek ilgilenmez, fiyatın zamanla değere yaklaşmasını bekler. Bu yüzden sabırlı ve uzun vadelidir.</p>
+<p>Bu taramadaki ölçütler:</p>
+<ul>
+<li><b>F/K düşük:</b> yıllık kârına göre ucuz. F/K 5 ise bugünkü kâr sabit kalırsa şirket fiyatını 5 yılda kazanır.</li>
+<li><b>PD/DD düşük:</b> borsa değeri, şirketin defter değerine (özkaynağına) yakın ya da altında.</li>
+<li><b>ROE yüksek:</b> ucuz ama kötü bir şirket olmasın diye. Özkaynağını iyi kârla çalıştırdığını gösterir.</li>
+<li><b>Düzenli temettü:</b> son 5 yılın çoğunda kâr payı dağıtmış. Kârın kâğıt üstünde kalmadığını gösterir.</li>
+<li><b>Borç makul:</b> net borç / FAVÖK düşük ya da şirket net nakitte.</li>
+</ul>
+<p class="dk">⚠️ Ucuz görünen her hisse fırsat değildir. Kâr düşmeye başlamış, sektör zorlanıyor ya da tek seferlik bir kazanç kârı şişirmiş olabilir (“değer tuzağı”). Bu liste bir başlangıçtır; karar için kârın neden yüksek olduğuna ve sürüp sürmeyeceğine ayrıca bakmak gerekir.</p>
+</div></details>
 <div class="card"><div class="ch" id="ch"></div><div id="tabs"></div><div id="tb"></div></div>
 <div class="nt">Sadece doğrulanmış (✓) veya KAP bilançosundan gelen veriler sayılır; zarar edenler dışarıda kalır. Defter değeri = hisse başına özkaynak. Borç: KAP bilançosu, TradingView ile doğrulanır; ✓ iki kaynak tuttu demektir, kaynaklar tutmazsa KAP rakamı yazılır. Bankalarda borç oranı hesaplanmaz. Tavsiye değildir: ucuz görünen her hisse fırsat olmayabilir.</div>
 <script>
@@ -61,6 +75,7 @@ function render(){if(!K)return;var L={s:[],b:[]};
  var banka=TAB==="b",A=banka?L.b:L.s;
  $("tb").innerHTML=A.length?'<table><tr><th>Hisse</th><th>F/K</th><th>PD/DD<br>defter (TL)</th><th>ROE</th>'+(banka?"":'<th>Net borç<br>/ FAVÖK</th>')+'<th>Temettü<br>5 yıl / verim</th></tr>'+A.map(function(k){return satir(k,K.stocks[k],banka)}).join("")+'</table>'+(banka?'<div class="nt">Bankalarda borç oranı hesaplanmaz: mevduat ve borçlanma faaliyetin kendisi. Bankalar kendi aralarında karşılaştırılır.</div>':""):'<div class="nt" style="margin:10px 0">Bu ölçütlere uyan hisse yok. Ölçütlerden birine dokunup eşiği gevşetebilirsin.</div>';
  chips();hb()}
+document.addEventListener("toggle",function(){hb()},true);
 function hb(){if(parent!==window)setTimeout(function(){parent.postMessage({dgH:document.body.offsetHeight+30},"*")},30)}
 document.addEventListener("click",function(e){var c=e.target.closest("[data-k]"),t=e.target.closest("[data-t]");
  if(t){TAB=t.dataset.t;render();return}

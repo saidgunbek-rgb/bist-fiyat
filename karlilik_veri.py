@@ -12,7 +12,8 @@ BIST30 = os.environ.get("BIST30", "").replace(" ", "").split(",") if os.environ.
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "tr-TR,tr;q=0.9"}
 KALEMLER = {"3C": "satis", "3D": "brut", "3DF": "faal", "3Z": "net", "3L": "net_alt", "2O": "ozk", "2N": "ozk_alt",
-            "1AA": "nakit", "1AB": "fyat", "2AA": "borc_k", "2BA": "borc_u"}   # son dort: bilanco (donem sonu) nakit, finansal yatirim, kisa/uzun vadeli finansal borc
+            "1AA": "nakit", "1AB": "fyat", "2AA": "borc_k", "2BA": "borc_u",
+            "4B": "amort", "4CAB": "amort2"}   # son dort: bilanco (donem sonu) nakit, finansal yatirim, kisa/uzun vadeli finansal borc
 YEDEK = "--yedek" in sys.argv      # ana calistirma aksayinca is akisi bunu acar: borsapy yok, ucuncu kaynak taramasi
 TOL = {"oran": 0.15, "mutlak": 0.06, "ceyrek": 0.15, "marj_pp": 8.0, "roe_pp": 6.0, "buyume_pp": 15.0}
 
@@ -86,6 +87,33 @@ def toplam12(v, p):
     return v[1] + v[0] - v[2]
 
 
+def gecmis_yillar(kod, y, fetch):
+    """Gecmis yil sonu (Aralik) bilancolarindan net borc / ozkaynak ve net borc / FAVOK (hepsi KAP: FAVOK = faaliyet kari + amortisman).
+    Donus: [{"y":yil,"net":net borc,"nb_ozk":%,"nb_favok":x veya None}] eskiden yeniye; hata olursa bos liste."""
+    sonuc = {}
+    for donemler in ([(y - 1, 12), (y - 2, 12), (y - 3, 12), (y - 4, 12)], [(y - 5, 12), (y - 5, 12), (y - 5, 12), (y - 5, 12)]):
+        try:
+            A = fetch(kod, "XI_29", donemler)
+        except Exception as e:
+            print("Gecmis yil HATA", kod, str(e)[:100])
+            continue
+        for i, (yy, _) in enumerate(donemler):
+            if yy in sonuc:
+                continue
+            g = lambda k: (A.get(k) or [None] * 4)[i]
+            bk, bu, nk, fyt, ozk = g("borc_k"), g("borc_u"), g("nakit"), g("fyat"), g("ozk")
+            if None in (bk, bu, nk) or not ozk or ozk <= 0:
+                continue
+            net = (bk + bu) - (nk + (fyt or 0.0))
+            faal, am = g("faal"), g("amort")
+            if am is None:
+                am = g("amort2")
+            fv = (faal + abs(am)) if (faal is not None and am is not None) else None
+            sonuc[yy] = {"y": yy, "net": net, "nb_ozk": net / ozk * 100.0,
+                         "nb_favok": (net / fv) if (fv and fv > 0) else None}
+    return [sonuc[k] for k in sorted(sonuc)]
+
+
 def is_yatirim(kod, fetch=maliyet, simdi=None):
     for grup in ("XI_29", "UFRS"):
         for (y, p) in aday_donemler(simdi):
@@ -107,6 +135,7 @@ def is_yatirim(kod, fetch=maliyet, simdi=None):
             r["ltm"] = ltm
             if grup == "XI_29":      # bankalarda (UFRS) borc/nakit kalemleri farkli: orada hesaplanmaz
                 r["bs"] = {k: (A.get(k) or [None])[0] for k in ("nakit", "fyat", "borc_k", "borc_u")}
+                r["gecmis"] = gecmis_yillar(kod, y, fetch)
             # ayni donem (bu yil birikimli) oranlari: birim sorunu olmayan, tek bilancodan
             ytd = {k: (A.get(k) or [None])[0] for k in ("satis", "brut", "faal")}
             ytd["net"] = net[0]
@@ -497,7 +526,8 @@ def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
         else:
             d["nb_favok"] = {"v": None, "durum": "yok", "kaynak": []}
     return {"donem": "%d/%d" % (iy["y"], iy["p"]), "ay": p, "grup": iy["grup"], "deger": d,
-            "ham": {"fiyat": fy, "net_ytd": Y.get("net"), "satis_ytd": Y.get("satis"), "ozk": ozk, "net_q": q, "net_q_ly": ql}}
+            "ham": {"fiyat": fy, "net_ytd": Y.get("net"), "satis_ytd": Y.get("satis"), "ozk": ozk, "net_q": q, "net_q_ly": ql},
+            "gecmis": iy.get("gecmis") or []}
 
 
 def tv_adlar(kodlar):
@@ -582,7 +612,7 @@ def paralel(isler, f, bitis, adet=6, is_siniri=120):
 def yenilenmeli(kayit, simdi):
     if not kayit or not kayit.get("iy"):
         return True
-    if kayit["iy"].get("grup") == "XI_29" and "bs" not in kayit["iy"]:
+    if kayit["iy"].get("grup") == "XI_29" and ("bs" not in kayit["iy"] or "gecmis" not in kayit["iy"]):
         return True        # borc/nakit kalemleri sonradan eklendi: eski onbellek kayitlari bir kez yenilenir
     yas = simdi - kayit.get("t", 0)
     en_yeni = aday_donemler()[0]
