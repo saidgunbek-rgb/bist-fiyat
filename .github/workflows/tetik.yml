@@ -8,12 +8,15 @@
 #   FON BEKCISI .................... 11:07 - 18:37: fon verisi (fon/yabanci/borclanma/para) o gunun fiyatina gelmediyse ilgili botu baslatir
 #   AKSAM BEKCISI .................. 18:45 - 23:59: kapanis sonrasi botlarin dosyasi beklenen saatten sonra yazilmadiysa
 #                                    (GitHub zamanlayicisi gecikti/atladi) botu yeniden baslatir; Veri kontrol'u de calistirir.
+#   SABAH BEKCISI .................. 08:00 - 18:29: bist100.json ve analiz.json'daki son kapanis tarihi, beklenen son is gunune ulasmadiysa
+#                                    (oncelikle onceki aksam/gece calismasi veriyi eksik biraktiysa) ilgili botu baslatir; 2 saat icinde calistiysa beklenir.
 # Yeni bot eklemek icin asagidaki listeye bir satir eklemek yeter. Baska dosyaya dokunmaz.
 name: Tetikleyici
 
 on:
   workflow_dispatch:
   schedule:
+    - cron: "37 5-7 * * 1-5"        # yedek: hafta ici 08:37, 09:37, 10:37 (Turkiye saati); sabah bekcisi cron-job.org cagirmasa da calisir
     - cron: "17,47 16-20 * * 1-5"   # yedek: hafta ici 19:17 - 23:47 (Turkiye saati); cron-job.org cagirmasa da aksam bekcisi calisir
 
 permissions:
@@ -62,6 +65,38 @@ jobs:
             done
           fi
           if [ "$GUN" -ge 6 ]; then echo "Hafta sonu, bir sey baslatilmadi."; exit 0; fi
+          # ---- SABAH BEKCISI (16.12.2026): bist100.json (Sepet "Donus" ve Hisse analizi) ve analiz.json'in son kapanis tarihi,
+          # beklenen son is gunune ulasmadiysa ilgili bot baslatilir. Beklenen gun: saat 18:30'dan once bir onceki is gunu, sonra bugun.
+          # Resmi tatilde beklenen gun veride hic olmayabilir; bu yuzden ayni bot 2 saat icinde calistiysa tekrar baslatilmaz.
+          if [ "$H" -ge 8 ] && { [ "$H" -lt 18 ] || { [ "$H" -eq 18 ] && [ "$M" -lt 30 ]; }; }; then
+            python3 - <<'PY' > sabah.txt || true
+          import json, datetime
+          tr = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
+          d = tr.date()
+          if (tr.hour, tr.minute) < (18, 30):
+              d -= datetime.timedelta(days=1)
+          while d.weekday() >= 5:
+              d -= datetime.timedelta(days=1)
+          for wf, js in (("bist100.yml", "bist100.json"), ("analiz.yml", "analiz.json")):
+              try:
+                  u = json.load(open(js)).get("updated") or ""
+              except Exception:
+                  u = ""
+              if u < d.isoformat():
+                  print(wf, js, u or "okunamadi", d.isoformat())
+          PY
+            cat sabah.txt
+            while read -r WF JS U BEK; do
+              [ -z "$WF" ] && continue
+              SON=$(gh run list --workflow "$WF" --limit 1 --json status,createdAt --jq '.[0] | "\(.status) \(.createdAt)"' 2>/dev/null || echo "")
+              DURUM=${SON%% *}; ZAMAN=${SON#* }
+              YAS=999999
+              if [ -n "$ZAMAN" ] && [ "$ZAMAN" != "$SON" ]; then YAS=$(( ( $(date +%s) - $(date -d "$ZAMAN" +%s 2>/dev/null || echo 0) ) / 60 )); fi
+              if [ "$DURUM" = "in_progress" ] || [ "$DURUM" = "queued" ] || [ "$DURUM" = "waiting" ] || [ "$DURUM" = "pending" ]; then echo "$WF zaten calisiyor, atlandi."
+              elif [ "$YAS" -lt 120 ]; then echo "$WF $YAS dk once baslatildi, bekleniyor."
+              else echo "$WF veri tarihi $U, beklenen $BEK: baslatiliyor"; baslat "$WF"; fi
+            done < sabah.txt
+          fi
           # ---- AKSAM BEKCISI (15.12.2026): GitHub kendi zamanlayicisini saatlerce geciktirebiliyor (14.12'de kapanislar 23:00'te geldi).
           # Her botun dosyasindaki updatedAt, panelin bekledigi saatten (+15 dk pay) eskiyse bot burada baslatilir.
           # Ayni bot calisiyorsa ya da son 35 dk icinde baslatildiysa tekrar baslatilmaz. Panelin "Araclar" kutusuyla ayni saatler.
