@@ -28,11 +28,13 @@ tr.d td{padding:0;border-top:0}#wrap{position:relative}#gah{position:absolute;le
 .eti{display:block;font-size:10.5px;font-weight:500;margin-top:1px}
 .nbo{font-size:12.5px;line-height:1.45;margin:2px 0 6px}details.nbd{margin-top:4px}details.nbd summary{font-size:11.5px;color:var(--p);cursor:pointer;padding:4px 0}
 .nbt{display:flex;gap:5px;margin:2px 0 6px;flex-wrap:wrap}.nbb{font:inherit;font-size:11px;padding:6px 10px;border-radius:12px;border:0;background:var(--card2);color:#cfd3e8;cursor:pointer}.nbb.on{background:var(--p);color:#fff}
+.ara{position:relative;margin:10px 0 2px}.ara input{width:100%;font:inherit;font-size:14.5px;padding:11px 40px 11px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--card2);color:var(--tx);outline:0;-webkit-appearance:none;appearance:none}.ara input:focus{border-color:var(--p)}.ara input::placeholder{color:var(--mut)}.ara input::-webkit-search-cancel-button{display:none}.ara button{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;background:#3a3d55;color:#cfd3e8;width:27px;height:27px;border-radius:50%;font-size:13px;display:none;padding:0}.ara.dolu button{display:block}.sbl{font-size:12.5px;font-weight:600;margin:12px 0 2px}
 </style></head><body>
 <a class="geri" id="geri" href="./">‹ Panele dön</a>
 <h1>📊 Karlılık · BIST</h1>
 <div class="stab"><button id="s1" class="on">📊 Karlılık</button><button id="s2">🔎 Değer yatırımcısı</button></div>
 <div id="kar"><div class="sub" id="sub">Yükleniyor…</div><div id="uyari"></div>
+<div class="ara" id="arak"><input id="ara" type="search" placeholder="🔍 Hisse ara · kod ya da şirket adı" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Hisse ara"><button id="arax" type="button" aria-label="Aramayı temizle">✕</button></div>
 <div class="chips" id="chips"></div><div class="chips f" id="chips2"></div>
 <div id="wrap"><div id="app"></div><div id="gah"><iframe id="gaf" title="Grafik analizi" scrolling="no"></iframe></div></div>
 <div class="nt" id="not"></div></div>
@@ -118,15 +120,24 @@ function satir(k,i,coklu){var s=D.stocks[k].deger,banka=D.stocks[k].grup==="UFRS
   return'<tr class="h" data-k="'+k+'"><td><b>'+k+'</b>'+(coklu?' <i class="rk2">'+(i+1)+'</i>':'')+'<small>'+(AD[k]||D.stocks[k].ad||"")+'</small></td><td>'+kar(s.net_ytd)+'</td>'+(banka?'':'<td>'+pc(s.net_marj,[5,12])+'</td>')+'<td>'+pc(s.roe,[8,15])+'</td><td>'+carp(s.fk,[8,15])+'</td><td>'+carp(s.pddd,[1,2])+'</td>'+(banka?'':'<td>'+carp(s.fd_favok,[6,10])+'</td>')+'</tr>'+(AC[k]?'<tr class="d"><td colspan="'+(banka?5:7)+'"><div class="dt">'+ayrinti(k)+'</div></td></tr>':"")}
 function tablo(L,banka,coklu){if(!L.length)return"";
   return'<table><tr><th>Hisse</th><th>Net kâr<br>'+AY+' ay, mlr</th>'+(banka?'':'<th>Net marj</th>')+'<th>Özkaynak<br>kârlılığı</th><th>F/K</th><th>PD/DD</th>'+(banka?'':'<th>FD/<br>FAVÖK</th>')+'</tr>'+L.map(function(k,i){return satir(k,i,coklu)}).join("")+'</table>'}
+var Q="";
+function nrm(t){return String(t==null?"":t).toLocaleLowerCase("tr").replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim()}
+function aramaBul(q){var n=nrm(q);if(!n)return[];return Object.keys(D.stocks).filter(function(k){var c=nrm(k),m=nrm(AD[k]||D.stocks[k].ad);return c.indexOf(n)===0||(" "+m).indexOf(" "+n)>=0||(n.length>=4&&(c.indexOf(n)>=0||m.indexOf(n)>=0))}).sort(function(a,b){var x=nrm(a).indexOf(n)===0?0:1,y=nrm(b).indexOf(n)===0?0:1;return x-y||(a<b?-1:1)})}
+function aramaHtml(q){var L=aramaBul(q);
+  if(!L.length)return'<div class="warn">“'+q.replace(/[<>&"]/g,"")+'” için sonuç yok. Arama, bu sayfadaki BIST 100 hisseleri içindedir; kod ya da şirket adının bir kısmını yazabilirsin.</div>';
+  var sk=L.filter(function(k){return D.stocks[k].grup!=="UFRS"}),bk=L.filter(function(k){return D.stocks[k].grup==="UFRS"});
+  return'<div class="say">'+L.length+' sonuç · tüm BIST 100 içinde aranır, sıralama ve süzgeçler uygulanmaz · dokunduğun satırın altında ayrıntı açılır</div>'
+   +(sk.length?(bk.length?'<div class="sbl">🏭 Şirketler · '+sk.length+'</div>':'')+tablo(sk,false,false):"")+(bk.length?'<div class="sbl">🏦 Bankalar · '+bk.length+' · bankalarda F/K ve PD/DD asıl ölçüttür</div>'+tablo(bk,true,false):"")}
 function render(){
+  var arama=Q.trim();$("chips").style.display=$("chips2").style.display=arama?"none":"";
   if(!D||!D.stocks){$("app").innerHTML='<div class="warn">Karlılık verisi henüz hazır değil. Veri botu ilk çalıştırıldığında burası dolar.</div>';return}
   AY=(D.stocks[Object.keys(D.stocks)[0]]||{}).ay||9;var uy=function(k,e){return(D.stocks[k].endeks||["BIST30"]).indexOf(e)>=0},say={BIST30:0,BIST50:0,BIST100:0};Object.keys(D.stocks).forEach(function(k){for(var e in say)if(uy(k,e))say[e]++});
   if(!say[EN])EN="BIST30";var keys=sirala(Object.keys(D.stocks).filter(function(k){return uy(k,EN)}));
   var bk=keys.filter(function(k){return D.stocks[k].grup==="UFRS"}),sk=keys.filter(function(k){return D.stocks[k].grup!=="UFRS"}),
     coklu=Object.keys(SEC).filter(function(z){return SEC[z]}).length>1,L=GR==="b"?bk:sk;
-  var h=(say.BIST100>say.BIST30?'<div class="en">'+[["BIST30","BIST 30"],["BIST50","BIST 50"],["BIST100","BIST 100"]].filter(function(e){return say[e[0]]}).map(function(e){return'<button data-e="'+e[0]+'" class="'+(EN===e[0]?"on":"")+'">'+e[1]+' · '+say[e[0]]+'</button>'}).join("")+'</div>':"")+'<div class="sg"><button data-g="s" class="'+(GR==="s"?"on":"")+'">🏭 Şirketler · '+sk.length+'</button><button data-g="b" class="'+(GR==="b"?"on":"")+'">🏦 Bankalar · '+bk.length+'</button></div>'
+  var h=arama?aramaHtml(arama):(say.BIST100>say.BIST30?'<div class="en">'+[["BIST30","BIST 30"],["BIST50","BIST 50"],["BIST100","BIST 100"]].filter(function(e){return say[e[0]]}).map(function(e){return'<button data-e="'+e[0]+'" class="'+(EN===e[0]?"on":"")+'">'+e[1]+' · '+say[e[0]]+'</button>'}).join("")+'</div>':"")+'<div class="sg"><button data-g="s" class="'+(GR==="s"?"on":"")+'">🏭 Şirketler · '+sk.length+'</button><button data-g="b" class="'+(GR==="b"?"on":"")+'">🏦 Bankalar · '+bk.length+'</button></div>'
    +'<div class="say">'+(coklu?'Seçili ölçütlerin ortalama sırasına göre · ':'')+'dokunduğun satırın altında ayrıntı açılır · renkler: <span class="g">yeşil iyi</span>, <span class="y">sarı orta</span>, <span class="r">kırmızı zayıf</span> (kırmızı zarar demek değildir)'+(GR==="b"?' · bankalarda F/K ve PD/DD asıl ölçüttür':'')+'</div>'+tablo(L,GR==="b",coklu);
-  if(!L.length)h+='<div class="warn">Seçtiğin süzgeçlere uyan hisse yok.</div>';
+  if(!arama&&!L.length)h+='<div class="warn">Seçtiğin süzgeçlere uyan hisse yok.</div>';
   $("app").innerHTML=h;setTimeout(gaKonum,0);
   Array.prototype.forEach.call(document.querySelectorAll(".sg button"),function(b){b.onclick=function(){GR=b.dataset.g;render()}});
   Array.prototype.forEach.call(document.querySelectorAll(".en button"),function(b){b.onclick=function(){EN=b.dataset.e;render()}});
@@ -161,6 +172,8 @@ window.addEventListener("message",function(e){var f=$("gaf");if(!f||e.source!==f
 window.addEventListener("resize",function(){setTimeout(gaKonum,50)});
 function sekme(n){var d=n===2;$("kar").style.display=d?"none":"";$("dgr").style.display=d?"":"none";$("s1").className=d?"":"on";$("s2").className=d?"on":"";
   if(d&&!$("dgf").src)$("dgf").src="deger.html?frame=2";if(!d)setTimeout(gaKonum,50)}
+$("ara").oninput=function(){Q=this.value;$("arak").className="ara"+(Q?" dolu":"");AC={};render()};
+$("arax").onclick=function(){Q="";$("ara").value="";$("arak").className="ara";AC={};render();$("ara").focus()};
 $("s1").onclick=function(){sekme(1)};$("s2").onclick=function(){sekme(2)};
 if(/[?&]sekme=deger/.test(location.search))sekme(2);
 /* Yedek kontrol: Yahoo ceyrek net kari KAP'tan turetilenle %30'dan fazla ayrisirsa (Yahoo bazi hisselerde yanlis donemi veriyor) KAP degeri kullanilir */
