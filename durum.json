@@ -12,18 +12,17 @@
    "2026-12-10": true,
    "2026-12-11": true,
    "2026-12-14": true,
-   "2026-12-15": true
+   "2026-12-15": false
   },
   "kaynaklar": [
-   "yahoo",
    "borsapy"
   ],
-  "teyit": true
+  "teyit": false
  },
  "deneme": {
   "fiyat|2026-12-15": {
-   "n": 0,
-   "son": null
+   "n": 1,
+   "son": "2026-12-16T04:35"
   },
   "fon|2026-12-14": {
    "n": 1,
@@ -32,10 +31,6 @@
   "fon|2026-12-15": {
    "n": 1,
    "son": "2026-12-15T21:53"
-  },
-  "kap|2026-12-12 12": {
-   "n": 1,
-   "son": "2026-12-12T13:30"
   },
   "kap|2026-12-14 20": {
    "n": 0,
@@ -70,10 +65,10 @@
  "islem_gunu": "2026-12-15",
  "kaynaklar": {
   "fiyat": {
-   "deneme": 0,
-   "durum": "ok",
+   "deneme": 1,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "BIST 100 kapanışı iki kaynakla teyit edilemedi",
    "saat": "2026-12-15T18:53:28Z",
    "veri": "2026-12-15"
   },
@@ -95,10 +90,10 @@
   },
   "karne": {
    "deneme": 2,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "SASA fiyatı uyuşmuyor",
-   "saat": "2026-12-15T19:09:07Z",
+   "not": "",
+   "saat": "2026-12-16T01:12:07Z",
    "veri": "2026-12-15"
   },
   "kutuphane": {
@@ -110,5 +105,5 @@
    "veri": "2026-12-15"
   }
  },
- "kontrolAt": "2026-12-15T19:37:41Z"
+ "kontrolAt": "2026-12-16T01:35:49Z"
 }
