@@ -1,11 +1,12 @@
-# Anlik fiyat: seans icinde 5 dakikada bir portfoy + Kutuphane hisseleri ve BIST 100 icin son fiyat (anlik.json).
-# Bir calisma ~27 dakika surer ve kendi icinde 5 dakikada bir kaydeder. Tetikleyici (tetik.yml) her 30 dakikada yenisini baslatir;
-# asagidaki zamanlama da yedektir. Ayni anda tek calisma olur (concurrency).
+# Anlik fiyat: seans icinde 5 dakikada bir portfoydeki hisseler, BIST 100 hisseleri ve BIST 100 endeksi icin son fiyat (anlik.json).
+# Bir calisma ~32 dakika surer ve kendi icinde 5 dakikada bir kaydeder. Tetikleyici (tetik.yml) her 30 dakikada bir yenisini SIRAYA koyar;
+# siradaki calisma, oncekisi biter bitmez baslar (concurrency): calismalar arasinda bosluk kalmaz. Asagidaki zamanlama yedektir.
 name: Anlik fiyat
 
 on:
   workflow_dispatch:
   schedule:
+    - cron: "33 6 * * 1-5"        # yedek: 09:33, acilisi bekler
     - cron: "3,33 7-14 * * 1-5"   # yedek: hafta ici 10:03 - 17:33 (Turkiye saati)
     - cron: "3 15 * * 1-5"        # yedek: 18:03
 
@@ -19,7 +20,7 @@ concurrency:
 jobs:
   anlik:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: borsapy kur (yedek kaynak)
