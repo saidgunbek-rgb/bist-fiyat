@@ -1,9 +1,8 @@
 {
  "bist": {
-  "b": null,
+  "b": 10707.79,
   "d": "2026-12-16",
   "gunler": {
-   "2026-12-02": true,
    "2026-12-03": true,
    "2026-12-04": true,
    "2026-12-07": true,
@@ -12,10 +11,14 @@
    "2026-12-10": true,
    "2026-12-11": true,
    "2026-12-14": true,
-   "2026-12-15": true
+   "2026-12-15": true,
+   "2026-12-16": true
   },
-  "kaynaklar": [],
-  "teyit": false
+  "kaynaklar": [
+   "yahoo",
+   "borsapy"
+  ],
+  "teyit": true
  },
  "deneme": {
   "fiyat|2026-12-15": {
@@ -59,12 +62,16 @@
    "son": "2026-12-15T22:37"
   },
   "karne|2026-12-16": {
-   "n": 0,
-   "son": null
+   "n": 1,
+   "son": "2026-12-16T19:20"
   },
   "kutuphane|2026-12-15": {
    "n": 1,
    "son": "2026-12-15T21:53"
+  },
+  "kutuphane|2026-12-16": {
+   "n": 1,
+   "son": "2026-12-16T19:20"
   }
  },
  "enf": {
@@ -76,10 +83,10 @@
  "kaynaklar": {
   "fiyat": {
    "deneme": 1,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "Teyit edilemeyen: THYAO, FROTO, SASA",
-   "saat": "2026-12-16T07:24:57Z",
+   "not": "",
+   "saat": "2026-12-16T16:08:06Z",
    "veri": "2026-12-16"
   },
   "fon": {
@@ -99,21 +106,21 @@
    "veri": "2026-12-16 19:03"
   },
   "karne": {
-   "deneme": 0,
+   "deneme": 1,
    "durum": "deneniyor",
    "maks": 4,
-   "not": "THYAO bazı bölümler önceki günden",
+   "not": "THYAO bazı bölümler önceki günden, SASA fiyatı uyuşmuyor",
    "saat": "2026-12-16T16:01:41Z",
    "veri": "2026-12-16"
   },
   "kutuphane": {
-   "deneme": 0,
-   "durum": "bekliyor",
+   "deneme": 1,
+   "durum": "deneniyor",
    "maks": 4,
    "not": "bugünün verisi yok",
    "saat": "2026-12-16T08:57:48Z",
    "veri": "2026-12-16"
   }
  },
- "kontrolAt": "2026-12-16T16:07:42Z"
+ "kontrolAt": "2026-12-16T16:20:06Z"
 }
