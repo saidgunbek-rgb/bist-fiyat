@@ -1,17 +1,17 @@
 {
- "updatedAt": "2026-12-15T19:38:43Z",
+ "updatedAt": "2026-12-16T01:12:07Z",
  "hisseler": {
   "THYAO": {
    "ozet": {
-    "iki_kaynak": 290,
-    "ek_kaynak": 0,
+    "iki_kaynak": 288,
+    "ek_kaynak": 1,
     "duzeltme": 0,
     "cozulemedi": 0
    },
    "kaynak_gun_sayisi": {
-    "isyatirim": 290,
-    "yahoo": 290,
-    "borsapy": 290,
+    "isyatirim": 289,
+    "yahoo": 288,
+    "borsapy": 289,
     "kendi_kayit": 46
    },
    "bolunmeler": [
@@ -19,19 +19,30 @@
     "2025-09-02"
    ],
    "hatalar": [],
-   "secim_kayitlari": []
+   "secim_kayitlari": [
+    {
+     "tarih": "2026-12-15",
+     "degerler": {
+      "isyatirim": 337.5,
+      "borsapy": 337.5,
+      "kendi_kayit": 337.5
+     },
+     "secilen": 337.5,
+     "neden": "cogunluk: borsapy,isyatirim,kendi_kayit"
+    }
+   ]
   },
   "FROTO": {
    "ozet": {
-    "iki_kaynak": 14,
-    "ek_kaynak": 0,
-    "duzeltme": 276,
+    "iki_kaynak": 13,
+    "ek_kaynak": 1,
+    "duzeltme": 275,
     "cozulemedi": 0
    },
    "kaynak_gun_sayisi": {
-    "isyatirim": 290,
-    "yahoo": 290,
-    "borsapy": 290,
+    "isyatirim": 289,
+    "yahoo": 288,
+    "borsapy": 289,
     "kendi_kayit": 44
    },
    "bolunmeler": [
@@ -43,16 +54,6 @@
    ],
    "hatalar": [],
    "secim_kayitlari": [
-    {
-     "tarih": "2026-09-30",
-     "degerler": {
-      "isyatirim": 70.1748,
-      "yahoo": 73.55,
-      "borsapy": 73.55
-     },
-     "secilen": 70.1748,
-     "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-    },
     {
      "tarih": "2026-10-01",
      "degerler": {
@@ -472,6 +473,16 @@
      },
      "secilen": 63.83,
      "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+    },
+    {
+     "tarih": "2026-12-15",
+     "degerler": {
+      "isyatirim": 61.4,
+      "borsapy": 61.4,
+      "kendi_kayit": 61.4
+     },
+     "secilen": 61.4,
+     "neden": "cogunluk: borsapy,isyatirim,kendi_kayit"
     }
    ]
   }
