@@ -24,6 +24,9 @@ tr.d td{padding:0;border-top:0}#wrap{position:relative}#gah{position:absolute;le
 .nt{font-size:11.3px;color:var(--mut);line-height:1.55;margin-top:10px}#uyari .warn{margin-bottom:8px}.warn{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
 .stab{display:flex;gap:6px;margin:10px 0 4px}.stab button{flex:1;font:inherit;font-size:13px;padding:9px 6px;border-radius:12px;border:0;background:var(--card2);color:#cfd3e8}.stab button.on{background:var(--p);color:#fff}
 .gaac{width:100%;font:inherit;font-size:13.5px;font-weight:600;padding:11px;border-radius:12px;border:1px solid var(--p);background:var(--card2);color:var(--tx);cursor:pointer}
+.m3>div{position:relative}.qd{cursor:pointer}.m3 .kt{display:block;padding-right:22px}.q{position:absolute;top:7px;right:7px;width:19px;height:19px;border-radius:50%;background:#3a3d55;color:#cfd3e8;font:600 11px/19px Roboto,Arial;text-align:center;font-style:normal;cursor:pointer}.qo{outline:1.5px solid var(--p)}.qo .q{background:var(--p);color:#fff}.qb{background:#2a2750;border:1px solid var(--p);border-radius:10px;padding:9px 11px;font-size:12.3px;line-height:1.5;margin-top:8px;color:#e6e6ee}.qb b{color:#fff}
+.eti{display:block;font-size:10.5px;font-weight:500;margin-top:1px}
+.nbo{font-size:12.5px;line-height:1.45;margin:2px 0 6px}details.nbd{margin-top:4px}details.nbd summary{font-size:11.5px;color:var(--p);cursor:pointer;padding:4px 0}
 .nbt{display:flex;gap:5px;margin:2px 0 6px;flex-wrap:wrap}.nbb{font:inherit;font-size:11px;padding:6px 10px;border-radius:12px;border:0;background:var(--card2);color:#cfd3e8;cursor:pointer}.nbb.on{background:var(--p);color:#fff}
 </style></head><body>
 <a class="geri" id="geri" href="./">‹ Panele dön</a>
@@ -43,6 +46,30 @@ function fx(n,d){return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:
 /* Bir rakam yalnızca "doğrulandı" (2 kaynak tuttu) ya da "tek" (tek kaynak) ise gösterilir. Kaynaklar çelişiyorsa ya da veri yoksa "—". */
 function gor(x){return x&&x.v!=null&&(x.durum==="dogrulandi"||x.durum==="kap"||x.durum==="yahoo"||x.durum==="tek")}
 function carp(x,esik){if(x&&x.durum==="zarar")return'<span class="m">zarar</span>';if(!gor(x))return yok(x);var c=x.v<esik[0]?"g":x.v<=esik[1]?"y":"r";return'<span class="'+c+'">'+fx(x.v,x.v<10?2:1)+'</span>'+tik(x)}
+function kar(x,et,nl){if(!gor(x))return yok(x);var v=x.v/1e9,c=v>0?"g":v<0?"r":"";return'<span class="'+c+'">'+(v>0?"+":v<0?"−":"")+fx(Math.abs(v),Math.abs(v)<10?2:1)+'</span>'+tik(x)+(et?' mlr'+(nl?'':'<small class="eti '+c+'">'+(v>0?"kâr etti":v<0?"zarar etti":"")+'</small>'):"")}
+function pcE(x,esik){if(!gor(x))return yok(x);var k=x.v>=esik[1]?"g":x.v>=esik[0]?"y":"r";return pc(x,esik)+'<small class="eti '+k+'">'+(k==="g"?"yüksek · %"+esik[1]+" ve üstü":k==="y"?"orta · %"+esik[0]+"–"+esik[1]:"düşük · %"+esik[0]+" altı")+'</small>'}
+function yzE(x,d){if(!gor(x))return yok(x);var c=x.v>0?"g":x.v<0?"r":"";return yz(x,d)+'<small class="eti '+c+'">'+(x.v>0?"arttı":x.v<0?"düştü":"")+'</small>'}
+function gecenCeyrek(k){var S=D.stocks[k],h=S.deger,hm=S.ham||{};if(!gor(h.net_q)||!gor(h.net_q_yoy))return"";
+  if(hm.net_q_ly!=null&&hm.net_q_ly<=0)return'<small class="eti m">geçen yıl aynı çeyrek: zarar</small>';
+  if(h.net_q_yoy.v<=-100)return"";var ly=h.net_q.v/(1+h.net_q_yoy.v/100);if(!(ly>0))return"";
+  return'<small class="eti m">geçen yıl aynı çeyrek: '+fx(ly/1e9,Math.abs(ly/1e9)<10?2:1)+' mlr</small>'}
+function mf(v){var g=v/1e9;return fx(g,Math.abs(g)<10?2:1)}
+function dgs(n,l,sat){if(sat)return n>=l?{c:"g",t:"arttı"}:{c:"y",t:"azaldı"};
+  if(l>0&&n>0)return n>=l?{c:"g",t:"kâr arttı"}:{c:"y",t:"kâr azaldı · hâlâ kârda"};
+  if(l>0&&n<=0)return{c:"r",t:"zarara döndü"};
+  if(l<=0&&n>0)return{c:"g",t:"zarardan kâra geçti"};
+  return n>l?{c:"y",t:"zarar küçüldü"}:{c:"r",t:"zarar büyüdü"}}
+function dgHtml(n,l,sat,pct){var d=dgs(n,l,sat),f=n-l,y=l>0?(n-l)/l*100:null;
+  return'<small class="eti '+d.c+'">'+d.t+(y!=null&&pct!==false?' · '+(y>0?"+":y<0?"−":"")+'%'+fx(Math.abs(y),0):'')+'</small><small class="eti m">geçen yıl: '+(l<0?'−':'')+mf(Math.abs(l))+' mlr'+(l<=0?' (zarar)':'')+'</small><small class="eti '+d.c+'">fark: '+(f>0?"+":f<0?"−":"")+mf(Math.abs(f))+' mlr TL</small>'}
+function gecenDonem(x,ly,sat){if(!gor(x)||ly==null)return"";return dgHtml(x.v,ly,sat)}
+/* ceyrek kutusu: yuzde buyuk, rengi kar/zarar durumuna gore; altinda fark tutari */
+function ceyrekKutu(k){var S=D.stocks[k],h=S.deger,hm=S.ham||{},x=h.net_q_yoy;if(!gor(x))return yok(x);
+  var n=gor(h.net_q)?h.net_q.v:null,ly=null;
+  if(n!=null){if(hm.net_q_ly!=null&&hm.net_q_ly<=0)ly=hm.net_q_ly;else if(x.v>-100){var q=n/(1+x.v/100);if(q>0)ly=q}}
+  var d=ly!=null?dgs(n,ly):{c:x.v>0?"g":"r",t:x.v>0?"arttı":"düştü"};
+  var big='<span class="'+d.c+'">'+(x.v>0?"+":x.v<0?"−":"")+"%"+fx(Math.abs(x.v),0)+'</span>'+tik(x);
+  if(ly==null)return big+'<small class="eti '+d.c+'">'+d.t+'</small>';
+  var f=n-ly;return big+'<small class="eti '+d.c+'">'+d.t+'</small><small class="eti m">geçen yıl: '+(ly<0?'−':'')+mf(Math.abs(ly))+' mlr'+(ly<=0?' (zarar)':'')+'</small><small class="eti '+d.c+'">fark: '+(f>0?"+":f<0?"−":"")+mf(Math.abs(f))+' mlr TL</small>'}
 function yok(x){return x&&x.durum==="banka"?'<span class="m">banka</span>':'<span class="m">—</span>'}
 function tik(x){return x.durum==="dogrulandi"?'<span class="tk ok">✓</span>':x.durum==="tek"?'<span class="tk tek" title="Tek kaynak">●</span>':""}
 function mlr(x){if(!gor(x))return yok(x);var v=x.v/1e9;return fx(v,Math.abs(v)<10?2:1)+tik(x)}
@@ -62,45 +89,33 @@ function sirala(keys){var sec=Object.keys(SEC).filter(function(z){return SEC[z]}
     var L=keys.filter(function(k){return deger(k,t)!=null}).sort(function(a,b){var x=deger(a,t),y=deger(b,t);return DUSUK[z]?x-y:y-x});
     keys.forEach(function(k){var i=L.indexOf(k);puan[k]+=(i<0?L.length+1:i+1)})});
   return keys.sort(function(a,b){return puan[a]-puan[b]||(a<b?-1:1)})}
+var QK=null,QA={"Satış gelirleri":{k:"satis",t:"Şirketin yılbaşından bu yana sattığı mal ve hizmetlerden elde ettiği toplam gelir. Kâr değil, ciro demektir."},
+ "Brüt marj":{k:"brut",t:"Satışın, sattığın malın maliyeti düşüldükten sonra kalan yüzdesi. Yüksekse şirket ürününü maliyetinin çok üstünde satabiliyor demektir."},
+ "Faaliyet marjı":{k:"faal",t:"Satıştan hem mal maliyeti hem de işletme giderleri (kira, maaş, pazarlama vb.) düşülünce kalan pay. Şirketin asıl işinden ne kadar kazandığını gösterir."},
+ "Net marj":{k:"net",t:"Her 100 TL satıştan; maliyet, gider, faiz ve vergi düşüldükten sonra şirkette kalan TL. Örneğin %5 ise 100 TL satışta 5 TL kâr kalmıştır."},
+ "FAVÖK":{k:"favok",t:"Faiz, vergi ve amortisman öncesi kâr. Şirketin işinden son 12 ayda yarattığı, nakde yakın kazançtır. Şirketleri borç ve vergi farkından bağımsız karşılaştırmak için kullanılır."},
+ "Net kâr":{k:"nkar",t:"Yılbaşından bu yana bütün giderler, faizler ve vergiler düşüldükten sonra kalan kâr. Artı (yeşil) ise şirket kâr etmiş, eksi (kırmızı) ise zarar etmiştir."},
+ "Son çeyrek net kâr":{k:"ceyrek",t:"Son 3 aylık dönemin net kârı. Yılbaşından bu yana toplam değil, yalnızca en son çeyrektir."},
+ "Geçen yılın aynı çeyreğine göre":{k:"yoy",t:"Son çeyrek kârının, geçen yılın aynı 3 aylık dönemine göre değişimi. −%23 kârın %23 azaldığı demektir, zarar demek değildir. Altındaki not geçen yılın tutarını gösterir."},
+ "Defter değeri":{k:"defter",t:"Hisse başına düşen özkaynak: şirketin varlıklarından borçları çıkınca kalan, hisse sayısına bölünmüş. Hisse fiyatı bunun altındaysa PD/DD 1'in altındadır."}};
+function qkutu(AY){var t="";for(var a in QA)if(QA[a].k===QK)t=QA[a].t;return t?'<div class="qb"><b>'+(QK==="nkar"?"Net kâr ("+AY+" ay)":a0())+'</b> · '+t+'</div>':""}
+function a0(){for(var a in QA)if(QA[a].k===QK)return a;return""}
+document.addEventListener("click",function(e){var q=e.target.closest(".m3 [data-q]");if(!q)return;e.stopPropagation();QK=QK===q.dataset.q?null:q.dataset.q;render()});
 var AY=9;function ayrinti(k){var s=D.stocks[k].deger,h=s,banka=D.stocks[k].grup==="UFRS";
-  function kutu(ad,v){return'<div>'+ad+'<b>'+v+'</b></div>'}
+  function kutu(ad,v){var q=QA[ad.replace(/ \(.*\)$/,"")];return'<div'+(q?' data-q="'+q.k+'" class="qd'+(QK===q.k?' qo':'')+'"':'')+'>'+(q?'<i class="q">?</i>':'')+'<span class="kt">'+ad+'</span><b>'+v+'</b></div>'}
   return'<div class="m3">'
-   +(banka?"":kutu("Satış gelirleri ("+AY+" ay)",mlr(h.satis_ytd)+(gor(h.satis_ytd)?" mlr":""))
-   +kutu("Brüt marj",pc(h.brut_marj,[15,30]))+kutu("Faaliyet marjı",pc(h.faal_marj,[8,15]))
-   +kutu("Net marj",pc(h.net_marj,[5,12]))+kutu("FAVÖK (12 ay)",mlr(h.favok)+(gor(h.favok)?" mlr":"")))
-   +kutu("Net kâr ("+AY+" ay)",mlr(h.net_ytd)+(gor(h.net_ytd)?" mlr":""))+kutu("Son çeyrek net kâr",mlr(h.net_q)+(gor(h.net_q)?" mlr":""))
-   +kutu("Geçen yılın aynı çeyreğine göre",yz(h.net_q_yoy,0))+kutu("Defter değeri",dfv(h,k)!=null?fx(dfv(h,k),2)+" TL":"—")
-   +'</div><div class="nt" style="margin-top:8px">Bilanço dönemi: '+D.stocks[k].donem+(banka?' · Bankalarda satış, marj ve FAVÖK kalemleri yoktur.':'')+' · Özkaynak kârlılığı, bilanço dönemi net kârının yıla çevrilmesiyle hesaplanır.</div>'
-   +nbGraf(k)+(GA.acik===k?'<div class="gab"><div class="gal">📈 Grafik analizi · '+k+'</div><div class="gay" id="gay" data-k="'+k+'" style="height:'+(GA.hazir&&GA.k===k?GA.h:140)+'px"><div class="gyk">Grafik hazırlanıyor…</div></div></div>':'<div class="gab"><button class="gaac" data-ga="'+k+'">📈 Grafik analizini aç · '+k+'</button></div>')}
-var NBV="fv";
-function nbGraf(k){var S=D.stocks[k],d=S.deger;if(S.grup==="UFRS"||!d||!d.net_borc)return"";
-  var P=(S.gecmis||[]).map(function(g){return{e:String(g.y),fv:g.nb_favok,oz:g.nb_ozk,tl:g.net==null?null:g.net/1e9}});
-  var pd=String(S.donem||""),son=parseInt(pd.split("/")[1]||"0",10);
-  P=P.filter(function(x){return x.e!==pd.split("/")[0]||son!==12});
-  P.push({e:pd,son:son!==12,fv:S.nb_favok_kap!=null?S.nb_favok_kap:(gor(d.nb_favok)?d.nb_favok.v:null),oz:gor(d.nb_ozk)?d.nb_ozk.v:null,tl:gor(d.net_borc)?d.net_borc.v/1e9:null});
-  if(P.length<2)return"";
-  var W=6,bw=Math.min(40,Math.floor(300/Math.max(P.length,1))-12),st=Math.floor(310/P.length),mx=0;
-  P.forEach(function(x){if(x[NBV]!=null&&x[NBV]>mx)mx=x[NBV]});if(!mx)mx=1;
-  var fm=NBV==="fv"?function(v){return fx(v,1)+"x"}:NBV==="oz"?function(v){return"%"+fx(v,0)}:function(v){return fx(v,1)},o="";
-  P.forEach(function(x,i){var v=x[NBV],cx=14+i*st,m=cx+bw/2;
-    if(v==null)o+='<text x="'+m+'" y="124" fill="#9a9ab0" font-size="10">yok</text>';
-    else if(v>0){var h=Math.max(4,v/mx*95);o+='<rect x="'+cx+'" y="'+(130-h)+'" width="'+bw+'" height="'+h+'" rx="4" fill="#f87171"/><text x="'+m+'" y="'+(130-h-6)+'" font-size="10.5">'+fm(v)+'</text>'}
-    else o+='<rect x="'+cx+'" y="118" width="'+bw+'" height="12" rx="4" fill="#4ade80"/><text x="'+m+'" y="111" fill="#4ade80" font-size="9.5">net nakit</text>';
-    o+='<text x="'+m+'" y="147" fill="#9a9ab0" font-size="10">'+x.e+'</text>';
-    if(x.son&&i>0)o+='<line x1="'+(cx-6)+'" y1="20" x2="'+(cx-6)+'" y2="135" stroke="#3a3d55" stroke-dasharray="3 3"/>'});
-  var B=function(z,t){return'<button class="nbb'+(NBV===z?" on":"")+'" data-nb="'+z+'">'+t+'</button>'},
-   NT={fv:"Net borcun yıllık FAVÖK'e oranı: borcu kaç yıllık FAVÖK'le kapatabileceği. Yükseliyorsa şirket borçlanarak büyüyor. 3x üstü dikkat gerektirir.",
-       oz:"Net borcun özkaynağa oranı. Enflasyondan etkilenmez, yıllar arasında güvenle karşılaştırılır.",
-       tl:"TL rakamı enflasyon nedeniyle yıllar geçtikçe kendiliğinden büyür; tek başına artış borçlanma anlamına gelmeyebilir (milyar TL)."};
-  return'<div class="gab nbg"><div class="gal">📉 Net borç · yıllara göre</div><div class="nbt">'+B("fv","Net borç / FAVÖK")+B("oz","Net borç / özkaynak")+B("tl","Net borç (mlr TL)")+'</div>'
-   +'<svg viewBox="0 0 330 155" width="100%" style="display:block"><line x1="6" y1="130" x2="324" y2="130" stroke="#3a3d55"/><g text-anchor="middle" fill="#e6e6ee" font-family="Roboto,Arial">'+o+'</g></svg>'
-   +'<div class="nt" style="margin-top:4px">Kırmızı: net borç · yeşil: net nakit'+(P[P.length-1].son?' · kesikli çizgiden sonraki sütun yıl sonu değil, son bilanço dönemi ('+pd+')':'')+'. '+NT[NBV]+' Geçmiş yıllar yıl sonu bilançolarından (KAP, tek kaynak ●); son sütun da aynı yöntemle (son 12 ay) hesaplanır, yıllar birbirine tutarlı olsun diye. Panelin başka yerlerindeki FD/FAVÖK ve Net borç / FAVÖK rakamları TradingView FAVÖK\'ünü kullanır, küçük farklar olabilir.</div></div>'}
-document.addEventListener("click",function(e){var b=e.target.closest(".nbb");if(!b)return;e.stopPropagation();NBV=b.dataset.nb;render()});
+   +(banka?"":kutu("Satış gelirleri ("+AY+" ay)",mlr(h.satis_ytd)+(gor(h.satis_ytd)?" mlr":"")+gecenDonem(h.satis_ytd,(D.stocks[k].ly||{}).satis,true))
+   +kutu("Brüt marj",pcE(h.brut_marj,[15,30]))+kutu("Faaliyet marjı",pcE(h.faal_marj,[8,15]))
+   +kutu("Net marj",pcE(h.net_marj,[5,12]))+kutu("FAVÖK (12 ay)",mlr(h.favok)+(gor(h.favok)?" mlr":"")))
+   +kutu("Net kâr ("+AY+" ay)",kar(h.net_ytd,1,(D.stocks[k].ly||{}).net!=null)+gecenDonem(h.net_ytd,(D.stocks[k].ly||{}).net))+kutu("Son çeyrek net kâr",kar(h.net_q,1))
+   +kutu("Geçen yılın aynı çeyreğine göre",ceyrekKutu(k))+kutu("Defter değeri",dfv(h,k)!=null?fx(dfv(h,k),2)+" TL":"—")
+   +'</div>'+qkutu(AY)+'<div class="nt" style="margin-top:8px">Bilanço dönemi: '+D.stocks[k].donem+(banka?' · Bankalarda satış, marj ve FAVÖK kalemleri yoktur.':'')+' · Özkaynak kârlılığı, bilanço dönemi net kârının yıla çevrilmesiyle hesaplanır.</div>'
+   +(GA.acik===k?'<div class="gab"><div class="gal">📈 Grafik analizi · '+k+'</div><div class="gay" id="gay" data-k="'+k+'" style="height:'+(GA.hazir&&GA.k===k?GA.h:140)+'px"><div class="gyk">Grafik hazırlanıyor…</div></div></div>':'<div class="gab"><button class="gaac" data-ga="'+k+'">📈 Grafik analizini aç · '+k+'</button></div>')}
 var BX=null;function dfv(s,k){var v=s.defter&&gor(s.defter)?s.defter.v:null,a=null,c=D.stocks[k].ham&&D.stocks[k].ham.fiyat;if(c&&s.pddd&&gor(s.pddd)&&s.pddd.v>0)a=c/s.pddd.v;
   /* bilançodan hesaplanan defter, kapanış÷PD/DD ile %5 içinde tutuyorsa kullanılır; tutmuyorsa (hisse sayısı/sınıf farkı) kapanış÷PD/DD */
   if(v!=null&&a!=null&&Math.abs(v/a-1)>0.05)v=a;if(v==null)v=a;return v}
 function satir(k,i,coklu){var s=D.stocks[k].deger,banka=D.stocks[k].grup==="UFRS";
-  return'<tr class="h" data-k="'+k+'"><td><b>'+k+'</b>'+(coklu?' <i class="rk2">'+(i+1)+'</i>':'')+'<small>'+(AD[k]||D.stocks[k].ad||"")+'</small></td><td>'+mlr(s.net_ytd)+'</td>'+(banka?'':'<td>'+pc(s.net_marj,[5,12])+'</td>')+'<td>'+pc(s.roe,[8,15])+'</td><td>'+carp(s.fk,[8,15])+'</td><td>'+carp(s.pddd,[1,2])+'</td>'+(banka?'':'<td>'+carp(s.fd_favok,[6,10])+'</td>')+'</tr>'+(AC[k]?'<tr class="d"><td colspan="'+(banka?5:7)+'"><div class="dt">'+ayrinti(k)+'</div></td></tr>':"")}
+  return'<tr class="h" data-k="'+k+'"><td><b>'+k+'</b>'+(coklu?' <i class="rk2">'+(i+1)+'</i>':'')+'<small>'+(AD[k]||D.stocks[k].ad||"")+'</small></td><td>'+kar(s.net_ytd)+'</td>'+(banka?'':'<td>'+pc(s.net_marj,[5,12])+'</td>')+'<td>'+pc(s.roe,[8,15])+'</td><td>'+carp(s.fk,[8,15])+'</td><td>'+carp(s.pddd,[1,2])+'</td>'+(banka?'':'<td>'+carp(s.fd_favok,[6,10])+'</td>')+'</tr>'+(AC[k]?'<tr class="d"><td colspan="'+(banka?5:7)+'"><div class="dt">'+ayrinti(k)+'</div></td></tr>':"")}
 function tablo(L,banka,coklu){if(!L.length)return"";
   return'<table><tr><th>Hisse</th><th>Net kâr<br>'+AY+' ay, mlr</th>'+(banka?'':'<th>Net marj</th>')+'<th>Özkaynak<br>kârlılığı</th><th>F/K</th><th>PD/DD</th>'+(banka?'':'<th>FD/<br>FAVÖK</th>')+'</tr>'+L.map(function(k,i){return satir(k,i,coklu)}).join("")+'</table>'}
 function render(){
@@ -110,7 +125,7 @@ function render(){
   var bk=keys.filter(function(k){return D.stocks[k].grup==="UFRS"}),sk=keys.filter(function(k){return D.stocks[k].grup!=="UFRS"}),
     coklu=Object.keys(SEC).filter(function(z){return SEC[z]}).length>1,L=GR==="b"?bk:sk;
   var h=(say.BIST100>say.BIST30?'<div class="en">'+[["BIST30","BIST 30"],["BIST50","BIST 50"],["BIST100","BIST 100"]].filter(function(e){return say[e[0]]}).map(function(e){return'<button data-e="'+e[0]+'" class="'+(EN===e[0]?"on":"")+'">'+e[1]+' · '+say[e[0]]+'</button>'}).join("")+'</div>':"")+'<div class="sg"><button data-g="s" class="'+(GR==="s"?"on":"")+'">🏭 Şirketler · '+sk.length+'</button><button data-g="b" class="'+(GR==="b"?"on":"")+'">🏦 Bankalar · '+bk.length+'</button></div>'
-   +'<div class="say">'+(coklu?'Seçili ölçütlerin ortalama sırasına göre · ':'')+'dokunduğun satırın altında ayrıntı açılır'+(GR==="b"?' · bankalarda F/K ve PD/DD asıl ölçüttür':'')+'</div>'+tablo(L,GR==="b",coklu);
+   +'<div class="say">'+(coklu?'Seçili ölçütlerin ortalama sırasına göre · ':'')+'dokunduğun satırın altında ayrıntı açılır · renkler: <span class="g">yeşil iyi</span>, <span class="y">sarı orta</span>, <span class="r">kırmızı zayıf</span> (kırmızı zarar demek değildir)'+(GR==="b"?' · bankalarda F/K ve PD/DD asıl ölçüttür':'')+'</div>'+tablo(L,GR==="b",coklu);
   if(!L.length)h+='<div class="warn">Seçtiğin süzgeçlere uyan hisse yok.</div>';
   $("app").innerHTML=h;setTimeout(gaKonum,0);
   Array.prototype.forEach.call(document.querySelectorAll(".sg button"),function(b){b.onclick=function(){GR=b.dataset.g;render()}});

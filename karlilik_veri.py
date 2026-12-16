@@ -142,6 +142,8 @@ def is_yatirim(kod, fetch=maliyet, simdi=None):
             ytd = {k: (A.get(k) or [None])[0] for k in ("satis", "brut", "faal")}
             ytd["net"] = net[0]
             r["ytd"] = ytd
+            # gecen yilin ayni donemi (birikimli, ayni yontem): satis ve net kar karsilastirmasi icin
+            r["ytd_ly"] = {"satis": (A.get("satis") or [None] * 4)[2], "net": net[2]}
             # son ceyrek
             pp = onceki_donem(p)
             try:
@@ -538,7 +540,7 @@ def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
             nbk = n2 / f2 if f2 > 0 else None
         except Exception:
             nbk = None
-    return {"donem": "%d/%d" % (iy["y"], iy["p"]), "ay": p, "grup": iy["grup"], "deger": d, "nb_favok_kap": nbk,
+    return {"donem": "%d/%d" % (iy["y"], iy["p"]), "ay": p, "grup": iy["grup"], "deger": d, "nb_favok_kap": nbk, "ly": iy.get("ytd_ly"),
             "ham": {"fiyat": fy, "net_ytd": Y.get("net"), "satis_ytd": Y.get("satis"), "ozk": ozk, "net_q": q, "net_q_ly": ql},
             "gecmis": iy.get("gecmis") or []}
 
@@ -625,7 +627,7 @@ def paralel(isler, f, bitis, adet=6, is_siniri=120):
 def yenilenmeli(kayit, simdi):
     if not kayit or not kayit.get("iy"):
         return True
-    if kayit["iy"].get("grup") == "XI_29" and ("bs" not in kayit["iy"] or "gecmis" not in kayit["iy"] or "amort" not in (kayit["iy"].get("ltm") or {})):
+    if kayit["iy"].get("grup") == "XI_29" and ("bs" not in kayit["iy"] or "gecmis" not in kayit["iy"] or "amort" not in (kayit["iy"].get("ltm") or {}) or "ytd_ly" not in kayit["iy"]):
         return True        # borc/nakit kalemleri sonradan eklendi: eski onbellek kayitlari bir kez yenilenir
     yas = simdi - kayit.get("t", 0)
     en_yeni = aday_donemler()[0]
