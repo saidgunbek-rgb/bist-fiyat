@@ -1,5 +1,6 @@
 # Anlik (gun ici) fiyat botu: anlik.json
-# Seans icinde 5 dakikada bir portfoy + Kutuphane hisseleri ve BIST 100 endeksi icin son fiyati alir ve hemen kaydeder.
+# Seans icinde 5 dakikada bir portfoydeki hisseler (fiyat.yml HISSELER), BIST 100'deki tum hisseler ve BIST 100 endeksi
+# icin son fiyati alir ve hemen kaydeder. Liste bist100.json'dan okunur, BIST 100 degisince kendiliginden guncellenir.
 # Kaynak sirasi: 1) Yahoo (query1)  2) Yahoo (query2)  3) TradingView (borsapy) 5 dakikalik mum.
 # Hicbiri gelmezse o hissenin bir onceki anlik degeri (kendi saatiyle) korunur; uydurma deger yazilmaz.
 # Tek calisma en fazla ~27 dakika surer; Tetikleyici her 30 dakikada yenisini baslatir.
@@ -19,19 +20,23 @@ def tr_simdi():
 
 
 def kodlar():
+    """Once portfoy (fiyat.yml HISSELER), sonra BIST 100 listesi, en sonda endeks."""
+    k = []
     try:
-        import analiz_veri as av
-        k, _ = av.hisse_listesi()
+        import re
+        m = re.search(r'HISSELER:\s*"([^"]*)"', open(".github/workflows/fiyat.yml", encoding="utf-8").read())
+        k += [x.strip().upper() for x in (m.group(1) if m else "").split(",") if x.strip()]
     except Exception as e:
-        print("liste okunamadi:", e)
-        k = []
-    if not k:
-        try:
-            k = list((json.load(open("gunici.json")).get("gunici") or {}).keys())
-        except Exception:
-            k = []
-    k = [x for x in k if x != ENDEKS]
-    return k + [ENDEKS]
+        print("fiyat.yml okunamadi:", e)
+    try:
+        k += list(json.load(open("bist100.json", encoding="utf-8")).get("liste") or [])
+    except Exception as e:
+        print("bist100.json okunamadi:", e)
+    out = []
+    for x in k:
+        if x and x != ENDEKS and x not in out:
+            out.append(x)
+    return out + [ENDEKS]
 
 
 def sayi(x):
@@ -43,9 +48,9 @@ def sayi(x):
 
 
 def yahoo(kod, bugun):
-    sem = ("%5EXU100" if kod == ENDEKS else kod + ".IS")
+    semler = (["XU100.IS", "%5EXU100"] if kod == ENDEKS else [kod + ".IS"])
     son = None
-    for host in ("query1", "query2"):
+    for host, sem in [(h, s_) for s_ in semler for h in ("query1", "query2")]:
         u = "https://%s.finance.yahoo.com/v8/finance/chart/%s?range=1d&interval=5m&includePrePost=false" % (host, sem)
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r:
@@ -112,20 +117,42 @@ def tradingview(kod, bugun):
         raise RuntimeError("tradingview: bugunun verisi yok")
     son = bar[-1][0] + datetime.timedelta(minutes=5)
     return ([bugun, round(bar[0][1], 4), round(max(b[2] for b in bar), 4), round(min(b[3] for b in bar), 4),
-             round(bar[-1][4], 2), int(sum(b[5] for b in bar))], min(son, tr_simdi()).strftime("%H:%M"), "tradingview")
+             round(bar[-1][4], 2), int(sum(b[5] for b in bar))], min(son, tr_simdi().replace(tzinfo=None)).strftime("%H:%M"), "tradingview")
+
+
+def tek(k, bugun):
+    hata = []
+    for ad, fn in (("yahoo", yahoo), ("tradingview", tradingview)):
+        try:
+            return fn(k, bugun), hata
+        except Exception as e:
+            hata.append("%s: %s" % (ad, str(e)[:120]))
+    return None, hata
 
 
 def tur(liste, onceki, bugun):
+    """Hisseler 8 paralel istekle alinir; tur en fazla 200 sn surer, yetismeyen hissenin onceki degeri korunur."""
+    from concurrent.futures import ThreadPoolExecutor, wait
     g, saat, kay, hata = {}, {}, {}, {}
+    ex = ThreadPoolExecutor(max_workers=8)
+    isler = {ex.submit(tek, k, bugun): k for k in liste}
+    bitti, _ = wait(isler, timeout=200)
+    for f in bitti:
+        k = isler[f]
+        try:
+            r, h = f.result()
+        except Exception as e:
+            r, h = None, [str(e)[:120]]
+        if r:
+            g[k], saat[k], kay[k] = r
+        if h and not r:
+            hata[k] = h
+    ex.shutdown(wait=False, cancel_futures=True)
     for k in liste:
-        for ad, fn in (("yahoo", yahoo), ("tradingview", tradingview)):
-            try:
-                g[k], saat[k], kay[k] = fn(k, bugun)
-                break
-            except Exception as e:
-                hata.setdefault(k, []).append("%s: %s" % (ad, str(e)[:120]))
         if k not in g and k in (onceki.get("gunici") or {}) and (onceki["gunici"][k] or [""])[0] == bugun:
             g[k], saat[k], kay[k] = onceki["gunici"][k], (onceki.get("saat") or {}).get(k, ""), "onceki"
+        if k not in g and k not in hata:
+            hata[k] = ["200 sn icinde yanit gelmedi"]
     return g, saat, kay, hata
 
 

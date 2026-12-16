@@ -18,7 +18,7 @@ _TR = SIMDI + datetime.timedelta(hours=3)
 SON_GUN = BUGUN.isoformat() if (_TR.hour, _TR.minute) >= (18, 15) or _TR.weekday() >= 5 else (BUGUN - datetime.timedelta(days=1)).isoformat()
 
 
-EK_HISSE = {"KTLEV": "Katılımevim Tasarruf Finansman"}
+EK_HISSE = {}  # 16.12.2026: KTLEV kullanici istegiyle tamamen cikarildi
 
 
 def hisse_listesi():
