@@ -214,7 +214,9 @@ def hisse_verisi(kod, eski, bp_var):
         seri, say, kayit = av.birlestir(K)
     eskiler = {r[0]: r for r in (eski or {}).get("d", [])}
     mevcut = {r[0] for r in seri}
-    korunan_gun = [x["tarih"] for x in kayit if "alinmadi" in x.get("neden", "") and x["tarih"] in eskiler and x["tarih"] not in mevcut]
+    # Daha once iki kaynakla dogrulanmis hicbir gun silinmez: bir kaynak o an eksik/gec verirse (tek kaynakta kalan gun "islem yok" sayilir)
+    # onceki dogrulanmis mum korunur. (15 Aralik kapanisinin sabah calismasinda silinmesi bu yuzden oldu.)
+    korunan_gun = [t for t in eskiler if t not in mevcut]
     if korunan_gun:
         seri = sorted(seri + [eskiler[t] for t in korunan_gun])
         say["onceki_dogrulanmis"] = len(korunan_gun)
