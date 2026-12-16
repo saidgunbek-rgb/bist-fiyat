@@ -357,14 +357,14 @@ def kap(deger, digerler, tip):
 
 
 def ceyrek(iy_v, yahoo_v, tip):
-    """Son ceyrek: Yahoo'daki ceyreklik bilanco (tek basina ceyrek sutunu) tercih edilir; Is Yatirim'in turetilmis rakami kontrol icindir."""
+    """Son ceyrek: iki kaynak tutarsa dogrulandi. Tutmazsa KAP (resmi bilanco, birikimli farki) yazilir, Yahoo 'diger'de saklanir:
+    Yahoo bazi hisselerde yanlis donemi (gecen yilin 9 aylik toplamini) ceyrek diye veriyor. Yalniz Yahoo varsa Yahoo (yedek kaynak)."""
     if yahoo_v is not None:
         if iy_v is not None and yakin(iy_v, yahoo_v, tip):
             return {"v": yahoo_v, "durum": "dogrulandi", "kaynak": ["Yahoo", "KAP"]}
-        r = {"v": yahoo_v, "durum": "yahoo", "kaynak": ["Yahoo"]}
         if iy_v is not None:
-            r["diger"] = {"Is Yatirim (turetilmis)": iy_v}
-        return r
+            return {"v": iy_v, "durum": "kap", "kaynak": ["KAP (turetilmis)"], "diger": {"Yahoo": yahoo_v}}
+        return {"v": yahoo_v, "durum": "yahoo", "kaynak": ["Yahoo"]}
     if iy_v is not None:
         return {"v": iy_v, "durum": "tek", "kaynak": ["KAP (turetilmis)"]}
     return {"v": None, "durum": "yok", "kaynak": []}
@@ -462,7 +462,9 @@ def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
     q, ql, yq, yql = iy.get("net_q"), iy.get("net_q_ly"), yh.get("net_q"), yh.get("net_q_ly")
     buy = (q / ql - 1) * 100 if (q is not None and ql and ql > 0) else None
     ybuy = (yq / yql - 1) * 100 if (yq is not None and yql and yql > 0) else None
-    if ybuy is not None:
+    if ybuy is not None and buy is not None and not yakin(buy, ybuy, "buyume_pp"):
+        d["net_q_yoy"] = {"v": buy, "durum": "kap", "kaynak": ["KAP (turetilmis)"], "diger": {"Yahoo": ybuy}}
+    elif ybuy is not None:
         d["net_q_yoy"] = {"v": ybuy, "durum": "dogrulandi" if (buy is not None and yakin(buy, ybuy, "buyume_pp")) else "yahoo", "kaynak": ["Yahoo"]}
     elif buy is not None:
         d["net_q_yoy"] = {"v": buy, "durum": "tek", "kaynak": ["KAP (turetilmis)"]}
