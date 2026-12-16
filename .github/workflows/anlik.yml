@@ -1,0 +1,34 @@
+# Anlik fiyat: seans icinde 5 dakikada bir portfoy + Kutuphane hisseleri ve BIST 100 icin son fiyat (anlik.json).
+# Bir calisma ~27 dakika surer ve kendi icinde 5 dakikada bir kaydeder. Tetikleyici (tetik.yml) her 30 dakikada yenisini baslatir;
+# asagidaki zamanlama da yedektir. Ayni anda tek calisma olur (concurrency).
+name: Anlik fiyat
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "3,33 7-14 * * 1-5"   # yedek: hafta ici 10:03 - 17:33 (Turkiye saati)
+    - cron: "3 15 * * 1-5"        # yedek: 18:03
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anlik
+  cancel-in-progress: false
+
+jobs:
+  anlik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: borsapy kur (yedek kaynak)
+        continue-on-error: true
+        run: pip install borsapy 2>&1 | tail -1
+      - name: Anlik fiyatlari al ve kaydet
+        env:
+          ANLIK_GIT: "1"
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          python3 anlik_fiyat.py
