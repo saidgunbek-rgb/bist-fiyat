@@ -1,0 +1,184 @@
+# Anlik (gun ici) fiyat botu: anlik.json
+# Seans icinde 5 dakikada bir portfoy + Kutuphane hisseleri ve BIST 100 endeksi icin son fiyati alir ve hemen kaydeder.
+# Kaynak sirasi: 1) Yahoo (query1)  2) Yahoo (query2)  3) TradingView (borsapy) 5 dakikalik mum.
+# Hicbiri gelmezse o hissenin bir onceki anlik degeri (kendi saatiyle) korunur; uydurma deger yazilmaz.
+# Tek calisma en fazla ~27 dakika surer; Tetikleyici her 30 dakikada yenisini baslatir.
+# Panel hem bu dosyayi hem analiz botunun gunici.json'unu okur, hangisi daha yeniyse onu gosterir (iki bagimsiz yol).
+import json, os, sys, time, datetime, subprocess, urllib.request
+
+TZ = datetime.timedelta(hours=3)
+UA = {"User-Agent": "Mozilla/5.0"}
+ENDEKS = "XU100"
+SURE = int(os.environ.get("ANLIK_SURE_SN", str(27 * 60)))
+ARALIK = 300
+BASLA = time.time()
+
+
+def tr_simdi():
+    return datetime.datetime.now(datetime.timezone.utc) + TZ
+
+
+def kodlar():
+    try:
+        import analiz_veri as av
+        k, _ = av.hisse_listesi()
+    except Exception as e:
+        print("liste okunamadi:", e)
+        k = []
+    if not k:
+        try:
+            k = list((json.load(open("gunici.json")).get("gunici") or {}).keys())
+        except Exception:
+            k = []
+    k = [x for x in k if x != ENDEKS]
+    return k + [ENDEKS]
+
+
+def sayi(x):
+    try:
+        x = float(x)
+    except Exception:
+        return None
+    return x if x == x and x > 0 else None
+
+
+def yahoo(kod, bugun):
+    sem = ("%5EXU100" if kod == ENDEKS else kod + ".IS")
+    son = None
+    for host in ("query1", "query2"):
+        u = "https://%s.finance.yahoo.com/v8/finance/chart/%s?range=1d&interval=5m&includePrePost=false" % (host, sem)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r:
+                res = json.loads(r.read().decode("utf-8"))["chart"]["result"][0]
+            m = res.get("meta") or {}
+            ts = res.get("timestamp") or []
+            q = ((res.get("indicators") or {}).get("quote") or [{}])[0]
+            bar = []
+            for i, t in enumerate(ts):
+                o, h, l, c = (q.get(a, [None] * (i + 1))[i] for a in ("open", "high", "low", "close"))
+                if None in (o, h, l, c) or min(o, h, l, c) <= 0:
+                    continue
+                bar.append((t, o, h, l, c, (q.get("volume") or [0] * (i + 1))[i] or 0))
+            fiyat, zaman = sayi(m.get("regularMarketPrice")), m.get("regularMarketTime")
+            if not fiyat and bar:
+                fiyat, zaman = bar[-1][4], bar[-1][0]
+            if not fiyat or not zaman:
+                son = "%s: fiyat yok" % host
+                continue
+            t = datetime.datetime.utcfromtimestamp(zaman) + TZ
+            if t.date().isoformat() != bugun:
+                son = "%s: bugunun verisi yok (%s)" % (host, t.date())
+                continue
+            o = bar[0][1] if bar else fiyat
+            h = max([b[2] for b in bar] + [fiyat, sayi(m.get("regularMarketDayHigh")) or 0])
+            l = min([b[3] for b in bar] + [fiyat] + ([sayi(m.get("regularMarketDayLow"))] if sayi(m.get("regularMarketDayLow")) else []))
+            v = int(sayi(m.get("regularMarketVolume")) or sum(b[5] for b in bar))
+            return [bugun, round(o, 4), round(h, 4), round(l, 4), round(fiyat, 2), v], t.strftime("%H:%M"), "yahoo-" + host
+        except Exception as e:
+            son = "%s: %s" % (host, str(e)[:100])
+    raise RuntimeError(son or "yahoo")
+
+
+def tradingview(kod, bugun):
+    import borsapy as bp
+    df = None
+    for yap in ((lambda: bp.Index(kod).history(period="1d", interval="5m")) if kod == ENDEKS else (lambda: bp.Ticker(kod).history(period="1d", interval="5m")),
+                (lambda: bp.Ticker(kod).history(period="5d", interval="5m"))):
+        try:
+            df = yap()
+            if df is not None and len(df):
+                break
+        except Exception:
+            df = None
+    if df is None or not len(df):
+        raise RuntimeError("tradingview bos")
+    kol = {c.lower(): c for c in df.columns}
+    bar = []
+    for idx, row in df.iterrows():
+        t = idx.to_pydatetime() if hasattr(idx, "to_pydatetime") else idx
+        if getattr(t, "tzinfo", None) is not None:
+            t = t.astimezone(datetime.timezone.utc).replace(tzinfo=None) + TZ
+        elif t.hour < 9:
+            t = t + TZ
+        if t.date().isoformat() != bugun:
+            continue
+        try:
+            o, h, l, c = (float(row[kol[k]]) for k in ("open", "high", "low", "close"))
+        except Exception:
+            continue
+        if min(o, h, l, c) > 0:
+            bar.append((t, o, h, l, c, float(row[kol["volume"]]) if "volume" in kol else 0))
+    if not bar:
+        raise RuntimeError("tradingview: bugunun verisi yok")
+    son = bar[-1][0] + datetime.timedelta(minutes=5)
+    return ([bugun, round(bar[0][1], 4), round(max(b[2] for b in bar), 4), round(min(b[3] for b in bar), 4),
+             round(bar[-1][4], 2), int(sum(b[5] for b in bar))], min(son, tr_simdi()).strftime("%H:%M"), "tradingview")
+
+
+def tur(liste, onceki, bugun):
+    g, saat, kay, hata = {}, {}, {}, {}
+    for k in liste:
+        for ad, fn in (("yahoo", yahoo), ("tradingview", tradingview)):
+            try:
+                g[k], saat[k], kay[k] = fn(k, bugun)
+                break
+            except Exception as e:
+                hata.setdefault(k, []).append("%s: %s" % (ad, str(e)[:120]))
+        if k not in g and k in (onceki.get("gunici") or {}) and (onceki["gunici"][k] or [""])[0] == bugun:
+            g[k], saat[k], kay[k] = onceki["gunici"][k], (onceki.get("saat") or {}).get(k, ""), "onceki"
+    return g, saat, kay, hata
+
+
+def kaydet(veri):
+    json.dump(veri, open("anlik.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if os.environ.get("ANLIK_GIT") != "1":
+        return
+    sh = lambda *a: subprocess.run(a, capture_output=True, text=True)
+    sh("git", "add", "anlik.json")
+    if sh("git", "diff", "--cached", "--quiet").returncode == 0:
+        return
+    sh("git", "commit", "-m", "Anlik fiyat")
+    for i in range(4):
+        r = sh("git", "pull", "--rebase", "-X", "theirs", "origin", "main")
+        if r.returncode != 0:
+            sh("git", "rebase", "--abort")
+        if sh("git", "push").returncode == 0:
+            print("kaydedildi", flush=True)
+            return
+        time.sleep(4 * (i + 1))
+    print("UYARI: push basarisiz", flush=True)
+
+
+def main():
+    sys.stdout.reconfigure(line_buffering=True)
+    liste = kodlar()
+    print("hisseler:", liste)
+    while True:
+        tr = tr_simdi()
+        bugun = tr.date().isoformat()
+        if tr.weekday() >= 5:
+            print("hafta sonu"); return
+        if (tr.hour, tr.minute) < (9, 55):
+            print("seans acilmadi"); return
+        if (tr.hour, tr.minute) > (18, 25):
+            print("seans kapandi"); return
+        try:
+            onceki = json.load(open("anlik.json", encoding="utf-8"))
+        except Exception:
+            onceki = {}
+        t0 = time.time()
+        g, saat, kay, hata = tur(liste, onceki, bugun)
+        print(tr.strftime("%H:%M"), "alinan %d/%d" % (sum(1 for k in kay if kay[k] != "onceki"), len(liste)), "sure %.0f sn" % (time.time() - t0), "hata:", hata or "-")
+        if g:
+            kaydet({"updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "gunici": g, "saat": saat, "kaynak": kay, "hata": hata})
+        elif not onceki:
+            print("hic veri yok (tatil olabilir)"); return
+        bekle = ARALIK - (time.time() - t0)
+        if time.time() - BASLA + max(bekle, 0) + 60 > SURE:
+            print("calisma suresi doldu; Tetikleyici yenisini baslatir"); return
+        time.sleep(max(bekle, 5))
+
+
+if __name__ == "__main__":
+    main()
