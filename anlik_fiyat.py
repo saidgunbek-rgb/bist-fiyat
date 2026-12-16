@@ -3,14 +3,14 @@
 # icin son fiyati alir ve hemen kaydeder. Liste bist100.json'dan okunur, BIST 100 degisince kendiliginden guncellenir.
 # Kaynak sirasi: 1) Yahoo (query1)  2) Yahoo (query2)  3) TradingView (borsapy) 5 dakikalik mum.
 # Hicbiri gelmezse o hissenin bir onceki anlik degeri (kendi saatiyle) korunur; uydurma deger yazilmaz.
-# Tek calisma en fazla ~27 dakika surer; Tetikleyici her 30 dakikada yenisini baslatir.
+# Tek calisma ~32 dakika surer; Tetikleyici her 30 dakikada yenisini siraya koyar, bosluk kalmaz.
 # Panel hem bu dosyayi hem analiz botunun gunici.json'unu okur, hangisi daha yeniyse onu gosterir (iki bagimsiz yol).
 import json, os, sys, time, datetime, subprocess, urllib.request
 
 TZ = datetime.timedelta(hours=3)
 UA = {"User-Agent": "Mozilla/5.0"}
 ENDEKS = "XU100"
-SURE = int(os.environ.get("ANLIK_SURE_SN", str(27 * 60)))
+SURE = int(os.environ.get("ANLIK_SURE_SN", str(33 * 60)))  # 30 dk aralikli tetiklemeden biraz uzun: siradaki calisma hep hazir bekler
 ARALIK = 300
 BASLA = time.time()
 
@@ -70,7 +70,7 @@ def yahoo(kod, bugun):
             if not fiyat or not zaman:
                 son = "%s: fiyat yok" % host
                 continue
-            t = datetime.datetime.utcfromtimestamp(zaman) + TZ
+            t = datetime.datetime.fromtimestamp(zaman, datetime.timezone.utc).replace(tzinfo=None) + TZ
             if t.date().isoformat() != bugun:
                 son = "%s: bugunun verisi yok (%s)" % (host, t.date())
                 continue
@@ -186,7 +186,12 @@ def main():
         if tr.weekday() >= 5:
             print("hafta sonu"); return
         if (tr.hour, tr.minute) < (9, 55):
-            print("seans acilmadi"); return
+            # Seans 10:00'da acilir: erken baslayan calisma acilisi bekler (ilk fiyat acilistan hemen sonra gelsin)
+            acilis = tr.replace(hour=10, minute=0, second=30, microsecond=0)
+            bek = (acilis - tr).total_seconds()
+            if bek > 25 * 60:
+                print("seans acilmadi"); return
+            print("acilis bekleniyor: %d sn" % bek); time.sleep(bek); continue
         if (tr.hour, tr.minute) > (18, 25):
             print("seans kapandi"); return
         try:
