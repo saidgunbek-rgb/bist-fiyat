@@ -275,16 +275,16 @@ function grafikAcik(){return!!document.querySelector("details[open] .pn.on .anfr
 function hacimYaz(v){return v>=1e6?fx(v/1e6,1)+" mn":fx(v/1e3,0)+" bin"}
 function bugunPane(k,a,H){var cv=LIVE[k],m=H.m,n=m.length,i,vs=0,st1=a&&a.direnc!=null&&a.giris==null;
  if(!cv||!a)return'<div class="bos">Bugünün canlı verisi yok. Piyasa kapalı olabilir ya da veri henüz gelmedi. Son kapanış '+fx(m[n-1][4])+' ('+tr(m[n-1][0])+').</div>';
- for(i=n-20;i<n;i++)vs+=m[i][5];vs/=20;
+ for(i=n-20;i<n;i++)vs+=m[i][5];vs/=20;var pv=m[n-1][5],vp=pv>0&&cv.v>0?cv.v/pv:0;
  var mm=/^(\d+):(\d+)/.exec(cv.saat||""),dk=mm?(+mm[1])*60+(+mm[2]):0,fr=Math.min(1,Math.max(0,(dk-600)/480)),vk=vs>0&&cv.v>0?cv.v/vs:0,tah=fr>=0.6?vk/fr:0,
  ref=st1?a.direnc:a.giris,rl=st1?"Direnç":"Giriş",ust=cv.p>ref,mu=cv.v>0&&vs>0,R;
  if(st1){R=[["Fiyat direncin üstünde","Şimdi "+fx(cv.p)+", direnç "+fx(ref)+" ("+yz(cv.p/ref-1,1)+")",ust],
-  ["Gün içi hacim",mu?("Şimdiye kadar "+hacimYaz(cv.v)+", 20 günlük ortalama "+hacimYaz(vs)+" ("+fx(vk,1)+" kat)"+(tah>0?". Gün sonu tahmini "+fx(tah,1)+" kat (şart: en az 2)":". Gün sonu tahmini 14:45'ten sonra yapılır; bu saatten önce açılış yoğunluğu tahmini şişirir")):"Hacim verisi yok",!mu||tah===0?null:tah>=2],
+  ["Bugünkü işlem hacmi",mu?("Bugün şimdiye kadar: <b>"+hacimYaz(cv.v)+" adet hisse</b><br>Son 20 gün ortalaması: "+hacimYaz(vs)+" → <b>bugün "+fx(vk,1)+" katı</b><br>Son işlem günü ("+tr(m[n-1][0]).slice(0,5)+"): "+hacimYaz(pv)+" → <b>bugün "+fx(vp,1)+" katı</b><br>Şart: gün sonunda 20 gün ortalamasının en az 2 katı. "+(tah>0?"Gün sonu tahmini: "+fx(tah,1)+" kat.":"Tahmin 14:45'ten sonra yapılır; sabah hacim hızlı toplandığı için erken tahmin yanıltır.")):"Hacim verisi yok",!mu||tah===0?null:tah>=2],
   ["Taban korunuyor","Gün içi en düşük "+fx(cv.l)+", taban altı "+fx(a.stop),cv.l>a.stop],
   ["Teyit kapanışta","Kapanış "+fx(ref)+" üstünde ve hacim 2 kat olursa hisse yarın sabah 2. aşamaya geçer",false]]}
  else{R=[["Fiyat girişin üstünde","Şimdi "+fx(cv.p)+", giriş "+fx(ref)+" ("+yz(cv.p/ref-1,1)+")",ust],
   ["Stop korunuyor","Gün içi en düşük "+fx(cv.l)+", stop "+fx(a.stop),cv.l>a.stop],
-  ["Gün içi hacim",mu?("Şimdiye kadar "+hacimYaz(cv.v)+" ("+fx(vk,1)+" kat)"+(tah>0?", gün sonu tahmini "+fx(tah,1)+" kat":"")):"Hacim verisi yok",null]]}
+  ["Bugünkü işlem hacmi",mu?("Bugün şimdiye kadar: <b>"+hacimYaz(cv.v)+" adet hisse</b><br>Son 20 gün ortalaması: "+hacimYaz(vs)+" → <b>bugün "+fx(vk,1)+" katı</b><br>Son işlem günü ("+tr(m[n-1][0]).slice(0,5)+"): "+hacimYaz(pv)+" → <b>bugün "+fx(vp,1)+" katı</b>"):"Hacim verisi yok",null]]}
  var l=R.map(function(r,q){var inf=r[2]===null||(st1&&q===3);return'<div style="display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--ln)"><b class="'+(inf?"":(r[2]?"pos":"neg"))+'" style="width:16px;text-align:center">'+(inf?"•":(r[2]?"✓":"✗"))+'</b><div><div style="font-size:13px;font-weight:600">'+r[0]+'</div><div class="nt" style="margin:1px 0 0">'+r[1]+'</div></div></div>'}).join("");
  return'<div class="tg"><div><span>Açılış</span><b>'+fx(cv.o)+'</b></div><div><span>Şimdi</span><b>'+fx(cv.p)+'</b></div><div><span>En yüksek</span><b class="pos">'+fx(cv.h)+'</b></div><div><span>En düşük</span><b class="neg">'+fx(cv.l)+'</b></div></div>'+l+'<div class="nt">canlı '+esc(cv.saat||"")+' · yaklaşık 15 dk gecikmeli. Gün sonu hacim tahmini 14:45 sonrasında, seansın geçen kısmına oranlanarak yapılır (10:00–18:00). Karar kapanışa göredir.</div>'}
 function sekSar(h,k,H,a){var i=h.indexOf('<div class="ic">'),e=h.lastIndexOf('</div></details></div>');if(i<0||e<0)return h;i+=16;var t=TABSEC[k]||"d",b=function(p,ad){return'<button type="button" data-p="'+p+'" data-k="'+esc(k)+'"'+(t===p?' class="on"':'')+'>'+ad+'</button>'};
