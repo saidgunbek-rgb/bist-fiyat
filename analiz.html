@@ -548,7 +548,7 @@ function maliyet(k){var z={q:0,c:0};try{var o=JSON.parse(localStorage.getItem("b
    Yon tahmini YAPILMAZ. Her gostergenin bugunku durumu yazilir ve yanina, ayni durumun gecmis 5 yilda bu sayfadaki
    tum hisselerde (sadece o gune kadarki veriyle) gorulmesinden sonra fiyatin ne yaptigi eklenir.
    Boylece hangi sinyalin gecmiste ise yaradigi, hangisinin yaramadigi rakamla gorulur. */
-var TEST=null;
+var TEST=null,TKEY="";
 function durumlar(d,I,n,vp){var c=d[n][4],E=I.ema,o={},i,e2=E[(window.PAR||{}).es||200][n],e5=E[(window.PAR||{}).ef||50][n];
   if(e2!=null&&e5!=null)o[c>=e2?(e5>=e2?"tr_yuk":"tr_top"):(e5>=e2?"tr_zay":"tr_dus")]=1;
   if(I.styon[n]!=null)o[I.styon[n]===1?"st_yuk":"st_dus"]=1;
@@ -573,10 +573,10 @@ var ESIK_OLAY=5,ESIK_GUN=30,ROB=null;
 /* Ayar dayanikliligi: yesil sinyal RSI 9/21, Supertrend 7-2/14-3, EMA 150/250 ayarlarinda da yesil kaliyor mu? Arka planda, parca parca hesaplanir. */
 function dayanikTest(){var V=[{rsi:9},{rsi:21},{st:1,stp:7,stm:2},{st:1,stp:14,stm:3},{es:150},{es:250}],R=[],i=0,FM={rsi:[0,1,["rsi70","rsi30","rsi_n"]],st:[2,3,["st_yuk","st_dus"]],tr:[4,5,["tr_yuk","tr_top","tr_zay","tr_dus"]]};
   function gr(T,k,a){var h=T&&T.h[k],x=h&&h.d[a];return !!(x&&h.taban&&yeterli(x)&&(x.yuk-h.taban.yuk)*100>=5);}
-  function adim(){if(i>=V.length){var O={};for(var k in TEST.h){O[k]={};for(var f in FM){FM[f][2].forEach(function(a){if(gr(TEST,k,a))O[k][a]=(gr(R[FM[f][0]],k,a)&&gr(R[FM[f][1]],k,a))?1:0;});}}ROB=O;try{ciz();}catch(e){}return;}
-    window.PAR=V[i];try{R.push(gecmisTest());}catch(e){R.push(null);}window.PAR=null;i++;setTimeout(adim,40);}
+  function adim(){if(i>=V.length){var O={};for(var k in TEST.h){O[k]={};for(var f in FM){FM[f][2].forEach(function(a){if(gr(TEST,k,a))O[k][a]=(gr(R[FM[f][0]],k,a)&&gr(R[FM[f][1]],k,a))?1:0;});}}ROB=O;try{localStorage.setItem("his-test",JSON.stringify({a:TKEY,t:TEST,r:ROB}));}catch(e){}try{ciz();}catch(e){}return;}
+    gecmisAsenk(V[i],function(r){R.push(r);i++;setTimeout(adim,40)});}
   setTimeout(adim,400);}
-function gecmisTest(){var T={h:{},genel:null},G={taban:[],d:{},run:{},bolge:{b:0,f:0,s:0},rast:{b:0,f:0,s:0},risk:[],riskDus:[]},k;
+function* gecmisG(){var TT=performance.now(),T={h:{},genel:null},G={taban:[],d:{},run:{},bolge:{b:0,f:0,s:0},rast:{b:0,f:0,s:0},risk:[],riskDus:[]},k;
   function oz(a){if(!a||!a.length)return null;return{n:a.length,ort:a.reduce(function(x,y){return x+y;},0)/a.length,yuk:a.filter(function(x){return x>0;}).length/a.length};}
   function bolge(d,n,st,h,kv){var son=Math.min(d.length-1,n+63);for(var j=n;j<=son;j++){if(d[j][3]<=st){kv.f++;return;}if(j>n&&d[j][2]>=h){kv.b++;return;}}kv.s++;}
   function bitir(R){var o={taban:oz(R.taban),d:{},bolge:R.bolge,rast:R.rast,risk:oz(R.risk),riskDus:R.riskDus.length?R.riskDus.reduce(function(x,y){return x+y;},0)/R.riskDus.length:null};
@@ -584,7 +584,7 @@ function gecmisTest(){var T={h:{},genel:null},G={taban:[],d:{},run:{},bolge:{b:0
   for(k in H.stocks){if(ENDK(k))continue;var G0=G;if(ALTN(k))G={taban:[],d:{},run:{},bolge:{b:0,f:0,s:0},rast:{b:0,f:0,s:0},risk:[],riskDus:[]};
     var d=ALTN(k)?H.stocks[k].d.map(function(r){return[r[0],r[1],r[2],r[3],r[4],1];}):H.stocks[k].d;if(d.length<330){G=G0;continue;}var I=hesapla(d),onc=null,oncD={},bB=-99,bR=-99,bS=-99;
     var R={taban:[],d:{},run:{},bolge:{b:0,f:0,s:0},rast:{b:0,f:0,s:0},risk:[],riskDus:[]};
-    for(var n=260;n+63<d.length;n++){var f=d[n+63][4]/d[n][4]-1,sv=seviyeler(d,I,n),o=durumlar(d,I,n,sv.VP);R.taban.push(f);G.taban.push(f);
+    for(var n=260;n+63<d.length;n++){if(performance.now()-TT>14){yield;TT=performance.now();}var f=d[n+63][4]/d[n][4]-1,sv=seviyeler(d,I,n),o=durumlar(d,I,n,sv.VP);R.taban.push(f);G.taban.push(f);
       for(var a in o){(R.d[a]=R.d[a]||[]).push(f);(G.d[a]=G.d[a]||[]).push(f);if(!oncD[a]){R.run[a]=(R.run[a]||0)+1;G.run[a]=(G.run[a]||0)+1;}}
       if(onc){if(onc.alim&&n-bB>20&&d[n-1][3]>onc.alim[1]&&d[n][3]<=onc.alim[1]){bB=n;bolge(d,n,onc.stopA,onc.h1,R.bolge);bolge(d,n,onc.stopA,onc.h1,G.bolge);}
         if(onc.alim&&n-bR>20){bR=n;var c0=d[n][1],m=(onc.alim[0]+onc.alim[1])/2;bolge(d,n,c0-(m-onc.stopA),c0+(onc.h1-m),R.rast);bolge(d,n,c0-(m-onc.stopA),c0+(onc.h1-m),G.rast);}
@@ -592,6 +592,8 @@ function gecmisTest(){var T={h:{},genel:null},G={taban:[],d:{},run:{},bolge:{b:0
       onc=sv;oncD=o;}
     T.h[k]=bitir(R);T.h[k].yil=((d.length-260)/250);G=G0;}
   T.genel=bitir(G);T.hisse=Object.keys(T.h).filter(function(k){return !ALTN(k);}).length;return T;}
+/* Gecmis test hisse hisse, aralarinda ekrana nefes aldirarak calisir (sayfa donmaz). PAR sadece hesap sirasinda atanir. */
+function gecmisAsenk(par,cb){var g=gecmisG();(function s(){var r;try{window.PAR=par||null;r=g.next()}catch(e){window.PAR=null;cb(null);return}window.PAR=null;if(r.done)cb(r.value);else setTimeout(s,0)})()}
 function yeterli(s){return s&&s.olay>=ESIK_OLAY&&s.n>=ESIK_GUN;}
 /* hisse sonucu: tabandan (ayni hissenin tum gunleri) 5 puan farkliysa olumlu/olumsuz */
 function sonuc(ad){if(!TEST||!ad)return null;var H_=TEST.h[SEC];if(!H_)return null;var s=H_.d[ad],t=H_.taban;
@@ -1288,7 +1290,7 @@ function baslat(j){/* KTLEV (11.12.2026): BIST 100 hisse analizi listesinde gost
   else if(j.updated){var gun=(Date.now()-new Date(j.updated+"T19:00:00+03:00").getTime())/864e5;if(gun>4)document.getElementById("uyari").innerHTML='<div class="warn">Analiz verisi '+trD(j.updated)+' tarihli. Otomatik güncelleme birkaç gündür çalışmamış olabilir.</div>';}
   document.getElementById("kaynak").innerHTML=j.taslak?"":"Veri: "+trD(j.updated)+" kapanışı · Her günün kapanışı üç kaynakla (Yahoo, borsapy, İş Yatırım) karşılaştırılır. Kaynaklar tutmadığında doğru değer, İş Yatırım'ın temettü düzeltme çarpanı çevredeki doğrulanmış günlerden hesaplanarak bulunur; uydurma değer yazılmaz. Sadece borsanın kapalı olduğu günler grafikte yoktur. Göstergeler TradingView'deki formüllerle bu sayfada hesaplanır.";
   sec(SEC&&j.stocks[SEC]?SEC:ks[0]);setTimeout(panelHaber,30);if(ALTMOD&&!FONMOD)setTimeout(oranCiz,40);
-  setTimeout(function(){try{TEST=gecmisTest();}catch(e){TEST=null;}degerlendir();if(TEST)dayanikTest();try{ciz();}catch(e){}},60);}
+  setTimeout(function(){TKEY="v1|"+(H.updatedAt||H.updated||"")+"|"+Object.keys(H.stocks).length+"|"+(ALTMOD?"a":"")+(FONMOD?"f":"");var c0=null;try{c0=JSON.parse(localStorage.getItem("his-test")||"null");}catch(e){}if(c0&&c0.a===TKEY&&c0.t&&c0.r){TEST=c0.t;ROB=c0.r;degerlendir();try{ciz();}catch(e){}return;}gecmisAsenk(null,function(r){TEST=r;degerlendir();if(TEST)dayanikTest();try{ciz();}catch(e){}})},60);}
 /* 13.12.2026: once GitHub ham adresi denenir; 2,5 sn icinde gelmezse (bazi baglantilarda ham adres cok yavas ya da kapali) site adresi de baslatilir, hangisi once gelirse o kullanilir. */
 function yukle(u,yerel){return new Promise(function(ok,no){var bitti=0,bas=0,hr=0,hy=0,tm;function al(x){return fetch(x,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();});}
   function son(j){if(!bitti){bitti=1;clearTimeout(tm);ok(j);}}
