@@ -9,7 +9,7 @@ h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f09
 body.fr h1{display:none}body.fr{padding-top:4px}
 .sub{font-size:12.5px;color:var(--mut);margin-bottom:12px;line-height:1.5}
 .uy{border-radius:12px;padding:8px 12px;font-size:12.5px;margin:0 0 10px;line-height:1.5}
-.uy.y{background:#3a3414;border:1px solid var(--y);color:var(--y)}.uy.k{background:#3a1c1c;border:1px solid var(--r);color:#fca5a5}
+.uy.n{background:#1b2338;border:1px solid #334155;color:#cbd5e1}.uy.y{background:#3a3414;border:1px solid var(--y);color:var(--y)}.uy.k{background:#3a1c1c;border:1px solid var(--r);color:#fca5a5}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px}
 .card h2{font-size:15.5px;margin:0 0 4px}.ks{font-size:12.3px;color:var(--mut);line-height:1.5;margin:0 0 8px}
 .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.tk{font-size:18px;font-weight:700}.ad{font-size:12px;color:var(--mut);margin-top:1px}
@@ -339,8 +339,9 @@ function testKart(T,ilk,son,hisse,T1,T2){var o=testOzet(T),p=function(x){return 
  +'<b>"İkisi de olmadı":</b> '+KURAL.tut+' işlem gününde ne stopa ne hedefe değen işlemler. Bunlar o günün kapanışında satılmış sayıldı.<br>'
  +'<b>"İşlem başı":</b> her işlemde 1.000 TL riske girdiysen (yani stop olursa 1.000 TL kaybedecek şekilde alım yaptıysan) işlem başına ortalama kâr ya da zarar.</div></details>'
  +'<div class="nt">Dikkat: İkisi de olmayan işlemler sonucu olduğundan iyi gösterebilir, çünkü TL fiyatlar enflasyonla yükselir. Aynı gün hem stop hem hedef görülürse stop sayıldı. Yalnızca bugünkü listedeki hisseler test edildi; listeden çıkmış hisseler yok. Geçmiş sonuç gelecek için garanti değildir.</div></div></details></div>'}
-function ciz(d,yedek,cz){if(cz&&grafikAcik()){BEKLE=true;return}var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],TD=[],HZ=[],T=[],T1=[],T2=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="",ekSay=0,ekEski=0,acik=openKeys();
- Object.keys(d.stocks).forEach(function(k){var v=d.stocks[k],m=v&&v.d;if(!m||m.length<150){if(!v||!v.ek)bos++;return}if(v.son!==upd||m[m.length-1][0]!==upd){if(v.ek)ekEski++;else eski++;return}say++;if(v.ek)ekSay++;if(m[0][0]<ilk)ilk=m[0][0];
+function oncekiGun(t){var d=new Date(t+"T12:00:00Z");do{d.setUTCDate(d.getUTCDate()-1)}while(d.getUTCDay()===0||d.getUTCDay()===6);return d.toISOString().slice(0,10)}
+function ciz(d,yedek,cz){if(cz&&grafikAcik()){BEKLE=true;return}var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],TD=[],HZ=[],T=[],T1=[],T2=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="",ekSay=0,ekEski=0,ekGec="",acik=openKeys();
+ Object.keys(d.stocks).forEach(function(k){var v=d.stocks[k],m=v&&v.d;if(!m||m.length<150){if(!v||!v.ek)bos++;return}var sg=m[m.length-1][0];if(v.son!==upd||sg!==upd){if(v.ek&&v.son===sg&&sg===oncekiGun(upd)){ekGec=sg}else{if(v.ek)ekEski++;else eski++;return}}say++;if(v.ek)ekSay++;if(m[0][0]<ilk)ilk=m[0][0];
   var H=hazirla(m);var n=m.length,bul=null,q,i;
   for(i=n-1;i>=n-1-KURAL.yasMax&&!bul;i--){var s=sinyalP(H,i,P_SIKI);if(s){s.k=k;s.yas=n-1-i;bul=s}}
   if(bul){var gec=false;for(q=bul.i+1;q<n;q++){if(m[q][3]<=bul.stop||m[q][4]<H.e20[q]){gec=true;break}}if(!gec)L.push({a:bul,H:H,ad:v.ad||ad[k]||"",ek:!!v.ek})}
@@ -348,6 +349,7 @@ function ciz(d,yedek,cz){if(cz&&grafikAcik()){BEKLE=true;return}var kok=document
   if(tb&&!bul){var sn=m[n-1][4],ok=sn>H.e50[n-1]&&sn>tb.giris;if(ok)for(q=tb.i+1;q<n;q++)if(m[q][3]<=tb.stop){ok=false;break}if(ok)TD.push({a:tb,H:H,ad:v.ad||ad[k]||"",ek:!!v.ek})}
   if(!bul&&!tb){var hz=hazirlik(H);if(hz){hz.k=k;var cv=LIVE[k];if(cv){hz.canli=cv;hz.son=cv.p;hz.dirU=hz.direnc/cv.p-1;hz.risk=1-hz.stop/cv.p}HZ.push({H:H,a:hz,ad:v.ad||ad[k]||"",ek:!!v.ek})}}});
  if(upd<bek&&!yedek)u+='<div class="uy y">Veri güncel değil: son kapanış verisi '+esc(tarihTr(upd))+'. Daha yeni kapanış henüz gelmedi (resmi tatilse normaldir). Sonuçlar bu tarihe göredir.</div>';
+ if(ekGec)u+='<div class="uy n">Ek hisseler (BIST 100 dışı) '+ekGec.slice(8,10)+'.'+ekGec.slice(5,7)+'.'+ekGec.slice(0,4)+' kapanışına göre taranıyor; yeni veri gelince kendiliğinden güncellenir.</div>';
  if(eski)u+='<div class="uy y">'+eski+' hissenin verisi bu tarihte değil, bu hisseler taranmadı.</div>';
  if(d.kismi)u+='<div class="uy y">Veri dosyası kısmi güncellenmiş; eksik hisseler olabilir.</div>';
  uy.innerHTML=u;document.getElementById("alt").textContent=(d.ekn?"BIST 100 + ek hisseler":"BIST 100")+" · taranan "+say+" hisse"+(d.ekn?" (ek: "+ekSay+"/"+d.ekn+")":"")+" · veri tarihi "+upd.slice(8,10)+"."+upd.slice(5,7)+"."+upd.slice(0,4)+(yedek?" · güncelleniyor…":"");
