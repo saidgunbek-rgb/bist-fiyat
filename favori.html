@@ -107,6 +107,20 @@ function iste(s){if(s.iste)return;s.iste=true;if(s.key)idbAl(s.key).then(functio
 function yenile(){Object.keys(S).forEach(function(k){var s=S[k];if(s.iste&&(s.n>12||!s.veri||s.yedek)){s.n=0;dene(s)}})}
 window.addEventListener("online",yenile);document.addEventListener("visibilitychange",function(){if(!document.hidden)yenile()});
 function gerek(t){if(t==="h"){iste(S.b100)}else if(t==="f"){iste(S.fa);iste(S.nf);iste(S.nfa);iste(S.bs);iste(S.ps);iste(S.bd);iste(S.pd)}else{iste(S.al);iste(S.en)}}
+
+/* 17.12.2026 Canli fiyat: uc bagimsiz kaynak (anlik.json botu, gunici.json botu, Cloudflare Worker). Her hisse icin en yeni olan kullanilir.
+   Hepsi ayni anda gelmezse son kapanis tarihiyle gosterilir (yanlis deger gosterilmez). Piyasa acikken 2 dk'da bir yenilenir. */
+var CF={},CFT=null,CFK=function(){return[]},CFCB=function(){};
+function cfAcik(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var d=(+o.hour)*60+(+o.minute);return o.weekday!=="Sat"&&o.weekday!=="Sun"&&d>=590&&d<=1140}catch(e){return true}}
+function cfEkle(j){if(!j||!j.gunici)return false;var ch=false,k;for(k in j.gunici){var g=j.gunici[k];if(!g||!(g[4]>0)||!g[0])continue;var s=(j.saat&&j.saat[k])||"",o=CF[k];if(!o||g[0]>o.g[0]||(g[0]===o.g[0]&&s>o.s)){CF[k]={g:g,s:s};ch=true}}return ch}
+function cfAl(){clearTimeout(CFT);var R="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",ks=[],P=[],i,deg=false;try{ks=CFK()||[]}catch(e){}
+ function al(u){var ac=window.AbortController?new AbortController():null,zt=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},9000);
+  return fetch(u,{cache:"no-store",signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){clearTimeout(zt);if(cfEkle(j)){deg=true;try{CFCB()}catch(e){}}},function(){clearTimeout(zt)})}
+ P.push(al(R+"anlik.json?t="+Date.now()));P.push(al(R+"gunici.json?t="+Date.now()));
+ for(i=0;i<ks.length;i+=40)P.push(al("https://gnbk-anlik.saidgunbek.workers.dev/?s="+ks.slice(i,i+40).join(",")+"&t="+Date.now()));
+ Promise.all(P).then(function(){if(cfAcik())CFT=setTimeout(cfAl,120000)})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&cfAcik())cfAl()});window.addEventListener("online",function(){cfAl()});
+CFK=function(){return favOku().filter(function(f){return f.t==="h"}).map(function(f){return f.k})};CFCB=function(){ciz()};setTimeout(cfAl,300);
 /* ---- bir favorinin verisini hazırla ---- */
 function hisse(k){var b=S.b100.veri,v=b&&b.stocks&&b.stocks[k],ek=false,e=null;
  if(!v||!v.d)return null;var ad=v.ad||(b&&b.adlar&&b.adlar[k])||(e&&e.adlar&&e.adlar[k])||"";return{ser:v.d.map(function(r){return r[4]}),tar:v.d.map(function(r){return r[0]}),m:v.d,ad:ad,ek:ek,upd:b&&b.updated}}
@@ -135,11 +149,39 @@ function mum(m,en,nn){var N=nn||60,all=m.map(function(r){return r[4]}),e20=emaDi
   L.push((x).toFixed(1)+","+y(e[i]).toFixed(1))}
  return'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block">'+g+'<polyline fill="none" stroke="#facc15" stroke-width="1.3" points="'+L.join(" ")+'"/>'+vg+'</svg>'+zaman(o)}
 function zaman(o){var n=o.length,ix=[0,Math.round((n-1)/3),Math.round((n-1)*2/3),n-1],h='';ix.forEach(function(i){var t=String(o[i][0]).split("-");h+='<span>'+t[2]+'.'+t[1]+'</span>'});return'<div class="zm">'+h+'</div>'}
-function donusDurum(d){var m=d.m,n=m.length;if(n<150)return'<i>Dönüş: veri kısa</i>';if(!d.upd||m[n-1][0]!==d.upd)return'<i>Dönüş: veri güncel değil</i>';
- var H=hazirla(m);for(var i=n-1;i>=n-1-KURAL.yasMax;i--){var s=sinyal(H,i);if(s){for(var q=i+1;q<n;q++)if(m[q][3]<=s.stop||m[q][2]>=s.hedef)return'<i>Dönüş: sinyal yok</i>';
-  var yas=n-1-i,son=m[n-1][4],et=yas===0?"Yeni":(son>=s.giris?"Teyitli":"Geri çekildi"),sn=yas===0?"yn":(son>=s.giris?"tt":"gc");
-  return'<i class="'+sn+'">Dönüş: '+et+'</i><i>Giriş '+fx(s.giris)+' · Stop '+fx(s.stop)+' · Hedef '+fx(s.hedef)+'</i>'}}
- return'<i>Dönüş: sinyal yok</i>'}
+var P_SIKI={pen:40,dusus:0.25,yakin:0.03,aralik:5,hacim:2,govde:1.0,ust:0.7,minR:0.03,maxR:0.12,tampon:0.1};
+var P_GENIS={pen:40,dusus:0.15,yakin:0.03,aralik:5,hacim:1.5,govde:1.0,ust:0.7,minR:0.03,maxR:0.12,tampon:0.1};
+function sinyalP(H,i,P){var m=H.m,K=KURAL;if(i<105||i>=m.length)return null;
+ var t=m[i],o=t[1],h=t[2],l=t[3],c=t[4],v=t[5],a=H.atr[i-1],k;if(!a||!(c>o))return null;
+ if(c-o<P.govde*a||h-l<=0||(c-l)/(h-l)<P.ust||c<=H.e20[i])return null;
+ var vs=0;for(k=i-20;k<i;k++)vs+=m[k][5];vs/=20;if(!(vs>0)||v<P.hacim*vs)return null;
+ var j=-1,jl=Infinity;for(k=i-P.pen;k<i;k++)if(m[k][3]<jl){jl=m[k][3];j=k}
+ if(m[j][4]>=H.e50[j])return null;
+ var mx=0;for(k=j-P.pen;k<=j;k++)mx=Math.max(mx,m[k][2]);if(1-jl/mx<P.dusus)return null;
+ var d2=-1;for(k=i-P.pen;k<i;k++){if(Math.abs(k-j)>=P.aralik&&m[k][3]<=jl*(1+P.yakin)){d2=k;break}}if(d2<0)return null;
+ var b=Math.min(j,d2),tp=0;for(k=b;k<i;k++)tp=Math.max(tp,m[k][2]);if(c<=tp)return null;
+ for(k=i-60;k<=i;k++)if(Math.abs(m[k][4]/m[k-1][4]-1)>K.sicrama)return null;
+ var lo=Infinity;for(k=b;k<=i;k++)lo=Math.min(lo,m[k][3]);var stop=lo-P.tampon*a,r=(c-stop)/c;if(r<P.minR||r>P.maxR)return null;
+ return{i:i,tarih:t[0],giris:c,stop:stop,risk:r,dip:j,dip2:d2,dipTarih:m[j][0],dip2Tarih:m[d2][0],direnc:tp,hacimKat:v/vs,dusus:1-jl/mx,dipFiyat:jl,P:P}}
+function hazirlik(H){var m=H.m,n=m.length,c=m[n-1][4],j=-1,jl=Infinity,k;
+ for(k=n-40;k<n;k++)if(m[k][3]<jl){jl=m[k][3];j=k}
+ if(j>n-2||m[j][4]>=H.e50[j])return null;
+ var mx=0;for(k=j-40;k<=j;k++)mx=Math.max(mx,m[k][2]);var dus=1-jl/mx;if(dus<0.25)return null;
+ var d2=-1;for(k=n-40;k<n;k++){if(Math.abs(k-j)>=5&&m[k][3]<=jl*1.03){d2=k;break}}if(d2<0)return null;
+ var b=Math.min(j,d2),tp=0;for(k=b;k<n-1;k++)tp=Math.max(tp,m[k][2]);if(c>tp)return null;
+ for(k=n-60;k<n;k++)if(Math.abs(m[k][4]/m[k-1][4]-1)>KURAL.sicrama)return null;
+ var stop=jl-0.1*H.atr[n-2],dr=tp/c-1,rs=1-stop/c;if(dr>0.12||rs<0.03||rs>0.12)return null;
+ var vs=0;for(k=n-21;k<n-1;k++)vs+=m[k][5];vs/=20;
+ return{k:null,son:c,stop:stop,risk:rs,direnc:tp,dirU:dr,dip:j,dip2:d2,dipTarih:m[j][0],dip2Tarih:m[d2][0],dusus:dus,hacimKat:vs>0?m[n-1][5]/vs:0}}
+/* 17.12.2026 Donus durumu, Donus sayfasiyla ayni uc asama (kapanis verisiyle) */
+function donusDurum(d){var m=d.m,n=m.length,i,q;if(n<150)return'<i>Dönüş: veri kısa</i>';if(!d.upd||m[n-1][0]!==d.upd)return'<i>Dönüş: veri güncel değil</i>';
+ var H=hazirla(m),bul=null,tb=null;
+ for(i=n-1;i>=n-1-KURAL.yasMax&&!bul;i--){var s=sinyalP(H,i,P_SIKI);if(s){var gec=false;for(q=s.i+1;q<n;q++)if(m[q][3]<=s.stop||m[q][4]<H.e20[q]){gec=true;break}if(!gec)bul=s;else break}}
+ if(bul)return'<i class="yn">Dönüş: 2 · yeni dönüş</i><i>Giriş '+fx(bul.giris)+' · Stop '+fx(bul.stop)+'</i>';
+ for(i=n-120;i<n-1-KURAL.yasMax&&!tb;i++){var s2=sinyalP(H,i,P_GENIS);if(s2)tb=s2}
+ if(tb){var sn=m[n-1][4],ok=sn>H.e50[n-1]&&sn>tb.giris;if(ok)for(q=tb.i+1;q<n;q++)if(m[q][3]<=tb.stop){ok=false;break}if(ok)return'<i class="tt">Dönüş: 3 · trendde</i><i>Giriş '+fx(tb.giris)+' · Stop '+fx(tb.stop)+'</i>'}
+ var z=hazirlik(H);if(z)return'<i class="gc">Dönüş: 1 · dipte destek</i><i>Direnç '+fx(z.direnc)+' · Taban altı '+fx(z.stop)+'</i>';
+ return'<i>Dönüş: aşamada değil</i>'}
 var TUR={h:"Hisse",f:"Fon",a:"Altın"};
 function linkler(f,d){var c=encodeURIComponent(f.k),L=[];
  if(f.t==='h'){L.push(['📋 Hisse analizi','analiz.html?k=hisse&s='+c])}
@@ -152,11 +194,12 @@ function satir(f){var d=veri(f),ad=f.k,tur='<span class="tp">'+TUR[f.t]+'</span>
   return'<div class="card fv"><div class="fh"><div class="fl"><b class="tk">'+esc(f.k)+'</b>'+tur+'<div class="nm">'+(bekle?"Veri yükleniyor…":"Veri şu an alınamadı, kendiliğinden denenecek")+'</div></div></div><div class="fc"><span class="sp"></span><button class="x" data-k="'+esc(f.k)+'" data-t="'+f.t+'" type="button">Kaldır</button></div></div>'}
  var n=d.ser.length,son=d.ser[n-1],on=d.ser[n-2],ch=on?son/on-1:0,i3=Math.max(0,n-64),m3=d.ser[i3]?son/d.ser[i3]-1:0,fiyat=son,dt=tr(d.tar[n-1]);
  if(f.t==="a"&&d.enpara){fiyat=d.enpara.alis;dt="Enpara alış"+(d.enpara.saat&&d.enpara.zaman?" "+tr(String(d.enpara.zaman).slice(0,10))+" "+d.enpara.saat:"")}
+ var cv=f.t==="h"&&CF[f.k]&&CF[f.k].g[0]>d.tar[n-1]?CF[f.k]:null,mm=d.m;if(cv){fiyat=cv.g[4];ch=fiyat/son-1;m3=d.ser[i3]?fiyat/d.ser[i3]-1:0;dt="canlı "+(cv.s||"")+" · ~15 dk gecikmeli";mm=d.m.concat([cv.g])}
  var dec=f.t==="f"?4:2,chip="";
  if(f.t==="h")chip=donusDurum(d)+(d.ek?'<i>BIST 100 dışı</i>':'');
  return'<div class="card fv"><div class="fh"><div class="fl"><b class="tk">'+esc(f.k)+'</b>'+tur+'<div class="nm">'+esc(d.ad||"")+'</div></div>'
   +'<div class="fr2"><div class="px">'+fx(fiyat,dec)+'</div><div class="chg '+(ch>=0?"pos":"neg")+'">'+pc(ch,2)+'</div><div class="dt">'+esc(dt)+'</div><div class="dt">3 ay <b class="'+(m3>=0?"pos":"neg")+'">'+pc(m3,1)+'</b></div></div></div>'
-  +'<div class="fb">'+((d.m&&d.m.length>20)?mum(d.m)+'<div class="dt" style="text-align:right;font-size:11px">günlük mum</div>':(d.hf&&d.hf.length>12)?mum(d.hf,4,30)+'<div class="dt" style="text-align:right;font-size:11px">haftalık mum</div>':spark(d.ser))+'</div>'
+  +'<div class="fb">'+((d.m&&d.m.length>20)?mum(mm)+'<div class="dt" style="text-align:right;font-size:11px">günlük mum</div>':(d.hf&&d.hf.length>12)?mum(d.hf,4,30)+'<div class="dt" style="text-align:right;font-size:11px">haftalık mum</div>':spark(d.ser))+'</div>'
   +linkler(f,d)+'<div class="fc">'+chip+'<span class="sp"></span><button class="x" data-k="'+esc(f.k)+'" data-t="'+f.t+'" type="button">Kaldır</button></div></div>'}
 var TM=null;
 function boyla(){clearTimeout(TM);TM=setTimeout(function(){if(!FR)return;try{parent.postMessage({favH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},60)}
@@ -167,7 +210,7 @@ function ciz(){var a=favOku(),h="";
  else a.forEach(function(f){h+=satir(f)});
  $("liste").innerHTML=h;
  var hv=a.some(function(f){return f.t==="h"}),ek=[];
- $("nt").innerHTML='Fiyat, son kayıtlı kapanıştır (tarih satırda yazar); gün içi canlı fiyat değildir. Gram altın/gümüşte fiyat Enpara alış fiyatıdır, değişim piyasa serisinden gelir. Dönüş durumu yalnızca hisselerde hesaplanır; fonlarda ve altında hacim/mum verisi olmadığı için uygulanmaz. Favorilerin bu cihazda saklanır.';
+ $("nt").innerHTML='Hisselerde piyasa açıkken fiyat canlıdır (yaklaşık 15 dk gecikmeli, satırda saat yazar); değişim dünkü kapanışa göredir. Piyasa kapalıyken son kapanış gösterilir (tarih satırda yazar). Gram altın/gümüşte fiyat Enpara alış fiyatıdır, değişim piyasa serisinden gelir. Dönüş durumu (Dönüş sayfasındaki üç aşama) yalnızca hisselerde, kapanış verisiyle hesaplanır; fonlarda ve altında hacim/mum verisi olmadığı için uygulanmaz. Favorilerin bu cihazda saklanır.';
  sonucCiz();boyla()}
 /* ---- ekle paneli ---- */
 var TIP="h";
