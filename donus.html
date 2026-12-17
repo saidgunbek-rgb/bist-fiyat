@@ -173,7 +173,7 @@ function cfAl(){clearTimeout(CFT);var R="https://raw.githubusercontent.com/saidg
  Promise.all(P).then(function(){if(cfAcik())CFT=setTimeout(cfAl,120000)})}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&cfAcik())cfAl()});window.addEventListener("online",function(){cfAl()});
 CFK=function(){return CANLIK};
-CFCB=function(){var ch=false,k;for(k in CF){var c=CF[k];if(!(c.g[0]>SON_UPD))continue;var o=LIVE[k],n={p:c.g[4],o:c.g[1],h:c.g[2],l:c.g[3],v:c.g[5],g:c.g,saat:c.s};if(!o||o.p!==n.p||o.saat!==n.saat||o.h!==n.h||o.l!==n.l){LIVE[k]=n;ch=true}}if(ch&&BD)ciz(birles(BD,EK),BDY,true)};
+CFCB=function(){var ch=false,k;for(k in CF){var c=CF[k];if(!(c.g[0]>(SONG[k]||SON_UPD)))continue;var o=LIVE[k],n={p:c.g[4],o:c.g[1],h:c.g[2],l:c.g[3],v:c.g[5],g:c.g,saat:c.s};if(!o||o.p!==n.p||o.saat!==n.saat||o.h!==n.h||o.l!==n.l){LIVE[k]=n;ch=true}}if(ch&&BD)ciz(birles(BD,EK),BDY,true)};
 function canliYukle(){cfAl()}
 /* Asama 1: dipte destek arayanlar (henuz kirilim yok) */
 function hazirlik(H){var m=H.m,n=m.length,c=m[n-1][4],j=-1,jl=Infinity,k;
@@ -339,9 +339,10 @@ function testKart(T,ilk,son,hisse,T1,T2){var o=testOzet(T),p=function(x){return 
  +'<b>"İkisi de olmadı":</b> '+KURAL.tut+' işlem gününde ne stopa ne hedefe değen işlemler. Bunlar o günün kapanışında satılmış sayıldı.<br>'
  +'<b>"İşlem başı":</b> her işlemde 1.000 TL riske girdiysen (yani stop olursa 1.000 TL kaybedecek şekilde alım yaptıysan) işlem başına ortalama kâr ya da zarar.</div></details>'
  +'<div class="nt">Dikkat: İkisi de olmayan işlemler sonucu olduğundan iyi gösterebilir, çünkü TL fiyatlar enflasyonla yükselir. Aynı gün hem stop hem hedef görülürse stop sayıldı. Yalnızca bugünkü listedeki hisseler test edildi; listeden çıkmış hisseler yok. Geçmiş sonuç gelecek için garanti değildir.</div></div></details></div>'}
+var SONG={};
 function oncekiGun(t){var d=new Date(t+"T12:00:00Z");do{d.setUTCDate(d.getUTCDate()-1)}while(d.getUTCDay()===0||d.getUTCDay()===6);return d.toISOString().slice(0,10)}
 function ciz(d,yedek,cz){if(cz&&grafikAcik()){BEKLE=true;return}var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],TD=[],HZ=[],T=[],T1=[],T2=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="",ekSay=0,ekEski=0,ekGec="",acik=openKeys();
- Object.keys(d.stocks).forEach(function(k){var v=d.stocks[k],m=v&&v.d;if(!m||m.length<150){if(!v||!v.ek)bos++;return}var sg=m[m.length-1][0];if(v.son!==upd||sg!==upd){if(v.ek&&v.son===sg&&sg===oncekiGun(upd)){ekGec=sg}else{if(v.ek)ekEski++;else eski++;return}}say++;if(v.ek)ekSay++;if(m[0][0]<ilk)ilk=m[0][0];
+ Object.keys(d.stocks).forEach(function(k){var v=d.stocks[k],m=v&&v.d;if(!m||m.length<150){if(!v||!v.ek)bos++;return}var sg=m[m.length-1][0];SONG[k]=sg;if(v.son!==upd||sg!==upd){if(v.ek&&v.son===sg&&sg===oncekiGun(upd)){ekGec=sg}else{if(v.ek)ekEski++;else eski++;return}}say++;if(v.ek)ekSay++;if(m[0][0]<ilk)ilk=m[0][0];
   var H=hazirla(m);var n=m.length,bul=null,q,i;
   for(i=n-1;i>=n-1-KURAL.yasMax&&!bul;i--){var s=sinyalP(H,i,P_SIKI);if(s){s.k=k;s.yas=n-1-i;bul=s}}
   if(bul){var gec=false;for(q=bul.i+1;q<n;q++){if(m[q][3]<=bul.stop||m[q][4]<H.e20[q]){gec=true;break}}if(!gec)L.push({a:bul,H:H,ad:v.ad||ad[k]||"",ek:!!v.ek})}
