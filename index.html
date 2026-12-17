@@ -674,9 +674,11 @@ var GOR={olumlu:["Uzun vade: olumlu","var(--pos)"],notr:["Uzun vade: nötr","#d9
 var GU=null;
 /* Anlik fiyat iki bagimsiz yoldan gelir: anlik.json (5 dk'da bir, hafif bot) ve gunici.json (analiz botu). Her hisse icin hangisi daha yeniyse o kullanilir.
    Eski 45 dk kurali kaldirildi: bugunun fiyati, saatiyle birlikte, dunku kapanistan her zaman daha dogrudur. */
-var GU1=null,GU2=null;
+var GU1=null,GU2=null,GU3=null,GU3Y=0;
+var WKR="https://gnbk-anlik.saidgunbek.workers.dev/";
+/* 17.12.2026: Ucuncu bagimsiz yol: Cloudflare Worker (Yahoo'yu dogrudan, GitHub zamanlayicisina bagli olmadan okur). Hata verirse sessizce yoksayilir; diger iki yol calismaya devam eder. */
 function guSaat(j){var u=Date.parse(j&&j.updatedAt||"");if(!(u>0))return"";var t=new Date(u+108e5);return("0"+t.getUTCHours()).slice(-2)+":"+("0"+t.getUTCMinutes()).slice(-2)}
-function guBirlestir(){var o={updatedAt:null,gunici:{},saat:{}};[GU1,GU2].forEach(function(j){if(!j||!j.gunici)return;var ts=guSaat(j);if(!o.updatedAt||(j.updatedAt||"")>o.updatedAt)o.updatedAt=j.updatedAt;
+function guBirlestir(){var o={updatedAt:null,gunici:{},saat:{}};[GU1,GU2,GU3].forEach(function(j){if(!j||!j.gunici)return;var ts=guSaat(j);if(!o.updatedAt||(j.updatedAt||"")>o.updatedAt)o.updatedAt=j.updatedAt;
  Object.keys(j.gunici).forEach(function(k){var g=j.gunici[k];if(!g||!(g[4]>0))return;var sa=(j.saat&&j.saat[k])||ts,e=o.gunici[k],es=o.saat[k]||"";if(!e||g[0]>e[0]||(g[0]===e[0]&&sa>es)){o.gunici[k]=g;o.saat[k]=sa}})});GU=o.updatedAt?o:null}
 function guniciFiyat(k,d){if(!GU||!GU.gunici)return null;var g=GU.gunici[kod(k)];if(!g||!(g[4]>0)||!(g[0]>d))return null;return{p:g[4],s:GU.saat[kod(k)]||""};}
 function eldekiler(gi){var m=pos("9999-12-31"),L=[],tv=0;
@@ -813,8 +815,15 @@ hepsi();
 fetch(((typeof feedUrl==="function"&&feedUrl())||"https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/prices.json")+"?t="+Date.now()).then(function(r){return r.json();}).then(function(j){PX=j;hepsi();}).catch(function(){});
 function canliYukle(){var R="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",t="?t="+Date.now();
  fetch(R+"gunici.json"+t).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){GU1=j;guBirlestir();hepsi();}).catch(function(){});
- fetch(R+"anlik.json"+t).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){GU2=j;guBirlestir();hepsi();}).catch(function(){});
+ fetch(R+"anlik.json"+t).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){GU2=j;guBirlestir();hepsi();workerYukle();}).catch(function(){workerYukle();});
  fetch(((typeof feedUrl==="function"&&feedUrl())||R+"prices.json")+t).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){PX=j;hepsi();}).catch(function(){});}
+function trSaat(){var d=new Date(Date.now()+108e5);return{g:d.getUTCDay(),m:d.getUTCHours()*60+d.getUTCMinutes()}}
+function workerYukle(){try{var z=trSaat(),ac=z.g>=1&&z.g<=5&&z.m>=590&&z.m<=1140;if(!ac&&GU3Y)return;
+  var K=(GU2&&GU2.gunici?Object.keys(GU2.gunici):[]);["THYAO","FROTO","SASA","XU100"].forEach(function(x){if(K.indexOf(x)<0)K.push(x)});
+  var P=[];for(var i=0;i<K.length;i+=40)P.push(K.slice(i,i+40));GU3Y=1;var acc={updatedAt:null,gunici:{},saat:{}},bit=0;
+  P.forEach(function(p){fetch(WKR+"?s="+p.join(","),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(!j||!j.gunici)throw 0;
+    Object.keys(j.gunici).forEach(function(k){acc.gunici[k]=j.gunici[k];acc.saat[k]=(j.saat||{})[k]});if(!acc.updatedAt||(j.updatedAt||"")>acc.updatedAt)acc.updatedAt=j.updatedAt;
+    GU3=acc;guBirlestir();hepsi();}).catch(function(){})})}catch(e){}}
 canliYukle();setInterval(canliYukle,120000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)canliYukle();});
 window.addEventListener("pageshow",function(e){if(e.persisted)canliYukle();});
