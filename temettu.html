@@ -152,4 +152,11 @@ function nakit(){var R=[],ks=[].slice.call(document.querySelectorAll("#ana .kt")
 })();
 </script>
 <script>window.__onceKart("temettu")</script>
+<script>
+/* 17.12.2026 "Guncel · saat" ibaresi: bu gecenin guncellemesi geldiyse yesil "Guncel", degilse yalniz saat */
+(function(){function gzP(ok,t){return '<div style="font-size:12.5px;margin:6px 0 4px;padding:5px 10px;border-radius:10px;display:inline-block;'+(ok?'background:#12361f;color:#4ade80':'background:rgba(124,92,255,.16);color:#c9bfff')+'">'+(ok?"🟢 Güncel · ":"🕒 ")+t+'</div>'}function gzTR(){return new Date(Date.now()+108e5)}function gzGun(s){return s.slice(8,10)+"."+s.slice(5,7)}
+function g(){fetch("temettu.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){if(!D||!D.guncel)return;var tr=gzTR(),bug=tr.toISOString().slice(0,10),dk=tr.getUTCHours()*60+tr.getUTCMinutes(),dun=new Date(tr.getTime()-864e5).toISOString().slice(0,10),gd=D.guncel.slice(0,10),ok=gd===bug||(dk<180&&gd===dun);
+ var s=document.getElementById("sub"),o=document.getElementById("gzb");if(!s)return;if(!o){o=document.createElement("div");o.id="gzb";s.parentNode.insertBefore(o,s)}o.innerHTML=gzP(ok,gzGun(gd)+" "+D.guncel.slice(11,16))}).catch(function(){})}
+g();setInterval(g,3e5)})();
+</script>
 </body></html>

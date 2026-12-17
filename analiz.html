@@ -1361,6 +1361,19 @@ try{var _gs=sec;sec=function(){var r=_gs.apply(this,arguments);try{gfGuncelle()}
 window.addEventListener("storage",function(){try{gfGuncelle()}catch(e){}});
 setInterval(function(){try{gfGuncelle()}catch(e){}},1500);
 
+/* 17.12.2026 Grafigin ustunde "Guncel · saat" ibaresi. Veri tazeyse yesil "Guncel", degilse yalniz saat (uyari yok). Hisse/altin: canli fiyat (Worker + botlar), fon: son TEFAS fiyati. */
+function gzP(ok,t){return '<div style="font-size:12.5px;margin:6px 0 4px;padding:5px 10px;border-radius:10px;display:inline-block;'+(ok?'background:#12361f;color:#4ade80':'background:rgba(124,92,255,.16);color:#c9bfff')+'">'+(ok?"🟢 Güncel · ":"🕒 ")+t+'</div>'}function gz2(n){return("0"+n).slice(-2)}function gzTR(){return new Date(Date.now()+108e5)}function gzGun(s){return s.slice(8,10)+"."+s.slice(5,7)}function gzOnceki(d){d=new Date(d.getTime()-864e5);while(d.getUTCDay()===0||d.getUTCDay()===6)d=new Date(d.getTime()-864e5);return d}
+function gzYaz(){try{var ta=document.getElementById("ta");if(!ta||/[?&](sade|em)=1/.test(location.search)||!H||!H.stocks||!SEC||!H.stocks[SEC]||!D||!D.length)return;
+ var tr=gzTR(),bug=tr.toISOString().slice(0,10),wd=tr.getUTCDay(),dk=tr.getUTCHours()*60+tr.getUTCMinutes(),is=wd>=1&&wd<=5,c=CF[SEC],son=D[D.length-1][0],ok=false,t="";
+ var bekG=(is&&dk>=600?tr:gzOnceki(tr)).toISOString().slice(0,10);
+ if(FONMOD){var bf=(is&&dk>=1320?tr:gzOnceki(tr)).toISOString().slice(0,10);ok=son>=bf;t="son fon fiyatı "+gzGun(son)+"."+son.slice(0,4)}
+ else if(c&&c.s&&c.g[0]>=son){var hm=c.s.split(":"),yas=c.g[0]===bug?dk-(+hm[0]*60+(+hm[1])):9999;t=gzGun(c.g[0])+" "+c.s;
+  if(ALT)ok=is?yas<=30:c.g[0]>=gzOnceki(tr).toISOString().slice(0,10);
+  else ok=is&&dk>=600&&dk<=1090?yas<=30:c.g[0]>=bekG}
+ else{t=gzGun(son)+" kapanış";ok=!ALT&&!(is&&dk>=600&&dk<=1090)&&son>=bekG}
+ var h=gzP(ok,t),o=document.getElementById("gzb");if(!o){o=document.createElement("div");o.id="gzb";ta.parentNode.insertBefore(o,ta.nextSibling)}if(o.__h!==h){o.innerHTML=h;o.__h=h}}catch(e){}}
+setInterval(gzYaz,3000);
+
 })();
 </script><script>(function(){try{var q=location.search,L;if(/[?&]k=altin/.test(q))return;
 L=null;

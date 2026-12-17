@@ -172,7 +172,7 @@ h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!i
 #cla .arg a.arr .r{flex:none;font-size:12px;color:rgba(255,255,255,.9);white-space:nowrap;opacity:1;margin:0}
 #cla .arg a.arr .r i{font-style:normal;font-size:18px;margin-left:6px;opacity:.8}
 #cla .arg a.arr .ard{display:block;font-style:normal;font-size:12px;margin-top:5px;color:rgba(255,255,255,.75);line-height:1.35}
-#cla .arg.ardg a.arr .ard{display:none}html.gsk #gsb{display:none!important}
+#cla .arg.ardg a.arr .ard{display:none}html.gsk #gsb{display:none!important}#gsb,#cla .ardt{display:none!important}/* 17.12.2026: Guncelleme saatleri kutusu kaldirildi; kartlarin altindaki durum satirlari hep gorunur */
 #cla .ardt{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;font-size:13.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:9px 14px;margin:10px 0 0;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.18)}#cla .ardt span{font-weight:400;font-size:12.5px;opacity:.9}
 #cla .arg a.arr .ard.o{color:#bbf7d0}#cla .arg a.arr .ard.k{color:#fecaca;font-weight:700}#cla .arg a.arr .ard.w{color:#fde68a}
 .arr.gh{background:linear-gradient(135deg,#1e3a8a,#2563eb)}.arr.gf{background:linear-gradient(135deg,#4c1d95,#7c3aed)}.arr.ga{background:linear-gradient(135deg,#78350f,#d97706)}.arr.gg{background:linear-gradient(135deg,#064e3b,#059669)}.arr.ge{background:linear-gradient(135deg,#134e4a,#0d9488)}.arr.gx{background:linear-gradient(135deg,#334155,#475569)}
@@ -977,7 +977,7 @@ G.forEach(function(g){o+='<div class="gb"><h4>'+g[0]+'</h4>';g[1].forEach(functi
 r[1].forEach(function(q){var u=U[q[0]];q[1].forEach(function(s){var hm=s.split(":"),sl=Date.UTC(y,m,d,+hm[0],+hm[1])-108e5;if(s==="00:37")sl+=864e5;var ok=hafta&&u&&u>=sl;o+='<span class="gc'+(ok?" ok":"")+'">'+(ok?"✓ ":"")+s+'</span>';});});o+='</div>';});o+='</div>';});
 o+='<div class="gn">✓ = veri o saatten sonra güncellenmiş. GitHub 5–30 dk geç çalıştırabilir. Hafta sonu zamanlı güncelleme yok. Fiyat gün içi saatleri hisse fiyatının güncellendiği saatlerdir; akşam saatleri kesin kapanıştır.</div>';el.innerHTML=o;}
 function yukle(){var b=[],F={};G.forEach(function(g){g[1].forEach(function(r){r[1].forEach(function(q){F[q[0]]=1;});});});Object.keys(F).forEach(function(f){b.push(fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){var v=j&&j.updatedAt?Date.parse(j.updatedAt):0;if(v)U[f]=v;}).catch(function(){}));});Promise.all(b).then(function(){try{localStorage.setItem("gsU",JSON.stringify(U))}catch(x){}ciz();});}
-ciz();yukle();setInterval(yukle,120000);})();</script>
+})();</script>
 <button id="yenb" aria-label="Yenile" onclick="location.reload()">↻</button>
 <script>try{if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true)document.getElementById("yenb").style.display="block";}catch(e){}</script>
 <script>
@@ -1178,7 +1178,7 @@ G.forEach(function(g){var l=A.filter(function(a){return g[2].indexOf(a.getAttrib
   g[2].forEach(function(hf){l.forEach(function(a){if(a.getAttribute("href")===hf&&!kul[hf]){kul[hf]=1;frag.appendChild(kart(a,g[0]))}})})});
 var dig=A.filter(function(a){return!kul[a.getAttribute("href")]});if(dig.length){var hd=document.createElement("div");hd.className="agb";hd.textContent="🔧 Diğer";frag.appendChild(hd);dig.forEach(function(a){frag.appendChild(kart(a,"x"))})}
 /* Guncelleme saatleri tek dugmenin arkasinda (gizli baslar, secim hatirlanir) */
-var tg=document.createElement("button");tg.type="button";tg.className="ardt";var acik=false;try{acik=localStorage.getItem("arac-saat")==="1"}catch(e){}
+var tg=document.createElement("button");tg.type="button";tg.className="ardt";var acik=true;
 function tgc(){box.classList.toggle("ardg",!acik);document.documentElement.classList.toggle("gsk",!acik);var R=window.__ARC,ozet=R?(R.kot?" · ! "+R.kot+" gecikti":R.bek?" · ⟳ "+R.bek+" bekleniyor":" · ✓ hepsi güncel"):"";tg.innerHTML="🕒 Güncelleme saatleri"+ozet+'<span>'+(acik?"gizle ▴":"göster ▾")+"</span>";}
 tg.onclick=function(){acik=!acik;try{localStorage.setItem("arac-saat",acik?"1":"0")}catch(e){}tgc()};window.__ardTg=tgc;
 box.innerHTML="";box.appendChild(frag);var cla=document.getElementById("cla");(cla||box).appendChild(tg);tgc();
