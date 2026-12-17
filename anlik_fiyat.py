@@ -1,6 +1,6 @@
 # Anlik (gun ici) fiyat botu: anlik.json
 # Seans icinde 5 dakikada bir portfoydeki hisseler (fiyat.yml HISSELER), BIST 100'deki tum hisseler ve BIST 100 endeksi
-# icin son fiyati alir ve hemen kaydeder. Liste bist100.json'dan okunur, BIST 100 degisince kendiliginden guncellenir.
+# icin son fiyati alir ve hemen kaydeder. Liste bist100.json ve bist250-ek.json'dan (ek 150 hisse) okunur, BIST 100 degisince kendiliginden guncellenir.
 # Kaynak sirasi: 1) Yahoo (query1)  2) Yahoo (query2)  3) TradingView (borsapy) 5 dakikalik mum.
 # Hicbiri gelmezse o hissenin bir onceki anlik degeri (kendi saatiyle) korunur; uydurma deger yazilmaz.
 # Tek calisma ~32 dakika surer; Tetikleyici her 30 dakikada yenisini siraya koyar, bosluk kalmaz.
@@ -32,6 +32,10 @@ def kodlar():
         k += list(json.load(open("bist100.json", encoding="utf-8")).get("liste") or [])
     except Exception as e:
         print("bist100.json okunamadi:", e)
+    try:
+        k += list(json.load(open("bist250-ek.json", encoding="utf-8")).get("liste") or [])  # 17.12.2026: BIST 100 disindaki 150 ek hisse de eklendi
+    except Exception as e:
+        print("bist250-ek.json okunamadi:", e)
     out = []
     for x in k:
         if x and x != ENDEKS and x not in out:
