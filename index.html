@@ -185,7 +185,10 @@ h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!i
 .sbar{background:linear-gradient(160deg,var(--hero1),var(--hero2)) fixed!important;margin-left:-14px!important;margin-right:-14px!important;padding-left:14px!important;padding-right:14px!important}
 #clsp{padding:0!important;overflow:hidden}#clsp iframe{border-radius:10px}
 </style>
-</head>
+<style>/* TASLAK okunurluk */
+#cla .arg.ardg a.arr .ard,#cla .arg a.arr .ard.o,#cla .arg a.arr .ard.k,#cla .arg a.arr .ard.w{display:inline-block!important;align-self:flex-start;color:#fff!important;font-weight:650;font-size:13px;background:rgba(0,0,0,.30);padding:3px 11px;border-radius:999px;margin-top:6px;line-height:1.3;letter-spacing:.1px}
+#cla .arg a.arr div span{font-size:13px;color:rgba(255,255,255,.92)}
+</style></head>
 <body>
 <main>
 <div class="sbar" id="sbar"><button id="sgeri">‹ Geri</button><b id="sbad"></b></div>
@@ -1197,7 +1200,7 @@ window.__arDurum=function(){var R=window.__ARC&&window.__ARC.rows,L=window.__ARC
         r.ic==="⟳"?(son?"son "+son+" · ":"")+(bs?bs[1]+" güncellemesi bekleniyor":"bekleniyor"):
         r.ic==="!"?(son?"son "+son+" · ":"")+"gecikti"+(bs?" ("+bs[1]+" bekleniyordu)":""):T0;
     el.className="ard"+(r.ic==="!"?" k":r.ic==="⟳"?" w":r.ic==="✓"?" o":"");
-    el.textContent=(r.ic==="•"?"izlenmiyor":r.ic+" "+t);});try{window.__ardTg&&window.__ardTg()}catch(e){}};
+    var son2=son?son:"";el.textContent=(r.ic==="•"?"izlenmiyor":(r.ic==="✓"?"🟢 Güncel · "+son2:(son2?"🕒 "+son2:"🕒 "+(bs?bs[1]:"bekleniyor"))));});try{window.__ardTg&&window.__ardTg()}catch(e){}};
 function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 try{window.__arDurum()}catch(e){}
 })();</script>
