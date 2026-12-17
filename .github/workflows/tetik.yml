@@ -139,6 +139,8 @@ jobs:
           fi
           if [ "$H" -ge 9 ] && [ "$H" -le 18 ]; then baslat enpara.yml; fi
           if [ "$H" -ge 10 ] && [ "$H" -le 17 ]; then baslat analiz.yml; fi
+          # 17.12.2026: Altin verisi (altin.yml) yalniz GitHub zamanlayicisina baglıydi, gun icinde slotlar atlandi (16:07-17:37). Artik burada da baslatilir.
+          if [ "$H" -ge 9 ] && [ "$H" -le 17 ]; then baslat altin.yml; fi
           # ---- Anlik fiyat (16.12.2026): seans icinde kesintisiz. Her cagrida yeni calisma SIRAYA konur (concurrency: ayni anda tek
           # calisma, en fazla bir bekleyen). Calisan biter bitmez bekleyen baslar; boylece calismalar arasinda bosluk kalmaz.
           # 09:37'de baslayan calisma acilisi (10:00) bekler.
