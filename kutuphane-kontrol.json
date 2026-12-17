@@ -1,42 +1,434 @@
 {
  "hisseler": {
   "THYAO": {
-   "updatedAt": "2026-12-16T23:54:35Z",
+   "updatedAt": "2026-12-17T16:41:29Z",
    "hisseler": {
     "THYAO": {
      "ozet": {
-      "iki_kaynak": 288,
-      "ek_kaynak": 1,
+      "iki_kaynak": 0,
+      "ek_kaynak": 290,
       "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
-      "kendi_kayit": 47
+      "isyatirim": 0,
+      "yahoo": 290,
+      "borsapy": 290,
+      "kendi_kayit": 48
      },
      "bolunmeler": [
       "2025-06-16",
       "2025-09-02"
      ],
-     "hatalar": [],
+     "hatalar": [
+      "isyatirim: [Errno 104] Connection reset by peer"
+     ],
      "secim_kayitlari": [
+      {
+       "tarih": "2026-10-22",
+       "degerler": {
+        "yahoo": 259.0,
+        "borsapy": 259.0,
+        "kendi_kayit": 259.0
+       },
+       "secilen": 259.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-23",
+       "degerler": {
+        "yahoo": 258.0,
+        "borsapy": 258.0,
+        "kendi_kayit": 258.0
+       },
+       "secilen": 258.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-26",
+       "degerler": {
+        "yahoo": 258.25,
+        "borsapy": 258.25,
+        "kendi_kayit": 258.25
+       },
+       "secilen": 258.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-27",
+       "degerler": {
+        "yahoo": 253.0,
+        "borsapy": 253.0,
+        "kendi_kayit": 253.0
+       },
+       "secilen": 253.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-28",
+       "degerler": {
+        "yahoo": 252.5,
+        "borsapy": 252.5,
+        "kendi_kayit": 252.5
+       },
+       "secilen": 252.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-30",
+       "degerler": {
+        "yahoo": 242.2,
+        "borsapy": 242.2,
+        "kendi_kayit": 242.2
+       },
+       "secilen": 242.2,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-02",
+       "degerler": {
+        "yahoo": 261.0,
+        "borsapy": 261.0,
+        "kendi_kayit": 261.0
+       },
+       "secilen": 261.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-03",
+       "degerler": {
+        "yahoo": 265.0,
+        "borsapy": 265.0,
+        "kendi_kayit": 265.0
+       },
+       "secilen": 265.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-04",
+       "degerler": {
+        "yahoo": 291.25,
+        "borsapy": 291.25,
+        "kendi_kayit": 291.25
+       },
+       "secilen": 291.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-05",
+       "degerler": {
+        "yahoo": 297.0,
+        "borsapy": 297.0,
+        "kendi_kayit": 297.0
+       },
+       "secilen": 297.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-06",
+       "degerler": {
+        "yahoo": 299.25,
+        "borsapy": 299.25,
+        "kendi_kayit": 299.25
+       },
+       "secilen": 299.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-09",
+       "degerler": {
+        "yahoo": 310.0,
+        "borsapy": 310.0,
+        "kendi_kayit": 310.0
+       },
+       "secilen": 310.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-10",
+       "degerler": {
+        "yahoo": 313.75,
+        "borsapy": 313.75,
+        "kendi_kayit": 313.75
+       },
+       "secilen": 313.75,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-11",
+       "degerler": {
+        "yahoo": 314.75,
+        "borsapy": 314.75,
+        "kendi_kayit": 314.75
+       },
+       "secilen": 314.75,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-12",
+       "degerler": {
+        "yahoo": 319.0,
+        "borsapy": 319.0,
+        "kendi_kayit": 319.0
+       },
+       "secilen": 319.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-13",
+       "degerler": {
+        "yahoo": 320.25,
+        "borsapy": 320.25,
+        "kendi_kayit": 320.25
+       },
+       "secilen": 320.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-16",
+       "degerler": {
+        "yahoo": 323.5,
+        "borsapy": 323.5,
+        "kendi_kayit": 323.5
+       },
+       "secilen": 323.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-17",
+       "degerler": {
+        "yahoo": 322.25,
+        "borsapy": 322.25,
+        "kendi_kayit": 322.25
+       },
+       "secilen": 322.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-18",
+       "degerler": {
+        "yahoo": 323.75,
+        "borsapy": 323.75,
+        "kendi_kayit": 323.75
+       },
+       "secilen": 323.75,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-19",
+       "degerler": {
+        "yahoo": 328.25,
+        "borsapy": 328.25,
+        "kendi_kayit": 328.25
+       },
+       "secilen": 328.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-20",
+       "degerler": {
+        "yahoo": 329.0,
+        "borsapy": 329.0,
+        "kendi_kayit": 329.0
+       },
+       "secilen": 329.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-23",
+       "degerler": {
+        "yahoo": 321.0,
+        "borsapy": 321.0,
+        "kendi_kayit": 321.0
+       },
+       "secilen": 321.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-24",
+       "degerler": {
+        "yahoo": 320.5,
+        "borsapy": 320.5,
+        "kendi_kayit": 320.5
+       },
+       "secilen": 320.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-25",
+       "degerler": {
+        "yahoo": 311.5,
+        "borsapy": 311.5,
+        "kendi_kayit": 311.5
+       },
+       "secilen": 311.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-26",
+       "degerler": {
+        "yahoo": 309.75,
+        "borsapy": 309.75,
+        "kendi_kayit": 309.75
+       },
+       "secilen": 309.75,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-27",
+       "degerler": {
+        "yahoo": 314.0,
+        "borsapy": 314.0,
+        "kendi_kayit": 314.0
+       },
+       "secilen": 314.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-30",
+       "degerler": {
+        "yahoo": 315.5,
+        "borsapy": 315.5,
+        "kendi_kayit": 315.5
+       },
+       "secilen": 315.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-01",
+       "degerler": {
+        "yahoo": 319.25,
+        "borsapy": 319.25,
+        "kendi_kayit": 319.25
+       },
+       "secilen": 319.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-02",
+       "degerler": {
+        "yahoo": 317.25,
+        "borsapy": 317.25,
+        "kendi_kayit": 317.25
+       },
+       "secilen": 317.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-03",
+       "degerler": {
+        "yahoo": 319.0,
+        "borsapy": 319.0,
+        "kendi_kayit": 319.0
+       },
+       "secilen": 319.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-04",
+       "degerler": {
+        "yahoo": 317.25,
+        "borsapy": 317.25,
+        "kendi_kayit": 317.25
+       },
+       "secilen": 317.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-07",
+       "degerler": {
+        "yahoo": 310.5,
+        "borsapy": 310.5,
+        "kendi_kayit": 310.5
+       },
+       "secilen": 310.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-08",
+       "degerler": {
+        "yahoo": 309.75,
+        "borsapy": 309.75,
+        "kendi_kayit": 309.75
+       },
+       "secilen": 309.75,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-09",
+       "degerler": {
+        "yahoo": 309.5,
+        "borsapy": 309.5,
+        "kendi_kayit": 309.5
+       },
+       "secilen": 309.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-10",
+       "degerler": {
+        "yahoo": 314.0,
+        "borsapy": 314.0,
+        "kendi_kayit": 314.0
+       },
+       "secilen": 314.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-11",
+       "degerler": {
+        "yahoo": 334.0,
+        "borsapy": 334.0,
+        "kendi_kayit": 334.0
+       },
+       "secilen": 334.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-14",
+       "degerler": {
+        "yahoo": 332.75,
+        "borsapy": 332.75,
+        "kendi_kayit": 332.75
+       },
+       "secilen": 332.75,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-15",
+       "degerler": {
+        "yahoo": 337.5,
+        "borsapy": 337.5,
+        "kendi_kayit": 337.5
+       },
+       "secilen": 337.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
       {
        "tarih": "2026-12-16",
        "degerler": {
-        "isyatirim": 327.75,
+        "yahoo": 327.75,
         "borsapy": 327.75,
         "kendi_kayit": 327.75
        },
        "secilen": 327.75,
-       "neden": "cogunluk: borsapy,isyatirim,kendi_kayit"
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 331.0,
+        "borsapy": 331.0,
+        "kendi_kayit": 331.0
+       },
+       "secilen": 331.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:55",
+    "updatedAt": "2026-12-17 19:42",
     "hisseler": {
      "THYAO": {
       "kap_icerik": [],
@@ -74,19 +466,19 @@
    }
   },
   "AKBNK": {
-   "updatedAt": "2026-12-16T23:54:48Z",
+   "updatedAt": "2026-12-17T16:43:20Z",
    "hisseler": {
     "AKBNK": {
      "ozet": {
-      "iki_kaynak": 181,
-      "ek_kaynak": 1,
+      "iki_kaynak": 183,
+      "ek_kaynak": 0,
       "duzeltme": 107,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 290,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 24
      },
      "bolunmeler": [
@@ -95,6 +487,16 @@
      ],
      "hatalar": [],
      "secim_kayitlari": [
+      {
+       "tarih": "2026-01-28",
+       "degerler": {
+        "isyatirim": 82.215,
+        "yahoo": 84.85,
+        "borsapy": 84.85
+       },
+       "secilen": 82.215,
+       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-26), ham fiyat Yahoo+borsapy ile teyitli"
+      },
       {
        "tarih": "2026-01-29",
        "degerler": {
@@ -484,21 +886,12 @@
        },
        "secilen": 68.6982,
        "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-12-16",
-       "degerler": {
-        "isyatirim": 55.2,
-        "borsapy": 55.2
-       },
-       "secilen": 55.2,
-       "neden": "cogunluk: borsapy,isyatirim"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:55",
+    "updatedAt": "2026-12-17 19:44",
     "hisseler": {
      "AKBNK": {
       "kap_icerik": [],
@@ -534,19 +927,19 @@
    }
   },
   "MGROS": {
-   "updatedAt": "2026-12-16T23:54:26Z",
+   "updatedAt": "2026-12-17T16:41:17Z",
    "hisseler": {
     "MGROS": {
      "ozet": {
-      "iki_kaynak": 25,
-      "ek_kaynak": 1,
+      "iki_kaynak": 27,
+      "ek_kaynak": 0,
       "duzeltme": 263,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 290,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 0
      },
      "bolunmeler": [
@@ -557,6 +950,16 @@
      ],
      "hatalar": [],
      "secim_kayitlari": [
+      {
+       "tarih": "2026-09-15",
+       "degerler": {
+        "isyatirim": 506.2195,
+        "yahoo": 513.0,
+        "borsapy": 513.0
+       },
+       "secilen": 506.2195,
+       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-11), ham fiyat Yahoo+borsapy ile teyitli"
+      },
       {
        "tarih": "2026-09-16",
        "degerler": {
@@ -946,21 +1349,12 @@
        },
        "secilen": 484.5102,
        "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-11), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-12-16",
-       "degerler": {
-        "isyatirim": 408.0,
-        "borsapy": 408.0
-       },
-       "secilen": 408.0,
-       "neden": "cogunluk: borsapy,isyatirim"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:54",
+    "updatedAt": "2026-12-17 19:41",
     "hisseler": {
      "MGROS": {
       "kap_icerik": [],
@@ -997,19 +1391,19 @@
    }
   },
   "BIMAS": {
-   "updatedAt": "2026-12-16T23:54:25Z",
+   "updatedAt": "2026-12-17T16:39:59Z",
    "hisseler": {
     "BIMAS": {
      "ozet": {
-      "iki_kaynak": 0,
-      "ek_kaynak": 1,
+      "iki_kaynak": 2,
+      "ek_kaynak": 0,
       "duzeltme": 288,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 290,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 0
      },
      "bolunmeler": [
@@ -1024,6 +1418,16 @@
      ],
      "hatalar": [],
      "secim_kayitlari": [
+      {
+       "tarih": "2026-10-20",
+       "degerler": {
+        "isyatirim": 383.0648,
+        "yahoo": 385.5,
+        "borsapy": 385.5
+       },
+       "secilen": 383.0648,
+       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-16), ham fiyat Yahoo+borsapy ile teyitli"
+      },
       {
        "tarih": "2026-10-21",
        "degerler": {
@@ -1413,21 +1817,12 @@
        },
        "secilen": 393.25,
        "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-16), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-12-16",
-       "degerler": {
-        "isyatirim": 382.75,
-        "borsapy": 382.75
-       },
-       "secilen": 382.75,
-       "neden": "cogunluk: borsapy,isyatirim"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:55",
+    "updatedAt": "2026-12-17 19:41",
     "hisseler": {
      "BIMAS": {
       "kap_icerik": [],
@@ -1464,19 +1859,19 @@
    }
   },
   "TCELL": {
-   "updatedAt": "2026-12-16T23:54:27Z",
+   "updatedAt": "2026-12-17T16:39:51Z",
    "hisseler": {
     "TCELL": {
      "ozet": {
-      "iki_kaynak": 5,
-      "ek_kaynak": 1,
-      "duzeltme": 283,
+      "iki_kaynak": 0,
+      "ek_kaynak": 290,
+      "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 0,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 0
      },
      "bolunmeler": [
@@ -1484,412 +1879,375 @@
       "2025-12-26",
       "2026-12-09"
      ],
-     "hatalar": [],
+     "hatalar": [
+      "isyatirim: [Errno 104] Connection reset by peer"
+     ],
      "secim_kayitlari": [
-      {
-       "tarih": "2026-10-14",
-       "degerler": {
-        "isyatirim": 93.4784,
-        "yahoo": 98.3,
-        "borsapy": 98.3
-       },
-       "secilen": 93.4784,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-15",
-       "degerler": {
-        "isyatirim": 93.0505,
-        "yahoo": 97.85,
-        "borsapy": 97.85
-       },
-       "secilen": 93.0505,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-16",
-       "degerler": {
-        "isyatirim": 92.052,
-        "yahoo": 96.8,
-        "borsapy": 96.8
-       },
-       "secilen": 92.052,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-19",
-       "degerler": {
-        "isyatirim": 91.4814,
-        "yahoo": 96.2,
-        "borsapy": 96.2
-       },
-       "secilen": 91.4814,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-20",
-       "degerler": {
-        "isyatirim": 92.8603,
-        "yahoo": 97.65,
-        "borsapy": 97.65
-       },
-       "secilen": 92.8603,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-21",
-       "degerler": {
-        "isyatirim": 90.3403,
-        "yahoo": 95.0,
-        "borsapy": 95.0
-       },
-       "secilen": 90.3403,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
-      },
       {
        "tarih": "2026-10-22",
        "degerler": {
-        "isyatirim": 88.7237,
         "yahoo": 93.3,
         "borsapy": 93.3
        },
-       "secilen": 88.7237,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 93.3,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-10-23",
        "degerler": {
-        "isyatirim": 85.6806,
         "yahoo": 90.1,
         "borsapy": 90.1
        },
-       "secilen": 85.6806,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 90.1,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-10-26",
        "degerler": {
-        "isyatirim": 85.9659,
         "yahoo": 90.4,
         "borsapy": 90.4
        },
-       "secilen": 85.9659,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 90.4,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-10-27",
        "degerler": {
-        "isyatirim": 86.6316,
         "yahoo": 91.1,
         "borsapy": 91.1
        },
-       "secilen": 86.6316,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 91.1,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-10-28",
        "degerler": {
-        "isyatirim": 86.6791,
         "yahoo": 91.15,
         "borsapy": 91.15
        },
-       "secilen": 86.6791,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 91.15,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-10-30",
        "degerler": {
-        "isyatirim": 85.6806,
         "yahoo": 90.1,
         "borsapy": 90.1
        },
-       "secilen": 85.6806,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 90.1,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-02",
        "degerler": {
-        "isyatirim": 87.4399,
         "yahoo": 91.95,
         "borsapy": 91.95
        },
-       "secilen": 87.4399,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 91.95,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-03",
        "degerler": {
-        "isyatirim": 89.1991,
         "yahoo": 93.8,
         "borsapy": 93.8
        },
-       "secilen": 89.1991,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 93.8,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-04",
        "degerler": {
-        "isyatirim": 89.3418,
         "yahoo": 93.95,
         "borsapy": 93.95
        },
-       "secilen": 89.3418,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 93.95,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-05",
        "degerler": {
-        "isyatirim": 87.2972,
         "yahoo": 91.8,
         "borsapy": 91.8
        },
-       "secilen": 87.2972,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 91.8,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-06",
        "degerler": {
-        "isyatirim": 85.5855,
         "yahoo": 90.0,
         "borsapy": 90.0
        },
-       "secilen": 85.5855,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 90.0,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-09",
        "degerler": {
-        "isyatirim": 87.5825,
         "yahoo": 92.1,
         "borsapy": 92.1
        },
-       "secilen": 87.5825,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 92.1,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-10",
        "degerler": {
-        "isyatirim": 92.9554,
         "yahoo": 97.75,
         "borsapy": 97.75
        },
-       "secilen": 92.9554,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 97.75,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-11",
        "degerler": {
-        "isyatirim": 90.6256,
         "yahoo": 95.3,
         "borsapy": 95.3
        },
-       "secilen": 90.6256,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 95.3,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-12",
        "degerler": {
-        "isyatirim": 91.7192,
         "yahoo": 96.45,
         "borsapy": 96.45
        },
-       "secilen": 91.7192,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 96.45,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-13",
        "degerler": {
-        "isyatirim": 92.2422,
         "yahoo": 97.0,
         "borsapy": 97.0
        },
-       "secilen": 92.2422,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 97.0,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-16",
        "degerler": {
-        "isyatirim": 91.2912,
         "yahoo": 96.0,
         "borsapy": 96.0
        },
-       "secilen": 91.2912,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 96.0,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-17",
        "degerler": {
-        "isyatirim": 91.5765,
         "yahoo": 96.3,
         "borsapy": 96.3
        },
-       "secilen": 91.5765,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 96.3,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-18",
        "degerler": {
-        "isyatirim": 90.055,
         "yahoo": 94.7,
         "borsapy": 94.7
        },
-       "secilen": 90.055,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 94.7,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-19",
        "degerler": {
-        "isyatirim": 88.4859,
         "yahoo": 93.05,
         "borsapy": 93.05
        },
-       "secilen": 88.4859,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 93.05,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-20",
        "degerler": {
-        "isyatirim": 86.3938,
         "yahoo": 90.85,
         "borsapy": 90.85
        },
-       "secilen": 86.3938,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 90.85,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-23",
        "degerler": {
-        "isyatirim": 86.6316,
         "yahoo": 91.1,
         "borsapy": 91.1
        },
-       "secilen": 86.6316,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 91.1,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-24",
        "degerler": {
-        "isyatirim": 85.7282,
         "yahoo": 90.15,
         "borsapy": 90.15
        },
-       "secilen": 85.7282,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 90.15,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-25",
        "degerler": {
-        "isyatirim": 82.6851,
         "yahoo": 86.95,
         "borsapy": 86.95
        },
-       "secilen": 82.6851,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 86.95,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-26",
        "degerler": {
-        "isyatirim": 82.3048,
         "yahoo": 86.55,
         "borsapy": 86.55
        },
-       "secilen": 82.3048,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 86.55,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-27",
        "degerler": {
-        "isyatirim": 85.015,
         "yahoo": 89.4,
         "borsapy": 89.4
        },
-       "secilen": 85.015,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 89.4,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-11-30",
        "degerler": {
-        "isyatirim": 84.4444,
         "yahoo": 88.8,
         "borsapy": 88.8
        },
-       "secilen": 84.4444,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 88.8,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-01",
        "degerler": {
-        "isyatirim": 85.1576,
         "yahoo": 89.55,
         "borsapy": 89.55
        },
-       "secilen": 85.1576,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 89.55,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-02",
        "degerler": {
-        "isyatirim": 84.3968,
         "yahoo": 88.75,
         "borsapy": 88.75
        },
-       "secilen": 84.3968,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 88.75,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-03",
        "degerler": {
-        "isyatirim": 82.2572,
         "yahoo": 86.5,
         "borsapy": 86.5
        },
-       "secilen": 82.2572,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 86.5,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-04",
        "degerler": {
-        "isyatirim": 81.021,
         "yahoo": 85.2,
         "borsapy": 85.2
        },
-       "secilen": 81.021,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 85.2,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-07",
        "degerler": {
-        "isyatirim": 77.2172,
         "yahoo": 81.2,
         "borsapy": 81.2
        },
-       "secilen": 77.2172,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 81.2,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-08",
        "degerler": {
-        "isyatirim": 77.55,
         "yahoo": 81.55,
         "borsapy": 81.55
        },
-       "secilen": 77.55,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-12-09), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 81.55,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-09",
+       "degerler": {
+        "yahoo": 76.2,
+        "borsapy": 76.2
+       },
+       "secilen": 76.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-10",
+       "degerler": {
+        "yahoo": 78.9,
+        "borsapy": 78.9
+       },
+       "secilen": 78.9,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-11",
+       "degerler": {
+        "yahoo": 77.85,
+        "borsapy": 77.85
+       },
+       "secilen": 77.85,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-14",
+       "degerler": {
+        "yahoo": 79.6,
+        "borsapy": 79.6
+       },
+       "secilen": 79.6,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-15",
+       "degerler": {
+        "yahoo": 82.05,
+        "borsapy": 82.05
+       },
+       "secilen": 82.05,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-16",
        "degerler": {
-        "isyatirim": 79.55,
+        "yahoo": 79.55,
         "borsapy": 79.55
        },
        "secilen": 79.55,
-       "neden": "cogunluk: borsapy,isyatirim"
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 80.9,
+        "borsapy": 80.9
+       },
+       "secilen": 80.9,
+       "neden": "cogunluk: borsapy,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:54",
+    "updatedAt": "2026-12-17 19:40",
     "hisseler": {
      "TCELL": {
       "kap_icerik": [],
@@ -1926,38 +2284,391 @@
    }
   },
   "YKBNK": {
-   "updatedAt": "2026-12-16T23:55:40Z",
+   "updatedAt": "2026-12-17T16:44:04Z",
    "hisseler": {
     "YKBNK": {
      "ozet": {
-      "iki_kaynak": 288,
-      "ek_kaynak": 1,
+      "iki_kaynak": 0,
+      "ek_kaynak": 290,
       "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 0,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 0
      },
      "bolunmeler": [],
-     "hatalar": [],
+     "hatalar": [
+      "isyatirim: The read operation timed out"
+     ],
      "secim_kayitlari": [
+      {
+       "tarih": "2026-10-22",
+       "degerler": {
+        "yahoo": 35.32,
+        "borsapy": 35.32
+       },
+       "secilen": 35.32,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-10-23",
+       "degerler": {
+        "yahoo": 34.68,
+        "borsapy": 34.68
+       },
+       "secilen": 34.68,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-10-26",
+       "degerler": {
+        "yahoo": 35.84,
+        "borsapy": 35.84
+       },
+       "secilen": 35.84,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-10-27",
+       "degerler": {
+        "yahoo": 35.38,
+        "borsapy": 35.38
+       },
+       "secilen": 35.38,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-10-28",
+       "degerler": {
+        "yahoo": 34.48,
+        "borsapy": 34.48
+       },
+       "secilen": 34.48,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-10-30",
+       "degerler": {
+        "yahoo": 33.96,
+        "borsapy": 33.96
+       },
+       "secilen": 33.96,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-02",
+       "degerler": {
+        "yahoo": 35.64,
+        "borsapy": 35.64
+       },
+       "secilen": 35.64,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-03",
+       "degerler": {
+        "yahoo": 34.7,
+        "borsapy": 34.7
+       },
+       "secilen": 34.7,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-04",
+       "degerler": {
+        "yahoo": 35.88,
+        "borsapy": 35.88
+       },
+       "secilen": 35.88,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-05",
+       "degerler": {
+        "yahoo": 36.52,
+        "borsapy": 36.52
+       },
+       "secilen": 36.52,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-06",
+       "degerler": {
+        "yahoo": 37.24,
+        "borsapy": 37.24
+       },
+       "secilen": 37.24,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-09",
+       "degerler": {
+        "yahoo": 38.74,
+        "borsapy": 38.74
+       },
+       "secilen": 38.74,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-10",
+       "degerler": {
+        "yahoo": 38.48,
+        "borsapy": 38.48
+       },
+       "secilen": 38.48,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-11",
+       "degerler": {
+        "yahoo": 38.44,
+        "borsapy": 38.44
+       },
+       "secilen": 38.44,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-12",
+       "degerler": {
+        "yahoo": 37.9,
+        "borsapy": 37.9
+       },
+       "secilen": 37.9,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-13",
+       "degerler": {
+        "yahoo": 37.78,
+        "borsapy": 37.78
+       },
+       "secilen": 37.78,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-16",
+       "degerler": {
+        "yahoo": 37.48,
+        "borsapy": 37.48
+       },
+       "secilen": 37.48,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-17",
+       "degerler": {
+        "yahoo": 37.36,
+        "borsapy": 37.36
+       },
+       "secilen": 37.36,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-18",
+       "degerler": {
+        "yahoo": 36.52,
+        "borsapy": 36.52
+       },
+       "secilen": 36.52,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-19",
+       "degerler": {
+        "yahoo": 36.76,
+        "borsapy": 36.76
+       },
+       "secilen": 36.76,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-20",
+       "degerler": {
+        "yahoo": 36.16,
+        "borsapy": 36.16
+       },
+       "secilen": 36.16,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-23",
+       "degerler": {
+        "yahoo": 36.8,
+        "borsapy": 36.8
+       },
+       "secilen": 36.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-24",
+       "degerler": {
+        "yahoo": 35.72,
+        "borsapy": 35.72
+       },
+       "secilen": 35.72,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-25",
+       "degerler": {
+        "yahoo": 34.04,
+        "borsapy": 34.04
+       },
+       "secilen": 34.04,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-26",
+       "degerler": {
+        "yahoo": 33.52,
+        "borsapy": 33.52
+       },
+       "secilen": 33.52,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-27",
+       "degerler": {
+        "yahoo": 32.92,
+        "borsapy": 32.92
+       },
+       "secilen": 32.92,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-30",
+       "degerler": {
+        "yahoo": 32.74,
+        "borsapy": 32.74
+       },
+       "secilen": 32.74,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-01",
+       "degerler": {
+        "yahoo": 32.78,
+        "borsapy": 32.78
+       },
+       "secilen": 32.78,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-02",
+       "degerler": {
+        "yahoo": 32.94,
+        "borsapy": 32.94
+       },
+       "secilen": 32.94,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-03",
+       "degerler": {
+        "yahoo": 32.72,
+        "borsapy": 32.72
+       },
+       "secilen": 32.72,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-04",
+       "degerler": {
+        "yahoo": 31.64,
+        "borsapy": 31.64
+       },
+       "secilen": 31.64,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-07",
+       "degerler": {
+        "yahoo": 30.9,
+        "borsapy": 30.9
+       },
+       "secilen": 30.9,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-08",
+       "degerler": {
+        "yahoo": 31.06,
+        "borsapy": 31.06
+       },
+       "secilen": 31.06,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-09",
+       "degerler": {
+        "yahoo": 31.6,
+        "borsapy": 31.6
+       },
+       "secilen": 31.6,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-10",
+       "degerler": {
+        "yahoo": 31.5,
+        "borsapy": 31.5
+       },
+       "secilen": 31.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-11",
+       "degerler": {
+        "yahoo": 31.4,
+        "borsapy": 31.4
+       },
+       "secilen": 31.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-14",
+       "degerler": {
+        "yahoo": 31.22,
+        "borsapy": 31.22
+       },
+       "secilen": 31.22,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-15",
+       "degerler": {
+        "yahoo": 30.82,
+        "borsapy": 30.82
+       },
+       "secilen": 30.82,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
       {
        "tarih": "2026-12-16",
        "degerler": {
-        "isyatirim": 30.6,
+        "yahoo": 30.6,
         "borsapy": 30.6
        },
        "secilen": 30.6,
-       "neden": "cogunluk: borsapy,isyatirim"
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 31.02,
+        "borsapy": 31.02
+       },
+       "secilen": 31.02,
+       "neden": "cogunluk: borsapy,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:56",
+    "updatedAt": "2026-12-17 19:45",
     "hisseler": {
      "YKBNK": {
       "kap_icerik": [],
@@ -1993,431 +2704,394 @@
    }
   },
   "GARAN": {
-   "updatedAt": "2026-12-16T23:55:39Z",
+   "updatedAt": "2026-12-17T16:44:22Z",
    "hisseler": {
     "GARAN": {
      "ozet": {
-      "iki_kaynak": 173,
-      "ek_kaynak": 1,
-      "duzeltme": 115,
+      "iki_kaynak": 0,
+      "ek_kaynak": 290,
+      "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 0,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 0
      },
      "bolunmeler": [
       "2025-03-28",
       "2026-04-07"
      ],
-     "hatalar": [],
+     "hatalar": [
+      "isyatirim: [Errno 104] Connection reset by peer"
+     ],
      "secim_kayitlari": [
       {
-       "tarih": "2026-02-10",
+       "tarih": "2026-10-22",
        "degerler": {
-        "isyatirim": 149.1718,
-        "yahoo": 155.2,
-        "borsapy": 155.2
+        "yahoo": 128.5,
+        "borsapy": 128.5
        },
-       "secilen": 149.1718,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 128.5,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-11",
+       "tarih": "2026-10-23",
        "degerler": {
-        "isyatirim": 148.499,
-        "yahoo": 154.5,
-        "borsapy": 154.5
-       },
-       "secilen": 148.499,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-12",
-       "degerler": {
-        "isyatirim": 156.9572,
-        "yahoo": 163.3,
-        "borsapy": 163.3
-       },
-       "secilen": 156.9572,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-13",
-       "degerler": {
-        "isyatirim": 154.5543,
-        "yahoo": 160.8,
-        "borsapy": 160.8
-       },
-       "secilen": 154.5543,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-16",
-       "degerler": {
-        "isyatirim": 155.0349,
-        "yahoo": 161.3,
-        "borsapy": 161.3
-       },
-       "secilen": 155.0349,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-17",
-       "degerler": {
-        "isyatirim": 153.1126,
-        "yahoo": 159.3,
-        "borsapy": 159.3
-       },
-       "secilen": 153.1126,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-18",
-       "degerler": {
-        "isyatirim": 154.8427,
-        "yahoo": 161.1,
-        "borsapy": 161.1
-       },
-       "secilen": 154.8427,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-19",
-       "degerler": {
-        "isyatirim": 149.1718,
-        "yahoo": 155.2,
-        "borsapy": 155.2
-       },
-       "secilen": 149.1718,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-20",
-       "degerler": {
-        "isyatirim": 151.5747,
-        "yahoo": 157.7,
-        "borsapy": 157.7
-       },
-       "secilen": 151.5747,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-23",
-       "degerler": {
-        "isyatirim": 152.2475,
-        "yahoo": 158.4,
-        "borsapy": 158.4
-       },
-       "secilen": 152.2475,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-24",
-       "degerler": {
-        "isyatirim": 153.3048,
-        "yahoo": 159.5,
-        "borsapy": 159.5
-       },
-       "secilen": 153.3048,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-25",
-       "degerler": {
-        "isyatirim": 153.9776,
-        "yahoo": 160.2,
-        "borsapy": 160.2
-       },
-       "secilen": 153.9776,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-26",
-       "degerler": {
-        "isyatirim": 157.5339,
-        "yahoo": 163.9,
-        "borsapy": 163.9
-       },
-       "secilen": 157.5339,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-27",
-       "degerler": {
-        "isyatirim": 153.8815,
-        "yahoo": 160.1,
-        "borsapy": 160.1
-       },
-       "secilen": 153.8815,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-02",
-       "degerler": {
-        "isyatirim": 140.6175,
-        "yahoo": 146.3,
-        "borsapy": 146.3
-       },
-       "secilen": 140.6175,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-03",
-       "degerler": {
-        "isyatirim": 132.2554,
-        "yahoo": 137.6,
-        "borsapy": 137.6
-       },
-       "secilen": 132.2554,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-04",
-       "degerler": {
-        "isyatirim": 133.2166,
-        "yahoo": 138.6,
-        "borsapy": 138.6
-       },
-       "secilen": 133.2166,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-05",
-       "degerler": {
-        "isyatirim": 134.7544,
-        "yahoo": 140.2,
-        "borsapy": 140.2
-       },
-       "secilen": 134.7544,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-06",
-       "degerler": {
-        "isyatirim": 130.237,
-        "yahoo": 135.5,
-        "borsapy": 135.5
-       },
-       "secilen": 130.237,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-09",
-       "degerler": {
-        "isyatirim": 130.6215,
-        "yahoo": 135.9,
-        "borsapy": 135.9
-       },
-       "secilen": 130.6215,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-10",
-       "degerler": {
-        "isyatirim": 135.6195,
-        "yahoo": 141.1,
-        "borsapy": 141.1
-       },
-       "secilen": 135.6195,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-11",
-       "degerler": {
-        "isyatirim": 133.8894,
-        "yahoo": 139.3,
-        "borsapy": 139.3
-       },
-       "secilen": 133.8894,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-12",
-       "degerler": {
-        "isyatirim": 132.5438,
-        "yahoo": 137.9,
-        "borsapy": 137.9
-       },
-       "secilen": 132.5438,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-13",
-       "degerler": {
-        "isyatirim": 127.6419,
-        "yahoo": 132.8,
-        "borsapy": 132.8
-       },
-       "secilen": 127.6419,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-16",
-       "degerler": {
-        "isyatirim": 128.8914,
-        "yahoo": 134.1,
-        "borsapy": 134.1
-       },
-       "secilen": 128.8914,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-17",
-       "degerler": {
-        "isyatirim": 133.1205,
-        "yahoo": 138.5,
-        "borsapy": 138.5
-       },
-       "secilen": 133.1205,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-18",
-       "degerler": {
-        "isyatirim": 130.5253,
-        "yahoo": 135.8,
-        "borsapy": 135.8
-       },
-       "secilen": 130.5253,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-19",
-       "degerler": {
-        "isyatirim": 129.8525,
-        "yahoo": 135.1,
-        "borsapy": 135.1
-       },
-       "secilen": 129.8525,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-23",
-       "degerler": {
-        "isyatirim": 129.0836,
-        "yahoo": 134.3,
-        "borsapy": 134.3
-       },
-       "secilen": 129.0836,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-24",
-       "degerler": {
-        "isyatirim": 124.9506,
-        "yahoo": 130.0,
-        "borsapy": 130.0
-       },
-       "secilen": 124.9506,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-25",
-       "degerler": {
-        "isyatirim": 125.3351,
-        "yahoo": 130.4,
-        "borsapy": 130.4
-       },
-       "secilen": 125.3351,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-26",
-       "degerler": {
-        "isyatirim": 121.7788,
-        "yahoo": 126.7,
-        "borsapy": 126.7
-       },
-       "secilen": 121.7788,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-27",
-       "degerler": {
-        "isyatirim": 121.5866,
         "yahoo": 126.5,
         "borsapy": 126.5
        },
-       "secilen": 121.5866,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 126.5,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-30",
+       "tarih": "2026-10-26",
        "degerler": {
-        "isyatirim": 120.6254,
-        "yahoo": 125.5,
-        "borsapy": 125.5
-       },
-       "secilen": 120.6254,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-31",
-       "degerler": {
-        "isyatirim": 121.5866,
-        "yahoo": 126.5,
-        "borsapy": 126.5
-       },
-       "secilen": 121.5866,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-04-01",
-       "degerler": {
-        "isyatirim": 123.7972,
         "yahoo": 128.8,
         "borsapy": 128.8
        },
-       "secilen": 123.7972,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 128.8,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-04-02",
+       "tarih": "2026-10-27",
        "degerler": {
-        "isyatirim": 126.2001,
-        "yahoo": 131.3,
-        "borsapy": 131.3
+        "yahoo": 127.3,
+        "borsapy": 127.3
        },
-       "secilen": 126.2001,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 127.3,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-04-03",
+       "tarih": "2026-10-28",
        "degerler": {
-        "isyatirim": 127.0652,
-        "yahoo": 132.2,
-        "borsapy": 132.2
+        "yahoo": 126.7,
+        "borsapy": 126.7
        },
-       "secilen": 127.0652,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 126.7,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-04-06",
+       "tarih": "2026-10-30",
        "degerler": {
-        "isyatirim": 130.3331,
-        "yahoo": 135.6,
-        "borsapy": 135.6
+        "yahoo": 125.2,
+        "borsapy": 125.2
        },
-       "secilen": 130.3331,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-07), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 125.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-02",
+       "degerler": {
+        "yahoo": 129.3,
+        "borsapy": 129.3
+       },
+       "secilen": 129.3,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-03",
+       "degerler": {
+        "yahoo": 128.8,
+        "borsapy": 128.8
+       },
+       "secilen": 128.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-04",
+       "degerler": {
+        "yahoo": 137.5,
+        "borsapy": 137.5
+       },
+       "secilen": 137.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-05",
+       "degerler": {
+        "yahoo": 142.0,
+        "borsapy": 142.0
+       },
+       "secilen": 142.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-06",
+       "degerler": {
+        "yahoo": 144.3,
+        "borsapy": 144.3
+       },
+       "secilen": 144.3,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-09",
+       "degerler": {
+        "yahoo": 153.1,
+        "borsapy": 153.1
+       },
+       "secilen": 153.1,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-10",
+       "degerler": {
+        "yahoo": 155.4,
+        "borsapy": 155.4
+       },
+       "secilen": 155.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-11",
+       "degerler": {
+        "yahoo": 154.8,
+        "borsapy": 154.8
+       },
+       "secilen": 154.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-12",
+       "degerler": {
+        "yahoo": 152.6,
+        "borsapy": 152.6
+       },
+       "secilen": 152.6,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-13",
+       "degerler": {
+        "yahoo": 150.3,
+        "borsapy": 150.3
+       },
+       "secilen": 150.3,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-16",
+       "degerler": {
+        "yahoo": 150.1,
+        "borsapy": 150.1
+       },
+       "secilen": 150.1,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-17",
+       "degerler": {
+        "yahoo": 148.7,
+        "borsapy": 148.7
+       },
+       "secilen": 148.7,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-18",
+       "degerler": {
+        "yahoo": 145.7,
+        "borsapy": 145.7
+       },
+       "secilen": 145.7,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-19",
+       "degerler": {
+        "yahoo": 146.4,
+        "borsapy": 146.4
+       },
+       "secilen": 146.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-20",
+       "degerler": {
+        "yahoo": 144.2,
+        "borsapy": 144.2
+       },
+       "secilen": 144.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-23",
+       "degerler": {
+        "yahoo": 145.7,
+        "borsapy": 145.7
+       },
+       "secilen": 145.7,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-24",
+       "degerler": {
+        "yahoo": 143.3,
+        "borsapy": 143.3
+       },
+       "secilen": 143.3,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-25",
+       "degerler": {
+        "yahoo": 137.9,
+        "borsapy": 137.9
+       },
+       "secilen": 137.9,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-26",
+       "degerler": {
+        "yahoo": 140.1,
+        "borsapy": 140.1
+       },
+       "secilen": 140.1,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-27",
+       "degerler": {
+        "yahoo": 138.1,
+        "borsapy": 138.1
+       },
+       "secilen": 138.1,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-30",
+       "degerler": {
+        "yahoo": 140.2,
+        "borsapy": 140.2
+       },
+       "secilen": 140.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-01",
+       "degerler": {
+        "yahoo": 140.8,
+        "borsapy": 140.8
+       },
+       "secilen": 140.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-02",
+       "degerler": {
+        "yahoo": 143.0,
+        "borsapy": 143.0
+       },
+       "secilen": 143.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-03",
+       "degerler": {
+        "yahoo": 140.0,
+        "borsapy": 140.0
+       },
+       "secilen": 140.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-04",
+       "degerler": {
+        "yahoo": 139.5,
+        "borsapy": 139.5
+       },
+       "secilen": 139.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-07",
+       "degerler": {
+        "yahoo": 137.1,
+        "borsapy": 137.1
+       },
+       "secilen": 137.1,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-08",
+       "degerler": {
+        "yahoo": 136.9,
+        "borsapy": 136.9
+       },
+       "secilen": 136.9,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-09",
+       "degerler": {
+        "yahoo": 136.3,
+        "borsapy": 136.3
+       },
+       "secilen": 136.3,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-10",
+       "degerler": {
+        "yahoo": 137.3,
+        "borsapy": 137.3
+       },
+       "secilen": 137.3,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-11",
+       "degerler": {
+        "yahoo": 138.8,
+        "borsapy": 138.8
+       },
+       "secilen": 138.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-14",
+       "degerler": {
+        "yahoo": 137.8,
+        "borsapy": 137.8
+       },
+       "secilen": 137.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-15",
+       "degerler": {
+        "yahoo": 137.3,
+        "borsapy": 137.3
+       },
+       "secilen": 137.3,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-16",
        "degerler": {
-        "isyatirim": 136.1,
+        "yahoo": 136.1,
         "borsapy": 136.1
        },
        "secilen": 136.1,
-       "neden": "cogunluk: borsapy,isyatirim"
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 138.7,
+        "borsapy": 138.7
+       },
+       "secilen": 138.7,
+       "neden": "cogunluk: borsapy,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:56",
+    "updatedAt": "2026-12-17 19:45",
     "hisseler": {
      "GARAN": {
       "kap_icerik": [],
@@ -2453,261 +3127,394 @@
    }
   },
   "ASELS": {
-   "updatedAt": "2026-12-16T23:55:58Z",
+   "updatedAt": "2026-12-17T16:44:16Z",
    "hisseler": {
     "ASELS": {
      "ozet": {
-      "iki_kaynak": 266,
-      "ek_kaynak": 23,
+      "iki_kaynak": 0,
+      "ek_kaynak": 290,
       "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 0,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 0
      },
      "bolunmeler": [
       "2025-11-25",
       "2026-11-24"
      ],
-     "hatalar": [],
+     "hatalar": [
+      "isyatirim: [Errno 104] Connection reset by peer"
+     ],
      "secim_kayitlari": [
       {
-       "tarih": "2025-10-23",
+       "tarih": "2026-10-22",
        "degerler": {
-        "isyatirim": 205.9663,
-        "yahoo": 206.5,
-        "borsapy": 206.5
+        "yahoo": 338.25,
+        "borsapy": 338.25
        },
-       "secilen": 206.5,
+       "secilen": 338.25,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-10-24",
+       "tarih": "2026-10-23",
        "degerler": {
-        "isyatirim": 203.373,
-        "yahoo": 203.9,
-        "borsapy": 203.9
+        "yahoo": 338.0,
+        "borsapy": 338.0
        },
-       "secilen": 203.9,
+       "secilen": 338.0,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-10-27",
+       "tarih": "2026-10-26",
        "degerler": {
-        "isyatirim": 208.2603,
-        "yahoo": 208.8,
-        "borsapy": 208.8
+        "yahoo": 335.0,
+        "borsapy": 335.0
        },
-       "secilen": 208.8,
+       "secilen": 335.0,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-10-28",
+       "tarih": "2026-10-27",
        "degerler": {
-        "isyatirim": 210.8536,
-        "yahoo": 211.4,
-        "borsapy": 211.4
+        "yahoo": 340.75,
+        "borsapy": 340.75
        },
-       "secilen": 211.4,
+       "secilen": 340.75,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-10-30",
+       "tarih": "2026-10-28",
        "degerler": {
-        "isyatirim": 205.1684,
-        "yahoo": 205.7,
-        "borsapy": 205.7
+        "yahoo": 358.5,
+        "borsapy": 358.5
        },
-       "secilen": 205.7,
+       "secilen": 358.5,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-10-31",
+       "tarih": "2026-10-30",
        "degerler": {
-        "isyatirim": 203.0738,
-        "yahoo": 203.6,
-        "borsapy": 203.6
+        "yahoo": 347.0,
+        "borsapy": 347.0
        },
-       "secilen": 203.6,
+       "secilen": 347.0,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-03",
+       "tarih": "2026-11-02",
        "degerler": {
-        "isyatirim": 202.0764,
-        "yahoo": 202.6,
-        "borsapy": 202.6
+        "yahoo": 342.25,
+        "borsapy": 342.25
        },
-       "secilen": 202.6,
+       "secilen": 342.25,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-04",
+       "tarih": "2026-11-03",
        "degerler": {
-        "isyatirim": 196.7901,
-        "yahoo": 197.3,
-        "borsapy": 197.3
+        "yahoo": 342.5,
+        "borsapy": 342.5
        },
-       "secilen": 197.3,
+       "secilen": 342.5,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-05",
+       "tarih": "2026-11-04",
        "degerler": {
-        "isyatirim": 193.5983,
-        "yahoo": 194.1,
-        "borsapy": 194.1
+        "yahoo": 353.75,
+        "borsapy": 353.75
        },
-       "secilen": 194.1,
+       "secilen": 353.75,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-06",
+       "tarih": "2026-11-05",
        "degerler": {
-        "isyatirim": 186.9156,
-        "yahoo": 187.4,
-        "borsapy": 187.4
+        "yahoo": 329.0,
+        "borsapy": 329.0
        },
-       "secilen": 187.4,
+       "secilen": 329.0,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-07",
+       "tarih": "2026-11-06",
        "degerler": {
-        "isyatirim": 184.6216,
-        "yahoo": 185.1,
-        "borsapy": 185.1
+        "yahoo": 331.75,
+        "borsapy": 331.75
        },
-       "secilen": 185.1,
+       "secilen": 331.75,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-10",
+       "tarih": "2026-11-09",
        "degerler": {
-        "isyatirim": 185.9182,
-        "yahoo": 186.4,
-        "borsapy": 186.4
+        "yahoo": 337.75,
+        "borsapy": 337.75
        },
-       "secilen": 186.4,
+       "secilen": 337.75,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-11",
+       "tarih": "2026-11-10",
        "degerler": {
-        "isyatirim": 180.9312,
-        "yahoo": 181.4,
-        "borsapy": 181.4
+        "yahoo": 337.0,
+        "borsapy": 337.0
        },
-       "secilen": 181.4,
+       "secilen": 337.0,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-12",
+       "tarih": "2026-11-11",
        "degerler": {
-        "isyatirim": 183.1255,
-        "yahoo": 183.6,
-        "borsapy": 183.6
+        "yahoo": 343.25,
+        "borsapy": 343.25
        },
-       "secilen": 183.6,
+       "secilen": 343.25,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-13",
+       "tarih": "2026-11-12",
        "degerler": {
-        "isyatirim": 177.3405,
-        "yahoo": 177.8,
-        "borsapy": 177.8
+        "yahoo": 344.75,
+        "borsapy": 344.75
        },
-       "secilen": 177.8,
+       "secilen": 344.75,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-14",
+       "tarih": "2026-11-13",
        "degerler": {
-        "isyatirim": 175.5451,
-        "yahoo": 176.0,
-        "borsapy": 176.0
+        "yahoo": 345.5,
+        "borsapy": 345.5
        },
-       "secilen": 176.0,
+       "secilen": 345.5,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-17",
+       "tarih": "2026-11-16",
        "degerler": {
-        "isyatirim": 187.8133,
-        "yahoo": 188.3,
-        "borsapy": 188.3
+        "yahoo": 353.0,
+        "borsapy": 353.0
        },
-       "secilen": 188.3,
+       "secilen": 353.0,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-18",
+       "tarih": "2026-11-17",
        "degerler": {
-        "isyatirim": 187.7136,
-        "yahoo": 188.2,
-        "borsapy": 188.2
+        "yahoo": 341.5,
+        "borsapy": 341.5
        },
-       "secilen": 188.2,
+       "secilen": 341.5,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-19",
+       "tarih": "2026-11-18",
        "degerler": {
-        "isyatirim": 183.8237,
-        "yahoo": 184.3,
-        "borsapy": 184.3
+        "yahoo": 343.75,
+        "borsapy": 343.75
        },
-       "secilen": 184.3,
+       "secilen": 343.75,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-20",
+       "tarih": "2026-11-19",
        "degerler": {
-        "isyatirim": 184.3224,
-        "yahoo": 184.8,
-        "borsapy": 184.8
+        "yahoo": 337.0,
+        "borsapy": 337.0
        },
-       "secilen": 184.8,
+       "secilen": 337.0,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-21",
+       "tarih": "2026-11-20",
        "degerler": {
-        "isyatirim": 184.2226,
-        "yahoo": 184.7,
-        "borsapy": 184.7
+        "yahoo": 327.0,
+        "borsapy": 327.0
        },
-       "secilen": 184.7,
+       "secilen": 327.0,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2025-11-24",
+       "tarih": "2026-11-23",
        "degerler": {
-        "isyatirim": 183.9234,
-        "yahoo": 184.4,
-        "borsapy": 184.4
+        "yahoo": 325.5,
+        "borsapy": 325.5
        },
-       "secilen": 184.4,
+       "secilen": 325.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-24",
+       "degerler": {
+        "yahoo": 322.5,
+        "borsapy": 322.5
+       },
+       "secilen": 322.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-25",
+       "degerler": {
+        "yahoo": 313.75,
+        "borsapy": 313.75
+       },
+       "secilen": 313.75,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-26",
+       "degerler": {
+        "yahoo": 315.0,
+        "borsapy": 315.0
+       },
+       "secilen": 315.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-27",
+       "degerler": {
+        "yahoo": 332.0,
+        "borsapy": 332.0
+       },
+       "secilen": 332.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-30",
+       "degerler": {
+        "yahoo": 330.5,
+        "borsapy": 330.5
+       },
+       "secilen": 330.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-01",
+       "degerler": {
+        "yahoo": 337.5,
+        "borsapy": 337.5
+       },
+       "secilen": 337.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-02",
+       "degerler": {
+        "yahoo": 333.75,
+        "borsapy": 333.75
+       },
+       "secilen": 333.75,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-03",
+       "degerler": {
+        "yahoo": 329.25,
+        "borsapy": 329.25
+       },
+       "secilen": 329.25,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-04",
+       "degerler": {
+        "yahoo": 335.75,
+        "borsapy": 335.75
+       },
+       "secilen": 335.75,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-07",
+       "degerler": {
+        "yahoo": 333.75,
+        "borsapy": 333.75
+       },
+       "secilen": 333.75,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-08",
+       "degerler": {
+        "yahoo": 331.75,
+        "borsapy": 331.75
+       },
+       "secilen": 331.75,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-09",
+       "degerler": {
+        "yahoo": 350.0,
+        "borsapy": 350.0
+       },
+       "secilen": 350.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-10",
+       "degerler": {
+        "yahoo": 350.0,
+        "borsapy": 350.0
+       },
+       "secilen": 350.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-11",
+       "degerler": {
+        "yahoo": 349.0,
+        "borsapy": 349.0
+       },
+       "secilen": 349.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-14",
+       "degerler": {
+        "yahoo": 354.5,
+        "borsapy": 354.5
+       },
+       "secilen": 354.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-15",
+       "degerler": {
+        "yahoo": 349.0,
+        "borsapy": 349.0
+       },
+       "secilen": 349.0,
        "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-16",
        "degerler": {
-        "isyatirim": 340.25,
+        "yahoo": 340.25,
         "borsapy": 340.25
        },
        "secilen": 340.25,
-       "neden": "cogunluk: borsapy,isyatirim"
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 346.5,
+        "borsapy": 346.5
+       },
+       "secilen": 346.5,
+       "neden": "cogunluk: borsapy,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:57",
+    "updatedAt": "2026-12-17 19:44",
     "hisseler": {
      "ASELS": {
       "kap_icerik": [],
@@ -2744,20 +3551,20 @@
    }
   },
   "FROTO": {
-   "updatedAt": "2026-12-16T23:56:10Z",
+   "updatedAt": "2026-12-17T16:44:21Z",
    "hisseler": {
     "FROTO": {
      "ozet": {
-      "iki_kaynak": 14,
-      "ek_kaynak": 1,
-      "duzeltme": 274,
+      "iki_kaynak": 0,
+      "ek_kaynak": 290,
+      "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
-      "kendi_kayit": 45
+      "isyatirim": 0,
+      "yahoo": 290,
+      "borsapy": 290,
+      "kendi_kayit": 46
      },
      "bolunmeler": [
       "2025-04-03",
@@ -2766,443 +3573,415 @@
       "2026-03-16",
       "2026-11-26"
      ],
-     "hatalar": [],
+     "hatalar": [
+      "isyatirim: [Errno 104] Connection reset by peer"
+     ],
      "secim_kayitlari": [
-      {
-       "tarih": "2026-10-01",
-       "degerler": {
-        "isyatirim": 71.9876,
-        "yahoo": 75.45,
-        "borsapy": 75.45
-       },
-       "secilen": 71.9876,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-02",
-       "degerler": {
-        "isyatirim": 70.7473,
-        "yahoo": 74.15,
-        "borsapy": 74.15
-       },
-       "secilen": 70.7473,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-05",
-       "degerler": {
-        "isyatirim": 71.129,
-        "yahoo": 74.55,
-        "borsapy": 74.55
-       },
-       "secilen": 71.129,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-06",
-       "degerler": {
-        "isyatirim": 71.1767,
-        "yahoo": 74.6,
-        "borsapy": 74.6
-       },
-       "secilen": 71.1767,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-07",
-       "degerler": {
-        "isyatirim": 70.4611,
-        "yahoo": 73.85,
-        "borsapy": 73.85
-       },
-       "secilen": 70.4611,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-08",
-       "degerler": {
-        "isyatirim": 70.9858,
-        "yahoo": 74.4,
-        "borsapy": 74.4
-       },
-       "secilen": 70.9858,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-09",
-       "degerler": {
-        "isyatirim": 71.2244,
-        "yahoo": 74.65,
-        "borsapy": 74.65
-       },
-       "secilen": 71.2244,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-12",
-       "degerler": {
-        "isyatirim": 70.4611,
-        "yahoo": 73.85,
-        "borsapy": 73.85
-       },
-       "secilen": 70.4611,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-13",
-       "degerler": {
-        "isyatirim": 69.3161,
-        "yahoo": 72.65,
-        "borsapy": 72.65
-       },
-       "secilen": 69.3161,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-14",
-       "degerler": {
-        "isyatirim": 68.5528,
-        "yahoo": 71.85,
-        "borsapy": 71.85,
-        "kendi_kayit": 71.85
-       },
-       "secilen": 68.5528,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-15",
-       "degerler": {
-        "isyatirim": 67.5033,
-        "yahoo": 70.75,
-        "borsapy": 70.75,
-        "kendi_kayit": 70.75
-       },
-       "secilen": 67.5033,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-16",
-       "degerler": {
-        "isyatirim": 66.1199,
-        "yahoo": 69.3,
-        "borsapy": 69.3,
-        "kendi_kayit": 69.3
-       },
-       "secilen": 66.1199,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-19",
-       "degerler": {
-        "isyatirim": 63.7346,
-        "yahoo": 66.8,
-        "borsapy": 66.8,
-        "kendi_kayit": 66.8
-       },
-       "secilen": 63.7346,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-20",
-       "degerler": {
-        "isyatirim": 65.3089,
-        "yahoo": 68.45,
-        "borsapy": 68.45,
-        "kendi_kayit": 68.45
-       },
-       "secilen": 65.3089,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-10-21",
-       "degerler": {
-        "isyatirim": 63.7823,
-        "yahoo": 66.85,
-        "borsapy": 66.85,
-        "kendi_kayit": 66.85
-       },
-       "secilen": 63.7823,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-      },
       {
        "tarih": "2026-10-22",
        "degerler": {
-        "isyatirim": 63.4961,
         "yahoo": 66.55,
         "borsapy": 66.55,
         "kendi_kayit": 66.55
        },
-       "secilen": 63.4961,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 66.55,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-10-23",
        "degerler": {
-        "isyatirim": 62.0649,
         "yahoo": 65.05,
         "borsapy": 65.05,
         "kendi_kayit": 65.05
        },
-       "secilen": 62.0649,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 65.05,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-10-26",
        "degerler": {
-        "isyatirim": 64.8318,
         "yahoo": 67.95,
         "borsapy": 67.95,
         "kendi_kayit": 67.95
        },
-       "secilen": 64.8318,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 67.95,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-10-27",
        "degerler": {
-        "isyatirim": 66.6923,
         "yahoo": 69.9,
         "borsapy": 69.9,
         "kendi_kayit": 69.9
        },
-       "secilen": 66.6923,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 69.9,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-10-28",
        "degerler": {
-        "isyatirim": 66.0245,
         "yahoo": 69.2,
         "borsapy": 69.2,
         "kendi_kayit": 69.2
        },
-       "secilen": 66.0245,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 69.2,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-10-30",
        "degerler": {
-        "isyatirim": 62.4465,
         "yahoo": 65.45,
         "borsapy": 65.45,
         "kendi_kayit": 65.45
        },
-       "secilen": 62.4465,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 65.45,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-02",
        "degerler": {
-        "isyatirim": 63.7346,
         "yahoo": 66.8,
         "borsapy": 66.8,
         "kendi_kayit": 66.8
        },
-       "secilen": 63.7346,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 66.8,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-03",
        "degerler": {
-        "isyatirim": 63.0667,
         "yahoo": 66.1,
         "borsapy": 66.1,
         "kendi_kayit": 66.1
        },
-       "secilen": 63.0667,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 66.1,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-04",
        "degerler": {
-        "isyatirim": 65.4997,
         "yahoo": 68.65,
         "borsapy": 68.65,
         "kendi_kayit": 68.65
        },
-       "secilen": 65.4997,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 68.65,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-05",
        "degerler": {
-        "isyatirim": 64.7364,
         "yahoo": 67.85,
         "borsapy": 67.85,
         "kendi_kayit": 67.85
        },
-       "secilen": 64.7364,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 67.85,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-06",
        "degerler": {
-        "isyatirim": 69.7932,
         "yahoo": 73.15,
         "borsapy": 73.15,
         "kendi_kayit": 73.15
        },
-       "secilen": 69.7932,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 73.15,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-09",
        "degerler": {
-        "isyatirim": 71.0335,
         "yahoo": 74.45,
         "borsapy": 74.45,
         "kendi_kayit": 74.45
        },
-       "secilen": 71.0335,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 74.45,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-10",
        "degerler": {
-        "isyatirim": 72.417,
         "yahoo": 75.9,
         "borsapy": 75.9,
         "kendi_kayit": 75.9
        },
-       "secilen": 72.417,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 75.9,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-11",
        "degerler": {
-        "isyatirim": 69.984,
         "yahoo": 73.35,
         "borsapy": 73.35,
         "kendi_kayit": 73.35
        },
-       "secilen": 69.984,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 73.35,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-12",
        "degerler": {
-        "isyatirim": 69.984,
         "yahoo": 73.35,
         "borsapy": 73.35,
         "kendi_kayit": 73.35
        },
-       "secilen": 69.984,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 73.35,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-13",
        "degerler": {
-        "isyatirim": 70.3657,
         "yahoo": 73.75,
         "borsapy": 73.75,
         "kendi_kayit": 73.75
        },
-       "secilen": 70.3657,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 73.75,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-16",
        "degerler": {
-        "isyatirim": 69.6501,
         "yahoo": 73.0,
         "borsapy": 73.0,
         "kendi_kayit": 73.0
        },
-       "secilen": 69.6501,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 73.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-17",
        "degerler": {
-        "isyatirim": 68.4097,
         "yahoo": 71.7,
         "borsapy": 71.7,
         "kendi_kayit": 71.7
        },
-       "secilen": 68.4097,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 71.7,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-18",
        "degerler": {
-        "isyatirim": 69.2684,
         "yahoo": 72.6,
         "borsapy": 72.6,
         "kendi_kayit": 72.6
        },
-       "secilen": 69.2684,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 72.6,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-19",
        "degerler": {
-        "isyatirim": 68.4097,
         "yahoo": 71.7,
         "borsapy": 71.7,
         "kendi_kayit": 71.7
        },
-       "secilen": 68.4097,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 71.7,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-20",
        "degerler": {
-        "isyatirim": 66.9786,
         "yahoo": 70.2,
         "borsapy": 70.2,
         "kendi_kayit": 70.2
        },
-       "secilen": 66.9786,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 70.2,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-23",
        "degerler": {
-        "isyatirim": 67.885,
         "yahoo": 71.15,
         "borsapy": 71.15,
         "kendi_kayit": 71.15
        },
-       "secilen": 67.885,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 71.15,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-24",
        "degerler": {
-        "isyatirim": 66.6923,
         "yahoo": 69.9,
         "borsapy": 69.9,
         "kendi_kayit": 69.9
        },
-       "secilen": 66.6923,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 69.9,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-11-25",
        "degerler": {
-        "isyatirim": 63.83,
         "yahoo": 66.9,
         "borsapy": 66.9,
         "kendi_kayit": 66.9
        },
-       "secilen": 63.83,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 66.9,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-26",
+       "degerler": {
+        "yahoo": 65.8,
+        "borsapy": 65.8,
+        "kendi_kayit": 65.8
+       },
+       "secilen": 65.8,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-27",
+       "degerler": {
+        "yahoo": 68.25,
+        "borsapy": 68.25,
+        "kendi_kayit": 68.25
+       },
+       "secilen": 68.25,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-30",
+       "degerler": {
+        "yahoo": 68.35,
+        "borsapy": 68.35,
+        "kendi_kayit": 68.35
+       },
+       "secilen": 68.35,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-01",
+       "degerler": {
+        "yahoo": 70.4,
+        "borsapy": 70.4,
+        "kendi_kayit": 70.4
+       },
+       "secilen": 70.4,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-02",
+       "degerler": {
+        "yahoo": 68.85,
+        "borsapy": 68.85,
+        "kendi_kayit": 68.85
+       },
+       "secilen": 68.85,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-03",
+       "degerler": {
+        "yahoo": 66.35,
+        "borsapy": 66.35,
+        "kendi_kayit": 66.35
+       },
+       "secilen": 66.35,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-04",
+       "degerler": {
+        "yahoo": 66.8,
+        "borsapy": 66.8,
+        "kendi_kayit": 66.8
+       },
+       "secilen": 66.8,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-07",
+       "degerler": {
+        "yahoo": 65.0,
+        "borsapy": 65.0,
+        "kendi_kayit": 65.0
+       },
+       "secilen": 65.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-08",
+       "degerler": {
+        "yahoo": 63.9,
+        "borsapy": 63.9,
+        "kendi_kayit": 63.9
+       },
+       "secilen": 63.9,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-09",
+       "degerler": {
+        "yahoo": 63.3,
+        "borsapy": 63.3,
+        "kendi_kayit": 63.3
+       },
+       "secilen": 63.3,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-10",
+       "degerler": {
+        "yahoo": 62.5,
+        "borsapy": 62.5,
+        "kendi_kayit": 62.5
+       },
+       "secilen": 62.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-11",
+       "degerler": {
+        "yahoo": 60.65,
+        "borsapy": 60.65,
+        "kendi_kayit": 60.65
+       },
+       "secilen": 60.65,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-14",
+       "degerler": {
+        "yahoo": 60.8,
+        "borsapy": 60.8,
+        "kendi_kayit": 60.8
+       },
+       "secilen": 60.8,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-15",
+       "degerler": {
+        "yahoo": 61.4,
+        "borsapy": 61.4,
+        "kendi_kayit": 61.4
+       },
+       "secilen": 61.4,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       },
       {
        "tarih": "2026-12-16",
        "degerler": {
-        "isyatirim": 60.4,
+        "yahoo": 60.4,
         "borsapy": 60.4,
         "kendi_kayit": 60.4
        },
        "secilen": 60.4,
-       "neden": "cogunluk: borsapy,isyatirim,kendi_kayit"
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 61.65,
+        "borsapy": 61.65,
+        "kendi_kayit": 61.65
+       },
+       "secilen": 61.65,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:57",
+    "updatedAt": "2026-12-17 19:44",
     "hisseler": {
      "FROTO": {
       "kap_icerik": [],
@@ -3240,431 +4019,394 @@
    }
   },
   "KCHOL": {
-   "updatedAt": "2026-12-16T23:56:10Z",
+   "updatedAt": "2026-12-17T17:01:40Z",
    "hisseler": {
     "KCHOL": {
      "ozet": {
-      "iki_kaynak": 182,
-      "ek_kaynak": 1,
-      "duzeltme": 106,
+      "iki_kaynak": 0,
+      "ek_kaynak": 290,
+      "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 0,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 0
      },
      "bolunmeler": [
       "2025-04-10",
       "2026-03-25"
      ],
-     "hatalar": [],
+     "hatalar": [
+      "isyatirim: <urlopen error timed out>"
+     ],
      "secim_kayitlari": [
       {
-       "tarih": "2026-01-28",
+       "tarih": "2026-10-22",
        "degerler": {
-        "isyatirim": 194.2375,
-        "yahoo": 201.5,
-        "borsapy": 201.5
+        "yahoo": 196.1,
+        "borsapy": 196.1
        },
-       "secilen": 194.2375,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 196.1,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-01-29",
+       "tarih": "2026-10-23",
        "degerler": {
-        "isyatirim": 199.1537,
-        "yahoo": 206.6,
-        "borsapy": 206.6
+        "yahoo": 197.5,
+        "borsapy": 197.5
        },
-       "secilen": 199.1537,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 197.5,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-01-30",
+       "tarih": "2026-10-26",
        "degerler": {
-        "isyatirim": 200.214,
-        "yahoo": 207.7,
-        "borsapy": 207.7
+        "yahoo": 200.6,
+        "borsapy": 200.6
        },
-       "secilen": 200.214,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 200.6,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-02",
+       "tarih": "2026-10-27",
        "degerler": {
-        "isyatirim": 197.3222,
-        "yahoo": 204.7,
-        "borsapy": 204.7
+        "yahoo": 198.7,
+        "borsapy": 198.7
        },
-       "secilen": 197.3222,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 198.7,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-03",
+       "tarih": "2026-10-28",
        "degerler": {
-        "isyatirim": 201.4672,
-        "yahoo": 209.0,
-        "borsapy": 209.0
+        "yahoo": 199.8,
+        "borsapy": 199.8
        },
-       "secilen": 201.4672,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 199.8,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-04",
+       "tarih": "2026-10-30",
        "degerler": {
-        "isyatirim": 200.5032,
-        "yahoo": 208.0,
-        "borsapy": 208.0
+        "yahoo": 192.8,
+        "borsapy": 192.8
        },
-       "secilen": 200.5032,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 192.8,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-05",
+       "tarih": "2026-11-02",
        "degerler": {
-        "isyatirim": 197.1294,
-        "yahoo": 204.5,
-        "borsapy": 204.5
+        "yahoo": 195.7,
+        "borsapy": 195.7
        },
-       "secilen": 197.1294,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 195.7,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-06",
+       "tarih": "2026-11-03",
        "degerler": {
-        "isyatirim": 197.8041,
-        "yahoo": 205.2,
-        "borsapy": 205.2
-       },
-       "secilen": 197.8041,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-09",
-       "degerler": {
-        "isyatirim": 202.7203,
-        "yahoo": 210.3,
-        "borsapy": 210.3
-       },
-       "secilen": 202.7203,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-10",
-       "degerler": {
-        "isyatirim": 198.5753,
-        "yahoo": 206.0,
-        "borsapy": 206.0
-       },
-       "secilen": 198.5753,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-11",
-       "degerler": {
-        "isyatirim": 199.9248,
-        "yahoo": 207.4,
-        "borsapy": 207.4
-       },
-       "secilen": 199.9248,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-12",
-       "degerler": {
-        "isyatirim": 213.0347,
-        "yahoo": 221.0,
-        "borsapy": 221.0
-       },
-       "secilen": 213.0347,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-13",
-       "degerler": {
-        "isyatirim": 215.4446,
-        "yahoo": 223.5,
-        "borsapy": 223.5
-       },
-       "secilen": 215.4446,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-16",
-       "degerler": {
-        "isyatirim": 215.9265,
-        "yahoo": 224.0,
-        "borsapy": 224.0
-       },
-       "secilen": 215.9265,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-17",
-       "degerler": {
-        "isyatirim": 212.8419,
-        "yahoo": 220.8,
-        "borsapy": 220.8
-       },
-       "secilen": 212.8419,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-18",
-       "degerler": {
-        "isyatirim": 210.2392,
-        "yahoo": 218.1,
-        "borsapy": 218.1
-       },
-       "secilen": 210.2392,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-19",
-       "degerler": {
-        "isyatirim": 206.4798,
-        "yahoo": 214.2,
-        "borsapy": 214.2
-       },
-       "secilen": 206.4798,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-20",
-       "degerler": {
-        "isyatirim": 206.5762,
-        "yahoo": 214.3,
-        "borsapy": 214.3
-       },
-       "secilen": 206.5762,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-23",
-       "degerler": {
-        "isyatirim": 208.6005,
-        "yahoo": 216.4,
-        "borsapy": 216.4
-       },
-       "secilen": 208.6005,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-24",
-       "degerler": {
-        "isyatirim": 202.6239,
-        "yahoo": 210.2,
-        "borsapy": 210.2
-       },
-       "secilen": 202.6239,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-25",
-       "degerler": {
-        "isyatirim": 197.2258,
-        "yahoo": 204.6,
-        "borsapy": 204.6
-       },
-       "secilen": 197.2258,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-26",
-       "degerler": {
-        "isyatirim": 197.8041,
-        "yahoo": 205.2,
-        "borsapy": 205.2
-       },
-       "secilen": 197.8041,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-27",
-       "degerler": {
-        "isyatirim": 192.406,
-        "yahoo": 199.6,
-        "borsapy": 199.6
-       },
-       "secilen": 192.406,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-02",
-       "degerler": {
-        "isyatirim": 188.3573,
-        "yahoo": 195.4,
-        "borsapy": 195.4
-       },
-       "secilen": 188.3573,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-03",
-       "degerler": {
-        "isyatirim": 182.2844,
-        "yahoo": 189.1,
-        "borsapy": 189.1
-       },
-       "secilen": 182.2844,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-04",
-       "degerler": {
-        "isyatirim": 183.2484,
-        "yahoo": 190.1,
-        "borsapy": 190.1
-       },
-       "secilen": 183.2484,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-05",
-       "degerler": {
-        "isyatirim": 185.5619,
-        "yahoo": 192.5,
-        "borsapy": 192.5
-       },
-       "secilen": 185.5619,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-06",
-       "degerler": {
-        "isyatirim": 180.4529,
-        "yahoo": 187.2,
-        "borsapy": 187.2
-       },
-       "secilen": 180.4529,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-09",
-       "degerler": {
-        "isyatirim": 181.0313,
-        "yahoo": 187.8,
-        "borsapy": 187.8
-       },
-       "secilen": 181.0313,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-10",
-       "degerler": {
-        "isyatirim": 186.5258,
-        "yahoo": 193.5,
-        "borsapy": 193.5
-       },
-       "secilen": 186.5258,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-11",
-       "degerler": {
-        "isyatirim": 185.3691,
-        "yahoo": 192.3,
-        "borsapy": 192.3
-       },
-       "secilen": 185.3691,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-12",
-       "degerler": {
-        "isyatirim": 188.4538,
         "yahoo": 195.5,
         "borsapy": 195.5
        },
-       "secilen": 188.4538,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 195.5,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-13",
+       "tarih": "2026-11-04",
        "degerler": {
-        "isyatirim": 186.815,
-        "yahoo": 193.8,
-        "borsapy": 193.8
+        "yahoo": 203.0,
+        "borsapy": 203.0
        },
-       "secilen": 186.815,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 203.0,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-16",
+       "tarih": "2026-11-05",
        "degerler": {
-        "isyatirim": 186.2366,
-        "yahoo": 193.2,
-        "borsapy": 193.2
+        "yahoo": 202.3,
+        "borsapy": 202.3
        },
-       "secilen": 186.2366,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 202.3,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-17",
+       "tarih": "2026-11-06",
        "degerler": {
-        "isyatirim": 187.9718,
-        "yahoo": 195.0,
-        "borsapy": 195.0
+        "yahoo": 206.1,
+        "borsapy": 206.1
        },
-       "secilen": 187.9718,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 206.1,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-18",
+       "tarih": "2026-11-09",
        "degerler": {
-        "isyatirim": 182.8628,
-        "yahoo": 189.7,
-        "borsapy": 189.7
+        "yahoo": 212.4,
+        "borsapy": 212.4
        },
-       "secilen": 182.8628,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 212.4,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-19",
+       "tarih": "2026-11-10",
        "degerler": {
-        "isyatirim": 187.4898,
-        "yahoo": 194.5,
-        "borsapy": 194.5
+        "yahoo": 206.0,
+        "borsapy": 206.0
        },
-       "secilen": 187.4898,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 206.0,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-23",
+       "tarih": "2026-11-11",
        "degerler": {
-        "isyatirim": 188.1646,
-        "yahoo": 195.2,
-        "borsapy": 195.2
+        "yahoo": 204.0,
+        "borsapy": 204.0
        },
-       "secilen": 188.1646,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 204.0,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-24",
+       "tarih": "2026-11-12",
        "degerler": {
-        "isyatirim": 182.67,
-        "yahoo": 189.5,
-        "borsapy": 189.5
+        "yahoo": 208.2,
+        "borsapy": 208.2
        },
-       "secilen": 182.67,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-03-25), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 208.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-13",
+       "degerler": {
+        "yahoo": 207.5,
+        "borsapy": 207.5
+       },
+       "secilen": 207.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-16",
+       "degerler": {
+        "yahoo": 205.5,
+        "borsapy": 205.5
+       },
+       "secilen": 205.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-17",
+       "degerler": {
+        "yahoo": 202.0,
+        "borsapy": 202.0
+       },
+       "secilen": 202.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-18",
+       "degerler": {
+        "yahoo": 195.4,
+        "borsapy": 195.4
+       },
+       "secilen": 195.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-19",
+       "degerler": {
+        "yahoo": 193.7,
+        "borsapy": 193.7
+       },
+       "secilen": 193.7,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-20",
+       "degerler": {
+        "yahoo": 187.2,
+        "borsapy": 187.2
+       },
+       "secilen": 187.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-23",
+       "degerler": {
+        "yahoo": 190.9,
+        "borsapy": 190.9
+       },
+       "secilen": 190.9,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-24",
+       "degerler": {
+        "yahoo": 188.1,
+        "borsapy": 188.1
+       },
+       "secilen": 188.1,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-25",
+       "degerler": {
+        "yahoo": 182.6,
+        "borsapy": 182.6
+       },
+       "secilen": 182.6,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-26",
+       "degerler": {
+        "yahoo": 186.0,
+        "borsapy": 186.0
+       },
+       "secilen": 186.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-27",
+       "degerler": {
+        "yahoo": 189.4,
+        "borsapy": 189.4
+       },
+       "secilen": 189.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-30",
+       "degerler": {
+        "yahoo": 191.0,
+        "borsapy": 191.0
+       },
+       "secilen": 191.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-01",
+       "degerler": {
+        "yahoo": 192.8,
+        "borsapy": 192.8
+       },
+       "secilen": 192.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-02",
+       "degerler": {
+        "yahoo": 191.0,
+        "borsapy": 191.0
+       },
+       "secilen": 191.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-03",
+       "degerler": {
+        "yahoo": 187.0,
+        "borsapy": 187.0
+       },
+       "secilen": 187.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-04",
+       "degerler": {
+        "yahoo": 188.5,
+        "borsapy": 188.5
+       },
+       "secilen": 188.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-07",
+       "degerler": {
+        "yahoo": 184.2,
+        "borsapy": 184.2
+       },
+       "secilen": 184.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-08",
+       "degerler": {
+        "yahoo": 181.8,
+        "borsapy": 181.8
+       },
+       "secilen": 181.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-09",
+       "degerler": {
+        "yahoo": 181.8,
+        "borsapy": 181.8
+       },
+       "secilen": 181.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-10",
+       "degerler": {
+        "yahoo": 183.2,
+        "borsapy": 183.2
+       },
+       "secilen": 183.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-11",
+       "degerler": {
+        "yahoo": 178.6,
+        "borsapy": 178.6
+       },
+       "secilen": 178.6,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-14",
+       "degerler": {
+        "yahoo": 179.3,
+        "borsapy": 179.3
+       },
+       "secilen": 179.3,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-15",
+       "degerler": {
+        "yahoo": 181.0,
+        "borsapy": 181.0
+       },
+       "secilen": 181.0,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-16",
        "degerler": {
-        "isyatirim": 178.1,
+        "yahoo": 178.1,
         "borsapy": 178.1
        },
        "secilen": 178.1,
-       "neden": "cogunluk: borsapy,isyatirim"
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 179.6,
+        "borsapy": 179.6
+       },
+       "secilen": 179.6,
+       "neden": "cogunluk: borsapy,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:57",
+    "updatedAt": "2026-12-17 20:04",
     "hisseler": {
      "KCHOL": {
       "kap_icerik": [],
@@ -3690,10 +4432,7 @@
           851790000000.0
          ]
         },
-        "onceki_ceyrek_ozkaynak": [
-         "2026/6",
-         792639000000.0
-        ]
+        "onceki_ceyrek_hata": "<urlopen error timed out>"
        }
       }
      }
@@ -3701,431 +4440,394 @@
    }
   },
   "ISCTR": {
-   "updatedAt": "2026-12-16T23:57:24Z",
+   "updatedAt": "2026-12-17T16:46:48Z",
    "hisseler": {
     "ISCTR": {
      "ozet": {
-      "iki_kaynak": 177,
-      "ek_kaynak": 1,
-      "duzeltme": 111,
+      "iki_kaynak": 0,
+      "ek_kaynak": 290,
+      "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 0,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 0
      },
      "bolunmeler": [
       "2025-03-28",
       "2026-04-01"
      ],
-     "hatalar": [],
+     "hatalar": [
+      "isyatirim: [Errno 104] Connection reset by peer"
+     ],
      "secim_kayitlari": [
       {
-       "tarih": "2026-02-04",
+       "tarih": "2026-10-22",
        "degerler": {
-        "isyatirim": 16.3228,
-        "yahoo": 17.02,
-        "borsapy": 17.02
+        "yahoo": 12.42,
+        "borsapy": 12.42
        },
-       "secilen": 16.3228,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 12.42,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-05",
+       "tarih": "2026-10-23",
        "degerler": {
-        "isyatirim": 15.9008,
-        "yahoo": 16.58,
-        "borsapy": 16.58
+        "yahoo": 12.17,
+        "borsapy": 12.17
        },
-       "secilen": 15.9008,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 12.17,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-06",
+       "tarih": "2026-10-26",
        "degerler": {
-        "isyatirim": 15.8145,
-        "yahoo": 16.49,
-        "borsapy": 16.49
+        "yahoo": 12.26,
+        "borsapy": 12.26
        },
-       "secilen": 15.8145,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 12.26,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-09",
+       "tarih": "2026-10-27",
        "degerler": {
-        "isyatirim": 16.2844,
-        "yahoo": 16.98,
-        "borsapy": 16.98
+        "yahoo": 12.29,
+        "borsapy": 12.29
        },
-       "secilen": 16.2844,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 12.29,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-10",
+       "tarih": "2026-10-28",
        "degerler": {
-        "isyatirim": 16.2364,
-        "yahoo": 16.93,
-        "borsapy": 16.93
+        "yahoo": 12.12,
+        "borsapy": 12.12
        },
-       "secilen": 16.2364,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 12.12,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-11",
+       "tarih": "2026-10-30",
        "degerler": {
-        "isyatirim": 16.4283,
-        "yahoo": 17.13,
-        "borsapy": 17.13
+        "yahoo": 11.65,
+        "borsapy": 11.65
        },
-       "secilen": 16.4283,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 11.65,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-12",
+       "tarih": "2026-11-02",
        "degerler": {
-        "isyatirim": 17.4065,
-        "yahoo": 18.15,
-        "borsapy": 18.15
+        "yahoo": 12.32,
+        "borsapy": 12.32
        },
-       "secilen": 17.4065,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 12.32,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-13",
+       "tarih": "2026-11-03",
        "degerler": {
-        "isyatirim": 17.1763,
-        "yahoo": 17.91,
-        "borsapy": 17.91
+        "yahoo": 12.31,
+        "borsapy": 12.31
        },
-       "secilen": 17.1763,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 12.31,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-16",
+       "tarih": "2026-11-04",
        "degerler": {
-        "isyatirim": 17.042,
-        "yahoo": 17.77,
-        "borsapy": 17.77
+        "yahoo": 12.87,
+        "borsapy": 12.87
        },
-       "secilen": 17.042,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 12.87,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-17",
+       "tarih": "2026-11-05",
        "degerler": {
-        "isyatirim": 16.8119,
-        "yahoo": 17.53,
-        "borsapy": 17.53
+        "yahoo": 13.05,
+        "borsapy": 13.05
        },
-       "secilen": 16.8119,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 13.05,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-02-18",
+       "tarih": "2026-11-06",
        "degerler": {
-        "isyatirim": 16.8215,
-        "yahoo": 17.54,
-        "borsapy": 17.54
-       },
-       "secilen": 16.8215,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-19",
-       "degerler": {
-        "isyatirim": 15.7953,
-        "yahoo": 16.47,
-        "borsapy": 16.47
-       },
-       "secilen": 15.7953,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-20",
-       "degerler": {
-        "isyatirim": 16.131,
-        "yahoo": 16.82,
-        "borsapy": 16.82
-       },
-       "secilen": 16.131,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-23",
-       "degerler": {
-        "isyatirim": 16.5913,
-        "yahoo": 17.3,
-        "borsapy": 17.3
-       },
-       "secilen": 16.5913,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-24",
-       "degerler": {
-        "isyatirim": 16.4858,
-        "yahoo": 17.19,
-        "borsapy": 17.19
-       },
-       "secilen": 16.4858,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-25",
-       "degerler": {
-        "isyatirim": 16.2556,
-        "yahoo": 16.95,
-        "borsapy": 16.95
-       },
-       "secilen": 16.2556,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-26",
-       "degerler": {
-        "isyatirim": 16.4954,
-        "yahoo": 17.2,
-        "borsapy": 17.2
-       },
-       "secilen": 16.4954,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-02-27",
-       "degerler": {
-        "isyatirim": 16.2173,
-        "yahoo": 16.91,
-        "borsapy": 16.91
-       },
-       "secilen": 16.2173,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-02",
-       "degerler": {
-        "isyatirim": 15.124,
-        "yahoo": 15.77,
-        "borsapy": 15.77
-       },
-       "secilen": 15.124,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-03",
-       "degerler": {
-        "isyatirim": 14.2225,
-        "yahoo": 14.83,
-        "borsapy": 14.83
-       },
-       "secilen": 14.2225,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-04",
-       "degerler": {
-        "isyatirim": 14.1937,
-        "yahoo": 14.8,
-        "borsapy": 14.8
-       },
-       "secilen": 14.1937,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-05",
-       "degerler": {
-        "isyatirim": 14.3663,
-        "yahoo": 14.98,
-        "borsapy": 14.98
-       },
-       "secilen": 14.3663,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-06",
-       "degerler": {
-        "isyatirim": 13.6375,
-        "yahoo": 14.22,
-        "borsapy": 14.22
-       },
-       "secilen": 13.6375,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-09",
-       "degerler": {
-        "isyatirim": 13.4936,
-        "yahoo": 14.07,
-        "borsapy": 14.07
-       },
-       "secilen": 13.4936,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-10",
-       "degerler": {
-        "isyatirim": 14.1458,
-        "yahoo": 14.75,
-        "borsapy": 14.75
-       },
-       "secilen": 14.1458,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-11",
-       "degerler": {
-        "isyatirim": 14.0019,
-        "yahoo": 14.6,
-        "borsapy": 14.6
-       },
-       "secilen": 14.0019,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-12",
-       "degerler": {
-        "isyatirim": 13.7813,
-        "yahoo": 14.37,
-        "borsapy": 14.37
-       },
-       "secilen": 13.7813,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-13",
-       "degerler": {
-        "isyatirim": 13.4936,
-        "yahoo": 14.07,
-        "borsapy": 14.07
-       },
-       "secilen": 13.4936,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-16",
-       "degerler": {
-        "isyatirim": 13.532,
-        "yahoo": 14.11,
-        "borsapy": 14.11
-       },
-       "secilen": 13.532,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-17",
-       "degerler": {
-        "isyatirim": 13.8293,
-        "yahoo": 14.42,
-        "borsapy": 14.42
-       },
-       "secilen": 13.8293,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-18",
-       "degerler": {
-        "isyatirim": 13.5991,
-        "yahoo": 14.18,
-        "borsapy": 14.18
-       },
-       "secilen": 13.5991,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-19",
-       "degerler": {
-        "isyatirim": 13.3785,
-        "yahoo": 13.95,
-        "borsapy": 13.95
-       },
-       "secilen": 13.3785,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-23",
-       "degerler": {
-        "isyatirim": 13.11,
-        "yahoo": 13.67,
-        "borsapy": 13.67
-       },
-       "secilen": 13.11,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
-      },
-      {
-       "tarih": "2026-03-24",
-       "degerler": {
-        "isyatirim": 12.7456,
         "yahoo": 13.29,
         "borsapy": 13.29
        },
-       "secilen": 12.7456,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 13.29,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-25",
+       "tarih": "2026-11-09",
        "degerler": {
-        "isyatirim": 12.8702,
-        "yahoo": 13.42,
-        "borsapy": 13.42
+        "yahoo": 13.7,
+        "borsapy": 13.7
        },
-       "secilen": 12.8702,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 13.7,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-26",
+       "tarih": "2026-11-10",
        "degerler": {
-        "isyatirim": 12.6401,
-        "yahoo": 13.18,
-        "borsapy": 13.18
+        "yahoo": 13.66,
+        "borsapy": 13.66
        },
-       "secilen": 12.6401,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 13.66,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-27",
+       "tarih": "2026-11-11",
        "degerler": {
-        "isyatirim": 12.6401,
-        "yahoo": 13.18,
-        "borsapy": 13.18
+        "yahoo": 13.6,
+        "borsapy": 13.6
        },
-       "secilen": 12.6401,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 13.6,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-30",
+       "tarih": "2026-11-12",
        "degerler": {
-        "isyatirim": 12.4099,
-        "yahoo": 12.94,
-        "borsapy": 12.94
+        "yahoo": 13.63,
+        "borsapy": 13.63
        },
-       "secilen": 12.4099,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 13.63,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
-       "tarih": "2026-03-31",
+       "tarih": "2026-11-13",
        "degerler": {
-        "isyatirim": 12.6305,
-        "yahoo": 13.17,
-        "borsapy": 13.17
+        "yahoo": 13.55,
+        "borsapy": 13.55
        },
-       "secilen": 12.6305,
-       "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-04-01), ham fiyat Yahoo+borsapy ile teyitli"
+       "secilen": 13.55,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-16",
+       "degerler": {
+        "yahoo": 13.34,
+        "borsapy": 13.34
+       },
+       "secilen": 13.34,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-17",
+       "degerler": {
+        "yahoo": 13.05,
+        "borsapy": 13.05
+       },
+       "secilen": 13.05,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-18",
+       "degerler": {
+        "yahoo": 12.64,
+        "borsapy": 12.64
+       },
+       "secilen": 12.64,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-19",
+       "degerler": {
+        "yahoo": 12.74,
+        "borsapy": 12.74
+       },
+       "secilen": 12.74,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-20",
+       "degerler": {
+        "yahoo": 12.56,
+        "borsapy": 12.56
+       },
+       "secilen": 12.56,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-23",
+       "degerler": {
+        "yahoo": 12.53,
+        "borsapy": 12.53
+       },
+       "secilen": 12.53,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-24",
+       "degerler": {
+        "yahoo": 12.3,
+        "borsapy": 12.3
+       },
+       "secilen": 12.3,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-25",
+       "degerler": {
+        "yahoo": 11.82,
+        "borsapy": 11.82
+       },
+       "secilen": 11.82,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-26",
+       "degerler": {
+        "yahoo": 11.81,
+        "borsapy": 11.81
+       },
+       "secilen": 11.81,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-27",
+       "degerler": {
+        "yahoo": 11.81,
+        "borsapy": 11.81
+       },
+       "secilen": 11.81,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-30",
+       "degerler": {
+        "yahoo": 11.78,
+        "borsapy": 11.78
+       },
+       "secilen": 11.78,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-01",
+       "degerler": {
+        "yahoo": 11.9,
+        "borsapy": 11.9
+       },
+       "secilen": 11.9,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-02",
+       "degerler": {
+        "yahoo": 12.04,
+        "borsapy": 12.04
+       },
+       "secilen": 12.04,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-03",
+       "degerler": {
+        "yahoo": 11.96,
+        "borsapy": 11.96
+       },
+       "secilen": 11.96,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-04",
+       "degerler": {
+        "yahoo": 11.63,
+        "borsapy": 11.63
+       },
+       "secilen": 11.63,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-07",
+       "degerler": {
+        "yahoo": 11.23,
+        "borsapy": 11.23
+       },
+       "secilen": 11.23,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-08",
+       "degerler": {
+        "yahoo": 11.21,
+        "borsapy": 11.21
+       },
+       "secilen": 11.21,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-09",
+       "degerler": {
+        "yahoo": 11.22,
+        "borsapy": 11.22
+       },
+       "secilen": 11.22,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-10",
+       "degerler": {
+        "yahoo": 11.24,
+        "borsapy": 11.24
+       },
+       "secilen": 11.24,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-11",
+       "degerler": {
+        "yahoo": 11.23,
+        "borsapy": 11.23
+       },
+       "secilen": 11.23,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-14",
+       "degerler": {
+        "yahoo": 11.28,
+        "borsapy": 11.28
+       },
+       "secilen": 11.28,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-15",
+       "degerler": {
+        "yahoo": 11.16,
+        "borsapy": 11.16
+       },
+       "secilen": 11.16,
+       "neden": "cogunluk: borsapy,yahoo"
       },
       {
        "tarih": "2026-12-16",
        "degerler": {
-        "isyatirim": 11.01,
+        "yahoo": 11.01,
         "borsapy": 11.01
        },
        "secilen": 11.01,
-       "neden": "cogunluk: borsapy,isyatirim"
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 11.07,
+        "borsapy": 11.07
+       },
+       "secilen": 11.07,
+       "neden": "cogunluk: borsapy,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:57",
+    "updatedAt": "2026-12-17 19:47",
     "hisseler": {
      "ISCTR": {
       "kap_icerik": [],
@@ -4160,38 +4862,407 @@
    }
   },
   "PGSUS": {
-   "updatedAt": "2026-12-16T23:57:32Z",
+   "updatedAt": "2026-12-17T16:47:23Z",
    "hisseler": {
     "PGSUS": {
      "ozet": {
-      "iki_kaynak": 288,
-      "ek_kaynak": 1,
+      "iki_kaynak": 0,
+      "ek_kaynak": 290,
       "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
-      "isyatirim": 289,
-      "yahoo": 288,
-      "borsapy": 289,
+      "isyatirim": 0,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 24
      },
      "bolunmeler": [],
-     "hatalar": [],
+     "hatalar": [
+      "isyatirim: [Errno 104] Connection reset by peer"
+     ],
      "secim_kayitlari": [
+      {
+       "tarih": "2026-10-22",
+       "degerler": {
+        "yahoo": 126.4,
+        "borsapy": 126.4,
+        "kendi_kayit": 126.4
+       },
+       "secilen": 126.4,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-23",
+       "degerler": {
+        "yahoo": 124.7,
+        "borsapy": 124.7,
+        "kendi_kayit": 124.7
+       },
+       "secilen": 124.7,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-26",
+       "degerler": {
+        "yahoo": 124.6,
+        "borsapy": 124.6,
+        "kendi_kayit": 124.6
+       },
+       "secilen": 124.6,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-27",
+       "degerler": {
+        "yahoo": 122.1,
+        "borsapy": 122.1,
+        "kendi_kayit": 122.1
+       },
+       "secilen": 122.1,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-28",
+       "degerler": {
+        "yahoo": 121.5,
+        "borsapy": 121.5,
+        "kendi_kayit": 121.5
+       },
+       "secilen": 121.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-10-30",
+       "degerler": {
+        "yahoo": 115.0,
+        "borsapy": 115.0,
+        "kendi_kayit": 115.0
+       },
+       "secilen": 115.0,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-02",
+       "degerler": {
+        "yahoo": 122.2,
+        "borsapy": 122.2,
+        "kendi_kayit": 122.2
+       },
+       "secilen": 122.2,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-03",
+       "degerler": {
+        "yahoo": 127.2,
+        "borsapy": 127.2,
+        "kendi_kayit": 127.2
+       },
+       "secilen": 127.2,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-04",
+       "degerler": {
+        "yahoo": 134.6,
+        "borsapy": 134.6,
+        "kendi_kayit": 134.6
+       },
+       "secilen": 134.6,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-05",
+       "degerler": {
+        "yahoo": 139.9,
+        "borsapy": 139.9,
+        "kendi_kayit": 139.9
+       },
+       "secilen": 139.9,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-06",
+       "degerler": {
+        "yahoo": 141.6,
+        "borsapy": 141.6,
+        "kendi_kayit": 141.6
+       },
+       "secilen": 141.6,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-09",
+       "degerler": {
+        "yahoo": 146.5,
+        "borsapy": 146.5,
+        "kendi_kayit": 146.5
+       },
+       "secilen": 146.5,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-10",
+       "degerler": {
+        "yahoo": 154.4,
+        "borsapy": 154.4,
+        "kendi_kayit": 154.4
+       },
+       "secilen": 154.4,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-11",
+       "degerler": {
+        "yahoo": 154.8,
+        "borsapy": 154.8,
+        "kendi_kayit": 154.8
+       },
+       "secilen": 154.8,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-12",
+       "degerler": {
+        "yahoo": 158.2,
+        "borsapy": 158.2,
+        "kendi_kayit": 158.2
+       },
+       "secilen": 158.2,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-13",
+       "degerler": {
+        "yahoo": 155.3,
+        "borsapy": 155.3,
+        "kendi_kayit": 155.3
+       },
+       "secilen": 155.3,
+       "neden": "cogunluk: borsapy,kendi_kayit,yahoo"
+      },
+      {
+       "tarih": "2026-11-16",
+       "degerler": {
+        "yahoo": 157.5,
+        "borsapy": 157.5
+       },
+       "secilen": 157.5,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-17",
+       "degerler": {
+        "yahoo": 158.8,
+        "borsapy": 158.8
+       },
+       "secilen": 158.8,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-18",
+       "degerler": {
+        "yahoo": 155.0,
+        "borsapy": 155.0
+       },
+       "secilen": 155.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-19",
+       "degerler": {
+        "yahoo": 156.6,
+        "borsapy": 156.6
+       },
+       "secilen": 156.6,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-20",
+       "degerler": {
+        "yahoo": 156.6,
+        "borsapy": 156.6
+       },
+       "secilen": 156.6,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-23",
+       "degerler": {
+        "yahoo": 152.4,
+        "borsapy": 152.4
+       },
+       "secilen": 152.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-24",
+       "degerler": {
+        "yahoo": 154.2,
+        "borsapy": 154.2
+       },
+       "secilen": 154.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-25",
+       "degerler": {
+        "yahoo": 151.0,
+        "borsapy": 151.0
+       },
+       "secilen": 151.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-26",
+       "degerler": {
+        "yahoo": 151.4,
+        "borsapy": 151.4
+       },
+       "secilen": 151.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-27",
+       "degerler": {
+        "yahoo": 152.6,
+        "borsapy": 152.6
+       },
+       "secilen": 152.6,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-11-30",
+       "degerler": {
+        "yahoo": 151.2,
+        "borsapy": 151.2
+       },
+       "secilen": 151.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-01",
+       "degerler": {
+        "yahoo": 151.4,
+        "borsapy": 151.4
+       },
+       "secilen": 151.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-02",
+       "degerler": {
+        "yahoo": 150.2,
+        "borsapy": 150.2
+       },
+       "secilen": 150.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-03",
+       "degerler": {
+        "yahoo": 151.3,
+        "borsapy": 151.3
+       },
+       "secilen": 151.3,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-04",
+       "degerler": {
+        "yahoo": 150.1,
+        "borsapy": 150.1
+       },
+       "secilen": 150.1,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-07",
+       "degerler": {
+        "yahoo": 146.6,
+        "borsapy": 146.6
+       },
+       "secilen": 146.6,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-08",
+       "degerler": {
+        "yahoo": 146.0,
+        "borsapy": 146.0
+       },
+       "secilen": 146.0,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-09",
+       "degerler": {
+        "yahoo": 146.2,
+        "borsapy": 146.2
+       },
+       "secilen": 146.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-10",
+       "degerler": {
+        "yahoo": 149.4,
+        "borsapy": 149.4
+       },
+       "secilen": 149.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-11",
+       "degerler": {
+        "yahoo": 158.9,
+        "borsapy": 158.9
+       },
+       "secilen": 158.9,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-14",
+       "degerler": {
+        "yahoo": 159.2,
+        "borsapy": 159.2
+       },
+       "secilen": 159.2,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-15",
+       "degerler": {
+        "yahoo": 165.4,
+        "borsapy": 165.4
+       },
+       "secilen": 165.4,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
       {
        "tarih": "2026-12-16",
        "degerler": {
-        "isyatirim": 162.2,
+        "yahoo": 162.2,
         "borsapy": 162.2
        },
        "secilen": 162.2,
-       "neden": "cogunluk: borsapy,isyatirim"
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 165.6,
+        "borsapy": 165.6
+       },
+       "secilen": 165.6,
+       "neden": "cogunluk: borsapy,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 02:57",
+    "updatedAt": "2026-12-17 19:48",
     "hisseler": {
      "PGSUS": {
       "kap_icerik": [],
@@ -4228,19 +5299,19 @@
    }
   },
   "TUPRS": {
-   "updatedAt": "2026-12-17T00:14:07Z",
+   "updatedAt": "2026-12-17T16:47:28Z",
    "hisseler": {
     "TUPRS": {
      "ozet": {
       "iki_kaynak": 0,
-      "ek_kaynak": 288,
+      "ek_kaynak": 290,
       "duzeltme": 0,
       "cozulemedi": 0
      },
      "kaynak_gun_sayisi": {
       "isyatirim": 0,
-      "yahoo": 288,
-      "borsapy": 289,
+      "yahoo": 290,
+      "borsapy": 290,
       "kendi_kayit": 0
      },
      "bolunmeler": [
@@ -4250,27 +5321,9 @@
       "2026-09-30"
      ],
      "hatalar": [
-      "isyatirim: <urlopen error timed out>"
+      "isyatirim: [Errno 104] Connection reset by peer"
      ],
      "secim_kayitlari": [
-      {
-       "tarih": "2026-10-20",
-       "degerler": {
-        "yahoo": 362.0,
-        "borsapy": 362.0
-       },
-       "secilen": 362.0,
-       "neden": "cogunluk: borsapy,yahoo"
-      },
-      {
-       "tarih": "2026-10-21",
-       "degerler": {
-        "yahoo": 359.25,
-        "borsapy": 359.25
-       },
-       "secilen": 359.25,
-       "neden": "cogunluk: borsapy,yahoo"
-      },
       {
        "tarih": "2026-10-22",
        "degerler": {
@@ -4612,12 +5665,30 @@
        },
        "secilen": 321.0,
        "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-16",
+       "degerler": {
+        "yahoo": 324.75,
+        "borsapy": 324.75
+       },
+       "secilen": 324.75,
+       "neden": "cogunluk: borsapy,yahoo"
+      },
+      {
+       "tarih": "2026-12-17",
+       "degerler": {
+        "yahoo": 328.25,
+        "borsapy": 328.25
+       },
+       "secilen": 328.25,
+       "neden": "cogunluk: borsapy,yahoo"
       }
      ]
     }
    },
    "kap_ve_bilanco": {
-    "updatedAt": "2026-12-17 03:17",
+    "updatedAt": "2026-12-17 19:48",
     "hisseler": {
      "TUPRS": {
       "kap_icerik": [],
@@ -4643,7 +5714,10 @@
           522888885000.0
          ]
         },
-        "onceki_ceyrek_hata": "<urlopen error timed out>"
+        "onceki_ceyrek_ozkaynak": [
+         "2026/6",
+         456139125000.0
+        ]
        }
       }
      }
@@ -4651,5 +5725,5 @@
    }
   }
  },
- "updatedAt": "2026-12-17T00:30:45Z"
+ "updatedAt": "2026-12-17T17:14:23Z"
 }
