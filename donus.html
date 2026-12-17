@@ -158,10 +158,22 @@ function adayKart(a,ad,H,ek){var m=H.m,n=m.length,son=m[n-1][4],yas=a.yas,gm=son
 var WKR="https://gnbk-anlik.saidgunbek.workers.dev/?s=",LIVE={},CANLIK=[],CANLIT=null,CANLIZ=0,SON_UPD="";
 function trDk(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return{g:o.weekday,d:(+o.hour)*60+(+o.minute)}}catch(e){return{g:"Mon",d:700}}}
 function canliAcik(){var t=trDk();return t.g!=="Sat"&&t.g!=="Sun"&&t.d>=590&&t.d<=1140}
-function canliYukle(){clearTimeout(CANLIT);if(!CANLIK.length)return;var ks=CANLIK.slice(0,40),ac=window.AbortController?new AbortController():null,zt=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},9000);
- fetch(WKR+ks.join(",")+"&t="+Date.now(),{cache:"no-store",signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){clearTimeout(zt);var g=j&&j.gunici,ch=false,k;if(!g)return;
-  for(k in g){var a=g[k];if(a&&a[0]>SON_UPD&&a[4]>0){var n={p:a[4],h:a[2],l:a[3],saat:(j.saat&&j.saat[k])||""};if(!LIVE[k]||LIVE[k].p!==n.p||LIVE[k].saat!==n.saat){LIVE[k]=n;ch=true}}}
-  if(ch&&BD)ciz(birles(BD,EK),BDY,true)}).catch(function(){clearTimeout(zt)}).then(function(){if(canliAcik())CANLIT=setTimeout(canliYukle,120000)})}
+
+/* 17.12.2026 Canli fiyat: uc bagimsiz kaynak (anlik.json botu, gunici.json botu, Cloudflare Worker). Her hisse icin en yeni olan kullanilir.
+   Hepsi ayni anda gelmezse son kapanis tarihiyle gosterilir (yanlis deger gosterilmez). Piyasa acikken 2 dk'da bir yenilenir. */
+var CF={},CFT=null,CFK=function(){return[]},CFCB=function(){};
+function cfAcik(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var d=(+o.hour)*60+(+o.minute);return o.weekday!=="Sat"&&o.weekday!=="Sun"&&d>=590&&d<=1140}catch(e){return true}}
+function cfEkle(j){if(!j||!j.gunici)return false;var ch=false,k;for(k in j.gunici){var g=j.gunici[k];if(!g||!(g[4]>0)||!g[0])continue;var s=(j.saat&&j.saat[k])||"",o=CF[k];if(!o||g[0]>o.g[0]||(g[0]===o.g[0]&&s>o.s)){CF[k]={g:g,s:s};ch=true}}return ch}
+function cfAl(){clearTimeout(CFT);var R="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",ks=[],P=[],i,deg=false;try{ks=CFK()||[]}catch(e){}
+ function al(u){var ac=window.AbortController?new AbortController():null,zt=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},9000);
+  return fetch(u,{cache:"no-store",signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){clearTimeout(zt);if(cfEkle(j)){deg=true;try{CFCB()}catch(e){}}},function(){clearTimeout(zt)})}
+ P.push(al(R+"anlik.json?t="+Date.now()));P.push(al(R+"gunici.json?t="+Date.now()));
+ for(i=0;i<ks.length;i+=40)P.push(al("https://gnbk-anlik.saidgunbek.workers.dev/?s="+ks.slice(i,i+40).join(",")+"&t="+Date.now()));
+ Promise.all(P).then(function(){if(cfAcik())CFT=setTimeout(cfAl,120000)})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&cfAcik())cfAl()});window.addEventListener("online",function(){cfAl()});
+CFK=function(){return CANLIK};
+CFCB=function(){var ch=false,k;for(k in CF){var c=CF[k];if(!(c.g[0]>SON_UPD))continue;var o=LIVE[k],n={p:c.g[4],o:c.g[1],h:c.g[2],l:c.g[3],v:c.g[5],g:c.g,saat:c.s};if(!o||o.p!==n.p||o.saat!==n.saat||o.h!==n.h||o.l!==n.l){LIVE[k]=n;ch=true}}if(ch&&BD)ciz(birles(BD,EK),BDY,true)};
+function canliYukle(){cfAl()}
 /* Asama 1: dipte destek arayanlar (henuz kirilim yok) */
 function hazirlik(H){var m=H.m,n=m.length,c=m[n-1][4],j=-1,jl=Infinity,k;
  for(k=n-40;k<n;k++)if(m[k][3]<jl){jl=m[k][3];j=k}
@@ -174,7 +186,11 @@ function hazirlik(H){var m=H.m,n=m.length,c=m[n-1][4],j=-1,jl=Infinity,k;
  var vs=0;for(k=n-21;k<n-1;k++)vs+=m[k][5];vs/=20;
  return{k:null,son:c,stop:stop,risk:rs,direnc:tp,dirU:dr,dip:j,dip2:d2,dipTarih:m[j][0],dip2Tarih:m[d2][0],dusus:dus,hacimKat:vs>0?m[n-1][5]/vs:0}}
 
-function grafik2(H,a,mod,uz){var m=H.m,n=m.length,EX=14,son=n-1,BAR=mod==="hz"?40:(uz?Math.min(120,n-1-a.i+22):34),bas=Math.max(0,son-BAR+1);
+
+/* Grafiklere bugunun canli mumu eklenir (yalniz cizim; asama ve sartlar kapanisla hesaplanir) */
+var CMC={};function canliH(H,k){var c=LIVE[k],m=H.m;if(!c||!c.g||!(c.g[0]>m[m.length-1][0]))return null;var key=k+"|"+c.g.join(",");if(CMC[k]&&CMC[k].key===key)return CMC[k].H;var h2=hazirla(m.concat([c.g]));CMC[k]={key:key,H:h2};return h2}
+function canliEt(x,y,saat){return'<text x="'+x+'" y="'+y+'" font-size="9" fill="#fbbf24" text-anchor="end" stroke="#0b0c10" stroke-width="3" paint-order="stroke">canlı '+esc(saat||"")+'</text>'}
+function grafik2(H,a,mod,uz){var H0=H,LV=canliH(H,a.k);if(LV)H=LV;var m=H.m,n=m.length,EX=14,son=n-1,BAR=mod==="hz"?40:(uz?Math.min(120,n-1-a.i+22):34),bas=Math.max(0,son-BAR+1);
  var W=326,Ht=170,sl=(son-bas+1)+EX,st=(W-8)/sl,bw=Math.max(2.4,st*0.62),k,hz=mod==="hz",ust=hz?a.direnc:a.giris,lo=a.stop,hi=ust;
  for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3]);hi=Math.max(hi,m[k][2])}lo*=0.995;hi*=1.005;
  function y(p){return(Ht-6-(p-lo)/(hi-lo)*(Ht-14)).toFixed(1)}function x(q){return(4+(q-bas)*st+st/2).toFixed(1)}
@@ -186,8 +202,8 @@ function grafik2(H,a,mod,uz){var m=H.m,n=m.length,EX=14,son=n-1,BAR=mod==="hz"?4
   o+='<line x1="'+x(k)+'" x2="'+x(k)+'" y1="'+y(c[2])+'" y2="'+y(c[3])+'" stroke="'+col+'"/><rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+top+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+col+'"/>'}
  o+='<polyline points="'+e2+'" fill="none" stroke="#facc15" stroke-width="1" stroke-dasharray="3 2"/>';
  o+='<text x="'+(W-6)+'" y="'+(+yu-4)+'" font-size="10" fill="'+(hz?"#cfe9d9":"#e6e2d9")+'" text-anchor="end">'+(hz?"DİRENÇ ":"GİRİŞ ")+fx(ust)+'</text><text x="'+(W-6)+'" y="'+(+ys-4)+'" font-size="10" fill="#f4c9bd" text-anchor="end">'+(hz?"TABAN ALTI ":"STOP ")+fx(a.stop)+'</text><text x="6" y="12" font-size="9" fill="#facc15">- - 1 ay ort. (trend çizgisi)</text>';
- return'<svg class="gr" viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+esc(a.k)+' son mumlar">'+o+'</svg>'}
-function neden2(H,a,mod){var m=H.m,hz=mod==="hz",n=m.length,i=hz?n-1:a.i,j=a.dip,d2=a.dip2,t=m[i],P=hz?P_SIKI:a.P,k,pk=Math.max(0,j-P.pen);for(k=Math.max(0,j-P.pen);k<=j;k++)if(m[k][2]>m[pk][2])pk=k;
+ if(LV)o+=canliEt(+x(son)-4,+y(m[son][2])-5>14?+y(m[son][2])-5:+y(m[son][3])+12,LIVE[a.k].saat);return'<svg class="gr" viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+esc(a.k)+' son mumlar">'+o+'</svg>'}
+function neden2(H,a,mod){var n0=H.m.length,LV=canliH(H,a.k);if(LV)H=LV;var m=H.m,hz=mod==="hz",n=m.length,i=hz?n0-1:a.i,j=a.dip,d2=a.dip2,t=m[i],P=hz?P_SIKI:a.P,k,pk=Math.max(0,j-P.pen);for(k=Math.max(0,j-P.pen);k<=j;k++)if(m[k][2]>m[pk][2])pk=k;
  var bas=Math.max(0,pk-6),son=n-1,W=326,HP=250,HV=46,sl=son-bas+1,st=(W-8)/sl,bw=Math.max(2.4,st*0.66),lo=a.stop,hi=hz?a.direnc:a.giris,vm=0;
  for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3]);hi=Math.max(hi,m[k][2]);vm=Math.max(vm,m[k][5])}lo*=0.985;hi*=1.02;
  function y(p){return+(HP-4-(p-lo)/(hi-lo)*(HP-12)).toFixed(1)}function x(q){return+(4+(q-bas)*st+st/2).toFixed(1)}function yv(v){return+(HP+8+HV-v/vm*HV).toFixed(1)}
@@ -201,15 +217,15 @@ function neden2(H,a,mod){var m=H.m,hz=mod==="hz",n=m.length,i=hz?n-1:a.i,j=a.dip
  var hm=hz?2:P.hacim,av="",a0=Math.max(bas,i-20);for(k=a0;k<=i;k++){var s2=0,q;for(q=k-20;q<k;q++)s2+=m[q][5];av+=(k>a0?" ":"")+x(k)+","+yv(hm*s2/20)}
  o+='<polyline points="'+av+'" fill="none" stroke="#facc15" stroke-width="1" stroke-dasharray="3 2"/>';
  function et(px,py,no,txt,col,anc){return'<circle cx="'+px+'" cy="'+py+'" r="6" fill="none" stroke="'+col+'"/><text x="'+px+'" y="'+(py+3)+'" font-size="8.5" fill="'+col+'" text-anchor="middle">'+no+'</text><text x="'+(anc==="end"?px-9:px+9)+'" y="'+(py+3)+'" font-size="9.5" fill="'+col+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke" text-anchor="'+(anc||"start")+'">'+txt+'</text>'}
- var ea=j<d2?"end":"start",eb=j<d2?"start":"end";
- o+=et(x(pk),y(m[pk][2])+10,"1","Tepe "+fx(m[pk][2]),"#e6e6ee","start")+et(x(j),y(m[j][3])+11,"2","Dip "+fx(m[j][3]),"#f4c9bd",ea)+et(x(d2),y(m[d2][3])+(x(d2)>W-70?24:11),"3","2. test","#fcd9a8",x(d2)>W-70?"end":eb);
+ var ea=j<d2?"end":"start",eb=j<d2?"start":"end",yak=Math.abs(x(j)-x(d2))<70;
+ o+=et(x(pk),y(m[pk][2])+10,"1","Tepe "+fx(m[pk][2]),"#e6e6ee","start")+(yak?et(x(j),y(m[j][3])+11,"2","","#f4c9bd",ea)+et(x(d2),y(m[d2][3])+11,"3","","#fcd9a8",eb)+'<text x="'+Math.max(6,Math.min(x(j),x(d2))-12)+'" y="'+(Math.max(y(m[j][3]),y(m[d2][3]))+27)+'" font-size="9.5" fill="#f4c9bd" stroke="#0b0c10" stroke-width="3" paint-order="stroke" text-anchor="'+(Math.min(x(j),x(d2))>W/2?"end":"start")+'" dx="'+(Math.min(x(j),x(d2))>W/2?Math.abs(x(j)-x(d2))+24:0)+'">② Dip '+fx(m[j][3])+' · ③ 2. test</text>':et(x(j),y(m[j][3])+11,"2","Dip "+fx(m[j][3]),"#f4c9bd",ea)+et(x(d2),y(m[d2][3])+(x(d2)>W-70?24:11),"3","2. test","#fcd9a8",x(d2)>W-70?"end":eb));
  if(!hz)o+=et(x(i),y(t[2])-9,"4","Sinyal","#86efac","end");
  var tk=[0,.33,.66,1].map(function(f){var q=Math.round(bas+f*(son-bas));return'<text x="'+Math.min(W-14,Math.max(14,x(q)))+'" y="'+(HP+HV+22)+'" font-size="8.5" fill="#9a9ab0" text-anchor="middle">'+m[q][0].slice(8,10)+'.'+m[q][0].slice(5,7)+'</text>'}).join("");
- var svg='<svg class="gr" viewBox="0 0 '+W+' '+(HP+HV+28)+'" role="img" aria-label="'+esc(a.k)+' neden listede">'+o+tk+'<text x="6" y="'+(HP+18)+'" font-size="8.5" fill="#9a9ab0">Hacim (kesik çizgi: ortalamanın '+fx(hm,1)+' katı)</text><text x="6" y="12" font-size="9" fill="#facc15">1 ay ort.</text><text x="60" y="12" font-size="9" fill="#a99cf8">2,5 ay ort.</text></svg>';
+ if(LV)o+=canliEt(x(n-1)-4,y(m[n-1][2])-6,LIVE[a.k].saat);var svg='<svg class="gr" viewBox="0 0 '+W+' '+(HP+HV+28)+'" role="img" aria-label="'+esc(a.k)+' neden listede">'+o+tk+'<text x="6" y="'+(HP+18)+'" font-size="8.5" fill="#9a9ab0">Hacim (kesik çizgi: ortalamanın '+fx(hm,1)+' katı)</text><text x="6" y="12" font-size="9" fill="#facc15">1 ay ort.</text><text x="60" y="12" font-size="9" fill="#a99cf8">2,5 ay ort.</text></svg>';
  var jl=m[j][3],dd=(m[d2][3]/jl-1),R=[["Düşüş sonrası dip","Dip "+tr(m[j][0]).slice(0,5)+": son 40 günün en düşüğü, tepeden "+yz(-a.dusus,0)+" (şart: en az %"+fx(P.dusus*100,0)+")",a.dusus>=P.dusus],
   ["Dipte düşüş trendi","Dip günü kapanış "+fx(m[j][4])+", 2,5 aylık ortalama "+fx(H.e50[j])+" altında",m[j][4]<H.e50[j]],
   ["Destek testi","2. test "+tr(m[d2][0]).slice(0,5)+": düşük "+fx(m[d2][3])+", dibin "+yz(dd,1)+" üstünde (şart: %3 içinde, dipten en az 5 gün ayrı)",Math.abs(d2-j)>=5&&dd<=0.03]];
- if(hz){R.push(["Henüz kırılım yok","Kapanış "+fx(m[i][4])+", direncin ("+fx(a.direnc)+") "+yz(a.dirU,1)+" altında",m[i][4]<=a.direnc]);R.push(["Risk aralığı","Taban altı "+fx(a.stop)+", uzaklık %"+fx(a.risk*100,1)+" (şart: %3–%12)",a.risk>=0.03&&a.risk<=0.12])}
+ if(hz){R.push(["Henüz kırılım yok","Son kapanış "+fx(m[i][4])+", direncin ("+fx(a.direnc)+") %"+fx((a.direnc/m[i][4]-1)*100,1)+" altında. Teyit kapanışla aranır",m[i][4]<=a.direnc]);R.push(["Risk aralığı","Taban altı "+fx(a.stop)+", uzaklık %"+fx(a.risk*100,1)+" (şart: %3–%12)",a.risk>=0.03&&a.risk<=0.12])}
  else{var atr=H.atr[i-1],pos=(t[4]-t[3])/(t[2]-t[3]),gk=(t[4]-t[1])/atr;
   R.push(["Güçlü yeşil mum","Gövde "+fx(gk,1)+"× günlük hareket (şart: en az 1,0); kapanış mumun üst %"+fx((1-pos)*100,0)+"'inde (şart: üst %30)",gk>=P.govde&&pos>=P.ust]);
   R.push(["Direnç kırılımı","Kapanış "+fx(t[4])+", taban sonrası ara tepe "+fx(a.direnc)+" ve 1 aylık ortalama "+fx(H.e20[i])+" üstünde",t[4]>a.direnc&&t[4]>H.e20[i]]);
@@ -219,7 +235,7 @@ function neden2(H,a,mod){var m=H.m,hz=mod==="hz",n=m.length,i=hz?n-1:a.i,j=a.dip
  return'<details style="margin-top:8px"><summary style="font-size:13.5px;font-weight:600;padding:6px 0">Neden bu listede?</summary>'+svg+l+'</details>'}
 function hazirKart(a,ad,ek,H){return'<div class="card ac"><details><summary><div class="ch"><div><div class="tk">'+esc(a.k)+'</div><div class="ad">'+esc(ad||"")+'</div></div><div style="white-space:nowrap">'+(a.canli&&a.canli.h>=a.direnc?'<span class="bd b">Gün içi direnci aştı</span>':a.canli&&a.son<a.stop?'<span class="bd" style="background:#3a1c1c;color:#fca5a5">Taban altında</span>':'<span class="bd y">Dirence '+fx(a.dirU*100,1)+'%</span>')+'<span class="chv">▾</span></div></div>'
  +'<div class="ozt">Şimdi '+fx(a.son)+' · Direnç '+fx(a.direnc)+' · Taban altı '+fx(a.stop)+(a.canli?'<br><small>canlı '+esc(a.canli.saat)+' · yaklaşık 15 dk gecikmeli</small>':'<br><small>son kapanış</small>')+'</div></summary><div class="ic">'
- +grafik2(H,a,"hz")+'<div class="m3"><div><span>Şimdi</span><b>'+fx(a.son)+'</b></div><div><span>Direnç</span><b class="pos">'+fx(a.direnc)+'</b><small class="pos">'+yz(a.dirU)+'</small></div><div><span>Taban altı</span><b class="neg">'+fx(a.stop)+'</b><small class="neg">'+yz(-a.risk)+'</small></div></div>'
+ +grafik2(H,a,"hz")+'<div class="m3"><div><span>Şimdi</span><b>'+fx(a.son)+'</b></div><div><span>Direnç</span><b class="pos">'+fx(a.direnc)+'</b><small class="pos">'+(a.dirU<0?'gün içi aşıldı':yz(a.dirU))+'</small></div><div><span>Taban altı</span><b class="neg">'+fx(a.stop)+'</b><small class="neg">'+yz(-a.risk)+'</small></div></div>'
  +'<div class="chp">'+(ek?'<i>BIST 100 dışı</i>':'')+'<i>Düşüş '+yz(-a.dusus,0)+'</i><i>Dip '+tr(a.dipTarih).slice(0,5)+' · 2. test '+tr(a.dip2Tarih).slice(0,5)+'</i><i>Bugün hacim '+fx(a.hacimKat,1)+'×</i></div>'
  +'<div class="nt">Taban oluştu ama kırılım yok. Teyit için kapanışın '+fx(a.direnc)+' üstüne çıkması ve hacmin 20 günlük ortalamanın en az 2 katı olması gerekir. Kapanış '+fx(a.stop)+' altına inerse taban bozulur.</div>'+neden2(H,a,"hz")+'</div></details></div>'}
 function adayKart2(a,ad,H,ek,tip){var m=H.m,n=m.length,cv=LIVE[a.k],son=cv?cv.p:m[n-1][4],gm=son/a.giris-1,e20=H.e20[n-1],ust=son>e20,bd,bc;
