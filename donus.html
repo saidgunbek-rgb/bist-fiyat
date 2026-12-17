@@ -55,6 +55,29 @@ function sinyal(H,i){var m=H.m,K=KURAL;if(i<K.dipKarsi+65||i>=m.length)return nu
  for(k=i-K.sicramaPen;k<=i;k++){if(Math.abs(m[k][4]/m[k-1][4]-1)>K.sicrama)return null}
  var lo=jl;for(k=j;k<=i;k++)lo=Math.min(lo,m[k][3]);var stop=lo-K.tampon*a,r=(c-stop)/c;if(r<K.minR||r>K.maxR)return null;
  return{i:i,tarih:t[0],giris:c,stop:stop,hedef:c+K.hedefR*(c-stop),risk:r,dip:j,dipTarih:m[j][0],dusus:1-jl/mx,hacimKat:v/vs,govdeKat:(c-o)/a}}
+
+/* --- Yeni kural: dip + destek testi + hacimli direnc kirilimi; trend takibi EMA20 --- */
+var P_SIKI={pen:40,dusus:0.25,yakin:0.03,aralik:5,hacim:2,govde:1.0,ust:0.7,minR:0.03,maxR:0.12,tampon:0.1};
+var P_GENIS={pen:40,dusus:0.15,yakin:0.03,aralik:5,hacim:1.5,govde:1.0,ust:0.7,minR:0.03,maxR:0.12,tampon:0.1};
+function sinyalP(H,i,P){var m=H.m,K=KURAL;if(i<105||i>=m.length)return null;
+ var t=m[i],o=t[1],h=t[2],l=t[3],c=t[4],v=t[5],a=H.atr[i-1],k;if(!a||!(c>o))return null;
+ if(c-o<P.govde*a||h-l<=0||(c-l)/(h-l)<P.ust||c<=H.e20[i])return null;
+ var vs=0;for(k=i-20;k<i;k++)vs+=m[k][5];vs/=20;if(!(vs>0)||v<P.hacim*vs)return null;
+ var j=-1,jl=Infinity;for(k=i-P.pen;k<i;k++)if(m[k][3]<jl){jl=m[k][3];j=k}
+ if(m[j][4]>=H.e50[j])return null;
+ var mx=0;for(k=j-P.pen;k<=j;k++)mx=Math.max(mx,m[k][2]);if(1-jl/mx<P.dusus)return null;
+ var d2=-1;for(k=i-P.pen;k<i;k++){if(Math.abs(k-j)>=P.aralik&&m[k][3]<=jl*(1+P.yakin)){d2=k;break}}if(d2<0)return null;
+ var b=Math.min(j,d2),tp=0;for(k=b;k<i;k++)tp=Math.max(tp,m[k][2]);if(c<=tp)return null;
+ for(k=i-60;k<=i;k++)if(Math.abs(m[k][4]/m[k-1][4]-1)>K.sicrama)return null;
+ var lo=Infinity;for(k=b;k<=i;k++)lo=Math.min(lo,m[k][3]);var stop=lo-P.tampon*a,r=(c-stop)/c;if(r<P.minR||r>P.maxR)return null;
+ return{i:i,tarih:t[0],giris:c,stop:stop,risk:r,dip:j,dip2:d2,dipTarih:m[j][0],dip2Tarih:m[d2][0],direnc:tp,hacimKat:v/vs,dusus:1-jl/mx,dipFiyat:jl,P:P}}
+function gecmisTest2(H){var m=H.m,out=[],i=105;
+ while(i<m.length-1){var s=sinyalP(H,i,P_SIKI);if(!s){i++;continue}
+  var g=m[i+1][1],risk=g-s.stop;if(!(risk>0)||risk/g>0.15){i++;continue}
+  var son=Math.min(i+120,m.length-1),R=null,k=i+1,sn="sure";
+  for(;k<=son;k++){var x=m[k];if(x[3]<=s.stop){R=-1;sn="stop";break}if(k>i+1&&x[4]<H.e20[k]){var nx=m[Math.min(k+1,m.length-1)][1];R=(nx-g)/risk;sn="trend";break}}
+  if(R===null)R=(m[son][4]-g)/risk;
+  out.push({tarih:s.tarih,R:R,sonuc:sn});i=Math.max(k,i+1)}return out}
 // Gecmis test: bir hisse icin tum islemler
 function gecmisTest(H){var m=H.m,K=KURAL,out=[],i=K.dipKarsi+65;
  while(i<m.length-1){var s=sinyal(H,i);if(!s){i++;continue}
@@ -128,6 +151,84 @@ function adayKart(a,ad,H,ek){var m=H.m,n=m.length,son=m[n-1][4],yas=a.yas,gm=son
  +'<div class="m3"><div><span>Giriş</span><b>'+fx(a.giris)+'</b><small class="'+(gm>=0?"pos":"neg")+'">şimdi '+fx(son)+' ('+yz(gm)+')</small></div><div><span>Stop</span><b class="neg">'+fx(a.stop)+'</b><small class="neg">'+yz(-a.risk)+'</small></div><div><span>Hedef (3 kat)</span><b class="pos">'+fx(a.hedef)+'</b><small class="pos">'+yz(a.hedef/a.giris-1)+'</small></div></div>'
  +'<div class="chp">'+(ek?'<i>BIST 100 dışı</i>':'')+'<i>Düşüş '+yz(-a.dusus,0)+'</i><i>Dip: '+a.dipTarih.slice(8,10)+'.'+a.dipTarih.slice(5,7)+'</i><i>Hacim '+fx(a.hacimKat,1)+'×</i><i>Gövde '+fx(a.govdeKat,1)+'× günlük hareket</i>'+(yas>0?'<i>Şimdi: 1 TL riske '+fx(gr,1)+' TL kazanç</i>':'')+'</div>'
  +'<div class="nt">Sinyal mumu: '+a.tarih.slice(8,10)+'.'+a.tarih.slice(5,7)+'.'+a.tarih.slice(0,4)+'</div>'+neden(H,a)+'</div></details></div>'}
+
+
+/* Asama 1: dipte destek arayanlar (henuz kirilim yok) */
+function hazirlik(H){var m=H.m,n=m.length,c=m[n-1][4],j=-1,jl=Infinity,k;
+ for(k=n-40;k<n;k++)if(m[k][3]<jl){jl=m[k][3];j=k}
+ if(j>n-2||m[j][4]>=H.e50[j])return null;
+ var mx=0;for(k=j-40;k<=j;k++)mx=Math.max(mx,m[k][2]);var dus=1-jl/mx;if(dus<0.25)return null;
+ var d2=-1;for(k=n-40;k<n;k++){if(Math.abs(k-j)>=5&&m[k][3]<=jl*1.03){d2=k;break}}if(d2<0)return null;
+ var b=Math.min(j,d2),tp=0;for(k=b;k<n-1;k++)tp=Math.max(tp,m[k][2]);if(c>tp)return null;
+ for(k=n-60;k<n;k++)if(Math.abs(m[k][4]/m[k-1][4]-1)>KURAL.sicrama)return null;
+ var stop=jl-0.1*H.atr[n-2],dr=tp/c-1,rs=1-stop/c;if(dr>0.12||rs<0.03||rs>0.12)return null;
+ var vs=0;for(k=n-21;k<n-1;k++)vs+=m[k][5];vs/=20;
+ return{k:null,son:c,stop:stop,risk:rs,direnc:tp,dirU:dr,dip:j,dip2:d2,dipTarih:m[j][0],dip2Tarih:m[d2][0],dusus:dus,hacimKat:vs>0?m[n-1][5]/vs:0}}
+
+function grafik2(H,a,mod,uz){var m=H.m,n=m.length,EX=14,son=n-1,BAR=mod==="hz"?40:(uz?Math.min(120,n-1-a.i+22):34),bas=Math.max(0,son-BAR+1);
+ var W=326,Ht=170,sl=(son-bas+1)+EX,st=(W-8)/sl,bw=Math.max(2.4,st*0.62),k,hz=mod==="hz",ust=hz?a.direnc:a.giris,lo=a.stop,hi=ust;
+ for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3]);hi=Math.max(hi,m[k][2])}lo*=0.995;hi*=1.005;
+ function y(p){return(Ht-6-(p-lo)/(hi-lo)*(Ht-14)).toFixed(1)}function x(q){return(4+(q-bas)*st+st/2).toFixed(1)}
+ var xz=hz?(+x(son)+bw/2).toFixed(1):(+x(a.i)+bw/2).toFixed(1),yu=y(ust),ys=y(a.stop),o="";
+ o+='<rect x="'+xz+'" y="'+yu+'" width="'+(W-4-xz).toFixed(1)+'" height="'+(ys-yu).toFixed(1)+'" fill="'+(hz?"#facc15":"#e0603f")+'" fill-opacity="0.12"/>';
+ o+='<line x1="'+xz+'" x2="'+(W-4)+'" y1="'+yu+'" y2="'+yu+'" stroke="'+(hz?"#4caf7d":"#d8d4cb")+'"/><line x1="'+xz+'" x2="'+(W-4)+'" y1="'+ys+'" y2="'+ys+'" stroke="#e0603f"/>';
+ var e2="";for(k=bas;k<=son;k++)e2+=(k>bas?" ":"")+x(k)+","+y(H.e20[k]);
+ for(k=bas;k<=son;k++){var c=m[k],up=c[4]>=c[1],col=up?"#5aa469":"#e0603f",top=y(Math.max(c[1],c[4])),bot=y(Math.min(c[1],c[4])),hh=Math.max(1.5,bot-top);
+  o+='<line x1="'+x(k)+'" x2="'+x(k)+'" y1="'+y(c[2])+'" y2="'+y(c[3])+'" stroke="'+col+'"/><rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+top+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+col+'"/>'}
+ o+='<polyline points="'+e2+'" fill="none" stroke="#facc15" stroke-width="1" stroke-dasharray="3 2"/>';
+ o+='<text x="'+(W-6)+'" y="'+(+yu-4)+'" font-size="10" fill="'+(hz?"#cfe9d9":"#e6e2d9")+'" text-anchor="end">'+(hz?"DİRENÇ ":"GİRİŞ ")+fx(ust)+'</text><text x="'+(W-6)+'" y="'+(+ys-4)+'" font-size="10" fill="#f4c9bd" text-anchor="end">'+(hz?"TABAN ALTI ":"STOP ")+fx(a.stop)+'</text><text x="6" y="12" font-size="9" fill="#facc15">- - 1 ay ort. (trend çizgisi)</text>';
+ return'<svg class="gr" viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+esc(a.k)+' son mumlar">'+o+'</svg>'}
+function neden2(H,a,mod){var m=H.m,hz=mod==="hz",n=m.length,i=hz?n-1:a.i,j=a.dip,d2=a.dip2,t=m[i],P=hz?P_SIKI:a.P,k,pk=Math.max(0,j-P.pen);for(k=Math.max(0,j-P.pen);k<=j;k++)if(m[k][2]>m[pk][2])pk=k;
+ var bas=Math.max(0,pk-6),son=n-1,W=326,HP=250,HV=46,sl=son-bas+1,st=(W-8)/sl,bw=Math.max(2.4,st*0.66),lo=a.stop,hi=hz?a.direnc:a.giris,vm=0;
+ for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3]);hi=Math.max(hi,m[k][2]);vm=Math.max(vm,m[k][5])}lo*=0.985;hi*=1.02;
+ function y(p){return+(HP-4-(p-lo)/(hi-lo)*(HP-12)).toFixed(1)}function x(q){return+(4+(q-bas)*st+st/2).toFixed(1)}function yv(v){return+(HP+8+HV-v/vm*HV).toFixed(1)}
+ var o='',e2='',e5='',lb='',LN=hz?[[a.direnc,"#4caf7d","Direnç "+fx(a.direnc),-3],[a.stop,"#e0603f","Taban altı "+fx(a.stop),-3]]:[[a.giris,"#d8d4cb","Giriş "+fx(a.giris),-3],[a.direnc,"#4caf7d","Kırılan direnç "+fx(a.direnc),11,1],[a.stop,"#e0603f","Stop "+fx(a.stop),-3]];
+ LN.forEach(function(l){o+='<line x1="4" x2="'+(W-4)+'" y1="'+y(l[0])+'" y2="'+y(l[0])+'" stroke="'+l[1]+'" stroke-dasharray="2 3" stroke-opacity=".8"/>';lb+='<text x="'+(l[4]?W-6:6)+'" text-anchor="'+(l[4]?"end":"start")+'" y="'+(y(l[0])+l[3])+'" font-size="9" fill="'+l[1]+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke">'+l[2]+'</text>'});
+ for(k=bas;k<=son;k++){var c=m[k],up=c[4]>=c[1],col=up?"#5aa469":"#e0603f",tp=y(Math.max(c[1],c[4])),bt=y(Math.min(c[1],c[4]));
+  o+='<line x1="'+x(k)+'" x2="'+x(k)+'" y1="'+y(c[2])+'" y2="'+y(c[3])+'" stroke="'+col+'" stroke-width=".8"/><rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+tp+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,bt-tp).toFixed(1)+'" fill="'+col+'"/>';
+  o+='<rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+yv(c[5])+'" width="'+bw.toFixed(1)+'" height="'+(HP+8+HV-yv(c[5])).toFixed(1)+'" fill="'+col+'" fill-opacity=".85"/>';
+  e2+=(k>bas?" ":"")+x(k)+","+y(H.e20[k]);e5+=(k>bas?" ":"")+x(k)+","+y(H.e50[k])}
+ o+=lb+'<polyline points="'+e2+'" fill="none" stroke="#facc15" stroke-width="1.1"/><polyline points="'+e5+'" fill="none" stroke="#8b7cf6" stroke-width="1.1"/>';
+ var hm=hz?2:P.hacim,av="",a0=Math.max(bas,i-20);for(k=a0;k<=i;k++){var s2=0,q;for(q=k-20;q<k;q++)s2+=m[q][5];av+=(k>a0?" ":"")+x(k)+","+yv(hm*s2/20)}
+ o+='<polyline points="'+av+'" fill="none" stroke="#facc15" stroke-width="1" stroke-dasharray="3 2"/>';
+ function et(px,py,no,txt,col,anc){return'<circle cx="'+px+'" cy="'+py+'" r="6" fill="none" stroke="'+col+'"/><text x="'+px+'" y="'+(py+3)+'" font-size="8.5" fill="'+col+'" text-anchor="middle">'+no+'</text><text x="'+(anc==="end"?px-9:px+9)+'" y="'+(py+3)+'" font-size="9.5" fill="'+col+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke" text-anchor="'+(anc||"start")+'">'+txt+'</text>'}
+ var ea=j<d2?"end":"start",eb=j<d2?"start":"end";
+ o+=et(x(pk),y(m[pk][2])+10,"1","Tepe "+fx(m[pk][2]),"#e6e6ee","start")+et(x(j),y(m[j][3])+11,"2","Dip "+fx(m[j][3]),"#f4c9bd",ea)+et(x(d2),y(m[d2][3])+(x(d2)>W-70?24:11),"3","2. test","#fcd9a8",x(d2)>W-70?"end":eb);
+ if(!hz)o+=et(x(i),y(t[2])-9,"4","Sinyal","#86efac","end");
+ var tk=[0,.33,.66,1].map(function(f){var q=Math.round(bas+f*(son-bas));return'<text x="'+Math.min(W-14,Math.max(14,x(q)))+'" y="'+(HP+HV+22)+'" font-size="8.5" fill="#9a9ab0" text-anchor="middle">'+m[q][0].slice(8,10)+'.'+m[q][0].slice(5,7)+'</text>'}).join("");
+ var svg='<svg class="gr" viewBox="0 0 '+W+' '+(HP+HV+28)+'" role="img" aria-label="'+esc(a.k)+' neden listede">'+o+tk+'<text x="6" y="'+(HP+18)+'" font-size="8.5" fill="#9a9ab0">Hacim (kesik çizgi: ortalamanın '+fx(hm,1)+' katı)</text><text x="6" y="12" font-size="9" fill="#facc15">1 ay ort.</text><text x="60" y="12" font-size="9" fill="#a99cf8">2,5 ay ort.</text></svg>';
+ var jl=m[j][3],dd=(m[d2][3]/jl-1),R=[["Düşüş sonrası dip","Dip "+tr(m[j][0]).slice(0,5)+": son 40 günün en düşüğü, tepeden "+yz(-a.dusus,0)+" (şart: en az %"+fx(P.dusus*100,0)+")",a.dusus>=P.dusus],
+  ["Dipte düşüş trendi","Dip günü kapanış "+fx(m[j][4])+", 2,5 aylık ortalama "+fx(H.e50[j])+" altında",m[j][4]<H.e50[j]],
+  ["Destek testi","2. test "+tr(m[d2][0]).slice(0,5)+": düşük "+fx(m[d2][3])+", dibin "+yz(dd,1)+" üstünde (şart: %3 içinde, dipten en az 5 gün ayrı)",Math.abs(d2-j)>=5&&dd<=0.03]];
+ if(hz){R.push(["Henüz kırılım yok","Kapanış "+fx(m[i][4])+", direncin ("+fx(a.direnc)+") "+yz(a.dirU,1)+" altında",m[i][4]<=a.direnc]);R.push(["Risk aralığı","Taban altı "+fx(a.stop)+", uzaklık %"+fx(a.risk*100,1)+" (şart: %3–%12)",a.risk>=0.03&&a.risk<=0.12])}
+ else{var atr=H.atr[i-1],pos=(t[4]-t[3])/(t[2]-t[3]),gk=(t[4]-t[1])/atr;
+  R.push(["Güçlü yeşil mum","Gövde "+fx(gk,1)+"× günlük hareket (şart: en az 1,0); kapanış mumun üst %"+fx((1-pos)*100,0)+"'inde (şart: üst %30)",gk>=P.govde&&pos>=P.ust]);
+  R.push(["Direnç kırılımı","Kapanış "+fx(t[4])+", taban sonrası ara tepe "+fx(a.direnc)+" ve 1 aylık ortalama "+fx(H.e20[i])+" üstünde",t[4]>a.direnc&&t[4]>H.e20[i]]);
+  R.push(["Hacim teyidi","Hacim ortalamanın "+fx(a.hacimKat,1)+" katı (şart: en az "+fx(P.hacim,1)+")",a.hacimKat>=P.hacim]);
+  R.push(["Risk aralığı","Stop "+fx(a.stop)+" (taban altı), risk %"+fx(a.risk*100,1)+" (şart: %3–%12)",a.risk>=P.minR&&a.risk<=P.maxR])}
+ var l=R.map(function(r,q){return'<div style="display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--ln)"><b class="'+(r[2]?"pos":"neg")+'" style="width:16px">'+(r[2]?"✓":"✗")+'</b><div><div style="font-size:13px;font-weight:600">'+(q+1)+' · '+r[0]+'</div><div class="nt" style="margin:1px 0 0">'+r[1]+'</div></div></div>'}).join("");
+ return'<details style="margin-top:8px"><summary style="font-size:13.5px;font-weight:600;padding:6px 0">Neden bu listede?</summary>'+svg+l+'</details>'}
+function hazirKart(a,ad,ek,H){return'<div class="card ac"><details><summary><div class="ch"><div><div class="tk">'+esc(a.k)+'</div><div class="ad">'+esc(ad||"")+'</div></div><div style="white-space:nowrap"><span class="bd y">Dirence '+fx(a.dirU*100,1)+'%</span><span class="chv">▾</span></div></div>'
+ +'<div class="ozt">Şimdi '+fx(a.son)+' · Direnç '+fx(a.direnc)+' · Taban altı '+fx(a.stop)+'</div></summary><div class="ic">'
+ +grafik2(H,a,"hz")+'<div class="m3"><div><span>Şimdi</span><b>'+fx(a.son)+'</b></div><div><span>Direnç</span><b class="pos">'+fx(a.direnc)+'</b><small class="pos">'+yz(a.dirU)+'</small></div><div><span>Taban altı</span><b class="neg">'+fx(a.stop)+'</b><small class="neg">'+yz(-a.risk)+'</small></div></div>'
+ +'<div class="chp">'+(ek?'<i>BIST 100 dışı</i>':'')+'<i>Düşüş '+yz(-a.dusus,0)+'</i><i>Dip '+tr(a.dipTarih).slice(0,5)+' · 2. test '+tr(a.dip2Tarih).slice(0,5)+'</i><i>Bugün hacim '+fx(a.hacimKat,1)+'×</i></div>'
+ +'<div class="nt">Taban oluştu ama kırılım yok. Teyit için kapanışın '+fx(a.direnc)+' üstüne çıkması ve hacmin 20 günlük ortalamanın en az 2 katı olması gerekir. Kapanış '+fx(a.stop)+' altına inerse taban bozulur.</div>'+neden2(H,a,"hz")+'</div></details></div>'}
+function adayKart2(a,ad,H,ek,tip){var m=H.m,n=m.length,son=m[n-1][4],gm=son/a.giris-1,e20=H.e20[n-1],ust=son>e20,bd,bc;
+ if(tip){bd=yz(gm,0)+" · "+a.yas+" gün";bc="g"}else if(a.yas===0){bd="Yeni";bc="g"}else{bd=son>=a.giris?"Teyitli":"Geri çekildi";bc=son>=a.giris?"b":"y"}
+ return'<div class="card ac"><details><summary><div class="ch"><div><div class="tk">'+esc(a.k)+'</div><div class="ad">'+esc(ad||"")+'</div></div><div style="white-space:nowrap"><span class="bd '+bc+'">'+bd+'</span><span class="chv">▾</span></div></div>'
+ +'<div class="ozt">Giriş '+fx(a.giris)+' · Stop '+fx(a.stop)+'<br><small>şimdi '+fx(son)+' ('+yz(gm)+') · 1 aylık ort. '+(ust?"üstünde":"altında")+'</small></div></summary><div class="ic">'
+ +grafik2(H,a,"sg",tip)+'<div class="m3"><div><span>Giriş</span><b>'+fx(a.giris)+'</b><small>'+tr(a.tarih)+'</small></div><div><span>Stop</span><b class="neg">'+fx(a.stop)+'</b><small class="neg">'+yz(-a.risk)+'</small></div><div><span>Şimdi</span><b>'+fx(son)+'</b><small class="'+(gm>=0?"pos":"neg")+'">'+yz(gm)+'</small></div></div>'
+ +'<div class="chp">'+(ek?'<i>BIST 100 dışı</i>':'')+'<i>Düşüş '+yz(-a.dusus,0)+'</i><i>Dip '+tr(a.dipTarih).slice(0,5)+' · 2. test '+tr(a.dip2Tarih).slice(0,5)+'</i><i>Direnç '+fx(a.direnc)+' kırıldı</i><i>Hacim '+fx(a.hacimKat,1)+'×</i></div>'
+ +'<div class="nt">'+(ust?'Trend sürüyor: kapanış 1 aylık ortalamanın ('+fx(e20)+') üstünde.':'Dikkat: kapanış 1 aylık ortalamanın ('+fx(e20)+') altında, trend zayıflıyor.')+' Bu seviyenin altına kapanış trendin bozulduğunu gösterir; stop '+fx(a.stop)+'.</div>'+neden2(H,a,"sg")+'</div></details></div>'}
+function testKart2(T,ilk,son,hisse,T1,T2){var f=function(A){var n=A.length;if(!n)return{n:0,w:0,r:0};var w=0,r=0;A.forEach(function(x){if(x.R>0)w++;r+=x.R});return{n:n,w:w/n,r:r/n}},o=f(T),yil={};
+ T.forEach(function(x){var y=x.tarih.slice(0,4);(yil[y]=yil[y]||[]).push(x)});
+ var yy=Object.keys(yil).sort().map(function(y){var q=f(yil[y]);return'<tr><td>'+y+'</td><td>'+q.n+'</td><td>'+fx(100*q.w,0)+'%</td><td class="'+(q.r>=0?"pos":"neg")+'">'+(q.r>0?"+":"")+fx(q.r,2)+'R</td></tr>'}).join("");
+ var a1=f(T1),a2=f(T2),rf=function(q){return q.n+' işlem · '+(q.r>0?"+":"")+fx(q.r,2)+'R'};
+ return'<div class="card tc"><details><summary><div class="ch"><div><div class="tk" style="font-size:16px">📊 Geçmiş test</div><div class="ad">'+o.n+' işlem · %'+fx(100*o.w,0)+' kârda · işlem başı '+(o.r>0?"+":"")+fx(o.r,2)+'R</div></div><span class="chv">▾</span></div></summary><div class="ic">'
+ +'<div class="ks">Bu kural geçmişte çalışsaydı: '+hisse+' hissede '+esc(ilk)+' – '+esc(son)+' arası günlük veriyle denendi. Sinyalden sonraki gün açılıştan girildi; stopa değince ya da kapanış 1 aylık ortalamanın altına inince (ertesi gün açılışta) çıkıldı.</div>'
+ +'<table><tr><th>Yıl</th><th>İşlem</th><th>Kârda</th><th>İşlem başı*</th></tr>'+yy+'</table>'
+ +'<table><tr><th>Grup</th><th>Sonuç</th></tr><tr><td>BIST 100</td><td>'+rf(a1)+'</td></tr><tr><td>Ek hisseler</td><td>'+rf(a2)+'</td></tr></table>'
+ +'<div class="nt">* 1R = girişten stopa kadar risk. +0,28R: her işlemde riske atılan tutarın ortalama %28\'i kadar kâr.<br>Dikkat: işlemlerin çoğu küçük zararla biter, kâr birkaç büyük trendden gelir. Az işlem (en iyi ayar seçildi), sonuçlar olduğundan iyi görünebilir. Geçmiş, gelecek anlamına gelmez.</div></div></details></div>'}
 function tr(t){return t.slice(8,10)+'.'+t.slice(5,7)+'.'+t.slice(0,4)}
 function testOzet(T){var n=T.length,h=0,s=0,u=0,sr=0,poz=0,yil={};T.forEach(function(x){if(x.sonuc==="hedef")h++;else if(x.sonuc==="stop")s++;else u++;sr+=x.R;if(x.R>0)poz++;var y=x.tarih.slice(0,4);yil[y]=yil[y]||{n:0,h:0,s:0,r:0};yil[y].n++;yil[y].r+=x.R;if(x.sonuc==="hedef")yil[y].h++;if(x.sonuc==="stop")yil[y].s++});
  return{n:n,h:h,s:s,u:u,sr:sr,poz:poz,yil:yil}}
@@ -151,19 +252,29 @@ function testKart(T,ilk,son,hisse,T1,T2){var o=testOzet(T),p=function(x){return 
  +'<b>"İkisi de olmadı":</b> '+KURAL.tut+' işlem gününde ne stopa ne hedefe değen işlemler. Bunlar o günün kapanışında satılmış sayıldı.<br>'
  +'<b>"İşlem başı":</b> her işlemde 1.000 TL riske girdiysen (yani stop olursa 1.000 TL kaybedecek şekilde alım yaptıysan) işlem başına ortalama kâr ya da zarar.</div></details>'
  +'<div class="nt">Dikkat: İkisi de olmayan işlemler sonucu olduğundan iyi gösterebilir, çünkü TL fiyatlar enflasyonla yükselir. Aynı gün hem stop hem hedef görülürse stop sayıldı. Yalnızca bugünkü listedeki hisseler test edildi; listeden çıkmış hisseler yok. Geçmiş sonuç gelecek için garanti değildir.</div></div></details></div>'}
-function ciz(d,yedek){var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],T=[],T1=[],T2=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="",ekSay=0,ekEski=0,acik=openKeys();
+function ciz(d,yedek){var kok=document.getElementById("kok"),uy=document.getElementById("uy"),bek=beklenenGun(),upd=d.updated,L=[],TD=[],HZ=[],T=[],T1=[],T2=[],say=0,eski=0,bos=0,ilk="9999",ad=d.adlar||{},u="",ekSay=0,ekEski=0,acik=openKeys();
  Object.keys(d.stocks).forEach(function(k){var v=d.stocks[k],m=v&&v.d;if(!m||m.length<150){if(!v||!v.ek)bos++;return}if(v.son!==upd||m[m.length-1][0]!==upd){if(v.ek)ekEski++;else eski++;return}say++;if(v.ek)ekSay++;if(m[0][0]<ilk)ilk=m[0][0];
-  var H=hazirla(m),gt=gecmisTest(H);T=T.concat(gt);if(v.ek)T2=T2.concat(gt);else T1=T1.concat(gt);var n=m.length,bul=null;for(var i=n-1;i>=n-1-KURAL.yasMax&&!bul;i--){var s=sinyal(H,i);if(s){s.k=k;s.yas=n-1-i;bul=s}}
-  if(bul){var son=m[n-1][4],gec=false;for(var q=bul.i+1;q<n;q++){if(m[q][3]<=bul.stop||m[q][2]>=bul.hedef){gec=true;break}}if(!gec&&son>bul.stop)L.push({a:bul,H:H,ad:v.ad||ad[k]||"",ek:!!v.ek})}});
+  var H=hazirla(m);var n=m.length,bul=null,q,i;
+  for(i=n-1;i>=n-1-KURAL.yasMax&&!bul;i--){var s=sinyalP(H,i,P_SIKI);if(s){s.k=k;s.yas=n-1-i;bul=s}}
+  if(bul){var gec=false;for(q=bul.i+1;q<n;q++){if(m[q][3]<=bul.stop||m[q][4]<H.e20[q]){gec=true;break}}if(!gec)L.push({a:bul,H:H,ad:v.ad||ad[k]||"",ek:!!v.ek})}
+  var tb=null;for(i=n-120;i<n-1-KURAL.yasMax&&!tb;i++){var s2=sinyalP(H,i,P_GENIS);if(s2){s2.k=k;s2.yas=n-1-i;tb=s2}}
+  if(tb&&!bul){var sn=m[n-1][4],ok=sn>H.e50[n-1]&&sn>tb.giris;if(ok)for(q=tb.i+1;q<n;q++)if(m[q][3]<=tb.stop){ok=false;break}if(ok)TD.push({a:tb,H:H,ad:v.ad||ad[k]||"",ek:!!v.ek})}
+  if(!bul&&!tb){var hz=hazirlik(H);if(hz){hz.k=k;HZ.push({H:H,a:hz,ad:v.ad||ad[k]||"",ek:!!v.ek})}}});
  if(upd<bek&&!yedek)u+='<div class="uy y">Veri güncel değil: son kapanış verisi '+esc(tarihTr(upd))+'. Daha yeni kapanış henüz gelmedi (resmi tatilse normaldir). Sonuçlar bu tarihe göredir.</div>';
  if(eski)u+='<div class="uy y">'+eski+' hissenin verisi bu tarihte değil, bu hisseler taranmadı.</div>';
  if(d.kismi)u+='<div class="uy y">Veri dosyası kısmi güncellenmiş; eksik hisseler olabilir.</div>';
  uy.innerHTML=u;document.getElementById("alt").textContent=(d.ekn?"BIST 100 + ek hisseler":"BIST 100")+" · taranan "+say+" hisse"+(d.ekn?" (ek: "+ekSay+"/"+d.ekn+")":"")+" · veri tarihi "+upd.slice(8,10)+"."+upd.slice(5,7)+"."+upd.slice(0,4)+(yedek?" · güncelleniyor…":"");
- L.sort(function(x,y){return x.a.yas-y.a.yas||y.a.hacimKat-x.a.hacimKat});
- var h='<div class="card"><details><summary>Aranan yapı</summary><ul><li>Son 15 mumda yeni bir dip: 40 günün en düşük seviyesi ve dipten önceki tepeden en az %15 düşüş</li><li>Dipte fiyat 2,5 aylık ortalamanın altında (düşüş trendi)</li><li>Güçlü yeşil mum: gövde en az 1× günlük hareket, kapanış mumun üst %30\'unda</li><li>Kapanış son 5 mumun tepesini ve 1 aylık ortalamayı yukarı kesiyor</li><li>Hacim, 20 günlük ortalamanın en az 1,2 katı</li><li>Stop: dibin altı (günlük hareketin %10\'u kadar tampon). Risk %3–%12 arası. Hedef: riskin 3 katı</li></ul></details></div>';
- if(L.length){h+='<div class="ks" style="margin:2px 2px 8px">Son '+(KURAL.yasMax+1)+' işlem gününde sinyal veren, stop ya da hedefe henüz değmemiş '+L.length+' aday:</div>';L.forEach(function(x){h+=adayKart(x.a,x.ad,x.H,x.ek)})}
- else h+='<div class="card"><div class="bos">Son '+(KURAL.yasMax+1)+' işlem gününde kurala uyan aday yok.<br>Bu sinyal seyrek çıkar, bu normaldir.</div></div>';
- h+=testKart(T,tr(ilk),tr(upd),say,T1,T2);
+ L.sort(function(x,y){return x.a.yas-y.a.yas||y.a.hacimKat-x.a.hacimKat});TD.sort(function(x,y){return y.H.m[y.H.m.length-1][4]/y.a.giris-x.H.m[x.H.m.length-1][4]/x.a.giris});
+ HZ.sort(function(x,y){return x.a.dirU-y.a.dirU});
+ var h='<div class="card"><details><summary>Üç aşama</summary><ul><li><b>1 · Dipte destek:</b> en az %25 düşmüş, dibi en az 5 gün arayla iki kez test edip tutunmuş, ara tepeye (dirence) %12 içinde, tabanın altı %3–%12 uzakta. Henüz kırılım yok.</li><li><b>2 · Yeni dönüş:</b> direnci kapanışla kıran, hacmi 20 günlük ortalamanın en az 2 katı olan güçlü yeşil mum (son 4 gün).</li><li><b>3 · Trendde devam:</b> son 120 günde dönüş sinyali vermiş, tabanın altına inmemiş, 2 aylık ortalamanın üstünde.</li></ul><div class="nt">Bu ekran alım-satım önerisi değildir; hissenin hangi aşamada olduğunu gösterir. Taban bozulursa ya da trend 1 aylık ortalamanın altına inerse aşama biter.</div></details></div>';
+ h+='<div class="ks" style="margin:2px 2px 8px"><b>1 · Dipte destek arayanlar</b> · taban oluşmuş, kırılım bekleniyor'+(HZ.length?' ('+HZ.length+')':'')+'</div>';
+ if(HZ.length)HZ.forEach(function(x){h+=hazirKart(x.a,x.ad,x.ek,x.H)});else h+='<div class="card"><div class="bos">Şu an bu yapıda hisse yok.</div></div>';
+ h+='<div class="ks" style="margin:14px 2px 8px"><b>2 · Yeni dönüş</b> · son '+(KURAL.yasMax+1)+' işlem gününde hacimli teyit gelenler</div>';
+ if(L.length)L.forEach(function(x){h+=adayKart2(x.a,x.ad,x.H,x.ek,0)});
+ else h+='<div class="card"><div class="bos">Son '+(KURAL.yasMax+1)+' işlem gününde teyit gelen yok.<br>Bu aşama seyrek görülür, bu normaldir.</div></div>';
+ h+='<div class="ks" style="margin:14px 2px 8px"><b>3 · Trendde devam edenler</b> · son 120 günde dönüş yapmış'+(TD.length?' ('+TD.length+')':'')+'</div>';
+ if(TD.length)TD.forEach(function(x){h+=adayKart2(x.a,x.ad,x.H,x.ek,1)});
+ else h+='<div class="card"><div class="bos">Şu an trendde devam eden yok.</div></div>';
  kok.innerHTML=h;reopen(acik);boyla()}
 /* Veri yukleme: hata gostermez, kendi kendini onarir.
    - Son basarili veri telefonda saklanir (IndexedDB); sayfa acilinca once o gosterilir ("guncelleniyor"), taze veri gelince degisir.
