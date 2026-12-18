@@ -1,15 +1,15 @@
 {
- "updatedAt": "2026-12-17T20:34:09Z",
+ "updatedAt": "2026-12-18T11:19:45Z",
  "hisseler": {
   "THYAO": {
    "ozet": {
-    "iki_kaynak": 290,
-    "ek_kaynak": 0,
+    "iki_kaynak": 289,
+    "ek_kaynak": 1,
     "duzeltme": 0,
     "cozulemedi": 0
    },
    "kaynak_gun_sayisi": {
-    "isyatirim": 290,
+    "isyatirim": 289,
     "yahoo": 290,
     "borsapy": 290,
     "kendi_kayit": 48
@@ -19,17 +19,27 @@
     "2025-09-02"
    ],
    "hatalar": [],
-   "secim_kayitlari": []
+   "secim_kayitlari": [
+    {
+     "tarih": "2026-12-18",
+     "degerler": {
+      "yahoo": 338.25,
+      "borsapy": 338.5
+     },
+     "secilen": 338.25,
+     "neden": "cogunluk: borsapy,yahoo"
+    }
+   ]
   },
   "FROTO": {
    "ozet": {
     "iki_kaynak": 16,
-    "ek_kaynak": 0,
-    "duzeltme": 274,
+    "ek_kaynak": 1,
+    "duzeltme": 273,
     "cozulemedi": 0
    },
    "kaynak_gun_sayisi": {
-    "isyatirim": 290,
+    "isyatirim": 289,
     "yahoo": 290,
     "borsapy": 290,
     "kendi_kayit": 46
@@ -43,16 +53,6 @@
    ],
    "hatalar": [],
    "secim_kayitlari": [
-    {
-     "tarih": "2026-09-30",
-     "degerler": {
-      "isyatirim": 70.1748,
-      "yahoo": 73.55,
-      "borsapy": 73.55
-     },
-     "secilen": 70.1748,
-     "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
-    },
     {
      "tarih": "2026-10-01",
      "degerler": {
@@ -472,6 +472,15 @@
      },
      "secilen": 63.83,
      "neden": "temettu/bedelsiz duzeltilmis fiyat (olay: 2026-11-26), ham fiyat Yahoo+borsapy ile teyitli"
+    },
+    {
+     "tarih": "2026-12-18",
+     "degerler": {
+      "yahoo": 61.55,
+      "borsapy": 61.55
+     },
+     "secilen": 61.55,
+     "neden": "cogunluk: borsapy,yahoo"
     }
    ]
   }
