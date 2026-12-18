@@ -538,7 +538,7 @@ function ozet(){var n=D.length-1,c=D[n][4],g={a:Math.max(0,n-249),b:n},hi=-1e9,l
   var sy=IND.styon[n],sb=null;for(i=n;i>0;i--){if(IND.styon[i-1]!==sy){sb=D[i][0];break;}}
   h+="<tr><td>Supertrend 10/3 <span class='mt'>("+f2(IND.st[n])+")</span></td><td class='"+(sy===1?"up":"dn")+"'>"+(sy===1?"yükseliş yönünde":"düşüş yönünde")+(sb?" · "+trD(sb)+"'den beri":"")+"</td></tr>";
   if(ALTMOD&&!FONMOD&&ALTN(SEC)&&IND.st2yon){var y2=IND.st2yon[n],b2=null;for(i=n;i>0;i--){if(IND.st2yon[i-1]!==y2){b2=D[i][0];break;}}var es=erkenIst();
-    h+="<tr><td>⚠ Erken uyarı <span class='mt'>(Supertrend 10/2)</span></td><td style='color:"+(y2===-1?"#fb923c":"#9a9cb4")+"'>"+(y2===-1?(sy===1?"düşüş uyarısı":"düşüş yönünde (ana çizgi de)"):"uyarı yok")+(b2&&y2===-1?" · "+trD(b2)+"'den beri":"")+(es.t?"<br><span class='mt'>Son 5 yılda "+es.t+" uyarı, "+es.ok+" tanesi tuttu (%"+Math.round(100*es.ok/es.t)+")</span>":"")+"</td></tr>";}
+    h+="<tr><td>⚠ Erken uyarı <span class='mt'>(Supertrend 10/2)</span></td><td style='color:"+(y2===-1?"#fb923c":"#9a9cb4")+"'>"+(y2===-1?(sy===1?"düşüş uyarısı":"düşüş yönünde (ana çizgi de)"):(sy===-1?"ana çizgi düşüşte, 10/2 yükselişte":"uyarı yok"))+(b2&&y2===-1?" · "+trD(b2)+"'den beri":"")+(es.t?"<br><span class='mt'>Son 5 yılda "+es.t+" uyarı, "+es.ok+" tanesi tuttu (%"+Math.round(100*es.ok/es.t)+")</span>":"")+"</td></tr>";}
   var w1=IND.wt1[n],bol=w1==null?"–":w1>=60?"aşırı alım (+60 üstü)":w1>=53?"aşırı alım bölgesine yakın (+53 üstü)":w1<=-60?"aşırı satım (−60 altı)":w1<=-53?"aşırı satım bölgesine yakın (−53 altı)":"nötr bölge";
   var sk=null;for(i=n;i>0;i--){if(IND.kes[i]){sk=i;break;}}
   h+="<tr><td>WaveTrend <span class='mt'>("+f1(w1)+")</span></td><td>"+bol+"</td></tr>";
