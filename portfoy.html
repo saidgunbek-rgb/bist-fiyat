@@ -1,0 +1,106 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
+<title>Portföyüm</title>
+<style>
+:root{--bg:#12131c;--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--r:#f87171;--p:#8b7cf6;--ln:#3a3d55}
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:16px}
+h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f0957a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.fr h1{display:none}body.fr{padding-top:4px}
+.sub{font-size:12.5px;color:var(--mut);margin-bottom:12px;line-height:1.5}
+.uy{border-radius:12px;padding:8px 12px;font-size:12.5px;margin:0 0 10px;line-height:1.5;background:#1b2338;border:1px solid #334155;color:#cbd5e1}
+.uy.k{background:#3a1c1c;border-color:var(--r);color:#fca5a5}.uy.y{background:#3a3414;border-color:var(--y);color:var(--y)}.uy.g{background:#17372a;border-color:#2f6b4d;color:#86efac}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.card h2{font-size:15.5px;margin:0 0 6px}
+input,select{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:11px 12px;font-size:15px;margin:0 0 8px}
+label{font-size:12px;color:var(--mut);display:block;margin:0 0 3px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font-family:inherit}
+.bt{background:#2e2a55;color:#fff;border:1px solid var(--p);border-radius:10px;padding:11px 14px;font-size:14px;font-weight:700;width:100%}
+.b2{background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:13px}
+.b2.d{color:#fca5a5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}
+.m3 div{background:var(--card2);border-radius:10px;padding:8px 10px}.m3 span{display:block;font-size:11px;color:var(--mut)}.m3 b{font-size:14.5px}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.big{font-size:27px;font-weight:700;margin:2px 0}
+.bar{display:flex;height:12px;border-radius:7px;overflow:hidden;margin:10px 0 6px;background:var(--card2)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.3px;color:#d5d5e2}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.tk{font-size:17px;font-weight:700}.ad{font-size:11.8px;color:var(--mut);margin-top:1px;max-width:210px}
+.acts{display:flex;gap:8px;margin-top:8px}
+.bos{text-align:center;color:var(--mut);font-size:13.5px;line-height:1.6;padding:14px 6px}
+.kilit{text-align:center;padding:26px 8px 10px}.kilit .ik{font-size:44px}.kilit p{font-size:13px;color:var(--mut);line-height:1.6;margin:6px 0 14px}
+details summary{cursor:pointer;font-size:14.5px;font-weight:600;padding:2px 0}
+.nt{font-size:11.8px;color:var(--mut);line-height:1.55;margin-top:6px}
+.hata{color:#fca5a5;font-size:13px;min-height:18px;margin:0 0 6px}
+</style></head><body>
+<h1>Portföyüm</h1>
+<div id="kok"></div>
+<script>
+var FR=/[?&]frame=/.test(location.search);if(FR)document.body.classList.add("fr");
+var BT=null;function boyla(){if(!FR)return;clearTimeout(BT);BT=setTimeout(function(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},60)}try{new ResizeObserver(boyla).observe(document.body)}catch(e){}
+var RAW="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",SK="kasa-v1",IT=300000;
+var KEY=null,SALT=null,PW=null,VERI=null,FY={},AD={},FTAR="",DUZ=null,LT=null;
+var enc=new TextEncoder(),dec=new TextDecoder();
+function J(u){return fetch(RAW+u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function b64(a){var s="";a=new Uint8Array(a);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function ub64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function f2(v){return v.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function f0(v){return v.toLocaleString("tr-TR",{maximumFractionDigits:0})}
+function fa(v){return v.toLocaleString("tr-TR",{maximumFractionDigits:4})}
+function pc(v){return (v<0?"−":"+")+"%"+Math.abs(v).toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(i){return document.getElementById(i)}
+async function turet(pw,salt){var m=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:IT,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function kaydet(){var iv=crypto.getRandomValues(new Uint8Array(12));var ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},KEY,enc.encode(JSON.stringify(VERI)));localStorage.setItem(SK,JSON.stringify({s:b64(SALT),i:b64(iv),c:b64(ct)}))}
+async function coz(blob,pw){var o=typeof blob==="string"?JSON.parse(blob):blob,salt=ub64(o.s),key=await turet(pw,salt);var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.i)},key,ub64(o.c));return{v:JSON.parse(dec.decode(pt)),key:key,salt:salt}}
+function var_(){try{return localStorage.getItem(SK)}catch(e){return null}}
+function kilitle(){KEY=SALT=PW=VERI=null;DUZ=null;clearTimeout(LT);ciz()}
+function zaman(){clearTimeout(LT);if(KEY)LT=setTimeout(kilitle,180000)}
+["click","touchstart","keydown"].forEach(function(e){document.addEventListener(e,zaman,{passive:true})});
+window.addEventListener("message",function(e){if(e.data&&e.data.kilit&&KEY)kilitle()});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&KEY)kilitle()});
+function ciz(){var k=$("kok");if(!window.crypto||!crypto.subtle){k.innerHTML='<div class="uy k">Bu tarayıcıda şifreleme desteklenmiyor. Sayfayı https adresinden aç.</div>';return}
+ if(!KEY){var ilk=!var_();k.innerHTML='<div class="kilit"><div class="ik">🔒</div><h2 style="margin:0">'+(ilk?"Şifre belirle":"Portföyün kilitli")+'</h2><p>'+(ilk?"Hisse, fon ve altın kayıtların bu şifreyle şifrelenip sadece bu cihazda saklanır. Şifreyi unutursan kayıtlar kurtarılamaz, bu yüzden bir yere not et.":"Kilidi açmak için şifreni gir.")+'</p></div><div class="card"><label>Şifre'+(ilk?" (en az 8 karakter)":"")+'</label><input id="pw1" type="password" autocomplete="'+(ilk?"new-password":"current-password")+'">'+(ilk?'<label>Şifre tekrar</label><input id="pw2" type="password" autocomplete="new-password">':"")+'<div class="hata" id="hata"></div><button class="bt" id="ack">'+(ilk?"Şifreyi kaydet ve başla":"Kilidi aç")+'</button></div>';
+  $("ack").onclick=function(){ilk?kur():ac()};$("pw1").onkeydown=function(e){if(e.key==="Enter"&&!ilk)ac()};return}
+ var h='<div class="top"><div class="sub" style="margin:0" id="tar"></div><button class="b2" id="kl">🔒 Kilitle</button></div><div id="ozet"></div>'+
+ '<div class="card"><h2 id="ft">Varlık ekle</h2><div class="r2"><div><label>Tür</label><select id="tur"><option value="hisse">Hisse</option><option value="fon">Fon</option><option value="altin">Altın / gümüş</option></select></div><div><label>Kod</label><input id="kod" list="kl2" autocapitalize="characters" placeholder="THYAO"><datalist id="kl2"></datalist></div></div><div class="r2"><div><label id="al">Adet</label><input id="adt" type="number" inputmode="decimal" step="any"></div><div><label>Ortalama alış fiyatı (TL)</label><input id="mly" type="number" inputmode="decimal" step="any"></div></div><div class="hata" id="hata2"></div><div class="acts" style="margin:0"><button class="bt" id="ek">Ekle</button><button class="b2" id="iptal" style="display:none">Vazgeç</button></div><div class="nt" id="ipu">Aynı varlığı tekrar eklersen adetler toplanır, ortalama alış fiyatı otomatik hesaplanır.</div></div>'+
+ '<div id="liste"></div>'+
+ '<div class="card"><details><summary>Yedek ve ayarlar</summary><div class="nt">Yedek dosyası şifreli çıkar, şifresiz açılamaz. Telefon değiştirirsen ya da tarayıcı verisini silersen yedekten geri yükleyebilirsin.</div><div class="acts"><button class="b2" id="yal">Yedek al</button><button class="b2" id="yyu">Yedekten yükle</button><input type="file" id="yfi" accept=".json,.txt" style="display:none"></div><div class="hata" id="hata3" style="margin-top:8px"></div><div class="acts"><button class="b2" id="sdg">Şifreyi değiştir</button><button class="b2 d" id="sil">Tüm kayıtları sil</button></div><div id="ayr"></div></details></div>';
+ k.innerHTML=h;$("kl").onclick=kilitle;$("tur").onchange=turDeg;$("ek").onclick=ekle;$("iptal").onclick=function(){DUZ=null;formSifir()};$("yal").onclick=yedekAl;$("yyu").onclick=function(){$("yfi").click()};$("yfi").onchange=yedekYukle;$("sdg").onclick=sifreDeg;$("sil").onclick=hepsiSil;turDeg();veriYukle().then(function(){turDeg();ciz2()});ciz2()}
+async function kur(){var a=$("pw1").value,b=$("pw2").value,h=$("hata");if(a.length<8){h.textContent="Şifre en az 8 karakter olmalı.";return}if(a!==b){h.textContent="İki şifre aynı değil.";return}
+ h.textContent="Hazırlanıyor…";SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await turet(a,SALT);PW=a;VERI={v:1,p:[]};await kaydet();zaman();ciz()}
+async function ac(){var a=$("pw1").value,h=$("hata");h.textContent="Kontrol ediliyor…";try{var r=await coz(var_(),a);KEY=r.key;SALT=r.salt;PW=a;VERI=r.v;zaman();ciz()}catch(e){h.textContent="Şifre yanlış."}}
+function veriYukle(){if(FTAR)return Promise.resolve();var G=[];
+ function hs(u){return J(u).then(function(j){var s=j.stocks||j;Object.keys(s).forEach(function(k){var v=s[k],d=v&&(v.d||v);if(d&&d.length&&d[d.length-1]&&d[d.length-1].length>=5){FY["hisse:"+k]=d[d.length-1][4];AD["hisse:"+k]=(v.ad||v.name||"");FTAR=FTAR<d[d.length-1][0]?d[d.length-1][0]:FTAR}})}).catch(function(){})}
+ G.push(hs("bist100.json"),hs("bist250-ek.json"));
+ G.push(J("altin.json").then(function(j){[["GRAM","Gram altın"],["GGUM","Gram gümüş"]].forEach(function(a){var d=j.stocks[a[0]].d;FY["altin:"+a[0]]=d[d.length-1][4];AD["altin:"+a[0]]=a[1]})}).catch(function(){}));
+ G.push(J("fon-analiz.json").then(function(j){var s=j.stocks||{};Object.keys(s).forEach(function(k){var x=s[k].s;if(x&&x.length){FY["fon:"+k]=x[x.length-1][1];AD["fon:"+k]=s[k].ad||""}})}).catch(function(){}));
+ return Promise.all(G)}
+function turDeg(){var t=$("tur").value,l=$("kl2");$("al").textContent=t==="altin"?"Gram":(t==="fon"?"Pay adedi":"Adet");$("kod").placeholder=t==="altin"?"GRAM veya GGUM":(t==="fon"?"IJC":"THYAO");var o=[];Object.keys(FY).forEach(function(a){if(a.indexOf(t+":")===0)o.push(a.slice(t.length+1))});l.innerHTML=o.sort().map(function(c){return '<option value="'+esc(c)+'">'+esc((AD[t+":"+c]||"").slice(0,40))+'</option>'}).join("")}
+function formSifir(){$("kod").value="";$("adt").value="";$("mly").value="";$("kod").disabled=false;$("tur").disabled=false;$("ft").textContent="Varlık ekle";$("ek").textContent="Ekle";$("iptal").style.display="none";$("hata2").textContent=""}
+async function ekle(){var t=$("tur").value,k=$("kod").value.trim().toUpperCase(),n=parseFloat($("adt").value),m=parseFloat($("mly").value),h=$("hata2");
+ if(t==="altin"&&k==="GUMUS")k="GGUM";if(t==="altin"&&k==="ALTIN")k="GRAM";
+ if(!k){h.textContent="Kod yaz.";return}if(!(n>0)){h.textContent="Adet sıfırdan büyük olmalı.";return}if(!(m>=0)||isNaN(m)){h.textContent="Alış fiyatını yaz.";return}
+ if(FTAR&&FY[t+":"+k]==null){h.textContent=k+" listede bulunamadı. Kodu kontrol et.";return}
+ if(DUZ){var e=VERI.p.filter(function(x){return x.id===DUZ})[0];if(e){e.n=n;e.m=m}DUZ=null}
+ else{var v=VERI.p.filter(function(x){return x.t===t&&x.k===k})[0];if(v){v.m=(v.n*v.m+n*m)/(v.n+n);v.n=v.n+n}else VERI.p.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:t,k:k,n:n,m:m})}
+ await kaydet();formSifir();ciz2()}
+function duzenle(id){var x=VERI.p.filter(function(a){return a.id===id})[0];if(!x)return;DUZ=id;$("tur").value=x.t;turDeg();$("kod").value=x.k;$("kod").disabled=true;$("tur").disabled=true;$("adt").value=x.n;$("mly").value=x.m;$("ft").textContent="Düzenle: "+x.k;$("ek").textContent="Kaydet";$("iptal").style.display="";window.scrollTo(0,0);try{parent.postMessage({kasaYukari:1},"*")}catch(e){}}
+async function sil(id){VERI.p=VERI.p.filter(function(a){return a.id!==id});await kaydet();ciz2()}
+var RN={hisse:"#8b7cf6",fon:"#38bdf8",altin:"#facc15"},RA={hisse:"Hisse",fon:"Fon",altin:"Altın/gümüş"};
+function ciz2(){if(!VERI||!$("ozet"))return;$("tar").textContent=FTAR?"Fiyatlar "+FTAR.split("-").reverse().join(".")+" kapanışına göre":"Fiyatlar yükleniyor…";
+ var P=VERI.p.map(function(x){var f=FY[x.t+":"+x.k],dg=f!=null?f*x.n:null,ml=x.m*x.n;return{x:x,f:f,dg:dg,ml:ml,kz:dg!=null?dg-ml:null}}),T=0,M=0,D={hisse:0,fon:0,altin:0};
+ P.forEach(function(p){if(p.dg!=null){T+=p.dg;M+=p.ml;D[p.x.t]+=p.dg}});
+ if(!P.length){$("ozet").innerHTML="";$("liste").innerHTML='<div class="bos">Henüz kayıt yok. Yukarıdan ilk varlığını ekle.</div>';return}
+ var kz=T-M,kp=M>0?kz/M*100:0;
+ var bar="",lg="";["hisse","fon","altin"].forEach(function(t){if(D[t]>0){var y=D[t]/T*100;bar+='<div style="width:'+y+'%;background:'+RN[t]+'"></div>';lg+='<span><i style="background:'+RN[t]+'"></i>'+RA[t]+' %'+y.toLocaleString("tr-TR",{maximumFractionDigits:0})+'</span>'}});
+ $("ozet").innerHTML='<div class="card"><div class="sub" style="margin:0">Toplam değer</div><div class="big">'+f0(T)+' TL</div><div class="m3" style="grid-template-columns:1fr 1fr"><div><span>Toplam maliyet</span><b>'+f0(M)+' TL</b></div><div><span>Kâr / zarar</span><b class="'+(kz>=0?"pos":"neg")+'">'+(kz>=0?"+":"−")+f0(Math.abs(kz))+' TL<br>'+pc(kp)+'</b></div></div><div class="bar">'+bar+'</div><div class="lg">'+lg+'</div></div>';
+ P.sort(function(a,b){return (b.dg||0)-(a.dg||0)});
+ $("liste").innerHTML=P.map(function(p){var x=p.x,kk=p.kz==null?null:p.kz/p.ml*100;return '<div class="card"><div class="ch"><div><div class="tk">'+esc(x.k)+'</div><div class="ad">'+esc((AD[x.t+":"+x.k]||RA[x.t]).slice(0,60))+'</div></div><div style="text-align:right"><div class="tk">'+(p.dg!=null?f0(p.dg)+" TL":"—")+'</div>'+(kk!=null?'<div class="'+(p.kz>=0?"pos":"neg")+'" style="font-size:13px;font-weight:700">'+(p.kz>=0?"+":"−")+f0(Math.abs(p.kz))+' TL · '+pc(kk)+'</div>':'<div class="ad">fiyat yok</div>')+'</div></div><div class="m3"><div><span>'+(x.t==="altin"?"Gram":"Adet")+'</span><b>'+fa(x.n)+'</b></div><div><span>Ort. alış</span><b>'+f2(x.m)+'</b></div><div><span>Güncel</span><b>'+(p.f!=null?f2(p.f):"—")+'</b></div></div><div class="acts"><button class="b2" onclick="duzenle(\''+x.id+'\')">Düzenle</button><button class="b2 d" onclick="sil(\''+x.id+'\')">Sil</button></div></div>'}).join("")}
+function yedekAl(){var b=var_();if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([b],{type:"application/json"}));a.download="portfoy-yedek-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();$("hata3").className="hata";$("hata3").style.color="#86efac";$("hata3").textContent="Şifreli yedek indirildi."}
+function yedekYukle(){var f=this.files[0];if(!f)return;var h=$("hata3");h.style.color="";var rd=new FileReader();rd.onload=async function(){try{var r=await coz(rd.result,PW);KEY=r.key;SALT=r.salt;VERI=r.v;await kaydet();ciz();}catch(e){h.textContent="Yedek açılamadı. Dosya bozuk ya da yedek farklı bir şifreyle alınmış."}};rd.readAsText(f);this.value=""}
+function sifreDeg(){$("ayr").innerHTML='<div style="margin-top:10px"><label>Yeni şifre (en az 8 karakter)</label><input id="ys1" type="password" autocomplete="new-password"><label>Yeni şifre tekrar</label><input id="ys2" type="password" autocomplete="new-password"><button class="bt" id="ysk">Şifreyi değiştir</button></div>';$("ysk").onclick=async function(){var a=$("ys1").value,b=$("ys2").value,h=$("hata3");h.style.color="";if(a.length<8){h.textContent="Yeni şifre en az 8 karakter olmalı.";return}if(a!==b){h.textContent="İki şifre aynı değil.";return}SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await turet(a,SALT);PW=a;await kaydet();$("ayr").innerHTML="";h.style.color="#86efac";h.textContent="Şifre değişti. Eski yedekler eski şifreyle açılır."}}
+function hepsiSil(){$("ayr").innerHTML='<div class="uy k" style="margin-top:10px">Tüm kayıtlar ve şifre silinecek. Geri alınamaz. Önce yedek almanı öneririm.<div class="acts"><button class="b2 d" id="sev">Evet, hepsini sil</button><button class="b2" id="svz">Vazgeç</button></div></div>';$("svz").onclick=function(){$("ayr").innerHTML=""};$("sev").onclick=function(){try{localStorage.removeItem(SK)}catch(e){}kilitle()}}
+ciz();
+</script></body></html>
