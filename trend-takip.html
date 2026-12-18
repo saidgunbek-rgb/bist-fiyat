@@ -1,0 +1,114 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
+<title>Trend takip</title>
+<style>
+:root{--bg:#12131c;--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--r:#f87171;--p:#8b7cf6;--ln:#3a3d55}
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:16px}
+h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f0957a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.fr h1{display:none}body.fr{padding-top:4px}
+.sub{font-size:12.5px;color:var(--mut);margin-bottom:12px;line-height:1.5}
+.uy{border-radius:12px;padding:8px 12px;font-size:12.5px;margin:0 0 10px;line-height:1.5}
+.uy.n{background:#1b2338;border:1px solid #334155;color:#cbd5e1}.uy.y{background:#3a3414;border:1px solid var(--y);color:var(--y)}.uy.k{background:#3a1c1c;border:1px solid var(--r);color:#fca5a5}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.card h2{font-size:15.5px;margin:0 0 4px}.ks{font-size:12.3px;color:var(--mut);line-height:1.5;margin:0 0 8px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.tk{font-size:18px;font-weight:700}.ad{font-size:12px;color:var(--mut);margin-top:1px}
+.bd{font-size:12px;font-weight:700;padding:5px 10px;border-radius:14px;white-space:nowrap}
+.bd.g{background:#17372a;color:#86efac}.bd.y{background:#3a3414;color:var(--y)}.bd.b{background:#22303f;color:#bfdbfe}
+svg.gr{width:100%;height:auto;display:block;background:#0b0c10;border-radius:10px;margin:8px 0}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}
+.m3 div{background:var(--card2);border-radius:10px;padding:8px 10px}.m3 span{display:block;font-size:11px;color:var(--mut)}.m3 b{font-size:15px}.m3 small{display:block;font-size:11px;font-weight:600}
+.pos{color:var(--g)}.neg{color:var(--r)}
+.skb{display:flex;gap:6px;margin:2px 0 8px}.skb button{flex:1;min-width:0;white-space:nowrap;background:var(--card2);color:var(--mut);border:1px solid var(--ln);border-radius:10px;padding:8px 4px;font-size:13px;font-weight:600}.skb button.on{background:#2e2a55;color:#fff;border-color:var(--p)}.pn{display:none}.pn.on{display:block}.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0}.tg div{background:var(--card2);border-radius:10px;padding:8px 10px}.tg span{display:block;font-size:11px;color:var(--mut)}.tg b{font-size:15px}.tg small{display:block;font-size:11px;color:var(--mut)}.tr2{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:13px}.tr2 span{color:var(--mut)}
+.chp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chp i{font-style:normal;font-size:12px;padding:5px 9px;border-radius:12px;background:var(--card2);color:#d5dae0}
+.nt{font-size:11.5px;color:var(--mut);line-height:1.55;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}th,td{padding:6px 4px;text-align:right;border-top:1px solid var(--ln)}th{font-size:11px;color:var(--mut);font-weight:400}th:first-child,td:first-child{text-align:left}
+details summary{cursor:pointer;font-size:15px;font-weight:600;padding:2px 0}details ul{margin:8px 0 0;padding-left:18px;font-size:12.8px;line-height:1.6;color:#d5d5e2}
+.ac{padding:0}.ac>details>summary{list-style:none;cursor:pointer;padding:12px 14px;display:block;-webkit-tap-highlight-color:transparent}.ac>details>summary::-webkit-details-marker{display:none}
+.ac .ic{padding:0 14px 14px}.chv{display:inline-block;margin-left:8px;color:var(--mut);font-size:13px;transition:transform .15s}.ac>details[open]>summary .chv,.tc>details[open]>summary .chv{transform:rotate(180deg)}
+.ozt{font-size:12.5px;color:#d5d5e2;margin-top:6px;line-height:1.5}.ozt small{color:var(--mut)}
+.tc{padding:0}.tc>details>summary{list-style:none;cursor:pointer;padding:12px 14px;display:block}.tc>details>summary::-webkit-details-marker{display:none}.tc .ic{padding:0 14px 14px}
+.ornek{background:var(--card2);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12.8px;line-height:1.6;color:#d5d5e2}.ornek b{color:#fff}
+.bos{text-align:center;color:var(--mut);font-size:13.5px;line-height:1.6;padding:14px 6px}
+button.bt2{background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 14px;font-size:13px}
+
+.m3 b{font-size:14.5px}.st{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:12px;white-space:nowrap}.st.g{background:#17372a;color:#86efac}.st.r{background:#3a1c1c;color:#fca5a5}.st.n{background:#22303f;color:#bfdbfe}
+.cl{list-style:none;padding:0;margin:8px 0 0}.cl li{font-size:12.8px;line-height:1.55;color:#d5d5e2;padding:5px 0 5px 22px;position:relative;border-top:1px solid var(--ln)}.cl li:first-child{border-top:0}.cl li:before{content:"•";position:absolute;left:6px;color:var(--mut)}
+.tb{display:flex;gap:8px;margin:8px 0 0}.tb button{flex:1;background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 6px;font-size:13px;font-weight:600}.tb button.on{background:#2e2a55;border-color:var(--p)}
+h3{font-size:14px;margin:16px 0 6px;color:#cfcfe6}
+body.fr h1{display:none}body.fr{padding-top:4px}
+</style></head><body>
+<h1>Trend takip</h1>
+<div class="sub" id="alt">BIST 100 + ek hisseler · günlük kapanış verisi</div>
+<div class="uy n"><b>Al sinyali değil, kurala uyan hisselerin listesi.</b> Karar ve pozisyon büyüklüğü sende. Kural 5 yıllık testte tabanın yaklaşık iki katı günlük getiri verdi, ama güçlü yükseliş yıllarında iyi, zayıf yıllarda kötü çalıştı.</div>
+<div id="piy"></div>
+<details class="card"><summary>Kural nasıl çalışıyor?</summary><ul>
+<li><b>Giriş:</b> kapanış son 55 günün en yükseğini kırar ve 200 günlük ortalamanın üstündedir.</li>
+<li><b>Çıkış:</b> kapanış son 20 günün en düşük fiyatının altına iner. Trend bu seviyeye kadar sürer, o zaman kırılmış sayılır.</li>
+<li>Çıkış seviyesi her gün yükselen fiyatla birlikte yukarı kayar, hiç aşağı inmez.</li>
+<li>Geçmiş testte işlemlerin yarısı küçük zararla (ortalama −%12), yarısı büyük kârla (ortalama +%55) bitti. Ortalama tutuş 50 gün.</li></ul></details>
+<div class="tb"><button id="b1" class="on">Yeni sinyal</button><button id="b2">Açık trendler</button><button id="b3">Takibim</button></div>
+<div id="kok"><div class="bos">Veri yükleniyor…</div></div>
+<script>
+var FR=/[?&]frame=/.test(location.search);if(FR)document.body.classList.add("fr");var BT=null;function boyla(){if(!FR)return;clearTimeout(BT);BT=setTimeout(function(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},60)}try{new ResizeObserver(boyla).observe(document.body)}catch(e){}
+var RAW="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",KG=55,KC=20,MAL=0.002,SEK=1,TK="tt-takip",SON=[];
+function J(u){return fetch(RAW+u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function f2(v){return v.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function pc(v,d,s){return (v<0?"−":(s?"+":""))+"%"+Math.abs(v).toLocaleString("tr-TR",{maximumFractionDigits:d==null?0:d})}
+function tr(t){return t.split("-").reverse().join(".")}
+function takip(){try{return JSON.parse(localStorage.getItem(TK)||"[]")}catch(e){return[]}}
+function takipYaz(a){try{localStorage.setItem(TK,JSON.stringify(a))}catch(e){}}
+function sma200(c,i){if(i<199)return null;var s=0,j;for(j=i-199;j<=i;j++)s+=c[j];return s/200}
+function tara(k,v){var m=v.d,n=m.length,c=[],h=[],l=[],o=[],i,j;for(i=0;i<n;i++){o.push(m[i][1]);h.push(m[i][2]);l.push(m[i][3]);c.push(m[i][4])}
+ var tr_=[],acik=null,sin=null;i=205;
+ var mn=function(j){var x=1e18,q;for(q=j-KC;q<j;q++)if(l[q]<x)x=l[q];return x},mx=function(j){var x=0,q;for(q=j-KG;q<j;q++)if(h[q]>x)x=h[q];return x};
+ while(i<n){var s2=sma200(c,i);
+  if(s2&&c[i]>mx(i)&&c[i]>s2){
+   if(i===n-1){sin={i:i};break}
+   var e=i+1,p=o[e]*(1+MAL/2);j=e;
+   while(j<n-1&&!(c[j]<mn(j)))j++;
+   if(j>=n-1&&!(c[n-1]<mn(n-1))){acik={e:e,p:p,gir:m[e][0]};break}
+   var ex=j+1<n?j+1:j,q2=(j+1<n?o[ex]:c[j])*(1-MAL/2);tr_.push({r:q2/p-1,gir:m[e][0],cik:m[ex][0],gun:ex-e});i=ex+1}
+  else i++}
+ var seviye=mn(n);var son=n-1;
+ return {m:m,k:k,ad:v.ad||"",px:c[son],tar:m[son][0],tr:tr_,acik:acik,sin:sin,cik:seviye,hac:(function(){var s=0,q;for(q=n-21;q<n-1;q++)s+=m[q][5];return s>0?m[son][5]/(s/20):0})(),kir:(function(){var x=0,q;for(q=n-1-KG;q<n-1;q++)if(h[q]>x)x=h[q];return x})()}}
+function piyasa(R){var lim=new Date(Date.now()-90*864e5).toISOString().slice(0,10),a=[],k;R.forEach(function(r){r.tr.forEach(function(t){if(t.cik>=lim)a.push(t.r)})});
+ if(a.length<20)return"";var w=a.filter(function(x){return x>0}).length/a.length*100,o=a.reduce(function(s,x){return s+x},0)/a.length*100;
+ return '<div class="uy '+(w<35?"y":"n")+'">Son 3 ayda bu kuralla kapanan '+a.length+' işlemde kazanma oranı <b>'+pc(w)+'</b>, ortalama sonuç '+pc(o,1,1)+'. '+(w<35?"Zayıf bir dönem: kural genelde böyle dönemlerde sık küçük zarar üretir.":"Test ortalaması %48.")+'</div>'}
+function grafik(r){var m=r.m,n=m.length,BAR=90,EX=10,son=n-1,bas=Math.max(205,son-BAR+1),W=326,Ht=180,sl=(son-bas+1)+EX,st=(W-8)/sl,bw=Math.max(2,st*0.62),k,q;
+ var cik=[],ma=[];for(k=bas;k<=son;k++){var lo2=1e18;for(q=k-KC;q<k;q++)if(m[q][3]<lo2)lo2=m[q][3];cik.push(lo2);var s2=0;for(q=k-199;q<=k;q++)s2+=m[q][4];ma.push(s2/200)}
+ var lo=1e18,hi=0;for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3],cik[k-bas]);hi=Math.max(hi,m[k][2])}lo*=0.995;hi*=1.005;
+ function y(p){return(Ht-6-(p-lo)/(hi-lo)*(Ht-14)).toFixed(1)}function x(i){return(4+(i-bas)*st+st/2).toFixed(1)}
+ var o="",pt=function(a){return a.map(function(v,i){return x(bas+i)+","+y(v)}).join(" ")};
+ var kir=r.kir;if(+y(kir)>0&&+y(kir)<Ht)o+='<line x1="4" x2="'+(W-4)+'" y1="'+y(kir)+'" y2="'+y(kir)+'" stroke="#8b7cf6" stroke-dasharray="3 3" opacity=".7"/><text x="6" y="'+(+y(kir)-3)+'" font-size="9.5" fill="#b9b0ff">55 gün yüksek '+f2(kir)+'</text>';
+ o+='<polyline points="'+pt(ma)+'" fill="none" stroke="#facc15" stroke-width="1.2" stroke-dasharray="4 3" opacity=".85"/>';
+ o+='<polyline points="'+pt(cik)+'" fill="none" stroke="#e0603f" stroke-width="1.6"/>';
+ for(k=bas;k<=son;k++){var c=m[k],up=c[4]>=c[1],col=up?"#5aa469":"#e0603f",top=y(Math.max(c[1],c[4])),bot=y(Math.min(c[1],c[4])),hh=Math.max(1.2,bot-top);
+  o+='<line x1="'+x(k)+'" x2="'+x(k)+'" y1="'+y(c[2])+'" y2="'+y(c[3])+'" stroke="'+col+'"/><rect x="'+(x(k)-bw/2).toFixed(1)+'" y="'+top+'" width="'+bw.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+col+'"/>'}
+ if(r.acik){for(k=bas;k<=son;k++)if(m[k][0]===r.acik.gir){o+='<path d="M'+x(k)+','+(+y(m[k][3])+3)+' l-4,7 h8z" fill="#86efac"/><text x="'+x(k)+'" y="'+(+y(m[k][3])+21)+'" font-size="9.5" fill="#86efac" text-anchor="middle">giriş</text>'}}
+ o+='<text x="'+(W-6)+'" y="'+(+y(cik[cik.length-1])+12)+'" font-size="10" fill="#f4c9bd" text-anchor="end">ÇIKIŞ '+f2(r.cik)+'</text>';
+ return '<svg class="gr" viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+r.k+' son 90 gün mumlar, 200 günlük ortalama ve çıkış seviyesi">'+o+'</svg><div class="nt" style="margin-top:0">Sarı kesikli: 200 günlük ortalama · kırmızı çizgi: çıkış seviyesi (son 20 günün en düşüğü) · mor: 55 günlük yüksek</div>'}
+function kart(r,t){var zr=(r.px/r.cik-1)*100,ta=takip().indexOf(r.k)>=0,g=r.acik?(r.px/r.acik.p-1)*100:null;
+ var rz=t==="s"?'<span class="st n">Yeni sinyal</span>':'<span class="st g">Trend sürüyor</span>';
+ return '<div class="card"><div class="ch"><div><div class="tk">'+r.k+'</div><div class="ad">'+r.ad+'</div></div>'+rz+'</div>'
+ +grafik(r)+'<div class="m3" style="margin-top:8px"><div><span>Son kapanış</span><b>'+f2(r.px)+'</b></div><div><span>Çıkış seviyesi</span><b>'+f2(r.cik)+'</b></div><div><span>Çıkışa uzaklık</span><b class="'+(zr<8?"neg":"")+'">'+pc(-zr,1)+'</b></div></div>'
+ +(t==="s"?'<div class="nt">55 günlük en yüksek '+f2(r.kir)+' kırıldı · bugünkü hacim 20 günlük ortalamanın '+r.hac.toLocaleString("tr-TR",{maximumFractionDigits:1})+' katı</div>'
+   :'<div class="nt">Giriş '+tr(r.acik.gir)+' · girişten beri '+pc(g,1,1)+'</div>')
+ +'<div class="nt">Kapanış '+f2(r.cik)+' altına inerse trend kırılmış sayılır. Veri tarihi '+tr(r.tar)+'.</div>'
+ +'<div class="tb"><button data-k="'+r.k+'">'+(ta?"★ Takipte":"☆ Takibe ekle")+'</button></div></div>'}
+function takipKart(r){if(!r)return"";var zr=(r.px/r.cik-1)*100,k=r.px<=r.cik?"r":"g";
+ return '<div class="card"><div class="ch"><div><div class="tk">'+r.k+'</div><div class="ad">'+r.ad+'</div></div><span class="st '+(k==="r"?"r":"g")+'">'+(k==="r"?"Çıkış seviyesi kırıldı":"Trend sürüyor")+'</span></div>'
+ +grafik(r)+'<div class="m3" style="margin-top:8px"><div><span>Son kapanış</span><b>'+f2(r.px)+'</b></div><div><span>Çıkış seviyesi</span><b>'+f2(r.cik)+'</b></div><div><span>Çıkışa uzaklık</span><b class="'+(zr<8?"neg":"")+'">'+pc(-zr,1)+'</b></div></div>'
+ +'<div class="nt">Veri tarihi '+tr(r.tar)+'.</div><div class="tb"><button data-k="'+r.k+'">Takipten çıkar</button></div></div>'}
+function ciz(){var h="",k=document.getElementById("kok");
+ if(SEK===1){var a=SON.filter(function(r){return r.sin}).sort(function(x,y){return y.hac-x.hac});
+  h=a.length?'<div class="ks">'+a.length+' hisse son kapanışta 55 günlük yükseğini kırdı ve 200 günlük ortalamanın üstünde · hacim oranına göre</div>'+a.map(function(r){return kart(r,"s")}).join(""):'<div class="bos">Son kapanışta kurala uyan yeni sinyal yok.<br><small>Sinyaller kapanış verisiyle hesaplanır, akşam veri güncellenince yenilenir.</small></div>'}
+ else if(SEK===2){var b=SON.filter(function(r){return r.acik}).sort(function(x,y){return (x.px/x.cik)-(y.px/y.cik)});
+  h=b.length?'<div class="ks">'+b.length+' hissede trend sürüyor · çıkış seviyesine en yakından uzağa</div>'+b.map(function(r){return kart(r,"a")}).join(""):'<div class="bos">Açık trend yok.</div>'}
+ else{var t=takip(),m={};SON.forEach(function(r){m[r.k]=r});h=t.length?t.map(function(x){return takipKart(m[x])}).join(""):'<div class="bos">Takip listen boş. Sinyal ya da açık trend kartlarında "Takibe ekle" düğmesine bas.</div>'}
+ k.innerHTML=h;[].forEach.call(k.querySelectorAll("button[data-k]"),function(b){b.onclick=function(){var t=takip(),i=t.indexOf(b.dataset.k);if(i<0)t.push(b.dataset.k);else t.splice(i,1);takipYaz(t);ciz()}})}
+["b1","b2","b3"].forEach(function(id,i){document.getElementById(id).onclick=function(){SEK=i+1;["b1","b2","b3"].forEach(function(x){document.getElementById(x).classList.toggle("on",x===id)});ciz()}});
+Promise.all([J("bist100.json"),J("bist250-ek.json")]).then(function(a){var S={},k;[a[0],a[1]].forEach(function(d){for(k in d.stocks)S[k]=d.stocks[k]});
+ for(k in S)if(S[k].d&&S[k].d.length>260)SON.push(tara(k,S[k]));
+ document.getElementById("piy").innerHTML=piyasa(SON);ciz()},function(){document.getElementById("kok").innerHTML='<div class="bos">Veri alınamadı. Birkaç saniye sonra yenile.</div>'});
+</script></body></html>
