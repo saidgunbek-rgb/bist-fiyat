@@ -56,10 +56,9 @@ async function kaydet(){var iv=crypto.getRandomValues(new Uint8Array(12));var ct
 async function coz(blob,pw){var o=typeof blob==="string"?JSON.parse(blob):blob,salt=ub64(o.s),key=await turet(pw,salt);var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.i)},key,ub64(o.c));return{v:JSON.parse(dec.decode(pt)),key:key,salt:salt}}
 function var_(){try{return localStorage.getItem(SK)}catch(e){return null}}
 function kilitle(){KEY=SALT=PW=VERI=null;DUZ=null;clearTimeout(LT);ciz()}
-function zaman(){clearTimeout(LT);if(KEY)LT=setTimeout(kilitle,180000)}
+function zaman(){}
 ["click","touchstart","keydown"].forEach(function(e){document.addEventListener(e,zaman,{passive:true})});
-window.addEventListener("message",function(e){if(e.data&&e.data.kilit&&KEY)kilitle()});
-document.addEventListener("visibilitychange",function(){if(document.hidden&&KEY)kilitle()});
+
 function ciz(){var k=$("kok");if(!window.crypto||!crypto.subtle){k.innerHTML='<div class="uy k">Bu tarayıcıda şifreleme desteklenmiyor. Sayfayı https adresinden aç.</div>';return}
  if(!KEY){var ilk=!var_();k.innerHTML='<div class="kilit"><div class="ik">🔒</div><h2 style="margin:0">'+(ilk?"Şifre belirle":"Portföyün kilitli")+'</h2><p>'+(ilk?"Hisse, fon ve altın kayıtların bu şifreyle şifrelenip sadece bu cihazda saklanır. Şifreyi unutursan kayıtlar kurtarılamaz, bu yüzden bir yere not et.":"Kilidi açmak için şifreni gir.")+'</p></div><div class="card"><label>Şifre'+(ilk?" (en az 8 karakter)":"")+'</label><input id="pw1" type="password" autocomplete="'+(ilk?"new-password":"current-password")+'">'+(ilk?'<label>Şifre tekrar</label><input id="pw2" type="password" autocomplete="new-password">':"")+'<div class="hata" id="hata"></div><button class="bt" id="ack">'+(ilk?"Şifreyi kaydet ve başla":"Kilidi aç")+'</button></div>';
   $("ack").onclick=function(){ilk?kur():ac()};$("pw1").onkeydown=function(e){if(e.key==="Enter"&&!ilk)ac()};return}

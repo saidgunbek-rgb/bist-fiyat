@@ -874,7 +874,7 @@ function ac(k,geriden){setTimeout(function(){try{window.__arSigdir&&window.__arS
   if(k){var tbb=tb.querySelector('button[data-s="'+k+'"]');document.getElementById("sbad").textContent=tbb?tbb.textContent:(k==="dip"?"📍 Dip Bölgesi":"");}
   (ACIK[k]||[]).forEach(function(id){var d=document.getElementById(id);if(d&&!d.open)d.open=true;});
   if(k==="arac"&&window.__panelYukle)window.__panelYukle();
-  if(k==="sepet"&&window.__sepetYukle)window.__sepetYukle();if(k==="donus"&&window.__dtAyar)window.__dtAyar();if(k==="portfoy"&&window.__portfoyYukle)window.__portfoyYukle();if(k!=="portfoy"&&window.__portfoyKilit)window.__portfoyKilit();
+  if(k==="sepet"&&window.__sepetYukle)window.__sepetYukle();if(k==="donus"&&window.__dtAyar)window.__dtAyar();if(k==="portfoy"&&window.__portfoyYukle)window.__portfoyYukle();
   if(k==="dip"&&window.__dipAc)window.__dipAc();
   /* telefonun geri tusu / geri hareketi de bolumu kapatsin */
   if(k&&!once&&!geriden){try{history.pushState({sk:k},"","?s="+k);}catch(e){}}
