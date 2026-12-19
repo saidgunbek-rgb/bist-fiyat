@@ -37,7 +37,7 @@ details summary{cursor:pointer;font-size:14.5px;font-weight:600;padding:2px 0}
 .azr i{font-style:normal;font-size:15px;line-height:1.2}.azr .e{font-size:10.5px;color:#aab4d6}.azr .v{font-size:13px;font-weight:700;color:#fff;line-height:1.3}.azr .s{font-weight:400;font-size:11.5px;color:#cfd0e0}
 .azr.g{background:#7ee2a822;border-color:#7ee2a8}.azr.k{background:#ff8a8022;border-color:#ff8a80}.azr.m{background:#60a5fa22;border-color:#60a5fa}.azr.a{background:#fbbf2422;border-color:#fbbf24}.azr.n{background:#9a9cb422;border-color:#9a9cb4}
 .azbt{display:inline-block;margin-top:6px;font-size:12.5px;color:#a78bfa;font-weight:700;background:none;border:0;padding:4px 0;cursor:pointer}
-.azch{display:inline-block;margin:2px 4px 0 0;padding:2px 8px;border-radius:8px;border:1px solid;font-size:11.5px;color:#fff;line-height:1.35}.azgc{margin-top:5px;padding:5px 8px;border-radius:8px;background:#ffffff0d;font-size:11px;line-height:1.4;color:#cfd0e0;font-weight:400}</style></head><body>
+.azch{display:inline-block;margin:2px 4px 0 0;padding:2px 8px;border-radius:8px;border:1px solid;font-size:11.5px;color:#fff;line-height:1.35}.azgc{margin-top:5px;padding:5px 8px;border-radius:8px;background:#ffffff0d;font-size:11px;line-height:1.4;color:#cfd0e0;font-weight:400}
 
 .hata{color:#fca5a5;font-size:13px;min-height:18px;margin:0 0 6px}
 </style></head><body>
@@ -47,7 +47,7 @@ details summary{cursor:pointer;font-size:14.5px;font-weight:600;padding:2px 0}
 var FR=/[?&]frame=/.test(location.search);if(FR)document.body.classList.add("fr");
 var BT=null;function boyla(){if(!FR)return;clearTimeout(BT);BT=setTimeout(function(){try{parent.postMessage({sepetH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},60)}try{new ResizeObserver(boyla).observe(document.body)}catch(e){}
 var RAW="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",SK="kasa-v1",IT=300000;
-var DS={},MUMA={},KEY=null,SALT=null,PW=null,VERI=null,FY={},AD={},FTAR="",DUZ=null,LT=null;
+var DS={},MUMA={},KEY=null,SALT=null,PW=null,VERI=null,FY={},FD={},LV={},CT=null,RT=0,AD={},FTAR="",DUZ=null,LT=null;
 var enc=new TextEncoder(),dec=new TextDecoder();
 function J(u){return fetch(RAW+u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function b64(a){var s="";a=new Uint8Array(a);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
@@ -62,7 +62,7 @@ async function turet(pw,salt){var m=await crypto.subtle.importKey("raw",enc.enco
 async function kaydet(){var iv=crypto.getRandomValues(new Uint8Array(12));var ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},KEY,enc.encode(JSON.stringify(VERI)));localStorage.setItem(SK,JSON.stringify({s:b64(SALT),i:b64(iv),c:b64(ct)}))}
 async function coz(blob,pw){var o=typeof blob==="string"?JSON.parse(blob):blob,salt=ub64(o.s),key=await turet(pw,salt);var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.i)},key,ub64(o.c));return{v:JSON.parse(dec.decode(pt)),key:key,salt:salt}}
 function var_(){try{return localStorage.getItem(SK)}catch(e){return null}}
-function kilitle(){KEY=SALT=PW=VERI=null;DUZ=null;clearTimeout(LT);ciz()}
+function kilitle(){clearTimeout(CT);KEY=SALT=PW=VERI=null;DUZ=null;clearTimeout(LT);ciz()}
 function zaman(){}
 ["click","touchstart","keydown"].forEach(function(e){document.addEventListener(e,zaman,{passive:true})});
 
@@ -73,14 +73,14 @@ function ciz(){var k=$("kok");if(!window.crypto||!crypto.subtle){k.innerHTML='<d
  '<div class="card"><h2 id="ft">Varlık ekle</h2><div class="r2"><div><label>Tür</label><select id="tur"><option value="hisse">Hisse</option><option value="fon">Fon</option><option value="altin">Altın / gümüş</option></select></div><div><label>Kod</label><input id="kod" list="kl2" autocapitalize="characters" placeholder="THYAO"><datalist id="kl2"></datalist></div></div><div class="r2"><div><label id="al">Adet</label><input id="adt" type="number" inputmode="decimal" step="any"></div><div><label>Ortalama alış fiyatı (TL)</label><input id="mly" type="number" inputmode="decimal" step="any"></div></div><div class="hata" id="hata2"></div><div class="acts" style="margin:0"><button class="bt" id="ek">Ekle</button><button class="b2" id="iptal" style="display:none">Vazgeç</button></div><div class="nt" id="ipu">Aynı varlığı tekrar eklersen adetler toplanır, ortalama alış fiyatı otomatik hesaplanır.</div></div>'+
  '<div id="liste"></div>'+
  '<div class="card"><details><summary>Yedek ve ayarlar</summary><div class="nt">Yedek dosyası şifreli çıkar, şifresiz açılamaz. Telefon değiştirirsen ya da tarayıcı verisini silersen yedekten geri yükleyebilirsin.</div><div class="acts"><button class="b2" id="yal">Yedek al</button><button class="b2" id="yyu">Yedekten yükle</button><input type="file" id="yfi" accept=".json,.txt" style="display:none"></div><div class="hata" id="hata3" style="margin-top:8px"></div><div class="acts"><button class="b2" id="sdg">Şifreyi değiştir</button><button class="b2 d" id="sil">Tüm kayıtları sil</button></div><div id="ayr"></div></details></div>';
- k.innerHTML=h;$("kl").onclick=kilitle;$("tur").onchange=turDeg;$("ek").onclick=ekle;$("iptal").onclick=function(){DUZ=null;formSifir()};$("yal").onclick=yedekAl;$("yyu").onclick=function(){$("yfi").click()};$("yfi").onchange=yedekYukle;$("sdg").onclick=sifreDeg;$("sil").onclick=hepsiSil;turDeg();veriYukle().then(function(){turDeg();ciz2()});ciz2()}
+ k.innerHTML=h;$("kl").onclick=kilitle;$("tur").onchange=turDeg;$("ek").onclick=ekle;$("iptal").onclick=function(){DUZ=null;formSifir()};$("yal").onclick=yedekAl;$("yyu").onclick=function(){$("yfi").click()};$("yfi").onchange=yedekYukle;$("sdg").onclick=sifreDeg;$("sil").onclick=hepsiSil;turDeg();veriYukle().then(function(){turDeg();ciz2();canli()});ciz2()}
 async function kur(){var a=$("pw1").value,b=$("pw2").value,h=$("hata");if(a.length<8){h.textContent="Şifre en az 8 karakter olmalı.";return}if(a!==b){h.textContent="İki şifre aynı değil.";return}
  h.textContent="Hazırlanıyor…";SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await turet(a,SALT);PW=a;VERI={v:1,p:[]};await kaydet();zaman();ciz()}
 async function ac(){var a=$("pw1").value,h=$("hata");h.textContent="Kontrol ediliyor…";try{var r=await coz(var_(),a);KEY=r.key;SALT=r.salt;PW=a;VERI=r.v;zaman();ciz()}catch(e){h.textContent="Şifre yanlış."}}
 function veriYukle(){if(FTAR)return Promise.resolve();var G=[];
- function hs(u){return J(u).then(function(j){var s=j.stocks||j;Object.keys(s).forEach(function(k){var v=s[k],d=v&&(v.d||v);if(d&&d.length&&d[d.length-1]&&d[d.length-1].length>=5){FY["hisse:"+k]=d[d.length-1][4];DS["hisse:"+k]=d;AD["hisse:"+k]=(v.ad||v.name||"");FTAR=FTAR<d[d.length-1][0]?d[d.length-1][0]:FTAR}})}).catch(function(){})}
+ function hs(u){return J(u).then(function(j){var s=j.stocks||j;Object.keys(s).forEach(function(k){var v=s[k],d=v&&(v.d||v);if(d&&d.length&&d[d.length-1]&&d[d.length-1].length>=5){FY["hisse:"+k]=d[d.length-1][4];DS["hisse:"+k]=d;FD["hisse:"+k]=d[d.length-1][0];AD["hisse:"+k]=(v.ad||v.name||"");FTAR=FTAR<d[d.length-1][0]?d[d.length-1][0]:FTAR}})}).catch(function(){})}
  G.push(hs("bist100.json"),hs("bist250-ek.json"));
- G.push(J("altin.json").then(function(j){[["GRAM","Gram altın"],["GGUM","Gram gümüş"]].forEach(function(a){var d=j.stocks[a[0]].d;FY["altin:"+a[0]]=d[d.length-1][4];AD["altin:"+a[0]]=a[1]})}).catch(function(){}));
+ G.push(J("altin.json").then(function(j){[["GRAM","Gram altın"],["GGUM","Gram gümüş"]].forEach(function(a){var d=j.stocks[a[0]].d;FY["altin:"+a[0]]=d[d.length-1][4];FD["altin:"+a[0]]=d[d.length-1][0];AD["altin:"+a[0]]=a[1]})}).catch(function(){}));
  G.push(J("fon-analiz.json").then(function(j){var s=j.stocks||{};Object.keys(s).forEach(function(k){var x=s[k].s;if(x&&x.length){FY["fon:"+k]=x[x.length-1][1];AD["fon:"+k]=s[k].ad||""}})}).catch(function(){}));
  return Promise.all(G)}
 function turDeg(){var t=$("tur").value,l=$("kl2");$("al").textContent=t==="altin"?"Gram":(t==="fon"?"Pay adedi":"Adet");$("kod").placeholder=t==="altin"?"GRAM veya GGUM":(t==="fon"?"IJC":"THYAO");var o=[];Object.keys(FY).forEach(function(a){if(a.indexOf(t+":")===0)o.push(a.slice(t.length+1))});l.innerHTML=o.sort().map(function(c){return '<option value="'+esc(c)+'">'+esc((AD[t+":"+c]||"").slice(0,40))+'</option>'}).join("")}
@@ -91,7 +91,7 @@ async function ekle(){var t=$("tur").value,k=$("kod").value.trim().toUpperCase()
  if(FTAR&&FY[t+":"+k]==null){h.textContent=k+" listede bulunamadı. Kodu kontrol et.";return}
  if(DUZ){var e=VERI.p.filter(function(x){return x.id===DUZ})[0];if(e){e.n=n;e.m=m}DUZ=null}
  else{var v=VERI.p.filter(function(x){return x.t===t&&x.k===k})[0];if(v){v.m=(v.n*v.m+n*m)/(v.n+n);v.n=v.n+n}else VERI.p.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:t,k:k,n:n,m:m})}
- await kaydet();formSifir();ciz2()}
+ await kaydet();formSifir();ciz2();canli()}
 function duzenle(id){var x=VERI.p.filter(function(a){return a.id===id})[0];if(!x)return;DUZ=id;$("tur").value=x.t;turDeg();$("kod").value=x.k;$("kod").disabled=true;$("tur").disabled=true;$("adt").value=x.n;$("mly").value=x.m;$("ft").textContent="Düzenle: "+x.k;$("ek").textContent="Kaydet";$("iptal").style.display="";window.scrollTo(0,0);try{parent.postMessage({kasaYukari:1},"*")}catch(e){}}
 function grafikAc(id){var x=VERI.p.filter(function(a){return a.id===id})[0];if(!x)return;var u="analiz.html?k="+(x.t==="hisse"?"hisse":x.t==="fon"?"fon":"altin")+"&s="+encodeURIComponent(x.k);
  if(FR){try{parent.postMessage({grafikAc:u,ad:x.k},"*");return}catch(e){}}
@@ -102,6 +102,15 @@ window.__grafikPencere=function(url,ad){ov.querySelector("#gpad").textContent=ad
 ov.querySelector("#gpkp").onclick=function(){kapat(false)};window.addEventListener("popstate",function(){kapat(true)});document.addEventListener("keydown",function(e){if(e.key==="Escape")kapat(false)});})();}window.__grafikPencere(u,x.k)}
 async function sil(id){VERI.p=VERI.p.filter(function(a){return a.id!==id});await kaydet();ciz2()}
 var RN={hisse:"#8b7cf6",fon:"#38bdf8",altin:"#facc15"},RA={hisse:"Hisse",fon:"Fon",altin:"Altın/gümüş"};
+/* 19.12.2026 Canli fiyat (hisse, gram altin/gumus): anlik.json + gunici.json + Cloudflare Worker; her varlik icin en yeni olan kullanilir. Gelmezse kapanis fiyati kalir, hata gosterilmez. Fonlar gunluktur. */
+var WKR="https://gnbk-anlik.saidgunbek.workers.dev/";
+function acikMi(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var d=(+o.hour)*60+(+o.minute);return o.weekday!=="Sat"&&o.weekday!=="Sun"&&d>=590&&d<=1140}catch(e){return true}}
+function sa(j){var u=Date.parse(j&&j.updatedAt||"");if(!(u>0))return"";var t=new Date(u+108e5);return("0"+t.getUTCHours()).slice(-2)+":"+("0"+t.getUTCMinutes()).slice(-2)}
+function canli(){clearTimeout(CT);if(!VERI)return;var ks=[],B={};VERI.p.forEach(function(x){if((x.t==="hisse"||x.t==="altin")&&ks.indexOf(x.k)<0)ks.push(x.k)});if(!ks.length)return;
+ function al(u){var ac=window.AbortController?new AbortController():null,zt=setTimeout(function(){try{ac&&ac.abort()}catch(e){}},9000);return fetch(u,{cache:"no-store",signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){clearTimeout(zt);if(!j||!j.gunici)return;var ts=sa(j);ks.forEach(function(k){var g=j.gunici[k];if(!g||!(g[4]>0)||!g[0])return;var s=(j.saat&&j.saat[k])||ts,o=B[k];if(!o||g[0]>o.g[0]||(g[0]===o.g[0]&&s>o.s))B[k]={g:g,s:s}})},function(){clearTimeout(zt)})}
+ Promise.all([al(RAW+"anlik.json?t="+Date.now()),al(RAW+"gunici.json?t="+Date.now()),al(WKR+"?s="+ks.join(",")+"&t="+Date.now())]).then(function(){if(!VERI)return;var ch=false;VERI.p.forEach(function(x){if(x.t==="fon")return;var b=B[x.k],a=x.t+":"+x.k,fd=FD[a];if(!b||!fd)return;var yeni=x.t==="altin"?b.g[0]>=fd:b.g[0]>fd;if(yeni&&FY[a]!==b.g[4]){FY[a]=b.g[4];ch=true}if(yeni)LV[a]=b.s||"1"});
+  if(ch||Object.keys(LV).length)ciz2()}).then(function(){if(!VERI)return;var eks=VERI.p.some(function(x){return x.t!=="fon"&&!LV[x.t+":"+x.k]});if(eks&&acikMi()){CT=setTimeout(canli,Math.min(15000*(1<<RT),120000));RT=Math.min(RT+1,3)}else{RT=0;if(acikMi())CT=setTimeout(canli,120000)}})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&VERI)canli()});
 function SPfx(n,d){return Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d})}
 var GN=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 function beklenen(ms){var t=new Date(ms+108e5),dk=t.getUTCHours()*60+t.getUTCMinutes(),g=t.getUTCDay();var x=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()));
@@ -156,7 +165,7 @@ function mumTog(id){MUMA[id]=!MUMA[id];var e=document.getElementById("mm-"+id);i
 function dagilim(P,T,D){if(!(T>0))return"";var bar="",lg="";["hisse","fon","altin"].forEach(function(t){if(D[t]>0){var y=D[t]/T*100;bar+='<div style="width:'+y+'%;background:'+RN[t]+'"></div>';lg+='<span><i style="background:'+RN[t]+'"></i>'+RA[t]+' %'+y.toLocaleString("tr-TR",{maximumFractionDigits:0})+'</span>'}});
  var Q=P.filter(function(p){return p.dg!=null&&p.dg>0}).sort(function(a,b){return b.dg-a.dg}),r=Q.map(function(p){var y=p.dg/T*100;return '<div class="dr"><div class="dh"><span><i style="background:'+RN[p.x.t]+'"></i><b>'+esc(p.x.k)+'</b></span><span><b>%'+y.toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1})+'</b> · '+f0(p.dg)+' TL</span></div><div class="db"><div style="width:'+Math.max(1.5,y)+'%;background:'+RN[p.x.t]+'"></div></div></div>'}).join("");
  return '<div class="card"><h2>⚖️ Güncel dağılım</h2><div class="nt" style="margin:0 0 4px">Varlıkların güncel değerine göre oranlar. Fiyat değiştikçe kendiliğinden güncellenir.</div><div class="bar">'+bar+'</div><div class="lg">'+lg+'</div><div style="margin-top:10px">'+r+'</div></div>'}
-function ciz2(){if(!VERI||!$("ozet"))return;$("tar").textContent=FTAR?"Fiyatlar "+FTAR.split("-").reverse().join(".")+" kapanışına göre":"Fiyatlar yükleniyor…";
+function ciz2(){if(!VERI||!$("ozet"))return;$("tar").innerHTML=FTAR?(function(){var l=Object.keys(LV).map(function(k){return LV[k]}).filter(function(v){return v&&v!=="1"}).sort().pop();return Object.keys(LV).length?"<b style=\"color:#fbbf24\">GÜN İÇİ"+(l?" "+l:"")+" · kesinleşmedi</b> · hisse ve altın canlı, fonlar "+FTAR.split("-").reverse().join(".")+" kapanışı":"Fiyatlar "+FTAR.split("-").reverse().join(".")+" kapanışına göre"})():"Fiyatlar yükleniyor…";
  var P=VERI.p.map(function(x){var f=FY[x.t+":"+x.k],dg=f!=null?f*x.n:null,ml=x.m*x.n;return{x:x,f:f,dg:dg,ml:ml,kz:dg!=null?dg-ml:null}}),T=0,M=0,D={hisse:0,fon:0,altin:0};
  P.forEach(function(p){if(p.dg!=null){T+=p.dg;M+=p.ml;D[p.x.t]+=p.dg}});
  if(!P.length){$("ozet").innerHTML="";$("liste").innerHTML='<div class="bos">Henüz kayıt yok. Yukarıdan ilk varlığını ekle.</div>';return}
