@@ -52,6 +52,14 @@ body.fr .sub{display:none}
 <script>
 (function(){
 var FR=/[?&]frame=/.test(location.search);if(FR)document.body.classList.add("fr");
+/* 19.12.2026: Analiz baglantisi grafigi pencere olarak acar (ana sayfada), Kapat ile kapanir */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-gp]");if(!a)return;e.preventDefault();var u=a.getAttribute("href"),ad=a.getAttribute("data-gp");
+ if(FR){try{parent.postMessage({grafikAc:u,ad:ad},"*");return}catch(x){}}if(!window.__grafikPencere){(function(){if(window.__grafikPencere)return;var st=document.createElement("style");st.textContent="#gpov{position:fixed;inset:0;z-index:9999;background:#12131c;display:none;flex-direction:column}#gpov.ac{display:flex}#gpov .gph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#1b1d2a;border-bottom:1px solid #3a3d55;color:#e6e6ee;font:700 16px Roboto,Arial,sans-serif}#gpov .gph a{color:#b9b0ff;font-size:12.5px;font-weight:600;text-decoration:none;margin-right:auto;margin-left:10px}#gpov button{background:#3a1c1c;color:#fca5a5;border:1px solid #f87171;border-radius:10px;padding:8px 14px;font:700 14px Roboto,Arial,sans-serif}#gpov iframe{flex:1;width:100%;border:0;background:#1b1d2a}";document.head.appendChild(st);
+var ov=document.createElement("div");ov.id="gpov";ov.innerHTML='<div class="gph"><span id="gpad"></span><a id="gptam" href="#" target="_top">Tam analiz ›</a><button type="button" id="gpkp">✕ Kapat</button></div><iframe id="gpfr" title="Grafik"></iframe>';document.body.appendChild(ov);
+var fr=ov.querySelector("#gpfr"),acik=false;function kapat(geri){if(!acik)return;acik=false;ov.classList.remove("ac");fr.src="about:blank";document.documentElement.style.overflow="";if(!geri)try{if(history.state&&history.state.gp)history.back()}catch(e){}}
+window.__grafikPencere=function(url,ad){ov.querySelector("#gpad").textContent=ad||"";ov.querySelector("#gptam").href=url;fr.src=url+(url.indexOf("?")<0?"?":"&")+"sade=1&v="+Date.now();ov.classList.add("ac");acik=true;document.documentElement.style.overflow="hidden";try{history.pushState({gp:1},"")}catch(e){}};
+ov.querySelector("#gpkp").onclick=function(){kapat(false)};window.addEventListener("popstate",function(){kapat(true)});document.addEventListener("keydown",function(e){if(e.key==="Escape")kapat(false)});})();}window.__grafikPencere(u,ad)});
+
 /* ---- Dönüş taraması çekirdeği (donus.html ile aynı kod) ---- */
 var KURAL={atrN:14,emaK:20,emaU:50,govde:1.0,kapanisUst:0.7,hacimK:1.2,hacimN:20,kirN:5,dipPen:15,dipKarsi:40,dusus:0.15,minR:0.03,maxR:0.12,tampon:0.1,sicrama:0.12,sicramaPen:60,hedefR:3,tut:40,yasMax:3};
 function emaDizi(a,n){var k=2/(n+1),o=new Array(a.length),e=a[0];o[0]=e;for(var i=1;i<a.length;i++){e=a[i]*k+e*(1-k);o[i]=e}return o}
@@ -187,7 +195,7 @@ function linkler(f,d){var c=encodeURIComponent(f.k),L=[];
  if(f.t==='h'){L.push(['📋 Hisse analizi','analiz.html?k=hisse&s='+c])}
  else if(f.t==='f'){if(d&&d.tur)L.push(['💼 Fonlar sayfası','fonlar.html']);else L.push(['📊 Fon analizi','analiz.html?k=fon&s='+c])}
  else L.push(['🥇 Altın analizi','analiz.html?k=altin&s='+c]);
- return'<div class="lk">'+L.map(function(x){return'<a href="'+x[1]+'" target="_top">'+x[0]+'</a>'}).join('')+'</div>'}
+ return'<div class="lk">'+L.map(function(x){return'<a href="'+x[1]+'" target="_top"'+(x[1].indexOf('analiz.html')===0?' data-gp="'+f.k.replace(/"/g,'')+'"':'')+'>'+x[0]+'</a>'}).join('')+'</div>'}
 function bekliyor(t){if(t==="f")return!S.fa.veri||(!S.nf.veri&&S.nf.n<=12)||(!S.bs.veri&&S.bs.n<=12)||(!S.ps.veri&&S.ps.n<=12);if(t==="h")return!S.b100.veri;if(t==="f")return!S.fa.veri||(!S.nf.veri&&S.nf.n<=12);return!S.al.veri&&S.al.n<=12}
 function satir(f){var d=veri(f),ad=f.k,tur='<span class="tp">'+TUR[f.t]+'</span>';
  if(!d){var bekle=bekliyor(f.t);
