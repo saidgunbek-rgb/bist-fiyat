@@ -294,8 +294,12 @@ function ciz(){
   var pmx=hi,pmn=lo;
   function ekle(arr){for(var i=a;i<=b;i++){var v=arr[i];if(v!=null){if(v>pmx)pmx=v;if(v<pmn)pmn=v;}}}
   if(ACIK.ema){ekle(CI.ema[20]);ekle(CI.ema[50]);ekle(CI.ema[100]);ekle(CI.ema[200]);}
-  if(ACIK.e5)ekle(CI.ema[5]);if(ACIK.e13)ekle(CI.ema[13]);if(ACIK.e39)ekle(CI.ema[39]);if(ACIK.e55)ekle(CI.ema[55]);if(ACIK.e89)ekle(CI.ema[89]);if(ACIK.e144)ekle(CI.ema[144]);if(ACIK.st)ekle(CI.st);if(ACIK.st7)ekle(CI.st7);
+  if(ACIK.e5)ekle(CI.ema[5]);if(ACIK.e13)ekle(CI.ema[13]);if(ACIK.e39)ekle(CI.ema[39]);if(ACIK.e55)ekle(CI.ema[55]);if(ACIK.e89)ekle(CI.ema[89]);if(ACIK.e144)ekle(CI.ema[144]);/* 19.12.2026: Supertrend cizgileri olcegi bozmasin: mumlarin ustunde/altinda en fazla %10 tasar, ote kismi kesilir */
+  var STM=2;
+  if(STM===0){if(ACIK.st)ekle(CI.st);if(ACIK.st7)ekle(CI.st7);}
+  else if(STM===2){var cg=(hi-lo)*0.10,sl=lo-cg,sh=hi+cg;[ACIK.st?CI.st:null,ACIK.st7?CI.st7:null].forEach(function(ar){if(!ar)return;for(var q=a;q<=b;q++){var v=ar[q];if(v==null)continue;v=Math.max(sl,Math.min(sh,v));if(v>pmx)pmx=v;if(v<pmn)pmn=v;}});}
   var pad=(pmx-pmn)*0.06;pmx+=pad;pmn-=pad*(ACIK.hac?3.2:1);
+  var STB=0;if(STB){STB+=4;pmn-=(pmx-pmn)*STB/Math.max(40,HH-8-STB);}
   if(PS.k!==1){var orta_=(pmx+pmn)/2,yar_=(pmx-pmn)/2*PS.k;pmx=orta_+yar_;pmn=orta_-yar_;}
   /* Basili tutup kaydirinca fiyat araligi KILITLENIR: yatay kaydirmada mumlar ve formasyonlar dikeyde oynamaz. Hic mum gorunmuyorsa kilit kendiliginden acilir. */
   if(PS.lk){var lc=PS.lk.c+PS.o,lh=PS.lk.h*PS.k;if(hi<lc-lh||lo>lc+lh){PS.lk=null;PS.o=0;}else{pmx=lc+lh;pmn=lc-lh;}}
@@ -306,7 +310,7 @@ function ciz(){
   /* izgara + eksen */
   x.font="10.5px Roboto,Arial";x.textBaseline="middle";
   var pxBirim=(HH-8)/(pmx-pmn),kaba=30/pxBirim,us=Math.pow(10,Math.floor(Math.log10(kaba))),adim=[1,2,2.5,5,10].map(function(k){return k*us;}).filter(function(v){return v*pxBirim>=24;}).sort(function(p,q){return Math.abs(Math.log(p/kaba))-Math.abs(Math.log(q/kaba));})[0]||10*us;
-  var yS=Y(CD[CD.length-1][4]);for(var p=Math.ceil(pmn/adim)*adim;p<pmx;p+=adim){var y=Y(p);x.strokeStyle="#22253a";x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();if(Math.abs(y-yS)>13&&y>6&&y<HH-4){x.fillStyle="#7b7d94";x.fillText(f2(p),W+5,y);}}
+  var yS=Y(CD[CD.length-1][4]);for(var p=Math.ceil(pmn/adim)*adim;p<pmx;p+=adim){var y=Y(p);x.strokeStyle="#22253a";x.lineWidth=1;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();if(Math.abs(y-yS)>13&&y>6&&y<HH-4-(STB||0)){x.fillStyle="#7b7d94";x.fillText(f2(p),W+5,y);}}
   /* tarih ekseni */
   x.fillStyle="#7b7d94";x.textBaseline="alphabetic";var son="",sonX=-99;
   for(i=a;i<=b;i++){var ay=CD[i][0].slice(0,7);if(ay!==son){if(son){var xx=X(i);x.strokeStyle="#1e2133";x.beginPath();x.moveTo(xx,8);x.lineTo(xx,HH);x.stroke();
@@ -336,11 +340,25 @@ function ciz(){
   if(ACIK.ema)[200,100,50,20].forEach(function(n){if(n===200&&(OLU.tr_yuk||OLU.tr_top||OLU.tr_zay||OLU.tr_dus)){cizgi(CI.ema[n],EMA_RENK[n]);x.lineWidth=2.6;for(var j=Math.max(a+1,1);j<=b;j++){if(CI.ema[200][j]==null||CI.ema[200][j-1]==null||!OLU[trDurum(j)])continue;x.strokeStyle=MGN;x.beginPath();x.moveTo(X(j-1),Y(CI.ema[200][j-1]));x.lineTo(X(j),Y(CI.ema[200][j]));x.stroke();}}else cizgi(CI.ema[n],EMA_RENK[n]);});
   if(ACIK.e5)cizgi(CI.ema[5],EMA_RENK[5],2);if(ACIK.e13)cizgi(CI.ema[13],EMA_RENK[13],1.4);if(ACIK.e39)cizgi(CI.ema[39],EMA_RENK[39],1.4);
   if(ACIK.e610)cizgi(CI.ema[610],EMA_RENK[610],2.4);if(ACIK.e377)cizgi(CI.ema[377],EMA_RENK[377],2.4);if(ACIK.e144)cizgi(CI.ema[144],EMA_RENK[144],1.6);if(ACIK.e89)cizgi(CI.ema[89],EMA_RENK[89],1.6);if(ACIK.e55)cizgi(CI.ema[55],EMA_RENK[55],1.6);
-  if(ACIK.st){x.lineWidth=1.6;for(i=Math.max(a+1,1);i<=b;i++){if(CI.st[i]==null||CI.st[i-1]==null||CI.styon[i]!==CI.styon[i-1])continue;var ol_=(CI.styon[i]===1?OLU.st_yuk:OLU.st_dus);x.lineWidth=ol_?2.6:1.6;x.strokeStyle=ol_?MGN:(CI.styon[i]===1?"#26a69a":"#ef5350");x.beginPath();x.moveTo(X(i-1),Y(CI.st[i-1]));x.lineTo(X(i),Y(CI.st[i]));x.stroke();}}
-  if(ACIK.st7&&CI.st7){x.save();x.setLineDash([5,4]);x.lineWidth=1.5;for(i=Math.max(a+1,1);i<=b;i++){if(CI.st7[i]==null||CI.st7[i-1]==null||CI.st7yon[i]!==CI.st7yon[i-1])continue;x.strokeStyle=CI.st7yon[i]===1?"#b9f6ca":"#ff8a80";x.beginPath();x.moveTo(X(i-1),Y(CI.st7[i-1]));x.lineTo(X(i),Y(CI.st7[i]));x.stroke();}x.restore();}
+  var STS=(window.STSTIL==null?1:+window.STSTIL);
+  function stDz(arr,yon,i){if(STS!==1)return arr[i];var s_=0,n_=0;for(var k=i-3;k<=i+3;k++){if(k<0||k>=arr.length||arr[k]==null||yon[k]!==yon[i])continue;s_+=arr[k];n_++;}return n_?s_/n_:arr[i];}
+  x.save();x.beginPath();x.rect(0,0,W,HH);x.clip();
+  if(ACIK.st){x.lineWidth=1.4;for(i=Math.max(a+1,1);i<=b;i++){if(CI.st[i]==null||CI.st[i-1]==null||CI.styon[i]!==CI.styon[i-1])continue;var ol_=(CI.styon[i]===1?OLU.st_yuk:OLU.st_dus);x.lineWidth=ol_?2.6:1.4;x.strokeStyle=ol_?MGN:(CI.styon[i]===1?"#26a69a":"#ef5350");if(STS===2){x.fillStyle=x.strokeStyle;x.beginPath();x.arc(X(i),Y(CI.st[i]),ol_?2.2:1.5,0,6.283);x.fill();continue;}x.beginPath();x.moveTo(X(i-1),Y(stDz(CI.st,CI.styon,i-1)));x.lineTo(X(i),Y(stDz(CI.st,CI.styon,i)));x.stroke();}}
+  if(ACIK.st7&&CI.st7){x.save();x.setLineDash([5,4]);x.lineWidth=1.2;for(i=Math.max(a+1,1);i<=b;i++){if(CI.st7[i]==null||CI.st7[i-1]==null||CI.st7yon[i]!==CI.st7yon[i-1])continue;x.strokeStyle=CI.st7yon[i]===1?"#b9f6ca":"#ff8a80";if(STS===2){x.fillStyle=x.strokeStyle;x.beginPath();x.arc(X(i),Y(CI.st7[i]),1.3,0,6.283);x.fill();continue;}x.beginPath();x.moveTo(X(i-1),Y(stDz(CI.st7,CI.st7yon,i-1)));x.lineTo(X(i),Y(stDz(CI.st7,CI.st7yon,i)));x.stroke();}x.restore();}
+  x.restore();
   /* mumlar */
   for(i=a;i<=b;i++){var r=CD[i],up=r[4]>=r[1],cx=X(i);x.strokeStyle=x.fillStyle=up?"#26a69a":"#ef5350";x.lineWidth=1;
     x.beginPath();x.moveTo(cx,Y(r[2]));x.lineTo(cx,Y(r[3]));x.stroke();var y1=Y(Math.max(r[1],r[4])),y2=Y(Math.min(r[1],r[4]));x.fillRect(cx-bw*0.35,y1,Math.max(1,bw*0.7),Math.max(1,y2-y1));}
+  /* 19.12.2026: Supertrend AL / SAT etiketleri (yon degisen mumda). 10/3 dolu etiket, 7/2 cerceveli kucuk etiket */
+  /* 19.12.2026: Supertrend AL / SAT: yon degisen mumun hemen alti/ustu, kucuk etiket. 10/3 dolu, 7/2 cerceveli */
+  try{if(MUM!=="h"){var sat_=[];if(ACIK.st7&&CI.st7yon)sat_.push([CI.st7yon,!ACIK.st]);if(ACIK.st)sat_.push([CI.styon,true]);
+    sat_.forEach(function(q){var yarr=q[0],dolu=q[1];x.font=(dolu?"bold 7px":"bold 6.5px")+" Roboto,Arial";x.textBaseline="middle";
+      for(var i=Math.max(a,1);i<=b;i++){if(yarr[i]==null||yarr[i-1]==null||yarr[i]===yarr[i-1])continue;var al=yarr[i]===1,tx=X(i),rk=al?"#16c784":"#ea3943",t=al?"AL":"SAT";
+        var w=x.measureText(t).width+4,hh=9,ok=3,ty=al?Y(CD[i][3])+ok+2:Y(CD[i][2])-ok-2-hh;if(ty<1)ty=1;if(ty+hh>HH-1)ty=HH-1-hh;
+        x.fillStyle=rk;x.strokeStyle=rk;x.lineWidth=1;x.beginPath();if(al){x.moveTo(tx,ty-ok);x.lineTo(tx-ok,ty);x.lineTo(tx+ok,ty);}else{x.moveTo(tx,ty+hh+ok);x.lineTo(tx-ok,ty+hh);x.lineTo(tx+ok,ty+hh);}x.closePath();x.fill();
+        x.beginPath();if(x.roundRect)x.roundRect(tx-w/2,ty,w,hh,2);else x.rect(tx-w/2,ty,w,hh);
+        if(dolu){x.fill();x.fillStyle="#fff";}else{x.fillStyle="#12131c";x.fill();x.stroke();x.fillStyle=rk;}
+        x.textAlign="center";x.fillText(t,tx,ty+hh/2+.5);x.textAlign="left";}});}}catch(e){}
   try{if(ACIK.st&&ALTMOD&&!FONMOD&&ALTN(SEC)&&MUM!=="h"&&CI.st2yon){x.fillStyle="#fb923c";for(i=Math.max(a,1);i<=b;i++){if(CI.st2yon[i]===-1&&CI.st2yon[i-1]===1){var tx=X(i),ty=Y(CD[i][2])-7;x.beginPath();x.moveTo(tx-5,ty-8);x.lineTo(tx+5,ty-8);x.lineTo(tx,ty);x.closePath();x.fill();}}}}catch(_){}
   var HDR=function(){
   /* halkalar (yesil: sonrasi sik yukselmis, kirmizi: seyrek yukselmis, sari: karisik). Secim tum gecmisin basindan yapilir, kaydirinca yer degistirmez. */
@@ -534,6 +552,8 @@ function legend(){var i=CROSS>=0?CROSS:CD.length-1,r=CD[i],p=i>0?CD[i-1][4]:null
      var it=function(n){return'<span style="white-space:nowrap"><b style="display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px;background:'+EMA_RENK[n]+'"></b><span style="color:'+EMA_RENK[n]+'">EMA '+n+'</span> '+(CI.ema[n][i]==null?'<span style="color:#8b8fa8;font-size:11px">veri yetmiyor ('+n+(MUM==="h"?" hafta":" gün")+')</span>':'<i>'+f2(CI.ema[n][i])+'</i> <span class="'+(r[4]>=CI.ema[n][i]?'up':'dn')+'" style="font-size:11px">'+(r[4]>=CI.ema[n][i]?'▲':'▼')+f1(Math.abs((r[4]/CI.ema[n][i]-1)*100))+'%</span>')+'</span>';};
      var gr=function(ad,L,ust){return L.length?'<div style="display:flex;align-items:flex-start;gap:8px;padding:5px 0;'+(ust?'border-top:1px solid rgba(255,255,255,.14);':'')+'"><span style="font-size:10.5px;color:#8b8fa8;width:46px;flex:none;padding-top:1px;line-height:1.35">'+ad+'</span><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px">'+L.map(it).join("")+'</div></div>':"";};
      var sy=function(L){var u=0,t=0;L.forEach(function(n){var v=CI.ema[n][i];if(v!=null){t++;if(r[4]>=v)u++;}});return t?'<br><b style="color:#e6e6ee;font-weight:500">'+u+'/'+t+' üstte</b>':'';};var RW=[['Kısa'+sy(K),K],['Orta'+sy(O),O],['Uzun'+sy(Z),Z],['Klasik',U]].filter(function(x){return x[1].length;});return RW.length?'<div style="margin:4px 0 2px">'+RW.map(function(x,j){return gr(x[0],x[1],j>0);}).join("")+'</div>':"";})()+"ATR14 <i>"+f2(CI.atr14[i])+"</i>";
+  try{[[ACIK.st,CI.styon,"10/3"],[ACIK.st7,CI.st7yon,"7/2"]].forEach(function(q){if(!q[0]||!q[1])return;var Yy=q[1],m=CD.length-1,f=m;while(f>0&&Yy[f-1]===Yy[m])f--;if(f<=0)return;var al=Yy[m]===1,p0=CD[f][4],p1=CD[m][4],dg=(p1/p0-1)*100;
+    document.getElementById("lg").innerHTML+='<br><span style="font-size:11px;font-weight:700;color:'+(al?'#16c784':'#ea3943')+'">'+(al?'▲ AL':'▼ SAT')+' · Supertrend '+q[2]+' · '+CD[f][0].split("-").reverse().join(".")+' kapanışı '+f2(p0)+'</span><span style="font-size:11px;color:#9a9cb4"> → şimdi '+f2(p1)+' ('+(dg>=0?'+':'−')+'%'+Math.abs(dg).toLocaleString("tr-TR",{maximumFractionDigits:1})+')</span>';});}catch(e){}
   if(ACIK.st7)document.getElementById("lg").innerHTML+='<br><span style="font-size:10.5px;color:#b9f6ca">┄ Kesikli çizgi: Supertrend 7/2 (ATR 7, çarpan 2). 10/3\'ten daha erken döner ama daha çok yanlış sinyal verir.</span>';
   var OL_=olumluSet(),OLn=Object.keys(OL_).length;try{var UM=uyumsuzluk(CD,CI.rsi,CD.length-1);document.getElementById("lg").innerHTML+=UM?'<br><span style="font-size:10.5px;color:'+(UM.tip<0?'#ff8a80':'#7ee2a8')+'">'+(UM.tip<0?'⚠ Negatif uyumsuzluk: fiyat tepede, RSI zayıf. Yükseliş yorulabilir.':'ℹ Pozitif uyumsuzluk: fiyat dipte, RSI güçlü. Düşüş zayıflıyor olabilir.')+'</span>':'';}catch(e){}try{if(ALTMOD&&!FONMOD&&ALTN(SEC)&&IND.st2yon&&IND.st2yon[IND.st2yon.length-1]===-1&&IND.styon[IND.styon.length-1]===1){var es3=erkenIst(),n3=IND.st2yon.length-1,b3=null;for(var q3=n3;q3>0;q3--){if(IND.st2yon[q3-1]!==-1){b3=D[q3][0];break;}}document.getElementById("lg").innerHTML+='<br><span style="font-size:10.5px;color:#fb923c">⚠ Erken uyarı: Supertrend 10/2 düşüşe döndü'+(b3?' ('+trD(b3)+')':'')+'. Ana Supertrend (10/3) henüz yükselişte, bu teyit değil erken haber.'+(es3.t?' Son 5 yılda '+es3.t+' uyarının '+es3.ok+' tanesi tuttu (%'+Math.round(100*es3.ok/es3.t)+').':'')+'</span>';}}catch(e){}
   document.getElementById("rsit").innerHTML="RSI 14 · <span style='color:#4fc3f7'>"+f1(CI.rsi[i])+"</span> · <span style='color:#ff2fd0'>EMA5 "+f1(CI.rsi5[i])+"</span> · 70 üstü aşırı alım, 30 altı aşırı satım";
