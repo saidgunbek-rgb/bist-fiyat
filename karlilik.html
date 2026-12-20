@@ -183,11 +183,11 @@ function ceyrekDuzelt(d){Object.keys(d.stocks||{}).forEach(function(k){var S=d.s
  h.net_q={v:m.net_q,durum:"kap",kaynak:["KAP (turetilmis)"],diger:{Yahoo:q.v}};
  var y=h.net_q_yoy;if(m.net_q_ly>0)h.net_q_yoy={v:(m.net_q/m.net_q_ly-1)*100,durum:"kap",kaynak:["KAP (turetilmis)"]};else if(y&&y.durum==="yahoo")h.net_q_yoy={v:null,durum:"yok",kaynak:[]}})}
 function yukle(u,n){return fetch(u,{cache:n?"no-store":"no-cache"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()})}
-if(/[?&]frame=2/.test(location.search))$("geri").style.display="none";
+if(/[?&](frame=2|sade=1)/.test(location.search))$("geri").style.display="none";
 
    /* grafik analizi en bastan arka planda hazirlanir */
 chips();
 yukle("karlilik.json?v="+Date.now(),0).catch(function(){return yukle(RAW+"?v="+Date.now(),1)}).then(function(d){D=d;ceyrekDuzelt(d);
-  $("sub").textContent="Son bilanço dönemi ve rakamlar "+(d.updated||"")+" tarihli veri botundan · hisseye dokununca ayrıntı açılır";render();uyar(d)}).catch(function(){$("sub").textContent="";render()});
+  $("sub").textContent="Son bilanço dönemi ve rakamlar "+(d.updated||"")+" tarihli veri botundan · hisseye dokununca ayrıntı açılır";render();uyar(d);var ma=/[?&]ac=([A-Z0-9]+)/.exec(location.search);if(ma&&D&&D.stocks[ma[1]]){Q=ma[1];$("ara").value=Q;$("arak").className="ara dolu";AC={};AC[Q]=true;render()}}).catch(function(){$("sub").textContent="";render()});
 })();
 </script></body></html>
