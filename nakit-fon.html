@@ -229,4 +229,18 @@ function g(){fetch("nakit-fon.json?t="+Date.now(),{cache:"no-store"}).then(funct
  var s=document.getElementById("sub"),o=document.getElementById("gzb");if(!s)return;if(!o){o=document.createElement("div");o.id="gzb";s.parentNode.insertBefore(o,s)}o.innerHTML=gzP(ok,gzGun(gd)+" "+D.guncel.slice(11,16))}).catch(function(){})}
 g();setInterval(g,3e5)})();
 </script>
-</body></html>
+<script>(function(){
+/* Geri tusu sayfa ici adimlari tek tek geri alir */
+if(top!==self||/[?&](frame|sade|em|panel)=/.test(location.search))return;
+function al(){return {per:PER,sec:SEC.slice(),acik:JSON.parse(JSON.stringify(ACIK))}}
+function ayni(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function it(){try{var a=history.state,b=al(),i=(a&&a.nv)?a.i:0;if(a&&a.nv&&ayni(a.nv,b))return;history.pushState({nv:b,i:i+1},"")}catch(x){}}
+function uy(t){try{PER=t.per;SEC.length=0;t.sec.forEach(function(k){SEC.push(k)});Object.keys(ACIK).forEach(function(k){delete ACIK[k]});Object.keys(t.acik).forEach(function(k){ACIK[k]=t.acik[k]});["kar","b1","b2","b3","b4","b5"].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.toggle("open",!!ACIK[id])});if(ACIK.kar&&(ACIK.b1||ACIK.b2))seriYukle();ciz();}catch(x){}}
+window.addEventListener("popstate",function(e){var d=e.state;if(d&&d.nv)uy(d.nv)});
+function tetik(){setTimeout(it,90);setTimeout(it,700)}
+document.addEventListener("click",tetik);
+var dt=null;document.addEventListener("input",function(){clearTimeout(dt);dt=setTimeout(it,900)});
+document.addEventListener("change",tetik);
+
+setTimeout(function(){try{history.replaceState({nv:al(),i:0},"")}catch(x){}},1500);
+})();</script></body></html>

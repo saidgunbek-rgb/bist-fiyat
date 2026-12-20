@@ -189,5 +189,20 @@ if(/[?&](frame=2|sade=1)/.test(location.search))$("geri").style.display="none";
 chips();
 yukle("karlilik.json?v="+Date.now(),0).catch(function(){return yukle(RAW+"?v="+Date.now(),1)}).then(function(d){D=d;ceyrekDuzelt(d);
   $("sub").textContent="Son bilanço dönemi ve rakamlar "+(d.updated||"")+" tarihli veri botundan · hisseye dokununca ayrıntı açılır";render();uyar(d);var ma=/[?&]ac=([A-Z0-9]+)/.exec(location.search);if(ma&&D&&D.stocks[ma[1]]){Q=ma[1];$("ara").value=Q;$("arak").className="ara dolu";AC={};AC[Q]=true;render()}}).catch(function(){$("sub").textContent="";render()});
+(function(){
+/* Geri tusu sayfa ici adimlari tek tek geri alir */
+if(top!==self||/[?&](frame|sade|em|panel)=/.test(location.search))return;
+function al(){return {tab:($("s2").className==="on"?2:1),en:EN,gr:GR,sec:JSON.parse(JSON.stringify(SEC)),flt:JSON.parse(JSON.stringify(FLT)),q:Q,ac:JSON.parse(JSON.stringify(AC)),qk:QK}}
+function ayni(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function it(){try{var a=history.state,b=al(),i=(a&&a.nv)?a.i:0;if(a&&a.nv&&ayni(a.nv,b))return;history.pushState({nv:b,i:i+1},"")}catch(x){}}
+function uy(t){try{sekme(t.tab);EN=t.en;GR=t.gr;SEC=t.sec;FLT=t.flt;Q=t.q;AC=t.ac;QK=t.qk;$("ara").value=Q;$("arak").className="ara"+(Q?" dolu":"");chips();render();}catch(x){}}
+window.addEventListener("popstate",function(e){var d=e.state;if(d&&d.nv)uy(d.nv)});
+function tetik(){setTimeout(it,90);setTimeout(it,700)}
+document.addEventListener("click",tetik);
+var dt=null;document.addEventListener("input",function(){clearTimeout(dt);dt=setTimeout(it,900)});
+document.addEventListener("change",tetik);
+
+setTimeout(function(){try{history.replaceState({nv:al(),i:0},"")}catch(x){}},1500);
+})();
 })();
 </script></body></html>

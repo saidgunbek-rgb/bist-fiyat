@@ -430,4 +430,18 @@ function ac(){Y0=window.pageYOffset||0;YT=true;YK=false;de.classList.add("yt");w
 function kapat(){YT=false;YK=false;de.classList.remove("yt","ytd");try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();}catch(e){}setTimeout(function(){window.scrollTo(0,Y0);},50);}
 document.getElementById("ytb").onclick=ac;document.getElementById("ytk").onclick=kapat;
 document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&YT)kapat();});
-window.addEventListener("resize",function(){if(YT)dur();});})();</script></body></html>
+window.addEventListener("resize",function(){if(YT)dur();});})();</script><script>(function(){
+/* Geri tusu sayfa ici adimlari tek tek geri alir */
+if(top!==self||/[?&](frame|sade|em|panel)=/.test(location.search))return;
+function al(){return {sek:SEK,ts:TS,fil:FIL,sel:SEL.slice(),sk:SK,sd:SD,ara:ARA,ov:(document.getElementById("ov").className&&OVK)||null}}
+function ayni(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function it(){try{var a=history.state,b=al(),i=(a&&a.nv)?a.i:0;if(a&&a.nv&&ayni(a.nv,b))return;history.pushState({nv:b,i:i+1},"")}catch(x){}}
+function uy(t){try{SEK=t.sek;TS=t.ts;FIL=t.fil;SEL=t.sel.slice();SK=t.sk;SD=t.sd;ARA=t.ara;var a=document.getElementById("ara");if(a)a.value=ARA;ciz();if(typeof sekCiz==="function")sekCiz();if(t.ov){var o=document.getElementById("ov");if(!o.className||!OVK||OVK[0]!==t.ov[0]||OVK[1]!==t.ov[1]){OVK=t.ov;ac(t.ov[0],t.ov[1])}}else ovKapat();}catch(x){}}
+window.addEventListener("popstate",function(e){var d=e.state;if(d&&d.nv)uy(d.nv)});
+function tetik(){setTimeout(it,90);setTimeout(it,700)}
+document.addEventListener("click",tetik);
+var dt=null;document.addEventListener("input",function(){clearTimeout(dt);dt=setTimeout(it,900)});
+document.addEventListener("change",tetik);
+var OVK=null;document.addEventListener("click",function(e){var r=e.target.closest&&e.target.closest("tr.rw");if(r)OVK=[r.getAttribute("data-t"),r.getAttribute("data-k")]},true);
+setTimeout(function(){try{history.replaceState({nv:al(),i:0},"")}catch(x){}},1500);
+})();</script></body></html>
