@@ -66,11 +66,16 @@ function J(u,gun){return fetch(RAW+u+"?d="+(gun?new Date().toISOString().slice(0
 function ilerle(n,m){document.getElementById("pb").style.width=Math.round(n*100/m)+"%";document.getElementById("pt").textContent=m===n?"":"Veriler alınıyor… "+n+"/"+m}
 function tekrar(u,n){return J(u,1).catch(function(){return n>1?new Promise(function(r){setTimeout(r,1500)}).then(function(){return tekrar(u,n-1)}):null})}
 function guv(p){return p.then(function(x){return x},function(){return null})}
-var CAN={};
+var CAN={},KEYS=[];
 function canliAl(keys){
  function al(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.gunici)return;var u=j.updatedAt;var ts="";var q=Date.parse(u||"");if(q>0){var t=new Date(q+108e5);ts=("0"+t.getUTCHours()).slice(-2)+":"+("0"+t.getUTCMinutes()).slice(-2)}for(var k in j.gunici){var g=j.gunici[k];if(!g||!(g[4]>0)||!g[0])continue;var s=(j.saat&&j.saat[k])||ts,o=CAN[k];if(!o||g[0]>o.g[0]||(g[0]===o.g[0]&&s>o.s))CAN[k]={g:g,s:s}}},function(){})}
- return Promise.all([al(RAW+"anlik.json?t="+Date.now()),al(RAW+"gunici.json?t="+Date.now()),keys.length?al(WKR+"?s="+keys.join(",")+"&t="+Date.now()):null])}
+ var P=[al(RAW+"anlik.json?t="+Date.now()),al(RAW+"gunici.json?t="+Date.now())];
+ for(var i=0;i<keys.length;i+=40)P.push(Promise.race([al(WKR+"?s="+keys.slice(i,i+40).join(",")+"&t="+Date.now()),new Promise(function(r){setTimeout(r,8000)})]));
+ return Promise.all(P)}
 /* ---- ortak hesap ---- */
+function subYaz(){var t="";U.forEach(function(o){if(o.t>t)t=o.t});document.getElementById("sub").textContent="BIST 100 hisseleri + "+U.filter(function(o){return o.tur==="fon"}).length+" fon + gram altın/gümüş · veri "+t.split("-").reverse().join(".")+(LIVE?" · canlı "+LIVE:"")}
+function canliYenile(){if(document.hidden||!KEYS.length||!U.length||!acikMi())return;var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))return;if(document.querySelector("#ls details[open]"))return;canliAl(KEYS).then(function(){U.forEach(function(o){if(o.tur==="fon")return;var c=CAN[o.k];if(c)mumEkle(o,c)});U.forEach(function(o){analiz(o)});skorla();LIVE=window.__lv||"";subYaz();ciz()})}
+setInterval(canliYenile,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)canliYenile()});
 function acikMi(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var d=(+o.hour)*60+(+o.minute);return o.weekday!=="Sat"&&o.weekday!=="Sun"&&d>=590&&d<=1090}catch(e){return false}}
 function sma(P,m){if(P.length<m)return null;var s=0;for(var i=P.length-m;i<P.length;i++)s+=P[i];return s/m}
 function hazirla(tur,k,ad,d,fonmu){
@@ -343,11 +348,10 @@ Promise.all([guv(J("bist100.json",1)),guv(J("altin.json",1)),guv(J("fon-analiz.j
  (function(){var ys=U.filter(function(o){return o.tur==="hisse"}).map(function(o){return o.yil}).sort(function(a,b){return a-b});if(ys.length){var md=Math.round(ys[ys.length>>1]),mx=Math.round(ys[ys.length-1]);POOLY=mx-md>=1?md+"-"+mx+" yıl":md+" yıl"}})();
  KAR=R[3];try{var q1=+localStorage.getItem("gp_tut"),q2=+localStorage.getItem("gp_rk");if(q1>0)TUT=q1;RK=2}catch(e){}
  ilerle(6,TOP);
- return canliAl([]).then(function(){
+ KEYS=keys;return canliAl(keys).then(function(){
   var lv="";U.forEach(function(o){if(o.tur==="fon")return;var c=CAN[o.k];if(c)mumEkle(o,c)});
   lv=window.__lv||"";
   U.forEach(function(o){analiz(o)});skorla();LIVE=lv;setTimeout(function(){btHesap(function(){ciz()})},50);
-  var t="";U.forEach(function(o){if(o.t>t)t=o.t});
-  document.getElementById("sub").textContent="BIST 100 hisseleri + "+U.filter(function(o){return o.tur==="fon"}).length+" fon + gram altın/gümüş · veri "+t.split("-").reverse().join(".")+(LIVE?" · canlı "+LIVE:"");
+  subYaz();
   ilerle(7,TOP);document.getElementById("yk").style.display="none";ciz()})}).catch(function(){document.getElementById("pt").textContent="Tarama sırasında bir sorun oldu. Birazdan tekrar deneyin.";boyla()});
 </script></body></html>
