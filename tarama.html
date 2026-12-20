@@ -26,6 +26,7 @@ svg.gr{width:100%;height:auto;display:block;background:#0b0c10;border-radius:10p
 .bl{font-size:13px;font-weight:700;margin:10px 0 6px;color:#cfcfe6}.bl small{font-weight:400;color:var(--mut)}
 details summary{cursor:pointer;font-size:14px;font-weight:600;padding:2px 0}details ul{margin:8px 0 0;padding-left:18px;font-size:12.8px;line-height:1.6;color:#d5d5e2}
 .pr{height:5px;background:var(--card2);border-radius:3px;margin:8px 0}.pr b{display:block;height:100%;background:var(--p);border-radius:3px;width:0;transition:width .2s}
+#ft button{font-size:12.5px;padding-left:5px;padding-right:5px;flex:1 1 auto!important;white-space:nowrap}
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}.pg div{background:var(--card2);border-radius:9px;padding:7px 3px;text-align:center}.pg small{display:block;color:var(--mut);font-size:10.5px}.pg b{font-size:14px}
 .in{display:flex;gap:8px;align-items:center;margin:0 0 8px}.in input{flex:1;min-width:0;background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px;font-size:14px}.in small{color:var(--mut);font-size:11.5px}
 .tabs.w{flex-wrap:wrap}.tabs.w button{flex:1 1 30%}
@@ -210,7 +211,7 @@ function temel(o){
 function lotSatir(o){
  var p=o.pl,riskTL=TUT*RK/100,poz=Math.min(riskTL/(p.rk/100),TUT*0.2);
  var tx=o.tur==="hisse"?Math.floor(poz/o.son)+" lot · ":"";
- return'<div class="nt" style="margin:4px 0">💰 <b>'+tx+'≈ '+tr(poz,0)+' TL</b> · portföyün %'+tr(poz/TUT*100,0)+'’i (risk %'+RK+')</div>'}
+ return'<div class="nt" style="margin:4px 0">💰 <b>'+tx+tr(poz,0)+' TL</b> (%'+tr(poz/TUT*100,0)+') · stopta −'+tr(poz*p.rk/100,0)+' TL</div>'}
 function btOz(o){
  if(!BTS)return null;var x=BTS.R[o.tur+"|"+o.fm],b=BTS.BL[o.tur];if(!x||!b)return null;
  var a2=ist(x.r2.length?x.r2:x.r1),b2=ist(b.r2.length?b.r2:b.r1),sd=[];x.r2.forEach(function(v,q){if(x.t2[q]>="2024-01-01")sd.push(v)});var si=ist(sd);
@@ -241,12 +242,14 @@ function plkart(o){
  '<div class="act"><button data-k="'+esc(o.k)+'" data-t="'+o.tur+'">📈 Grafik</button></div></div>'}
 function ciz(){
  var F=U.filter(function(o){return FLT==="all"||o.tur===FLT}),h="",ds=U.length;
- var fbar='<div class="tabs" id="ft">';[["all","Tümü"],["hisse","Hisse"],["fon","Fon"],["maden","Altın-Gümüş"]].forEach(function(r){fbar+='<button data-f="'+r[0]+'"'+(FLT===r[0]?' class="on"':'')+'>'+r[1]+'</button>'});fbar+='</div>';
+ function inTab(o){if(TAB==="plan"){if(!o.fm)return false;if(TG){var t=temel(o);return !!(t&&t.r>=0.6)}return true}if(TAB==="puan")return o.sk!=null&&o.sk>=MIN;if(TAB==="donus")return !!o.donus;return !!(o.kirilim||o.trend)}
+ var fc={all:0,hisse:0,fon:0,maden:0};U.forEach(function(o){if(inTab(o)){fc.all++;fc[o.tur]++}});
+ var fbar='<div class="tabs" id="ft">';[["all","Tümü"],["hisse","Hisse"],["fon","Fon"],["maden","Altın-Gümüş"]].forEach(function(r){fbar+='<button data-f="'+r[0]+'"'+(FLT===r[0]?' class="on"':'')+'>'+r[1]+' '+fc[r[0]]+'</button>'});fbar+='</div>';
  if(TAB==="plan"){
   var C=F.filter(function(o){return o.fm}).map(function(o){o.te=temel(o);return o});
   if(TG)C=C.filter(function(o){return o.te&&o.te.r>=0.6});
   C.forEach(function(o){o.ed=edge(o)});C.sort(function(a,b){return (a.spek-b.spek)||(b.ed>3?1:b.ed<-3?-1:0)-(a.ed>3?1:a.ed<-3?-1:0)||((b.pl.rr>=1.5)-(a.pl.rr>=1.5))||(b.sk-a.sk)||((b.te?b.te.r:-1)-(a.te?a.te.r:-1))||(b.pl.rr-a.pl.rr)});
-  var ins='<div class="in"><input id="tut" type="number" inputmode="numeric" value="'+TUT+'"><small>TL yatırım</small></div><div class="tabs" id="rk">'+[1,2,3].map(function(r){return'<button data-rk="'+r+'"'+(RK===r?' class="on"':'')+'>%'+r+' risk</button>'}).join("")+'<button data-tg="1"'+(TG?' class="on"':'')+'>Temeli güçlü</button></div>';
+  var ins='<div class="in"><input id="tut" type="number" inputmode="numeric" value="'+TUT+'"><small>TL yatırım</small></div><div class="tabs" id="rk">'+'<button data-tg="1"'+(TG?' class="on"':'')+'>Temeli güçlü</button></div><div class="nt" id="rkn" style="margin:-2px 0 8px">Stop\'ta bir işlemde en fazla <b>%'+RK+' = '+tr(TUT*RK/100,0)+' TL</b> kaybedersin. Lot buna göre hesaplanır.</div>';
   h=fbar+ins+'<details class="nt" style="margin:0 0 8px"><summary>ℹ️ Nasıl okunur?</summary><div class="rws">'+rw("✅","Koşul sağlanıyor / olumlu")+rw("⏳","Henüz gerçekleşmedi, izleniyor")+rw("➖","Nötr / fark yok")+rw("⚠️","Dikkat")+'</div><div style="margin-top:6px">Stoplar geniş: dar stoplar BIST’te normal dalgalanmada sık tetiklendi ve getiriyi düşürdü. Aktif çıkış kuralları (ortalama altı, geri çekilme, sabit hedef) ortalama getiriyi düşürdü; panel geniş stop + en az 1 yıl vade öneriyor. Geçmiş sonuçlar bugünkü BIST 100 üyeleriyle hesaplandığı için iyimserdir ve geleceği garanti etmez.</div></details>'+liste("plan",C.map(plkart),"Şu an bu filtreyle aday yok.")}
  else if(TAB==="puan"){
   var S=F.filter(function(o){return o.sk!=null}),cnt={};[1,2,3,4].forEach(function(m){cnt[m]=S.filter(function(o){return o.sk>=m}).length});
@@ -295,7 +298,7 @@ Promise.all([guv(J("bist100.json",1)),guv(J("altin.json",1)),guv(J("fon-analiz.j
  if(!U.length){document.getElementById("pt").textContent="Veri şu an alınamadı. Birazdan tekrar deneyin.";return}
  var keys=U.filter(function(o){return o.tur!=="fon"}).map(function(o){return o.k}).filter(function(k){return k.length<=8});
  (function(){var ys=U.filter(function(o){return o.tur==="hisse"}).map(function(o){return o.yil}).sort(function(a,b){return a-b});if(ys.length){var md=Math.round(ys[ys.length>>1]),mx=Math.round(ys[ys.length-1]);POOLY=mx-md>=1?md+"-"+mx+" yıl":md+" yıl"}})();
- KAR=R[3];try{var q1=+localStorage.getItem("gp_tut"),q2=+localStorage.getItem("gp_rk");if(q1>0)TUT=q1;if(q2>=1&&q2<=3)RK=q2}catch(e){}
+ KAR=R[3];try{var q1=+localStorage.getItem("gp_tut"),q2=+localStorage.getItem("gp_rk");if(q1>0)TUT=q1;RK=2}catch(e){}
  ilerle(6,TOP);
  return canliAl([]).then(function(){
   var lv="";U.forEach(function(o){if(o.tur==="fon")return;var c=CAN[o.k];if(c)mumEkle(o,c)});
