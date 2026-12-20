@@ -162,6 +162,8 @@ function stwt(o){if(o._sw)return o._sw;var d=o.d||[],n=d.length,P=o.P||[];if(n<6
  var wg=0;if(a!=null&&w2!=null&&a>w2){for(var q=n-1;q>=3;q--){if(w1[q]==null||w1[q-1]==null||w1[q-2]==null||w1[q-3]==null)break;var m2=(w1[q]+w1[q-1]+w1[q-2]+w1[q-3])/4;if(w1[q]>m2)wg++;else break}}
  var sA=_stup(c,h,l,10,3),gA=_stup.g,sB=_stup(c,h,l,7,2),gB=_stup.g;
  o._sw={st:sA,stg:gA,s7:sB,s7g:gB,wt:(a==null||w2==null)?null:a>w2,wtg:wg};return o._sw}
+function onay(o){var w=stwt(o);return !!(w.wt&&(w.st||w.s7))}
+function onayEks(o){var w=stwt(o),a=!w.wt,b=!(w.st||w.s7);return a&&b?"WaveTrend ve Supertrend":a?"WaveTrend":"Supertrend"}
 function SWRW(o){var w=stwt(o);function e(v){return v?"✅":"➖"}return w.st==null&&w.wt==null?"":rw(e(w.st),"Supertrend 10/3 yukarı"+(w.st&&w.stg?' <small class="gn">· '+w.stg+' gündür</small>':""))+rw(e(w.s7),"Supertrend 7/2 yukarı"+(w.s7&&w.s7g?' <small class="gn">· '+w.s7g+' gündür</small>':""))+rw(e(w.wt),"WaveTrend yukarı"+(w.wt&&w.wtg?' <small class="gn">· '+w.wtg+' gündür</small>':""))}
 function SWCH(o){var w=stwt(o);function e(v){return v==null?"–":v?"✅":"➖"}return'<i class="sw">Supertrend 10/3 '+e(w.st)+(w.st&&w.stg?' <small class="gn">'+w.stg+' g</small>':"")+'</i><i class="sw">Supertrend 7/2 '+e(w.s7)+(w.s7&&w.s7g?' <small class="gn">'+w.s7g+' g</small>':"")+'</i><i class="sw">WaveTrend '+e(w.wt)+(w.wt&&w.wtg?' <small class="gn">'+w.wtg+' g</small>':"")+'</i>'}
 function kart(o,rozet,ekch){
@@ -251,7 +253,7 @@ function ikart(o,uz){
  var e=o.ek,t=o.te;
  return'<div class="card"><div class="ch"><div><div class="tk">'+esc(o.k)+PFC(o)+'</div><div class="ad">'+esc(ad(o))+'</div></div><div class="rt"><div class="fy">'+pf(o.son)+'</div><div class="dg '+(o.g1>=0?"pos":"neg")+'">'+pc(o.g1,2)+'</div></div></div>'+
  '<div style="margin-top:6px"><span class="bd">'+(uz?"🔭 Uzakta":"👀 İzlemede")+'</span> <span class="nt">'+turE(o)+'</span></div>'+spark(o)+
- '<div class="rws">'+(t?rw("✅","Temel "+t.ok+"/"+t.n):"")+rw(e[0],e[1])+rw("➖","Formasyon henüz yok · aday değil")+SWRW(o)+'</div>'+
+ '<div class="rws">'+(t?rw("✅","Temel "+t.ok+"/"+t.n):"")+rw(e[0],e[1])+(o.fm?"":rw("➖","Formasyon henüz yok · aday değil"))+SWRW(o)+'</div>'+
  (t?'<details class="dt"><summary>Ayrıntı</summary><div class="chp">'+t.ch+'</div><div class="nt">Temel veri dönemi '+esc(t.dn)+'</div></details>':"")+
  '<div class="act"><button data-k="'+esc(o.k)+'" data-t="'+o.tur+'">📈 Grafik</button></div></div>'}
 function plkart(o){
@@ -278,7 +280,7 @@ function plkart(o){
  '<details class="dt"><summary>Ayrıntı</summary>'+btSatir(o)+(o.fm==="donus"&&o.tur==="hisse"?'<div class="nt"><b>Dibin altına inenler (geçmiş):</b><br>dipten +%7-15 → %38<br>+%15-25 → %18<br>+%25 üstü → %13<br>Dibe yakınken dönüş henüz kanıtlanmamıştır.</div>':"")+(t?'<div class="chp">'+t.ch+'</div><div class="nt">Temel veri dönemi '+esc(t.dn)+'</div>':"")+'<div class="nt">Hedef: '+p.ht+(p.ht==="en yakın direnç"?' · 2R hedefi '+pf(p.h2)+' ('+pc((p.h2/o.son-1)*100,0)+')':"")+(o.fm==="donus"?' · Stop: dibin %3 altı':' · Stop: girişin %20 altı')+'</div></details>'+
  '<div class="act"><button data-k="'+esc(o.k)+'" data-t="'+o.tur+'">📈 Grafik</button></div></div>'}
 function izlist(F){
- return F.filter(function(o){return !o.fm&&!o.agr}).map(function(o){o.te=o.tur==="hisse"?temel(o):null;o.ek=eksik(o);return o}).filter(function(o){return o.ek&&(o.tur!=="hisse"||(o.te&&o.te.r>=0.6))}).sort(function(a,b){return ((b.tur==="hisse")-(a.tur==="hisse"))||((b.te?b.te.r:0)-(a.te?a.te.r:0))||(a.ek[2]-b.ek[2])})}
+ return F.filter(function(o){return !o.agr&&(!o.fm||!onay(o))}).map(function(o){o.te=o.tur==="hisse"?temel(o):null;o.ek=o.fm?["⏳","Formasyon var · "+onayEks(o)+" onayı bekleniyor",0]:eksik(o);return o}).filter(function(o){return o.ek&&(o.tur!=="hisse"||(o.te&&o.te.r>=0.6))}).sort(function(a,b){return ((b.tur==="hisse")-(a.tur==="hisse"))||((b.te?b.te.r:0)-(a.te?a.te.r:0))||(a.ek[2]-b.ek[2])})}
 function uzak(o){
  var P=o.P[o.L-1];if(!o.s200)return null;
  if(o.s50<=o.s200){var g=(o.s200/o.s50-1)*100;if(g>5&&g<=10){var a=(o.s50/P-1)*100;if(P>o.s50)return["⏳","50g ort. 200g'nin %"+tr(g,1)+" altında · kesişme uzak",g];if(a<=5)return["⏳","50g ort. 200g'nin %"+tr(g,1)+" altında · fiyat da 50g ortalamanın %"+tr(a,1)+" altında",g]}return null}
@@ -355,7 +357,7 @@ function sirkart(o,i){
 function ciz(){
  if(FLT==="pf")FLT="all";
  var F=U.filter(function(o){return (FLT==="all"||o.tur===FLT)&&araOk(o)}),h="",ds=U.length,IZS=izlist(U),UZS=uzlist(U);
- function inTab(o){if(TAB==="sira")return pfOn(o);if(TAB==="uzak")return UZS.indexOf(o)>=0;if(TAB==="izleme")return IZS.indexOf(o)>=0;if(TAB==="plan"){if(!o.fm)return false;if(TG){var t=temel(o);return !!(t&&t.r>=0.6)}return true}if(TAB==="puan")return o.sk!=null&&o.sk>=MIN;if(TAB==="aday")return !o.agr&&!!(o.donus||o.kirilim||o.trend);return !!(o.kirilim||o.trend)}
+ function inTab(o){if(TAB==="sira")return pfOn(o);if(TAB==="uzak")return UZS.indexOf(o)>=0;if(TAB==="izleme")return IZS.indexOf(o)>=0;if(TAB==="plan"){if(!o.fm)return false;if(TG){var t=temel(o);return !!(t&&t.r>=0.6)}return true}if(TAB==="puan")return o.sk!=null&&o.sk>=MIN;if(TAB==="aday")return !o.agr&&!!(o.donus||o.kirilim||o.trend)&&onay(o);return !!(o.kirilim||o.trend)}
  var fc={all:0,hisse:0,fon:0,maden:0};U.forEach(function(o){if(inTab(o)){fc.all++;fc[o.tur]++}});
  var fbar='<div class="tabs" id="ft">';[["all","Tümü"],["hisse","Hisse"],["fon","Fon"],["maden","Altın-Gümüş"]].forEach(function(r){fbar+='<button data-f="'+r[0]+'"'+(FLT===r[0]?' class="on"':'')+'>'+r[1]+' '+fc[r[0]]+'</button>'});fbar+='</div>';
  var G=grp(),stn=G==="sira"||G==="destek"?2:3;
@@ -384,18 +386,18 @@ function ciz(){
   var L=H.map(function(o,i){return kart(o,(i+1)+". sıra · "+mlyn(o.hv),(o.kismi?'<i class="w">gün içi hacim</i>':'<i>hacim katı '+tr(o.vk,1)+'×</i>')+durum(o))});
   h='<div class="uyr">⚠️ <b>Hacim:</b> Sadece bilgi. Hacim, ilginin ve alıp satma kolaylığının (likidite) göstergesidir. Geçmiş testte hacimde üst sıralarda olmak sonraki getiriyi öngörmedi; alım sinyali değildir.</div>'+liste("hacim",L,"Hisse verisi yok.")}
  else if(TAB==="aday"){
-  var D=F.filter(function(o){return o.donus&&!o.agr}).sort(function(a,b){return (a.spek-b.spek)||(b.up-a.up)});
+  var D=F.filter(function(o){return o.donus&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.up-a.up)});
   var L2=D.map(function(o){return kart(o,"dipten "+pc(o.up,0),'<i>dip '+gt(o.dip)+'</i><i>zirveden '+pc(o.dd,0)+'</i><i>5 gün '+pc(o.g5)+'</i><i class="'+(o.P[o.L-1]>o.s50?"o":"w")+'">50g ort. '+(o.P[o.L-1]>o.s50?"üstünde":"altında")+'</i>'+drc(o)+(o.hgk?'<i class="b">en hacimli yükseliş günü '+gt(o.hgt)+' · '+tr(o.hgk,1)+'×</i>':""))});
-  var K=F.filter(function(o){return o.kirilim&&!o.agr}).sort(function(a,b){return (a.spek-b.spek)||(b.yz-a.yz)}),T=F.filter(function(o){return o.trend&&!o.kirilim&&!o.agr}).sort(function(a,b){return (a.spek-b.spek)||(b.g20-a.g20)});
+  var K=F.filter(function(o){return o.kirilim&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.yz-a.yz)}),T=F.filter(function(o){return o.trend&&!o.kirilim&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.g20-a.g20)});
   var LK=K.map(function(o){return kart(o,"zirveye "+tr(-o.yz,1)+"% kaldı",'<i>55g zirve '+pf(o.h55)+'</i><i>20 gün '+pc(o.g20)+'</i>')}),LT=T.map(function(o){return kart(o,"20 gün "+pc(o.g20),'<i>55g zirveden '+pc(o.yz,1)+'</i><i>50g ort. üstü</i>')});
   h=fbar+'<div class="uyr">⚠️ <b>Adaylar:</b> Dönüşe geçenler, kırılıma yaklaşanlar ve yükselen trenddekiler. Alım garantisi değil; stop ve hedef için portföy sayfasına bak. Karar sende.</div><div class="bl">🔄 Dönüş <small>(dipten dönenler)</small></div>'+liste("donus",L2,"Şu an yok.")+'<div class="bl">🎯 Kırılıma yakın <small>(55 günlük zirvenin %3 altına kadar gelenler)</small></div>'+liste("kirilim",LK,"Şu an yok.")+'<div class="bl">📈 Yükselen trend <small>(fiyat &gt; 50g ort. &gt; 200g ort.)</small></div>'+liste("trend",LT,"Şu an yok.")}
  else{
-  var K=F.filter(function(o){return o.kirilim&&!o.agr}).sort(function(a,b){return (a.spek-b.spek)||(b.yz-a.yz)});
-  var T=F.filter(function(o){return o.trend&&!o.kirilim&&!o.agr}).sort(function(a,b){return (a.spek-b.spek)||(b.g20-a.g20)});
+  var K=F.filter(function(o){return o.kirilim&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.yz-a.yz)});
+  var T=F.filter(function(o){return o.trend&&!o.kirilim&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.g20-a.g20)});
   var LK=K.map(function(o){return kart(o,"zirveye "+tr(-o.yz,1)+"% kaldı",'<i>55g zirve '+pf(o.h55)+'</i><i>20 gün '+pc(o.g20)+'</i>')}),LT=T.map(function(o){return kart(o,"20 gün "+pc(o.g20),'<i>55g zirveden '+pc(o.yz,1)+'</i><i>50g ort. üstü</i>')});
   h=fbar+'<div class="bl">🎯 Kırılıma yakın <small>(55 günlük zirvenin %3 altına kadar gelenler)</small></div>'+liste("kirilim",LK,"Şu an yok.")+'<div class="bl">📈 Yükselen trend <small>(fiyat &gt; 50g ort. &gt; 200g ort.)</small></div>'+liste("trend",LT,"Şu an yok.")}
  document.getElementById("ls").innerHTML=h;
- var n={donus:0,trend:0,kirilim:0};U.forEach(function(o){if(o.agr)return;if(o.donus)n.donus++;if(o.trend)n.trend++;if(o.kirilim)n.kirilim++});
+ var n={donus:0,trend:0,kirilim:0};U.forEach(function(o){if(o.agr||!onay(o))return;if(o.donus)n.donus++;if(o.trend)n.trend++;if(o.kirilim)n.kirilim++});
  var b=document.querySelectorAll("#tb button"),np=0;U.forEach(function(o){if(o.fm)np++});
  b[0].innerHTML="👀 Takip "+(IZS.length+UZS.length)+"<small>Alıma yaklaşanlar</small>";b[1].innerHTML="🛡️ Destek<small>Dipte destek bulanlar</small>";
  [].forEach.call(b,function(x){x.classList.toggle("on",x.getAttribute("data-g")===G)});
