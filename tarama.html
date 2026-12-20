@@ -257,7 +257,7 @@ function plkart(o){
  return'<div class="card"><div class="ch"><div><div class="tk">'+esc(o.k)+'</div><div class="ad">'+esc(ad(o))+'</div></div><div class="rt"><div class="fy">'+pf(o.son)+'</div><div class="dg '+(o.g1>=0?"pos":"neg")+'">'+pc(o.g1,2)+'</div></div></div>'+
  '<div style="margin-top:6px"><span class="bd">'+fa+'</span> <span class="nt">'+o.sk+' / '+o.mx+' ✓ · '+turE(o)+(o.spek?' · ⚠️ çok oynak':"")+'</span></div>'+spark(o)+
  '<div class="pg"><div><small>Giriş</small><b>'+pf(o.son)+'</b></div><div><small>Stop</small><b class="neg">'+pf(p.stop)+'</b><small>'+pc(-p.rk,1)+'</small></div><div><small>'+(iki?'1. hedef':'Hedef')+'</small><b class="pos">'+pf(p.hedef)+'</b><small>'+pc(p.hp,1)+'</small></div></div>'+
- '<div class="rws">'+R+'</div>'+lotSatir(o)+
+ '<div class="rws">'+R+'</div>'+
  '<details class="dt"><summary>Ayrıntı</summary>'+btSatir(o)+(o.fm==="donus"&&o.tur==="hisse"?'<div class="nt"><b>Dibin altına inenler (geçmiş):</b><br>dipten +%7-15 → %38<br>+%15-25 → %18<br>+%25 üstü → %13<br>Dibe yakınken dönüş henüz kanıtlanmamıştır.</div>':"")+(t?'<div class="chp">'+t.ch+'</div><div class="nt">Temel veri dönemi '+esc(t.dn)+'</div>':"")+'<div class="nt">Hedef: '+p.ht+(p.ht==="en yakın direnç"?' · 2R hedefi '+pf(p.h2)+' ('+pc((p.h2/o.son-1)*100,0)+')':"")+(o.fm==="donus"?' · Stop: dibin %3 altı':' · Stop: girişin %20 altı')+'</div></details>'+
  '<div class="act"><button data-k="'+esc(o.k)+'" data-t="'+o.tur+'">📈 Grafik</button></div></div>'}
 function izlist(F){
@@ -284,7 +284,7 @@ function ciz(){
   var C=F.filter(function(o){return o.fm}).map(function(o){o.te=temel(o);return o});
   if(TG)C=C.filter(function(o){return o.te&&o.te.r>=0.6});
   C.forEach(function(o){o.ed=edge(o)});C.sort(function(a,b){return (a.spek-b.spek)||(b.ed>3?1:b.ed<-3?-1:0)-(a.ed>3?1:a.ed<-3?-1:0)||((b.pl.rr>=1.5)-(a.pl.rr>=1.5))||(b.sk-a.sk)||((b.te?b.te.r:-1)-(a.te?a.te.r:-1))||(b.pl.rr-a.pl.rr)});
-  var ins='<div class="in"><input id="tut" type="number" inputmode="numeric" value="'+TUT+'"><small>TL yatırım</small></div><div class="tabs" id="rk">'+'<button data-tg="1"'+(TG?' class="on"':'')+'>Temeli güçlü</button></div><div class="nt" id="rkn" style="margin:-2px 0 8px">Stop\'ta bir işlemde en fazla <b>%'+RK+' = '+tr(TUT*RK/100,0)+' TL</b> kaybedersin. Lot buna göre hesaplanır.</div>';
+  var ins='<div class="tabs" id="rk">'+'<button data-tg="1"'+(TG?' class="on"':'')+'>Temeli güçlü</button></div>';
   h=fbar+ins+'<div class="uyr">⚠️ <b>Plan:</b> Formasyonu oluşmuş, stop\'u belli adaylar. Alım garantisi değil; geçmiş test bugünkü BIST 100 üyeleriyle yapıldığı için iyimser olabilir. Karar sende.</div><details class="nt" style="margin:0 0 8px"><summary>ℹ️ Nasıl okunur?</summary><div class="rws">'+rw("✅","Koşul sağlanıyor / olumlu")+rw("⏳","Henüz gerçekleşmedi, izleniyor")+rw("➖","Nötr / fark yok")+rw("⚠️","Dikkat")+'</div><div style="margin-top:6px">Stoplar geniş: dar stoplar BIST’te normal dalgalanmada sık tetiklendi ve getiriyi düşürdü. Aktif çıkış kuralları (ortalama altı, geri çekilme, sabit hedef) ortalama getiriyi düşürdü; panel geniş stop + en az 1 yıl vade öneriyor. Geçmiş sonuçlar bugünkü BIST 100 üyeleriyle hesaplandığı için iyimserdir ve geleceği garanti etmez.</div></details>'+liste("plan",C.map(plkart),"Şu an bu filtreyle aday yok.")}
  else if(TAB==="izleme"){
   h=bolum(izlist(F),"iz")}
