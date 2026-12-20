@@ -334,6 +334,7 @@ function sirkart(o,i){
  '<span class="sb">'+CH(fa)+CH('🛑 Stop <b class="r">'+pf(p.stop)+'</b> ('+pc(-p.rk,0)+')')+CH('🎯 Hedef <b class="g">'+pf(p.hedef)+'</b> ('+pc(p.hp,0)+')')+'</span>'+
  '<span class="sb">'+CH('Geçmiş '+g)+(o.tur==='hisse'?'<span class="ch tl" data-kar="'+esc(o.k)+'">Temel '+te+' ›</span>':CH('Temel '+te))+CH('Hedef mesafesi '+he)+(o.spek?CH('🌊 oynak'):'')+'</span></span></button>'}
 function ciz(){
+ var pc0=PFL.length;PFL=PFL.filter(function(id){var q=pfFind(id);return !(q&&q.agr)});if(PFL.length!==pc0)pfSave();
  if(FLT==="pf")FLT="all";
  var F=U.filter(function(o){return (FLT==="all"||o.tur===FLT)&&araOk(o)}),h="",ds=U.length,IZS=izlist(U),UZS=uzlist(U);
  function inTab(o){if(TAB==="sira")return pfOn(o);if(TAB==="uzak")return UZS.indexOf(o)>=0;if(TAB==="izleme")return IZS.indexOf(o)>=0;if(TAB==="plan"){if(!o.fm)return false;if(TG){var t=temel(o);return !!(t&&t.r>=0.6)}return true}if(TAB==="puan")return o.sk!=null&&o.sk>=MIN;if(TAB==="aday")return !!(o.donus||o.kirilim||o.trend);return !!(o.kirilim||o.trend)}
