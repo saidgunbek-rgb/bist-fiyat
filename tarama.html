@@ -158,29 +158,33 @@ function btSinyal(P,H,cs,i){
  return{d:d,t:t,k:k,sd:lo*0.97,sk:P[i]*0.8,st:P[i]*0.8}}
 function btHesap(done){
  var R={},BL={},i0=0;
- function ek(m,key,r1,r2,sh){var x=m[key]||(m[key]={r1:[],r2:[],sh:[]});x.r1.push(r1);if(r2!=null)x.r2.push(r2);if(sh!=null)x.sh.push(sh)}
+ function ek(m,key,r1,r2,sh,dt){var x=m[key]||(m[key]={r1:[],r2:[],t2:[],sh:[]});x.r1.push(r1);if(r2!=null){x.r2.push(r2);x.t2.push(dt)}if(sh!=null)x.sh.push(sh)}
  function adim(){
   var t0=Date.now();
   while(i0<U.length&&Date.now()-t0<25){var o=U[i0++],P=o.P,L=o.L,H=o.fonmu?P:o.d.map(function(x){return x[2]}),cs=[0],q;for(q=0;q<L;q++)cs.push(cs[q]+P[q]);
    var last={d:-99,k:-99,t:-99},lb=-99;
    for(var i=209;i<L-120;i++){
     var r1=P[i+120]/P[i]-1,r2=i+250<L?P[i+250]/P[i]-1:null;
-    if(i-lb>=10){lb=i;ek(BL,o.tur,r1,r2,null)}
+    if(i-lb>=10){lb=i;ek(BL,o.tur,r1,r2,null,o.d[i][0])}
     var g=btSinyal(P,H,cs,i),mn=1e99;for(q=i+1;q<=i+120;q++)if(P[q]<mn)mn=P[q];
-    [["d",g.d,g.sd],["k",g.k,g.sk],["t",g.t,g.st]].forEach(function(f){if(!f[1]||i-last[f[0]]<20)return;last[f[0]]=i;var st=f[2];if(!(st<P[i]*0.98))st=P[i]*0.95;ek(R,o.tur+"|"+({d:"donus",k:"kirilim",t:"trend"})[f[0]],r1,r2,mn<=st?1:0)})}}
+    [["d",g.d,g.sd],["k",g.k,g.sk],["t",g.t,g.st]].forEach(function(f){if(!f[1]||i-last[f[0]]<20)return;last[f[0]]=i;var st=f[2];if(!(st<P[i]*0.98))st=P[i]*0.95;ek(R,o.tur+"|"+({d:"donus",k:"kirilim",t:"trend"})[f[0]],r1,r2,mn<=st?1:0,o.d[i][0])})}}
   if(i0<U.length)setTimeout(adim,0);else{BTS={R:R,BL:BL};done()}}
  adim()}
 function med(a){if(!a.length)return null;var b=a.slice().sort(function(x,y){return x-y}),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2}
 function ist(a){return a&&a.length?{n:a.length,pos:100*a.filter(function(x){return x>0}).length/a.length,med:100*med(a)}:null}
-function edge(o){if(!BTS)return 0;var x=BTS.R[o.tur+"|"+o.fm],b=BTS.BL[o.tur];if(!x||!b)return 0;var a=ist(x.r2.length?x.r2:x.r1),c=ist(b.r2.length?b.r2:b.r1);return a&&c?a.med-c.med:0}
+function sonFark(x,b){var a=[],c=[];x.r2.forEach(function(v,q){if(x.t2[q]>="2024-01-01")a.push(v)});b.r2.forEach(function(v,q){if(b.t2[q]>="2024-01-01")c.push(v)});var ia=ist(a),ic=ist(c);return ia&&ic&&ia.n>=15?ia.med-ic.med:null}
+function edge(o){if(!BTS)return 0;var x=BTS.R[o.tur+"|"+o.fm],b=BTS.BL[o.tur];if(!x||!b)return 0;var a=ist(x.r2.length?x.r2:x.r1),c=ist(b.r2.length?b.r2:b.r1);var d0=a&&c?a.med-c.med:0,rd=sonFark(x,b);return rd!=null&&rd<=1?Math.min(d0,0):d0}
 function btSatir(o){
  if(!BTS)return'<div class="bt">📊 Geçmiş doğrulama hesaplanıyor…</div>';
  var x=BTS.R[o.tur+"|"+o.fm],b=BTS.BL[o.tur];if(!x)return"";
  var a1=ist(x.r1),a2=ist(x.r2),b1=ist(b&&b.r1),b2=ist(b&&b.r2),sh=x.sh.length?100*x.sh.reduce(function(p,q){return p+q},0)/x.sh.length:null;
  var ev={hisse:"BIST 100 hisseleri",fon:"fonlar",maden:"gram altın/gümüş"}[o.tur];
  function sat(ad,a,bb){return a?'<div>'+ad+': <b>%'+tr(a.pos,0)+' pozitif</b>, medyan <b>'+pc(a.med,0)+'</b> <span style="color:var(--mut)">(kıyas: tüm günler %'+(bb?tr(bb.pos,0)+', '+pc(bb.med,0):"–")+')</span></div>':""}
- var dv=a2&&b2?a2.med-b2.med:(a1&&b1?a1.med-b1.med:null),vt=dv==null?"":dv>3?'<div>✅ <b>Kıyasa göre avantaj var</b> (medyan farkı '+pc(dv,0)+' puan)</div>':dv<-3?'<div>⚠️ <b>Kıyasa göre avantaj yok, geride</b> (medyan farkı '+pc(dv,0)+' puan)</div>':'<div>➖ <b>Belirgin avantaj yok</b> (medyan farkı '+pc(dv,0)+' puan)</div>';
- return'<div class="bt">📊 <b>Geçmişte bu formasyon</b> · '+ev+', son ~5 yıl, '+a1.n+' bağımsız sinyal'+(a1.n<15?' <span style="color:var(--y)">(az veri, güvenilirlik düşük)</span>':"")+sat("120 gün sonra",a1,b1)+sat("250 gün sonra",a2,b2)+(sh!=null?'<div>120 gün içinde stop seviyesine değen: <b>%'+tr(sh,0)+'</b></div>':"")+vt+'<div style="color:var(--mut)">Geçmiş sonuçlar gelecek getiriyi garanti etmez; BIST 100’ün bugünkü üyeleri ve nominal TL ile hesaplanır.</div></div>'}
+ var sd=[];x.r2.forEach(function(v,q){if(x.t2[q]>="2024-01-01")sd.push(v)});var sdi=ist(sd),sdb=[];b.r2.forEach(function(v,q){if(b.t2[q]>="2024-01-01")sdb.push(v)});var sdbi=ist(sdb);
+ var son=sdi&&sdi.n>=15?'<div>Son dönem (2024 ve sonrası), 250 gün sonra: <b>%'+tr(sdi.pos,0)+' pozitif</b>, medyan <b>'+pc(sdi.med,0)+'</b>'+(sdbi?' <span style="color:var(--mut)">(kıyas: '+pc(sdbi.med,0)+')</span>':"")+'</div><div style="color:var(--y)">TCMB politika faizi %36 (Aralık 2026). Son dönem medyan getirisi '+(sdi.med<36?'<b>faizin altında</b> kaldı: bu formasyon faize karşı avantaj sağlamadı.':'faizin üstünde.')+'</div>':"";
+ var rdf=sonFark(x,b);
+ var dv=a2&&b2?a2.med-b2.med:(a1&&b1?a1.med-b1.med:null),vt=dv==null?"":dv>3&&rdf!=null&&rdf<=1?'<div>➖ <b>Tüm dönemde avantaj var, ama son dönemde (2024+) kıyasla aynı</b> (son dönem farkı '+pc(rdf,0)+' puan)</div>':dv>3?'<div>✅ <b>Kıyasa göre avantaj var</b> (medyan farkı '+pc(dv,0)+' puan)</div>':dv<-3?'<div>⚠️ <b>Kıyasa göre avantaj yok, geride</b> (medyan farkı '+pc(dv,0)+' puan)</div>':'<div>➖ <b>Belirgin avantaj yok</b> (medyan farkı '+pc(dv,0)+' puan)</div>';
+ return'<div class="bt">📊 <b>Geçmişte bu formasyon</b> · '+ev+', son ~5 yıl, '+a1.n+' bağımsız sinyal'+(a1.n<15?' <span style="color:var(--y)">(az veri, güvenilirlik düşük)</span>':"")+sat("120 gün sonra",a1,b1)+sat("250 gün sonra",a2,b2)+(sh!=null?'<div>120 gün içinde stop seviyesine değen: <b>%'+tr(sh,0)+'</b></div>':"")+vt+son+'<div style="color:var(--mut)">Geçmiş sonuçlar gelecek getiriyi garanti etmez; BIST 100’ün bugünkü üyeleri ve nominal TL ile hesaplanır.</div></div>'}
 /* ---- temel (karlilik.json) ---- */
 function temel(o){
  if(o.tur!=="hisse"||!KAR||!KAR.stocks||!KAR.stocks[o.k])return null;var d=KAR.stocks[o.k].deger||{},it=[],n=0,ok=0;
@@ -211,7 +215,7 @@ function ciz(){
   if(TG)C=C.filter(function(o){return o.te&&o.te.r>=0.6});
   C.forEach(function(o){o.ed=edge(o)});C.sort(function(a,b){return (a.spek-b.spek)||(b.ed>3?1:b.ed<-3?-1:0)-(a.ed>3?1:a.ed<-3?-1:0)||((b.pl.rr>=1.5)-(a.pl.rr>=1.5))||(b.sk-a.sk)||((b.te?b.te.r:-1)-(a.te?a.te.r:-1))||(b.pl.rr-a.pl.rr)});
   var ins='<div class="in"><input id="tut" type="number" inputmode="numeric" value="'+TUT+'"><small>TL yatırım</small></div><div class="tabs" id="rk">'+[1,2,3].map(function(r){return'<button data-rk="'+r+'"'+(RK===r?' class="on"':'')+'>%'+r+' risk</button>'}).join("")+'<button data-tg="1"'+(TG?' class="on"':'')+'>Temeli güçlü</button></div>';
-  h=fbar+ins+'<div class="nt" style="margin:0 0 8px">Teknik formasyonu olan adaylar; her birinde giriş, stop, hedef, risk/ödül, pozisyon büyüklüğü, geçmiş doğrulama ve temel veriler. "Temeli güçlü": temel ölçütlerin en az %60’ı ✅ olan hisseler.</div><details class="nt" style="margin:0 0 8px"><summary>Stoplar neden geniş?</summary>Testte dar stoplar (%8–15, ATR×2–3, 50 günlük ortalama) BIST’te normal dalgalanmada sık tetiklendi (%50–67), çıkanların yarısından fazlası sonra girişin üstüne çıktı ve getiriyi düşürdü. Bu yüzden trend/kırılımda stop girişin %20 altı, dönüşte dibin %3 altı. Stopsuz sonuç bugünkü BIST 100 üyeleriyle hesaplandığı için iyimser; stop yine de zarar sınırlama aracı. Pozisyon büyüklüğü bu geniş stopa göre küçülür.</details>'+liste("plan",C.map(plkart),"Şu an bu filtreyle aday yok.")}
+  h=fbar+ins+'<div class="nt" style="margin:0 0 8px">Teknik formasyonu olan adaylar; her birinde giriş, stop, hedef, risk/ödül, pozisyon büyüklüğü, geçmiş doğrulama ve temel veriler. "Temeli güçlü": temel ölçütlerin en az %60’ı ✅ olan hisseler.</div><details class="nt" style="margin:0 0 8px"><summary>Stoplar neden geniş?</summary>Testte dar stoplar (%8–15, ATR×2–3, 50 günlük ortalama) BIST’te normal dalgalanmada sık tetiklendi (%50–67), çıkanların yarısından fazlası sonra girişin üstüne çıktı ve getiriyi düşürdü. Bu yüzden trend/kırılımda stop girişin %20 altı, dönüşte dibin %3 altı. Stopsuz sonuç bugünkü BIST 100 üyeleriyle hesaplandığı için iyimser; stop yine de zarar sınırlama aracı. Pozisyon büyüklüğü bu geniş stopa göre küçülür.</details><details class="nt" style="margin:0 0 8px"><summary>Ne zaman çıkmalı? (geçmiş test)</summary>250 gün içinde farklı çıkış kuralları denendi (stop ile birlikte): 50/100/200 günlük ortalama altında kapanışta çık, zirveden %20-30 geri çekilince çık, sabit %20-50 hedefte sat, 2R-3R hedefte sat. Hepsi ortalama getiriyi düşürdü: yükselen trendde ortalama 250 gün getirisi stop + bekle ile +%43, ortalama altı çıkışlarla +%10 ile +%29, sabit hedefle +%9 ile +%20 oldu. Kazançların büyük kısmı az sayıda büyük yükselişten geliyor; erken çıkış bunları kaçırıyor. Bu yüzden panel aktif çıkış kuralı önermiyor: geniş stop + planlı vade (≥ 1 yıl). Hedef seviyesi, kısmi kâr almak istersen referans noktasıdır. Not: sonuçlar bugünkü BIST 100 üyeleriyle hesaplandığı için bekle-tut tarafı iyimserdir.</details>'+liste("plan",C.map(plkart),"Şu an bu filtreyle aday yok.")}
  else if(TAB==="puan"){
   var S=F.filter(function(o){return o.sk!=null}),cnt={};[1,2,3,4].forEach(function(m){cnt[m]=S.filter(function(o){return o.sk>=m}).length});
   var fb='<div class="tabs" id="mn">';[1,2,3,4].forEach(function(m){fb+='<button data-mn="'+m+'"'+(MIN===m?' class="on"':'')+'>'+m+'+ ✓ ('+cnt[m]+')</button>'});fb+='</div>';
