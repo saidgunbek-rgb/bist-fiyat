@@ -19,6 +19,9 @@ body.fr .sub{display:none}
 .fv .nm{font-size:12.5px;color:var(--mut);margin-top:2px;max-width:230px;line-height:1.3}
 .fv .fr2{text-align:right;flex:none}.fv .px{font-size:18px;font-weight:700}.fv .chg{font-size:13.5px;font-weight:600;margin-top:1px}.fv .dt{font-size:11px;color:var(--mut);margin-top:1px}
 .fv>summary{list-style:none;cursor:pointer;display:block}.fv>summary::-webkit-details-marker{display:none}.fv .cv{display:inline-block;color:var(--mut);font-size:12px;margin-right:5px;transition:transform .15s}.fv[open] .cv{transform:rotate(90deg)}.fv .ic{margin-top:6px;padding-top:2px;border-top:1px solid var(--ln)}
+.card.fv{padding:8px 11px;margin-bottom:7px}.fv>summary .r1,.fv>summary .r2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.fv>summary .r2{margin-top:2px}
+.fv>summary .tk{font-size:15.5px}.fv>summary .tp{font-size:10.5px;padding:0 5px;margin-left:5px;vertical-align:1px}.fv>summary .px{font-size:15px}.fv>summary .chg{font-size:12.5px;margin-left:7px}
+.fv>summary .nm{font-size:11.5px;max-width:none;min-width:0;flex:1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}.fv>summary .dt{font-size:11px;white-space:nowrap;margin:0;color:var(--mut)}.fv .cv{font-size:10px;margin-right:4px}
 .pos{color:var(--g)}.neg{color:var(--r)}.nt0{color:var(--mut)}
 .fv .fb{display:block;margin-top:8px}.fv .fb svg{flex:1;min-width:0}.fv .fb .m3{font-size:12px;color:var(--mut);white-space:nowrap;text-align:right}
 .fv .fc{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -206,8 +209,8 @@ function satir(f){var d=veri(f),ad=f.k,tur='<span class="tp">'+TUR[f.t]+'</span>
  var cv=f.t==="h"&&CF[f.k]&&CF[f.k].g[0]>d.tar[n-1]?CF[f.k]:null,mm=d.m;if(cv){fiyat=cv.g[4];ch=fiyat/son-1;m3=d.ser[i3]?fiyat/d.ser[i3]-1:0;m6=d.ser[i6]?fiyat/d.ser[i6]-1:0;dt="canlı "+(cv.s||"")+" · ~15 dk gecikmeli";mm=d.m.concat([cv.g])}
  var dec=f.t==="f"?4:2,chip="";
  if(f.t==="h")chip=donusDurum(d)+(d.ek?'<i>BIST 100 dışı</i>':'');
- return'<details class="card fv" data-fk="'+f.t+':'+esc(f.k)+'"'+(FOP[f.t+':'+f.k]?' open':'')+'><summary><div class="fh"><div class="fl"><span class="cv">▶</span><b class="tk">'+esc(f.k)+'</b>'+tur+'<div class="nm">'+esc(d.ad||"")+'</div></div>'
-  +'<div class="fr2"><div class="px">'+fx(fiyat,dec)+'</div><div class="chg '+(ch>=0?"pos":"neg")+'">'+pc(ch,2)+'</div><div class="dt">3 ay <b class="'+(m3>=0?"pos":"neg")+'">'+pc(m3,1)+'</b> · 6 ay <b class="'+(m6>=0?"pos":"neg")+'">'+pc(m6,1)+'</b></div></div></div></summary><div class="ic"><div class="dt">'+esc(dt)+'</div>'
+ return'<details class="card fv" data-fk="'+f.t+':'+esc(f.k)+'"'+(FOP[f.t+':'+f.k]?' open':'')+'><summary><div class="r1"><span><span class="cv">▶</span><b class="tk">'+esc(f.k)+'</b>'+tur+'</span><span><b class="px">'+fx(fiyat,dec)+'</b><span class="chg '+(ch>=0?"pos":"neg")+'">'+pc(ch,2)+'</span></span></div>'
+  +'<div class="r2"><span class="nm">'+esc(d.ad||"")+'</span><span class="dt">3 ay <b class="'+(m3>=0?"pos":"neg")+'">'+pc(m3,1)+'</b> · 6 ay <b class="'+(m6>=0?"pos":"neg")+'">'+pc(m6,1)+'</b></span></div></summary><div class="ic"><div class="dt">'+esc(dt)+'</div>'
   +'<div class="fb">'+((d.m&&d.m.length>20)?mum(mm)+'<div class="dt" style="text-align:right;font-size:11px">günlük mum</div>':(d.hf&&d.hf.length>12)?mum(d.hf,4,30)+'<div class="dt" style="text-align:right;font-size:11px">haftalık mum</div>':spark(d.ser))+'</div>'
   +linkler(f,d)+'<div class="fc">'+chip+'<span class="sp"></span><button class="x" data-k="'+esc(f.k)+'" data-t="'+f.t+'" type="button">Kaldır</button></div></div></details>'}
 var FOP={};document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.getAttribute&&d.getAttribute('data-fk')){FOP[d.getAttribute('data-fk')]=d.open;boyla()}},true);
