@@ -36,7 +36,7 @@ details summary{cursor:pointer;font-size:14px;font-weight:600;padding:2px 0}deta
 <div class="sub" id="sub">BIST 100 hisselerini tarar.</div>
 <div id="yk"><div class="pr"><b id="pb"></b></div><div class="nt" id="pt">Veriler alınıyor…</div></div>
 <div id="uy"></div>
-<div class="stp">1. Ne arıyorsun?</div><div class="tabs" id="tb"><button data-g="plan" class="on"></button><button data-g="takip"></button><button data-g="tarama"></button></div>
+<div class="stp">1. Ne arıyorsun?</div><div class="tabs" id="tb"><button data-g="tarama" class="on"></button><button data-g="takip"></button></div>
 <div id="sbw"></div><div id="fbw"></div><div id="arw"><div class="stp" id="arl"></div><input id="ara" type="search" placeholder="🔍 Hisse veya fon kodu yaz (örn. IJC)" autocomplete="off"></div>
 
 <div id="ls"></div>
@@ -59,7 +59,7 @@ function tr(x,d){return Number(x).toLocaleString("tr-TR",{minimumFractionDigits:
 function gt(t){var a=t.split("-");return a[2]+"."+a[1]}
 function pf(p){return tr(p,p<10?4:2)}
 function mlyn(v){return v>=1e9?tr(v/1e9,1)+" mlr TL":tr(v/1e6,0)+" mn TL"}
-var U=[],LIVE="",TAB="plan",ARA="",SUB={takip:"izleme",tarama:"puan"},MIN=2,TG=false,RK=2,TUT=500000,KAR=null,BTS=null,FLT="all",LIM={uzh:6,uzf:6,uzm:6,izh:6,izf:6,izm:6,izle:6,plan:10,puan:15,hacim:15,donus:15,trend:15,kirilim:15};
+var U=[],LIVE="",TAB="plan",ARA="",SUB={takip:"izleme",tarama:"plan"},MIN=2,TG=false,RK=2,TUT=500000,KAR=null,BTS=null,FLT="all",LIM={uzh:6,uzf:6,uzm:6,izh:6,izf:6,izm:6,izle:6,plan:10,puan:15,hacim:15,donus:15,trend:15,kirilim:15};
 var ADI={GRAM:"Gram altın",GGUM:"Gram gümüş",ONS:"Ons altın (USD)",XAG:"Ons gümüş (USD)"};
 /* ---- veri ---- */
 function J(u,gun){return fetch(RAW+u+"?d="+(gun?new Date().toISOString().slice(0,10):Date.now()),{cache:gun?"default":"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
@@ -266,13 +266,13 @@ function uzlist(F){
  return F.filter(function(o){return !o.fm}).map(function(o){o.te=o.tur==="hisse"?temel(o):null;o.ek=eksik(o)?null:uzak(o);return o}).filter(function(o){return o.ek&&(o.tur!=="hisse"||(o.te&&o.te.r>=0.6))}).sort(function(a,b){return ((b.tur==="hisse")-(a.tur==="hisse"))||((b.te?b.te.r:0)-(a.te?a.te.r:0))||(a.ek[2]-b.ek[2])})}
 function bolum(L,k){var o="";[["hisse",k+"h","📈 Hisse"],["fon",k+"f","💼 Fon"],["maden",k+"m","🪙 Altın-Gümüş"]].forEach(function(r){var x=L.filter(function(q){return q.tur===r[0]});if(x.length)o+='<div class="bl">'+r[2]+' <small>('+x.length+')</small></div>'+liste(r[1],x.map(function(q){return ikart(q,k==="uz")}),"")});return o||'<div class="bos">Şu an bu filtreyle yok.</div>'}
 function araOk(o){if(!ARA)return true;var q=ARA.toLocaleUpperCase("tr"),k=(o.k||"").toLocaleUpperCase("tr"),a=(o.ad||"").toLocaleUpperCase("tr");return k.indexOf(q)>=0||a.indexOf(q)>=0}
-function grp(){return TAB==="plan"?"plan":(TAB==="izleme"||TAB==="uzak")?"takip":"tarama"}
+function grp(){return(TAB==="izleme"||TAB==="uzak")?"takip":"tarama"}
 function ciz(){
  var F=U.filter(function(o){return (FLT==="all"||o.tur===FLT)&&araOk(o)}),h="",ds=U.length,IZS=izlist(U),UZS=uzlist(U);
  function inTab(o){if(TAB==="uzak")return UZS.indexOf(o)>=0;if(TAB==="izleme")return IZS.indexOf(o)>=0;if(TAB==="plan"){if(!o.fm)return false;if(TG){var t=temel(o);return !!(t&&t.r>=0.6)}return true}if(TAB==="puan")return o.sk!=null&&o.sk>=MIN;if(TAB==="donus")return !!o.donus;return !!(o.kirilim||o.trend)}
  var fc={all:0,hisse:0,fon:0,maden:0};U.forEach(function(o){if(inTab(o)){fc.all++;fc[o.tur]++}});
  var fbar='<div class="tabs" id="ft">';[["all","Tümü"],["hisse","Hisse"],["fon","Fon"],["maden","Altın-Gümüş"]].forEach(function(r){fbar+='<button data-f="'+r[0]+'"'+(FLT===r[0]?' class="on"':'')+'>'+r[1]+' '+fc[r[0]]+'</button>'});fbar+='</div>';
- var G=grp(),stn=G==="plan"?2:3;
+ var G=grp(),stn=3;
  document.getElementById("fbw").innerHTML=TAB==="hacim"?"":'<div class="stp">'+stn+'. Neye bakıyorsun?</div>'+fbar;fbar="";
  document.getElementById("arl").textContent=(TAB==="hacim"?stn:stn+1)+". Kod ara";
  if(TAB==="plan"){
@@ -306,17 +306,17 @@ function ciz(){
  document.getElementById("ls").innerHTML=h;
  var n={donus:0,trend:0,kirilim:0};U.forEach(function(o){if(o.donus)n.donus++;if(o.trend)n.trend++;if(o.kirilim)n.kirilim++});
  var b=document.querySelectorAll("#tb button"),np=0;U.forEach(function(o){if(o.fm)np++});
- b[0].innerHTML="🎯 Plan "+np+"<small>Alınabilir adaylar</small>";b[1].innerHTML="👀 Takip "+(IZS.length+UZS.length)+"<small>Alıma yaklaşanlar</small>";b[2].innerHTML="📋 Tarama<small>Diğer listeler</small>";
+ b[0].innerHTML="🔎 Tarama<small>Alınabilir adaylar ve listeler</small>";b[1].innerHTML="👀 Takip "+(IZS.length+UZS.length)+"<small>Alıma yaklaşanlar</small>";
  [].forEach.call(b,function(x){x.classList.toggle("on",x.getAttribute("data-g")===G)});
  var sb="";
  if(G==="takip"){sb='<div class="stp">2. Ne kadar yakın?</div><div class="tabs" id="st"><button data-st="izleme"'+(TAB==="izleme"?' class="on"':'')+'>👀 Çok yakın '+IZS.length+'</button><button data-st="uzak"'+(TAB==="uzak"?' class="on"':'')+'>🔭 Biraz uzak '+UZS.length+'</button></div><div class="nt" style="margin:0 0 6px">'+(TAB==="izleme"?'👀 <b>Yükselişe girmesine az kalanlar (fark %0-5)</b><br>Fark: kısa vadeli ortalamanın (50 gün) uzun vadeliye (200 gün) uzaklığı. Aday değil, takip listesi.':'🔭 <b>Yükselişe girmesine biraz var (fark %5-10)</b><br>Fark: kısa vadeli ortalamanın (50 gün) uzun vadeliye (200 gün) uzaklığı. Aday değil, uzaktan takip.')+'</div>'}
- else if(G==="tarama"){sb='<div class="stp">2. Hangi liste?</div><div class="tabs" id="st">'+[["puan","✅ Puan"],["hacim","📊 Hacim"],["donus","🔄 Dönüş "+n.donus],["trend","📈 Trend "+(n.trend+n.kirilim)]].map(function(r){return'<button data-st="'+r[0]+'"'+(TAB===r[0]?' class="on"':'')+'>'+r[1]+'</button>'}).join("")+'</div>'}
+ else if(G==="tarama"){sb='<div class="stp">2. Hangi liste?</div><div class="tabs w" id="st">'+[["plan","🎯 Plan "+np],["puan","✅ Puan"],["hacim","📊 Hacim"],["donus","🔄 Dönüş "+n.donus],["trend","📈 Trend "+(n.trend+n.kirilim)]].map(function(r){return'<button data-st="'+r[0]+'"'+(TAB===r[0]?' class="on"':'')+'>'+r[1]+'</button>'}).join("")+'</div>'}
  document.getElementById("sbw").innerHTML=sb;
  var tm={};U.forEach(function(o){if(o.donus)tm[o.tur]=(tm[o.tur]||0)+1});
  boyla()}
 function durum(o){return o.donus?'<i class="o">dönüşte</i>':o.kirilim?'<i class="o">kırılıma yakın</i>':o.trend?'<i class="o">yükselen trend</i>':(o.P[o.L-1]<o.s50?'<i class="w">50g ort. altında</i>':"")}
 function tur(k,v){var n=(v.ad||"").toUpperCase();return n}
-document.getElementById("tb").onclick=function(e){var b=e.target.closest("button[data-g]");if(!b)return;var g=b.getAttribute("data-g");TAB=g==="plan"?"plan":SUB[g];ciz()};
+document.getElementById("tb").onclick=function(e){var b=e.target.closest("button[data-g]");if(!b)return;var g=b.getAttribute("data-g");TAB=SUB[g];ciz()};
 document.getElementById("sbw").onclick=function(e){var b=e.target.closest("button[data-st]");if(!b)return;TAB=b.getAttribute("data-st");SUB[grp()]=TAB;ciz()};
 document.getElementById("fbw").onclick=function(e){var fb2=e.target.closest("button[data-f]");if(fb2){FLT=fb2.getAttribute("data-f");LIM={uzh:6,uzf:6,uzm:6,izh:6,izf:6,izm:6,izle:6,plan:10,puan:15,hacim:15,donus:15,trend:15,kirilim:15};ciz()}};
 document.getElementById("ara").oninput=function(){ARA=this.value.trim();ciz()};
