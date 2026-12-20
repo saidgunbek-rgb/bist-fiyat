@@ -30,7 +30,7 @@ details summary{cursor:pointer;font-size:14px;font-weight:600;padding:2px 0}deta
 .in{display:flex;gap:8px;align-items:center;margin:0 0 8px}.in input{flex:1;min-width:0;background:var(--card2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px;font-size:14px}.in small{color:var(--mut);font-size:11.5px}
 .tabs.w{flex-wrap:wrap}.tabs.w button{flex:1 1 30%}
 .bt{font-size:12px;line-height:1.55;color:#cfd3dc;background:#14161d;border-radius:9px;padding:8px 9px;margin-top:6px}.bt b{color:#fff}
-</style></head><body>
+.rws{margin:6px 0 2px}.rw{display:flex;gap:8px;font-size:13px;padding:3px 0}.rw span:first-child{width:20px;text-align:center}.dt{margin:6px 0}.dt summary{color:var(--mut);font-size:12.5px;cursor:pointer}</style></head><body>
 <h1>Yatırımcı Planı</h1>
 <div class="sub" id="sub">BIST 100 hisselerini tarar.</div>
 <div id="yk"><div class="pr"><b id="pb"></b></div><div class="nt" id="pt">Veriler alınıyor…</div></div>
@@ -106,10 +106,10 @@ function ema(P,n){var k=2/(n+1),r=[],e=P[0];for(var i=0;i<P.length;i++){e=i?P[i]
 function fx(p){return tr(p,p<10?3:2)}
 function spark(o){
  var tb=TAB==="plan"?(o.fm==="donus"?"donus":"trend"):TAB;
- var m=o.fonmu?(o.m||(o.m=o.d.map(function(x){return[x[0],x[1],x[1],x[1],x[1],0]}))):o.d,n=m.length,BAR=62,son=n-1,bas=Math.max(0,son-BAR+1),W=326,HP=170,HV=40,sl=son-bas+1,st=(W-8)/sl,bw=Math.max(2.2,st*0.66);
+ var m=o.fonmu?(o.m||(o.m=o.d.map(function(x){return[x[0],x[1],x[1],x[1],x[1],0]}))):o.d,n=m.length,BAR=62,son=n-1,bas=Math.max(0,son-BAR+1),W=326,HP=(TAB==="plan"&&o.pl)?250:170,HV=40,sl=son-bas+1,st=(W-8)/sl,bw=Math.max(2.2,st*0.66);
  if(!o.e20){o.e20=ema(o.P,20);o.e50=ema(o.P,50)}
  var lo=Infinity,hi=-Infinity,vm=0,k;for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3],o.e50[k]);hi=Math.max(hi,m[k][2],o.e50[k]);vm=Math.max(vm,m[k][5]||0)}
- if(tb==="trend"&&o.h55)hi=Math.max(hi,o.h55);var nv=o.fonmu||vm===0;if(nv)HV=0;var pd=(hi-lo)*.06;lo-=pd;hi+=pd;vm=vm||1;
+ if(tb==="trend"&&o.h55&&TAB!=="plan")hi=Math.max(hi,o.h55);if(TAB==="plan"&&o.pl){lo=Math.min(lo,o.pl.stop);hi=Math.max(hi,o.pl.hedef)}var nv=o.fonmu||vm===0;if(nv)HV=0;var pd=(hi-lo)*.06;lo-=pd;hi+=pd;vm=vm||1;
  function y(p){return+(HP-4-(p-lo)/(hi-lo)*(HP-14)).toFixed(1)}function x(q){return+(4+(q-bas)*st+st/2).toFixed(1)}function yv(v){return+(HP+8+HV-v/vm*HV).toFixed(1)}
  var g='',e2='',e5='',ust='',av='',fl='';
  for(k=bas;k<=son;k++){var c=m[k],up=c[4]>=c[1],col=up?"#5aa469":"#e0603f",tp=y(Math.max(c[1],c[4])),bt=y(Math.min(c[1],c[4]));
@@ -120,9 +120,16 @@ function spark(o){
   if(!nv&&k>=20){var s2=0;for(var q=k-20;q<k;q++)s2+=m[q][5]||0;av+=(av?" ":"")+x(k)+","+yv(s2/20)}}
  g+=(o.fonmu?'<polyline points="'+fl+'" fill="none" stroke="#e6e6ee" stroke-width="1.4"/>':'')+'<polyline points="'+e2+'" fill="none" stroke="#facc15" stroke-width="1.1"/><polyline points="'+e5+'" fill="none" stroke="#8b7cf6" stroke-width="1.1"/><polyline points="'+av+'" fill="none" stroke="#e6e6ee" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="3 2"/>';
  function et(t,px,py,col,anc){return'<text x="'+px+'" y="'+py+'" font-size="9.5" fill="'+col+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke" text-anchor="'+(anc||"start")+'">'+t+'</text>'}
- if(tb==="donus"&&o.dip){var di=-1;for(k=bas;k<=son;k++)if(m[k][0]===o.dip)di=k;if(di>=0){var dl=m[di][3];ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(dl)+'" y2="'+y(dl)+'" stroke="#f4c9bd" stroke-dasharray="2 3" stroke-opacity=".7"/><circle cx="'+x(di)+'" cy="'+(y(dl)+7)+'" r="3" fill="#f4c9bd"/>'+et("Dip "+fx(dl),x(di)+(x(di)>W*.7?-6:6),y(dl)+16,"#f4c9bd",x(di)>W*.7?"end":"start")}}
- if(tb==="trend"&&o.h55){ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(o.h55)+'" y2="'+y(o.h55)+'" stroke="#86efac" stroke-dasharray="4 3"/>'+et("55g zirve "+fx(o.h55),W-6,y(o.h55)-4,"#86efac","end")}
+ if(tb==="donus"&&o.dip&&TAB!=="plan"){var di=-1;for(k=bas;k<=son;k++)if(m[k][0]===o.dip)di=k;if(di>=0){var dl=m[di][3];ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(dl)+'" y2="'+y(dl)+'" stroke="#f4c9bd" stroke-dasharray="2 3" stroke-opacity=".7"/><circle cx="'+x(di)+'" cy="'+(y(dl)+7)+'" r="3" fill="#f4c9bd"/>'+et("Dip "+fx(dl),x(di)+(x(di)>W*.7?-6:6),y(dl)+16,"#f4c9bd",x(di)>W*.7?"end":"start")}}
+ if(tb==="trend"&&o.h55&&TAB!=="plan"){ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(o.h55)+'" y2="'+y(o.h55)+'" stroke="#86efac" stroke-dasharray="4 3"/>'+et("55g zirve "+fx(o.h55),W-6,y(o.h55)-4,"#86efac","end")}
  var ls=m[son][4];ust+='<line x1="'+x(son)+'" x2="'+(W-2)+'" y1="'+y(ls)+'" y2="'+y(ls)+'" stroke="#e6e6ee" stroke-width=".7"/>';
+ if(TAB==="plan"&&o.pl){var pl=o.pl;
+  if(pl.ht==="en yakın direnç"&&pl.h2>pl.hedef*1.01){var t2="2. hedef "+fx(pl.h2)+" ("+pc((pl.h2/ls-1)*100,0)+")";
+   if(pl.h2<=hi)ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(pl.h2)+'" y2="'+y(pl.h2)+'" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="2 4"/>'+et(t2,W-6,y(pl.h2)-4,"#4ade80","end");
+   else ust+=et("▲ "+t2,W-6,12,"#4ade80","end")}
+  ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(pl.hedef)+'" y2="'+y(pl.hedef)+'" stroke="#4ade80" stroke-width="1.1" stroke-dasharray="5 3"/>'+et((pl.ht==="en yakın direnç"?"1. hedef ":"Hedef ")+fx(pl.hedef)+" ("+pc(pl.hp,0)+")",W-6,y(pl.hedef)-4,"#4ade80","end");
+  ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(pl.stop)+'" y2="'+y(pl.stop)+'" stroke="#f87171" stroke-width="1.1" stroke-dasharray="5 3"/>'+et("Stop "+fx(pl.stop)+" ("+pc(-pl.rk,0)+")",W-6,y(pl.stop)+12,"#f87171","end");
+  ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(ls)+'" y2="'+y(ls)+'" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="5 3"/>'+et("Giriş "+fx(ls),6,y(ls)+12,"#93c5fd","start")}
  var tk=[0,.33,.66,1].map(function(f){var q=Math.round(bas+f*(son-bas));return'<text x="'+Math.min(W-14,Math.max(14,x(q)))+'" y="'+(HP+HV+22)+'" font-size="8.5" fill="#9a9ab0" text-anchor="middle">'+m[q][0].slice(8,10)+'.'+m[q][0].slice(5,7)+'</text>'}).join("");
  return'<svg class="gr" viewBox="0 0 '+W+' '+(HP+HV+28)+'">'+g+ust+tk+'<text x="6" y="12" font-size="9" fill="#facc15">1 ay ort.</text><text x="58" y="12" font-size="9" fill="#a99cf8">2,5 ay ort.</text>'+(nv?'':'<text x="6" y="'+(HP+18)+'" font-size="8.5" fill="#9a9ab0">Hacim (kesik: 20 gün ort.)</text>')+'</svg>'}
 function ad(o){return o.tur==="maden"?(ADI[o.k]||o.ad):o.ad}
@@ -195,17 +202,36 @@ function temel(o){
  ad("F/K",fk,fk>0&&fk<=15,tr(fk,1));ad("PD/DD",pd,pd<=2.5,tr(pd,1));ad("Net borç/FAVÖK",nb,nb<=3,tr(nb,1));
  return n?{n:n,ok:ok,r:ok/n,ch:it.join(""),dn:KAR.stocks[o.k].donem}:null}
 function lotSatir(o){
- var p=o.pl,riskTL=TUT*RK/100,poz=Math.min(riskTL/(p.rk/100),TUT*0.2),capli=riskTL/(p.rk/100)>TUT*0.2;
- var tx=o.tur==="hisse"?Math.floor(poz/o.son)+" lot (≈ "+tr(poz,0)+" TL)":"≈ "+tr(poz,0)+" TL";
- return'<div class="nt">💰 <b>'+tr(TUT,0)+' TL</b> için %'+RK+' risk ('+tr(riskTL,0)+' TL) ile en fazla <b>'+tx+'</b> · portföyün %'+tr(poz/TUT*100,0)+'’i'+(capli?' (tek pozisyon üst sınırı %20)':"")+'</div>'}
+ var p=o.pl,riskTL=TUT*RK/100,poz=Math.min(riskTL/(p.rk/100),TUT*0.2);
+ var tx=o.tur==="hisse"?Math.floor(poz/o.son)+" lot · ":"";
+ return'<div class="nt" style="margin:4px 0">💰 <b>'+tx+'≈ '+tr(poz,0)+' TL</b> · portföyün %'+tr(poz/TUT*100,0)+'’i (risk %'+RK+')</div>'}
+function btOz(o){
+ if(!BTS)return null;var x=BTS.R[o.tur+"|"+o.fm],b=BTS.BL[o.tur];if(!x||!b)return null;
+ var a2=ist(x.r2.length?x.r2:x.r1),b2=ist(b.r2.length?b.r2:b.r1),sd=[];x.r2.forEach(function(v,q){if(x.t2[q]>="2024-01-01")sd.push(v)});var si=ist(sd);
+ return{n:x.r1.length,dv:a2&&b2?a2.med-b2.med:null,rd:sonFark(x,b),sm:si&&si.n>=15?si.med:null}}
+function rw(ic,tx){return'<div class="rw"><span>'+ic+'</span><span>'+tx+'</span></div>'}
 function plkart(o){
- var p=o.pl,t=o.te,fa={donus:"🔄 Dönüş",kirilim:"🎯 Kırılıma yakın",trend:"📈 Yükselen trend"}[o.fm];
+ var p=o.pl,iki=p.ht==="en yakın direnç"&&p.h2>p.hedef*1.01,t=o.te,fa={donus:"🔄 Dönüş",kirilim:"🎯 Kırılıma yakın",trend:"📈 Yükselen trend"}[o.fm],R="";
+ if(o.fm==="trend")R+=rw("✅","Trend devam ediyor · 20 günde "+pc(o.g20,0));
+ else if(o.fm==="kirilim")R+=rw("⏳","Kırılım henüz gelmedi · zirveye %"+tr(-o.yz,1)+" kaldı");
+ else{R+=rw("✅","Dönüş başladı · dipten "+pc(o.up,0));if(o.tur==="hisse")R+=o.up<15?rw("⚠️","Dibe yakın · geri test riski yüksek (geçmişte %36'sı dibin altına indi)"):rw("✅","Dipten uzaklaştı · geçmişte "+(o.up<25?"%64":"%80")+"'ü dibi test etmedi");R+=rw("⏳",o.drp!=null?"Dirence %"+tr(o.drp,1)+" kaldı":"Üstünde direnç yok")}
+ var z=btOz(o);
+ if(!BTS)R+=rw("⏳","Geçmiş doğrulama hesaplanıyor");
+ else if(z){var az=z.n<15?" (az veri)":"";
+  if(z.dv==null){}else if(z.dv>3&&z.rd!=null&&z.rd<=1)R+=rw("➖","Geçmişte avantaj var, son dönemde yok"+az);
+  else if(z.dv>3)R+=rw("✅","Geçmişte kıyasa göre avantajlı"+az);
+  else if(z.dv<-3)R+=rw("⚠️","Geçmişte kıyasın gerisinde"+az);
+  else R+=rw("➖","Geçmişte belirgin avantaj yok"+az);
+  if(z.sm!=null)R+=rw(z.sm>=36?"✅":"⚠️",z.sm>=36?"Son dönem getirisi faizi geçti":"Son dönem getirisi faizin altında ("+pc(z.sm,0)+" · faiz %36)")}
+ R+=rw(p.rr>=1.5?"✅":"⚠️",(iki?"1. hedefte ":"")+"risk/ödül "+tr(p.rr,1)+(p.rr<1.5?" · düşük":""));
+ if(iki)R+=rw("🎯","2. hedef "+pf(p.h2)+" ("+pc((p.h2/o.son-1)*100,0)+") · risk/ödül 2,0");
+ if(t)R+=rw(t.r>=0.6?"✅":"⚠️","Temel "+t.ok+"/"+t.n);
+ else if(o.tur==="hisse")R+=rw("➖","Temel veri yok");
  return'<div class="card"><div class="ch"><div><div class="tk">'+esc(o.k)+'</div><div class="ad">'+esc(ad(o))+'</div></div><div class="rt"><div class="fy">'+pf(o.son)+'</div><div class="dg '+(o.g1>=0?"pos":"neg")+'">'+pc(o.g1,2)+'</div></div></div>'+
  '<div style="margin-top:6px"><span class="bd">'+fa+'</span> <span class="nt">'+o.sk+' / '+o.mx+' ✓ · '+turE(o)+(o.spek?' · ⚠️ çok oynak':"")+'</span></div>'+spark(o)+
- '<div class="pg"><div><small>Giriş</small><b>'+pf(o.son)+'</b></div><div><small>Stop</small><b class="neg">'+pf(p.stop)+'</b><small>'+pc(-p.rk,1)+'</small></div><div><small>Hedef</small><b class="pos">'+pf(p.hedef)+'</b><small>'+pc(p.hp,1)+'</small></div><div><small>Risk/Ödül</small><b'+(p.rr<1.5?' style="color:var(--y)"':"")+'>'+tr(p.rr,1)+'</b></div></div>'+
- '<div class="nt" style="margin:0 0 4px">Hedef: '+p.ht+(p.ht==="en yakın direnç"?' · 2R hedefi '+pf(p.h2)+' ('+pc((p.h2/o.son-1)*100,0)+')':"")+(o.fm==="donus"?' · Stop: dibin %3 altı':' · Stop: girişin %20 altı (geniş)')+(p.rr<1.5?' · <span style="color:var(--y)">risk/ödül düşük</span>':"")+'</div>'+
- lotSatir(o)+btSatir(o)+
- (t?'<div class="chp"><i class="b">Temel '+t.ok+'/'+t.n+'</i>'+t.ch+'</div><div class="nt">Temel veri dönemi '+esc(t.dn)+'</div>':(o.tur==="hisse"?'<div class="nt">Temel veri bulunamadı.</div>':'<div class="nt">Fon/altın-gümüşte temel analiz uygulanmaz; yalnız teknik görünüm.</div>'))+
+ '<div class="pg"><div><small>Giriş</small><b>'+pf(o.son)+'</b></div><div><small>Stop</small><b class="neg">'+pf(p.stop)+'</b><small>'+pc(-p.rk,1)+'</small></div><div><small>'+(iki?'1. hedef':'Hedef')+'</small><b class="pos">'+pf(p.hedef)+'</b><small>'+pc(p.hp,1)+'</small></div><div><small>Risk/Ödül</small><b'+(p.rr<1.5?' style="color:var(--y)"':"")+'>'+tr(p.rr,1)+'</b></div></div>'+
+ '<div class="rws">'+R+'</div>'+lotSatir(o)+
+ '<details class="dt"><summary>Ayrıntı</summary>'+btSatir(o)+(o.fm==="donus"&&o.tur==="hisse"?'<div class="nt"><b>Dibin altına inenler (geçmiş):</b><br>dipten +%7-15 → %36<br>+%15-25 → %17<br>+%25 üstü → %14<br>Dibe yakınken dönüş henüz kanıtlanmamıştır.</div>':"")+(t?'<div class="chp">'+t.ch+'</div><div class="nt">Temel veri dönemi '+esc(t.dn)+'</div>':"")+'<div class="nt">Hedef: '+p.ht+(p.ht==="en yakın direnç"?' · 2R hedefi '+pf(p.h2)+' ('+pc((p.h2/o.son-1)*100,0)+')':"")+(o.fm==="donus"?' · Stop: dibin %3 altı':' · Stop: girişin %20 altı')+'</div></details>'+
  '<div class="act"><button data-k="'+esc(o.k)+'" data-t="'+o.tur+'">📈 Grafik</button></div></div>'}
 function ciz(){
  var F=U.filter(function(o){return FLT==="all"||o.tur===FLT}),h="",ds=U.length;
@@ -215,7 +241,7 @@ function ciz(){
   if(TG)C=C.filter(function(o){return o.te&&o.te.r>=0.6});
   C.forEach(function(o){o.ed=edge(o)});C.sort(function(a,b){return (a.spek-b.spek)||(b.ed>3?1:b.ed<-3?-1:0)-(a.ed>3?1:a.ed<-3?-1:0)||((b.pl.rr>=1.5)-(a.pl.rr>=1.5))||(b.sk-a.sk)||((b.te?b.te.r:-1)-(a.te?a.te.r:-1))||(b.pl.rr-a.pl.rr)});
   var ins='<div class="in"><input id="tut" type="number" inputmode="numeric" value="'+TUT+'"><small>TL yatırım</small></div><div class="tabs" id="rk">'+[1,2,3].map(function(r){return'<button data-rk="'+r+'"'+(RK===r?' class="on"':'')+'>%'+r+' risk</button>'}).join("")+'<button data-tg="1"'+(TG?' class="on"':'')+'>Temeli güçlü</button></div>';
-  h=fbar+ins+'<div class="nt" style="margin:0 0 8px">Teknik formasyonu olan adaylar; her birinde giriş, stop, hedef, risk/ödül, pozisyon büyüklüğü, geçmiş doğrulama ve temel veriler. "Temeli güçlü": temel ölçütlerin en az %60’ı ✅ olan hisseler.</div><details class="nt" style="margin:0 0 8px"><summary>Stoplar neden geniş?</summary>Testte dar stoplar (%8–15, ATR×2–3, 50 günlük ortalama) BIST’te normal dalgalanmada sık tetiklendi (%50–67), çıkanların yarısından fazlası sonra girişin üstüne çıktı ve getiriyi düşürdü. Bu yüzden trend/kırılımda stop girişin %20 altı, dönüşte dibin %3 altı. Stopsuz sonuç bugünkü BIST 100 üyeleriyle hesaplandığı için iyimser; stop yine de zarar sınırlama aracı. Pozisyon büyüklüğü bu geniş stopa göre küçülür.</details><details class="nt" style="margin:0 0 8px"><summary>Ne zaman çıkmalı? (geçmiş test)</summary>250 gün içinde farklı çıkış kuralları denendi (stop ile birlikte): 50/100/200 günlük ortalama altında kapanışta çık, zirveden %20-30 geri çekilince çık, sabit %20-50 hedefte sat, 2R-3R hedefte sat. Hepsi ortalama getiriyi düşürdü: yükselen trendde ortalama 250 gün getirisi stop + bekle ile +%43, ortalama altı çıkışlarla +%10 ile +%29, sabit hedefle +%9 ile +%20 oldu. Kazançların büyük kısmı az sayıda büyük yükselişten geliyor; erken çıkış bunları kaçırıyor. Bu yüzden panel aktif çıkış kuralı önermiyor: geniş stop + planlı vade (≥ 1 yıl). Hedef seviyesi, kısmi kâr almak istersen referans noktasıdır. Not: sonuçlar bugünkü BIST 100 üyeleriyle hesaplandığı için bekle-tut tarafı iyimserdir.</details>'+liste("plan",C.map(plkart),"Şu an bu filtreyle aday yok.")}
+  h=fbar+ins+'<details class="nt" style="margin:0 0 8px"><summary>ℹ️ Nasıl okunur?</summary><div class="rws">'+rw("✅","Koşul sağlanıyor / olumlu")+rw("⏳","Henüz gerçekleşmedi, izleniyor")+rw("➖","Nötr / fark yok")+rw("⚠️","Dikkat")+'</div><div style="margin-top:6px">Stoplar geniş: dar stoplar BIST’te normal dalgalanmada sık tetiklendi ve getiriyi düşürdü. Aktif çıkış kuralları (ortalama altı, geri çekilme, sabit hedef) ortalama getiriyi düşürdü; panel geniş stop + en az 1 yıl vade öneriyor. Geçmiş sonuçlar bugünkü BIST 100 üyeleriyle hesaplandığı için iyimserdir ve geleceği garanti etmez.</div></details>'+liste("plan",C.map(plkart),"Şu an bu filtreyle aday yok.")}
  else if(TAB==="puan"){
   var S=F.filter(function(o){return o.sk!=null}),cnt={};[1,2,3,4].forEach(function(m){cnt[m]=S.filter(function(o){return o.sk>=m}).length});
   var fb='<div class="tabs" id="mn">';[1,2,3,4].forEach(function(m){fb+='<button data-mn="'+m+'"'+(MIN===m?' class="on"':'')+'>'+m+'+ ✓ ('+cnt[m]+')</button>'});fb+='</div>';
