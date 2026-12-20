@@ -1427,6 +1427,21 @@ function gzYaz(){try{var ta=document.getElementById("ta");if(!ta||/[?&](sade|em)
  var h=gzP(ok,t),o=document.getElementById("gzb");if(!o){o=document.createElement("div");o.id="gzb";ta.parentNode.insertBefore(o,ta.nextSibling)}if(o.__h!==h){o.innerHTML=h;o.__h=h}}catch(e){}}
 setInterval(gzYaz,3000);
 
+(function(){
+/* Geri tusu sayfa ici adimlari tek tek geri alir (hisse, donem, mum, gosterge, formasyon, liste suzgeci, TL/USD) */
+if(top!==self||/[?&](sade|panel|em|frame)=/.test(location.search))return;
+if(typeof sec!=="function"||typeof ACIK==="undefined")return;
+function al(){return{s:SEC,pb:PB,d:DON,m:MUM,a:JSON.parse(JSON.stringify(ACIK)),h:(typeof HL!=="undefined")?JSON.parse(JSON.stringify(HL)):null,f:(typeof PHA!=="undefined")?JSON.parse(JSON.stringify(PHA)):null}}
+function ayni(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function it(){try{var a=history.state,b=al(),i=(a&&a.nv)?a.i:0;if(a&&a.nv&&ayni(a.nv,b))return;history.pushState({nv:b,i:i+1},"")}catch(x){}}
+function uygula(t){try{var degisti=t.s!==SEC||t.pb!==PB;Object.keys(ACIK).forEach(function(k){if(t.a&&k in t.a)ACIK[k]=t.a[k]});DON=t.d;MUM=t.m;if(t.h&&typeof HL!=="undefined")Object.keys(t.h).forEach(function(k){HL[k]=t.h[k]});if(t.f&&typeof PHA!=="undefined"){Object.keys(PHA).forEach(function(k){delete PHA[k]});Object.keys(t.f).forEach(function(k){PHA[k]=t.f[k]})}PB=t.pb;
+ if(degisti)sec(t.s);if(typeof grafikVeri==="function")grafikVeri(true);if(typeof butonlar==="function")butonlar();if(typeof ciz==="function")ciz();if(typeof phCiz==="function")phCiz();if(HISMOD&&typeof hisListe==="function")hisListe()}catch(x){}}
+window.addEventListener("popstate",function(e){var d=e.state;if(d&&d.nv)uygula(d.nv)});
+function tetik(){setTimeout(it,90);setTimeout(it,700)}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("button,[data-hr],.tey-r"))tetik()});
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="tsec")tetik()});
+setTimeout(function(){try{history.replaceState({nv:al(),i:0},"")}catch(x){}},1500);
+})();
 })();
 </script><script>(function(){try{var q=location.search,L;if(/[?&]k=altin/.test(q))return;
 L=null;
