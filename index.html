@@ -191,7 +191,7 @@ h1{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!i
 </style></head>
 <body>
 <main>
-<div class="sbar" id="sbar"><button id="sgeri">‹ Geri</button><b id="sbad"></b></div>
+<div class="sbar" id="sbar"><button id="sgeri">‹ Geri</button><b id="sbad"></b><button id="sana" style="display:none;margin-left:auto">🏠 Panel</button></div>
 <h1>GNBK YATIRIM</h1>
 
 <div class="ast na" id="ast">Otomatik fiyat güncellemesi kontrol ediliyor…</div>
@@ -866,7 +866,7 @@ function ac(k,geriden){setTimeout(function(){try{window.__arSigdir&&window.__arS
   Array.prototype.forEach.call(tb.querySelectorAll("button"),function(b){b.className=b.getAttribute("data-s")===k?"on":"";});
   main.classList.toggle("sekacik",!!k);
   if(bos)bos.style.display=k?"none":"";
-  sbar.style.display=k?"flex":"none";
+  sbar.style.display=k?"flex":"none";document.getElementById("sana").style.display=k==="plan"?"":"none";
   if(k){var tbb=tb.querySelector('button[data-s="'+k+'"]');document.getElementById("sbad").textContent=tbb?tbb.textContent:(k==="dip"?"📍 Dip Bölgesi":"");}
   (ACIK[k]||[]).forEach(function(id){var d=document.getElementById(id);if(d&&!d.open)d.open=true;});
   if(k==="arac"&&window.__panelYukle)window.__panelYukle();
@@ -878,6 +878,7 @@ function ac(k,geriden){setTimeout(function(){try{window.__arSigdir&&window.__arS
 var APPN=document.documentElement.getAttribute("data-app")||"",APP=APPN==="araclar",APPK="arac";
 function kapat(){if(APP||!SEC)return;if(history.state&&history.state.sk){history.back();}else{ac(null,true);try{history.replaceState(null,"",location.pathname);}catch(e){}}}
 document.getElementById("sgeri").onclick=kapat;
+document.getElementById("sana").onclick=function(){var n=1;try{var s=document.getElementById("fdfr").contentWindow.history.state;n+=(s&&s.idx)||0}catch(e){}var g=document.getElementById("gpov");if(g&&g.classList.contains("ac"))n++;if(SEC!=="plan")return;try{history.go(-n)}catch(e){}setTimeout(function(){if(SEC){ac(null,true);try{history.replaceState(null,"",location.pathname)}catch(e){}}},700)};
 window.addEventListener("popstate",function(e){if(APP){if(!SEC)ac(APPK,true);return;}if(SEC&&!(e.state&&e.state.sk))ac(null,true);else if(!SEC&&e.state&&e.state.sk)ac(e.state.sk,true);});
 Array.prototype.forEach.call(tb.querySelectorAll("button"),function(b){b.onclick=function(){ac(b.getAttribute("data-s"));};});
 window.__sekme=function(k){ac(k);};
