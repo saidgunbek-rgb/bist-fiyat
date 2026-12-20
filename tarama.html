@@ -109,7 +109,7 @@ function spark(o){
  var m=o.fonmu?(o.m||(o.m=o.d.map(function(x){return[x[0],x[1],x[1],x[1],x[1],0]}))):o.d,n=m.length,BAR=62,son=n-1,bas=Math.max(0,son-BAR+1),W=326,HP=(TAB==="plan"&&o.pl)?250:170,HV=40,sl=son-bas+1,st=(W-8)/sl,bw=Math.max(2.2,st*0.66);
  if(!o.e20){o.e20=ema(o.P,20);o.e50=ema(o.P,50)}
  var lo=Infinity,hi=-Infinity,vm=0,k;for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3],o.e50[k]);hi=Math.max(hi,m[k][2],o.e50[k]);vm=Math.max(vm,m[k][5]||0)}
- if(tb==="trend"&&o.h55&&TAB!=="plan")hi=Math.max(hi,o.h55);if(TAB==="plan"&&o.pl){lo=Math.min(lo,o.pl.stop);hi=Math.max(hi,o.pl.hedef)}var nv=o.fonmu||vm===0;if(nv)HV=0;var pd=(hi-lo)*.06;lo-=pd;hi+=pd;vm=vm||1;
+ if(tb==="trend"&&o.h55&&TAB!=="plan")hi=Math.max(hi,o.h55);var PS=0,PH=0;if(TAB==="plan"&&o.pl){var cr=hi-lo;PS=o.pl.stop<lo-.7*cr;PH=o.pl.hedef>hi+.7*cr;lo=Math.min(lo,Math.max(o.pl.stop,lo-.7*cr));hi=Math.max(hi,Math.min(o.pl.hedef,hi+.7*cr))}var nv=o.fonmu||vm===0;if(nv)HV=0;var pd=(hi-lo)*.06;lo-=pd;hi+=pd;vm=vm||1;
  function y(p){return+(HP-4-(p-lo)/(hi-lo)*(HP-14)).toFixed(1)}function x(q){return+(4+(q-bas)*st+st/2).toFixed(1)}function yv(v){return+(HP+8+HV-v/vm*HV).toFixed(1)}
  var g='',e2='',e5='',ust='',av='',fl='';
  for(k=bas;k<=son;k++){var c=m[k],up=c[4]>=c[1],col=up?"#5aa469":"#e0603f",tp=y(Math.max(c[1],c[4])),bt=y(Math.min(c[1],c[4]));
@@ -127,8 +127,12 @@ function spark(o){
   if(pl.ht==="en yakın direnç"&&pl.h2>pl.hedef*1.01){var t2="2. hedef "+fx(pl.h2)+" ("+pc((pl.h2/ls-1)*100,0)+")";
    if(pl.h2<=hi)ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(pl.h2)+'" y2="'+y(pl.h2)+'" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="2 4"/>'+et(t2,W-6,y(pl.h2)-4,"#4ade80","end");
    else ust+=et("▲ "+t2,W-6,12,"#4ade80","end")}
-  ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(pl.hedef)+'" y2="'+y(pl.hedef)+'" stroke="#4ade80" stroke-width="1.1" stroke-dasharray="5 3"/>'+et((pl.ht==="en yakın direnç"?"1. hedef ":"Hedef ")+fx(pl.hedef)+" ("+pc(pl.hp,0)+")",W-6,y(pl.hedef)-4,"#4ade80","end");
-  ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(pl.stop)+'" y2="'+y(pl.stop)+'" stroke="#f87171" stroke-width="1.1" stroke-dasharray="5 3"/>'+et("Stop "+fx(pl.stop)+" ("+pc(-pl.rk,0)+")",W-6,y(pl.stop)+12,"#f87171","end");
+  var hl2=(pl.ht==="en yakın direnç"?"1. hedef ":"Hedef ")+fx(pl.hedef)+" ("+pc(pl.hp,0)+")";
+  if(PH)ust+=et("▲ "+hl2,W-6,(pl.h2>hi&&pl.ht==="en yakın direnç"&&pl.h2>pl.hedef*1.01)?24:12,"#4ade80","end");
+  else ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(pl.hedef)+'" y2="'+y(pl.hedef)+'" stroke="#4ade80" stroke-width="1.1" stroke-dasharray="5 3"/>'+et(hl2,W-6,y(pl.hedef)-4,"#4ade80","end");
+  var sl2="Stop "+fx(pl.stop)+" ("+pc(-pl.rk,0)+")";
+  if(PS)ust+=et("▼ "+sl2,W-6,HP-8,"#f87171","end");
+  else ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(pl.stop)+'" y2="'+y(pl.stop)+'" stroke="#f87171" stroke-width="1.1" stroke-dasharray="5 3"/>'+et(sl2,W-6,y(pl.stop)+12,"#f87171","end");
   ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(ls)+'" y2="'+y(ls)+'" stroke="#93c5fd" stroke-width="1.1" stroke-dasharray="5 3"/>'+et("Giriş "+fx(ls),6,y(ls)+12,"#93c5fd","start")}
  var tk=[0,.33,.66,1].map(function(f){var q=Math.round(bas+f*(son-bas));return'<text x="'+Math.min(W-14,Math.max(14,x(q)))+'" y="'+(HP+HV+22)+'" font-size="8.5" fill="#9a9ab0" text-anchor="middle">'+m[q][0].slice(8,10)+'.'+m[q][0].slice(5,7)+'</text>'}).join("");
  return'<svg class="gr" viewBox="0 0 '+W+' '+(HP+HV+28)+'">'+g+ust+tk+'<text x="6" y="12" font-size="9" fill="#facc15">1 ay ort.</text><text x="58" y="12" font-size="9" fill="#a99cf8">2,5 ay ort.</text>'+(nv?'':'<text x="6" y="'+(HP+18)+'" font-size="8.5" fill="#9a9ab0">Hacim (kesik: 20 gün ort.)</text>')+'</svg>'}
