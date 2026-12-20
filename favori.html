@@ -218,7 +218,7 @@ function ciz(){var a=favOku(),h="";
  else a.forEach(function(f){h+=satir(f)});
  $("liste").innerHTML=h;
  var hv=a.some(function(f){return f.t==="h"}),ek=[];
- $("nt").innerHTML='Hisselerde piyasa açıkken fiyat canlıdır (yaklaşık 15 dk gecikmeli, satırda saat yazar); değişim dünkü kapanışa göredir. Piyasa kapalıyken son kapanış gösterilir (tarih satırda yazar). Gram altın/gümüşte fiyat Enpara alış fiyatıdır, değişim piyasa serisinden gelir. Dönüş durumu (Dönüş sayfasındaki üç aşama) yalnızca hisselerde, kapanış verisiyle hesaplanır; fonlarda ve altında hacim/mum verisi olmadığı için uygulanmaz. Favorilerin bu cihazda saklanır.';
+ $("nt").innerHTML='<details style="margin:6px 0"><summary style="cursor:pointer;color:#9aa0b8;font-size:13px;padding:4px 0">ℹ️ Notlar ve açıklamalar (dokun: aç)</summary><div style="margin-top:6px">Hisselerde piyasa açıkken fiyat canlıdır (yaklaşık 15 dk gecikmeli, satırda saat yazar); değişim dünkü kapanışa göredir. Piyasa kapalıyken son kapanış gösterilir (tarih satırda yazar). Gram altın/gümüşte fiyat Enpara alış fiyatıdır, değişim piyasa serisinden gelir. Dönüş durumu (Dönüş sayfasındaki üç aşama) yalnızca hisselerde, kapanış verisiyle hesaplanır; fonlarda ve altında hacim/mum verisi olmadığı için uygulanmaz. Favorilerin bu cihazda saklanır.</div></details>';
  sonucCiz();boyla()}
 /* ---- ekle paneli ---- */
 var TIP="h";
