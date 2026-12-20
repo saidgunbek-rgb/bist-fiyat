@@ -414,9 +414,12 @@ function ciz(){
  boyla()}
 function durum(o){return o.donus?'<i class="o">dönüşte</i>':o.kirilim?'<i class="o">kırılıma yakın</i>':o.trend?'<i class="o">yükselen trend</i>':(o.P[o.L-1]<o.s50?'<i class="w">50g ort. altında</i>':"")}
 function tur(k,v){var n=(v.ad||"").toUpperCase();return n}
-document.getElementById("tb").onclick=function(e){var b=e.target.closest("button[data-g]");if(!b)return;var g=b.getAttribute("data-g");TAB=SUB[g];ciz()};
-document.getElementById("sbw").onclick=function(e){var kb=e.target.closest("button[data-kr]");if(kb){var a=DK[kb.getAttribute("data-kr")];a.on=a.on?0:1;LIM.dest=10;ciz();return}var ob=e.target.closest("button[data-ko]");if(ob){var id=ob.getAttribute("data-ko"),kk=KURAL.filter(function(z){return z.id===id})[0],ix=kk.opt.indexOf(DK[id].v);DK[id].v=kk.opt[(ix+1)%kk.opt.length];LIM.dest=10;ciz();return}var b=e.target.closest("button[data-st]");if(!b)return;TAB=b.getAttribute("data-st");SUB[grp()]=TAB;ciz()};
-document.getElementById("fbw").onclick=function(e){var fb2=e.target.closest("button[data-f]");if(fb2){FLT=fb2.getAttribute("data-f");LIM={dest:10,sira:6,uzh:6,uzf:6,uzm:6,izh:6,izf:6,izm:6,izle:6,plan:10,puan:15,hacim:15,donus:15,trend:15,kirilim:15};ciz()}};
+function navDurum(){return{tp:1,TAB:TAB,SK:{takip:SUB.takip,destek:SUB.destek},FLT:FLT}}
+function navIt(){try{var a=history.state,b=navDurum();if(a&&a.tp&&a.TAB===b.TAB&&a.FLT===b.FLT&&a.SK.takip===b.SK.takip&&a.SK.destek===b.SK.destek)return;history.pushState(b,"")}catch(x){}}
+window.addEventListener("popstate",function(e){var d=e.state;if(!d||!d.tp)return;TAB=d.TAB;SUB.takip=d.SK.takip;SUB.destek=d.SK.destek;FLT=d.FLT;ciz()});
+document.getElementById("tb").onclick=function(e){var b=e.target.closest("button[data-g]");if(!b)return;var g=b.getAttribute("data-g");TAB=SUB[g];ciz();navIt()};
+document.getElementById("sbw").onclick=function(e){var kb=e.target.closest("button[data-kr]");if(kb){var a=DK[kb.getAttribute("data-kr")];a.on=a.on?0:1;LIM.dest=10;ciz();return}var ob=e.target.closest("button[data-ko]");if(ob){var id=ob.getAttribute("data-ko"),kk=KURAL.filter(function(z){return z.id===id})[0],ix=kk.opt.indexOf(DK[id].v);DK[id].v=kk.opt[(ix+1)%kk.opt.length];LIM.dest=10;ciz();return}var b=e.target.closest("button[data-st]");if(!b)return;TAB=b.getAttribute("data-st");SUB[grp()]=TAB;ciz();navIt()};
+document.getElementById("fbw").onclick=function(e){var fb2=e.target.closest("button[data-f]");if(fb2){FLT=fb2.getAttribute("data-f");LIM={dest:10,sira:6,uzh:6,uzf:6,uzm:6,izh:6,izf:6,izm:6,izle:6,plan:10,puan:15,hacim:15,donus:15,trend:15,kirilim:15};ciz();navIt()}};
 document.getElementById("ara").oninput=function(){ARA=this.value.trim();ciz()};
 
 document.getElementById("ls").onchange=function(e){if(e.target.id==="tut"){var v=+e.target.value;if(v>0){TUT=v;try{localStorage.setItem("gp_tut",v)}catch(x){}}ciz()}};
@@ -451,5 +454,5 @@ Promise.all([guv(J("bist100.json",1)),guv(J("altin.json",1)),guv(J("fon-analiz.j
   lv=window.__lv||"";
   U.forEach(function(o){analiz(o)});skorla();LIVE=lv;setTimeout(function(){btHesap(function(){ciz()})},50);
   subYaz();
-  ilerle(7,TOP);document.getElementById("yk").style.display="none";ciz()})}).catch(function(){document.getElementById("pt").textContent="Tarama sırasında bir sorun oldu. Birazdan tekrar deneyin.";boyla()});
+  ilerle(7,TOP);document.getElementById("yk").style.display="none";ciz();try{history.replaceState(navDurum(),"")}catch(x){}})}).catch(function(){document.getElementById("pt").textContent="Tarama sırasında bir sorun oldu. Birazdan tekrar deneyin.";boyla()});
 </script></body></html>
