@@ -12,38 +12,21 @@
    "2026-12-16": true,
    "2026-12-17": true,
    "2026-12-18": true,
-   "2026-12-21": true
+   "2026-12-21": false
   },
   "kaynaklar": [
-   "yahoo",
    "borsapy"
   ],
-  "teyit": true
+  "teyit": false
  },
  "deneme": {
-  "fiyat|2026-12-18": {
-   "n": 2,
-   "son": "2026-12-19T02:06"
-  },
   "fiyat|2026-12-21": {
-   "n": 1,
-   "son": "2026-12-21T19:08"
-  },
-  "fon|2026-12-18": {
-   "n": 1,
-   "son": "2026-12-18T21:07"
+   "n": 2,
+   "son": "2026-12-22T00:52"
   },
   "fon|2026-12-21": {
    "n": 1,
    "son": "2026-12-21T21:07"
-  },
-  "kap|2026-12-18 18": {
-   "n": 1,
-   "son": "2026-12-18T19:57"
-  },
-  "kap|2026-12-18 20": {
-   "n": 0,
-   "son": null
   },
   "kap|2026-12-21 18": {
    "n": 0,
@@ -53,17 +36,9 @@
    "n": 1,
    "son": "2026-12-21T21:37"
   },
-  "karne|2026-12-18": {
-   "n": 7,
-   "son": "2026-12-20T18:27"
-  },
   "karne|2026-12-21": {
    "n": 4,
    "son": "2026-12-21T21:07"
-  },
-  "kutuphane|2026-12-18": {
-   "n": 1,
-   "son": "2026-12-18T19:37"
   },
   "kutuphane|2026-12-21": {
    "n": 1,
@@ -72,16 +47,16 @@
  },
  "enf": {
   "k": "borsapy:latest",
-  "t": "2026-12-21",
+  "t": "2026-12-22",
   "y": 30.08
  },
  "islem_gunu": "2026-12-21",
  "kaynaklar": {
   "fiyat": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 2,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "BIST 100 kapanışı iki kaynakla teyit edilemedi",
    "saat": "2026-12-21T16:08:37Z",
    "veri": "2026-12-21"
   },
@@ -98,14 +73,14 @@
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-12-21 21:38",
-   "veri": "2026-12-21 21:38"
+   "saat": "2026-12-22 00:43",
+   "veri": "2026-12-22 00:43"
   },
   "karne": {
    "deneme": 4,
-   "durum": "basarisiz",
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "THYAO bazı bölümler önceki günden, FROTO bazı bölümler önceki günden, SASA fiyatı uyuşmuyor",
+   "not": "THYAO bazı bölümler önceki günden, FROTO bazı bölümler önceki günden",
    "saat": "2026-12-21T18:13:37Z",
    "veri": "2026-12-21"
   },
@@ -118,5 +93,5 @@
    "veri": "2026-12-21"
   }
  },
- "kontrolAt": "2026-12-21T19:07:44Z"
+ "kontrolAt": "2026-12-21T21:52:21Z"
 }
