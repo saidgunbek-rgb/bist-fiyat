@@ -74,7 +74,7 @@ function canliAl(keys){
  return Promise.all(P)}
 /* ---- ortak hesap ---- */
 function subYaz(){var t="";U.forEach(function(o){if(o.t>t)t=o.t});document.getElementById("sub").textContent="BIST 100 hisseleri + "+U.filter(function(o){return o.tur==="fon"}).length+" fon + gram altın/gümüş · veri "+t.split("-").reverse().join(".")+(LIVE?" · canlı "+LIVE:"")}
-function canliYenile(){if(document.hidden||!KEYS.length||!U.length||!acikMi())return;var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))return;if(document.querySelector("#ls details[open]:not(.uyr)"))return;canliAl(KEYS).then(function(){U.forEach(function(o){if(o.tur==="fon")return;var c=CAN[o.k];if(c)mumEkle(o,c)});U.forEach(function(o){analiz(o)});skorla();LIVE=window.__lv||"";subYaz();ciz()})}
+function canliYenile(){if(document.hidden||!KEYS.length||!U.length||!acikMi())return;var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))return;if(document.querySelector("#ls details[open]:not(.uyr)"))return;canliAl(KEYS).then(function(){U.forEach(function(o){if(o.tur==="fon")return;var c=CAN[o.k];if(c)mumEkle(o,c)});if(AL){alarmGonder();return}U.forEach(function(o){analiz(o)});skorla();LIVE=window.__lv||"";subYaz();ciz()})}
 setInterval(canliYenile,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)canliYenile()});
 function acikMi(){try{var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Istanbul",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var d=(+o.hour)*60+(+o.minute);return o.weekday!=="Sat"&&o.weekday!=="Sun"&&d>=590&&d<=1090}catch(e){return false}}
 function sma(P,m){if(P.length<m)return null;var s=0;for(var i=P.length-m;i<P.length;i++)s+=P[i];return s/m}
@@ -479,6 +479,7 @@ Promise.all([guv(J("bist100.json",1)),guv(J("altin.json",1)),guv(J("fon-analiz.j
  KEYS=keys;return canliAl(keys).then(function(){
   var lv="";U.forEach(function(o){if(o.tur==="fon")return;var c=CAN[o.k];if(c)mumEkle(o,c)});
   lv=window.__lv||"";
+  if(AL){alarmGonder();return}
   U.forEach(function(o){analiz(o)});skorla();LIVE=lv;setTimeout(function(){btHesap(function(){ciz()})},50);
   subYaz();
   ilerle(7,TOP);document.getElementById("yk").style.display="none";ciz();if(AL)alarmGonder();try{history.replaceState(navDurum(0),"")}catch(x){}})}).catch(function(){document.getElementById("pt").textContent="Tarama sırasında bir sorun oldu. Birazdan tekrar deneyin.";boyla()});
