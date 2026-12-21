@@ -423,7 +423,7 @@ function adimHesap(o){var x=o.tur==="hisse"?dsHesap(o):genDip(o);if(!x)return nu
  R.c.push({a:2,ok:a2,v:String(x.ep)});
  R.c.push({a:3,ok:o.yz>=-AY.dir,v:(o.yz>=0?"+":"")+tr(o.yz,1)});
  if(H)R.c.push({a:4,ok:o.vk>=AY.hac,v:(o.kismi?"~":"")+tr(o.vk||0,1)});
- var nw=(w.wt?1:0)+(w.st?1:0)+(w.s7?1:0);R.c.push({a:5,ok:!!(w.wt&&(w.st||w.s7)),v:nw+"/3"});
+ var nw=(w.wt?1:0)+(w.st?1:0)+(w.s7?1:0);R.nw=nw;R.c.push({a:5,ok:!!(w.wt&&(w.st||w.s7)),v:nw+"/3"});
  if(H){var k=KAR&&KAR.stocks&&KAR.stocks[o.k],dg=k&&k.deger||{},fx=dg.fk||{},px=dg.pddd||{},p0=k&&k.ham&&k.ham.fiyat,rr=p0>0&&o.son>0&&o.son/p0>0.6&&o.son/p0<1.6?o.son/p0:1;
   var fk=fx.v!=null&&fx.durum!=="celisiyor"&&fx.durum!=="zarar"?fx.v*rr:null,pd=px.v!=null&&px.durum!=="celisiyor"?px.v*rr:null;
   var fok=fk!=null&&fk>0&&fk<=AY.fk,pok=pd!=null&&pd>0&&pd<=AY.pd;o.te=temel(o);
@@ -439,7 +439,7 @@ function adimHtml(){
  var AD=[[1,"📉 Dibe indi","Fib 1’e %"+AY.dib+(H?" · $ 5 yıl %"+AY.usd:"")],[2,"🧱 Dipte tutundu",AY.tst+"+ test"+(AY.tep?" · tepki":"")+(AY.kir&&H?" · kırmamış":"")],[3,"🚧 Direnç","%"+AY.dir+" kaldı / geçti"],[4,"📊 Hacim","ort. "+tr(AY.hac,1)+" katı"],[5,"〰️ Teknik","WT + Supertrend"],[6,"💰 Temel","F/K ≤"+tr(AY.fk,0)+" · PD/DD ≤"+tr(AY.pd,1)],[7,"📈 Trend","50g, 200g’ye %"+AY.trd+" yakın"]].filter(function(a){return H||(a[0]!==4&&a[0]!==6)});
  var cnt={};AD.forEach(function(a){cnt[a[0]]=R.filter(function(r){return r.A[a[0]]}).length});
  var Z=R.filter(function(r){for(var q in ZOR)if(ZOR[q]&&r.A[q]===false)return false;return araOk(r.o)&&r.s>0});
- Z.sort(function(a,b){return (b.s-a.s)||(a.x.dist-b.x.dist)});
+ Z.sort(function(a,b){var t=ZOR[5]?((b.nw||0)-(a.nw||0)):0;return (b.s-a.s)||t||(a.x.dist-b.x.dist)});
  var h='<div class="aseg">'+[["hisse","Hisse"],["fon","Fon"],["maden","Altın-Gümüş"]].map(function(t){return'<button data-at="'+t[0]+'"'+(ATUR===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join("")+'</div>';
  h+='<div class="stp">Adımlar <small>(dokun: zorunlu yap / bırak)</small></div><div class="aad">'+AD.map(function(a){return'<button data-az="'+a[0]+'"'+(ZOR[a[0]]?' class="on"':'')+'><b>'+a[0]+'.</b> '+(ZOR[a[0]]?"✓ ":"")+a[1]+' '+cnt[a[0]]+'<small>'+a[2]+'</small></button>'}).join("")+'</div>';
  h+='<div class="aust"><span><b>'+Z.length+(H?' hisse':ATUR==="fon"?' fon':' ürün')+'</b> · en çok adımı tamamlayan üstte</span><button data-ayac="1"'+(AYAC?' class="on"':'')+'>⚙ '+(AYAC?"Kapat":"Ayarla")+'</button></div>';
