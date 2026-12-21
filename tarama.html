@@ -343,7 +343,7 @@ function dsListe(F){
 function CH(t){return'<span class="ch">'+t+'</span>'}
 function dsSatir(o,i){
  var x=o.ds;
- return'<button class="sr" data-k="'+esc(o.k)+'" data-t="'+o.tur+'"><span class="sn">'+(i+1)+'</span><span class="sm"><span class="sa"><b>'+esc(o.k)+'</b><i>Hisse · hacim '+o.drk+'. sıra</i>'+PFC(o)+'<span class="sf">'+pf(o.son)+' <em class="'+(o.g1>=0?"pos":"neg")+'">'+pc(o.g1,2)+'</em></span></span>'+
+ return'<button class="sr" data-k="'+esc(o.k)+'" data-t="'+o.tur+'"><span class="sn">'+(i+1)+'</span><span class="sm"><span class="sa"><b>'+esc(o.k)+'</b><i>Hisse · hacim '+o.drk+'. sıra</i>'+PFC(o)+'<span class="sf">'+pf(o.son)+' <em class="'+(o.g1>=0?"pos":"neg")+'">'+pc(o.g1,2)+'</em></span></span>'+spark(o)+
  '<span class="sb">'+CH('📉 Dibin <b class="y">%'+tr(x.dist,1)+'</b> üstünde ('+pf(x.lo)+')')+CH('🧱 <b>'+x.ep+'</b> kez destek')+'</span>'+
  '<span class="sb">'+CH('💵 Dolarda 5 yılın en ucuz '+(x.pct==null?'—':'<b class="g">%'+Math.max(1,Math.round(x.pct))+'</b>\'si'))+CH('↗️ <b class="g">%'+tr(x.react,1)+'</b> döndü')+'</span>'+
  '<span class="sb">'+CH('🛡️ Dibi <b>'+x.viol+'</b> kez kırdı')+CH('📐 Fibonacci <b>%'+tr(x.retr*100,0)+'</b>')+'</span>'+
