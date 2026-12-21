@@ -121,6 +121,23 @@ function srSev(o,m,son){if(son<30)return[];var c=m[son][4],a=Math.max(0,son-249)
  function sc(L,asc){L.sort(function(p,q){return asc?p-q:q-p});var r=[];L.forEach(function(p){if(!r.length||Math.abs(r[r.length-1]-p)/p>0.01)r.push(p)});return r.slice(0,2)}
  var u=sc(P.filter(function(p){return p>c*1.003}),true),d=sc(P.filter(function(p){return p<c*0.997}),false);
  return u.map(function(p){return{p:p,d:1}}).concat(d.map(function(p){return{p:p,d:0}}))}
+/* ---- ana ekran direnc uyarisi (index.html gizli iframe ?alarm=1) ---- */
+var AL=/[?&]alarm=1/.test(location.search);
+function alarmHesap(o){var m=o.d,n=m.length,son=n-1;if(son<30)return null;var c=m[son][4];if(!(c>0))return null;
+ var a=Math.max(0,son-249),hi=-1e9,lo=1e9,k;for(k=a;k<=son;k++){hi=Math.max(hi,m[k][2]);lo=Math.min(lo,m[k][3])}
+ var L=[{p:hi,t:"1 yıl zirvesi"}];[[0.236,"Fibonacci 0,236"],[0.382,"Fibonacci 0,382"],[0.5,"Fibonacci 0,5"],[0.618,"Fibonacci 0,618"],[0.786,"Fibonacci 0,786"]].forEach(function(r){L.push({p:hi-(hi-lo)*r[0],t:r[1]})});
+ try{if(o.P&&o.P.length>=200){if(!o.e200)o.e200=ema(o.P,200);var e=o.e200[son];if(e!=null&&isFinite(e))L.push({p:e,t:"200 günlük ortalama"})}}catch(x){}
+ var best=null;L.forEach(function(l){var gap=(l.p/c-1)*100,d=null;
+  if(gap>0&&gap<=0.5)d="dirence";else if(gap>0.5&&gap<=2)d="yaklasiyor";
+  else if(gap<=0&&gap>=-3){var gec=false;for(var j=Math.max(0,son-3);j<son;j++)if(m[j][4]<l.p)gec=true;if(gec)d="gecti"}
+  if(!d)return;if(!best||Math.abs(gap)<Math.abs(best.gap))best={d:d,gap:gap,p:l.p,t:l.t}});
+ if(!best)return null;best.k=o.k;best.ad=o.ad||o.k;best.c=c;best.g1=o.g1;return best}
+function alarmGonder(){try{
+ var H=U.filter(function(o){return o.tur==="hisse"&&o.d&&o.d.length>30}).map(function(o){var amt=0;o.d.slice(-20).forEach(function(x){amt+=x[4]*(x[5]||0)});return{o:o,amt:amt}});
+ H.sort(function(a,b){return b.amt-a.amt});var out=[];
+ H.slice(0,30).forEach(function(h,i){var r=alarmHesap(h.o);if(r){r.drk=i+1;out.push(r)}});
+ var sira={dirence:0,gecti:1,yaklasiyor:2};out.sort(function(a,b){return sira[a.d]-sira[b.d]||Math.abs(a.gap)-Math.abs(b.gap)});
+ parent.postMessage({dirAlarm:out},"*")}catch(e){parent.postMessage({dirAlarm:[],hata:1},"*")}}
 function spark(o){
  var tb=TAB==="plan"?(o.fm==="donus"?"donus":"trend"):TAB;
  var m=o.fonmu?(o.m||(o.m=o.d.map(function(x){return[x[0],x[1],x[1],x[1],x[1],0]}))):o.d,n=m.length,BAR=62,son=n-1,bas=Math.max(0,son-BAR+1),W=326,HP=(TAB==="plan"&&o.pl)?250:170,HV=40,sl=son-bas+1,SRA=srSev(o,m,son),GU=SRA.length?64:0,st=(W-8-GU)/sl,bw=Math.max(2.2,st*0.66);
@@ -464,5 +481,5 @@ Promise.all([guv(J("bist100.json",1)),guv(J("altin.json",1)),guv(J("fon-analiz.j
   lv=window.__lv||"";
   U.forEach(function(o){analiz(o)});skorla();LIVE=lv;setTimeout(function(){btHesap(function(){ciz()})},50);
   subYaz();
-  ilerle(7,TOP);document.getElementById("yk").style.display="none";ciz();try{history.replaceState(navDurum(0),"")}catch(x){}})}).catch(function(){document.getElementById("pt").textContent="Tarama sırasında bir sorun oldu. Birazdan tekrar deneyin.";boyla()});
+  ilerle(7,TOP);document.getElementById("yk").style.display="none";ciz();if(AL)alarmGonder();try{history.replaceState(navDurum(0),"")}catch(x){}})}).catch(function(){document.getElementById("pt").textContent="Tarama sırasında bir sorun oldu. Birazdan tekrar deneyin.";boyla()});
 </script></body></html>
