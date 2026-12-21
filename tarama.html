@@ -101,7 +101,7 @@ function analiz(o){
  o.dr=dr;o.drp=dr?(dr/P[L-1]-1)*100:null;
  if(!o.fonmu&&o.donus){var V2=o.d.map(function(x){return x[5]||0}),bk=0,bg="";for(var i3=L-1-o.gun;i3<L;i3++){if(i3<21||o.d[i3][4]<=o.d[i3][1])continue;var a2=0;for(var q2=i3-20;q2<i3;q2++)a2+=V2[q2];a2/=20;if(a2>0&&V2[i3]/a2>bk){bk=V2[i3]/a2;bg=o.d[i3][0]}}if(bk>0){o.hgk=bk;o.hgt=bg}}
  o.fm=o.donus?"donus":o.kirilim?"kirilim":o.trend?"trend":"";
- var dn=0,dc=0;for(var vq=Math.max(1,L-120);vq<L;vq++){dc++;if(P[vq]/P[vq-1]-1<=-0.05)dn++}o.dn5=dc>=60?dn:0;o.agr=o.dn5>=8||o.g1<=-7;if(o.agr)o.fm="";
+ var dn=0,dc=0;for(var vq=Math.max(1,L-120);vq<L;vq++){dc++;if(P[vq]/P[vq-1]-1<=-0.05)dn++}o.dn5=dc>=60?dn:0;o.agr=o.dn5>=7||o.g1<=-7;if(o.agr)o.fm="";
  if(o.fm){var pr=P[L-1],mn20=Math.min.apply(null,P.slice(-20)),st=o.fm==="donus"?o.lo*0.97:pr*0.8;if(!(st<pr*0.98))st=pr*0.95;
   var hd,ht;if(o.dr&&o.drp>=3){hd=o.dr;ht="en yakın direnç"}else{hd=pr+2*(pr-st);ht="2R (direnç yok/yakın)"}
   o.pl={h2:pr+2*(pr-st),stop:st,rk:(1-st/pr)*100,hedef:hd,hp:(hd/pr-1)*100,rr:(hd-pr)/(pr-st),ht:ht}}
@@ -430,7 +430,7 @@ function ciz(){
  else if(TAB==="aday"){
   var D=F.filter(function(o){return o.donus&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.up-a.up)});
   var L2=D.map(function(o){return kart(o,"dipten "+pc(o.up,0),'<i>dip '+gt(o.dip)+'</i><i>zirveden '+pc(o.dd,0)+'</i><i>5 gün '+pc(o.g5)+'</i><i class="'+(o.P[o.L-1]>o.s50?"o":"w")+'">50g ort. '+(o.P[o.L-1]>o.s50?"üstünde":"altında")+'</i>'+drc(o)+(o.hgk?'<i class="b">en hacimli yükseliş günü '+gt(o.hgt)+' · '+tr(o.hgk,1)+'×</i>':""))});
-  var K=F.filter(function(o){return o.kirilim&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.yz-a.yz)}),T=F.filter(function(o){return o.trend&&!o.kirilim&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.g20-a.g20)});
+  var K=F.filter(function(o){return o.kirilim&&!o.donus&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.yz-a.yz)}),T=F.filter(function(o){return o.trend&&!o.kirilim&&!o.donus&&!o.agr&&onay(o)}).sort(function(a,b){return (a.spek-b.spek)||(b.g20-a.g20)});
   var LK=K.map(function(o){return kart(o,"zirveye "+tr(-o.yz,1)+"% kaldı",'<i>55g zirve '+pf(o.h55)+'</i><i>20 gün '+pc(o.g20)+'</i>')}),LT=T.map(function(o){return kart(o,"20 gün "+pc(o.g20),'<i>55g zirveden '+pc(o.yz,1)+'</i><i>50g ort. üstü</i>')});
   h=fbar+'<div class="uyr">⚠️ <b>Adaylar:</b> Dönüşe geçenler, kırılıma yaklaşanlar ve yükselen trenddekiler. Alım garantisi değil; stop ve hedef için portföy sayfasına bak. Karar sende.</div><div class="bl">🔄 Dönüş <small>(dipten dönenler)</small></div>'+liste("donus",L2,"Şu an yok.")+'<div class="bl">🎯 Kırılıma yakın <small>(55 günlük zirvenin %3 altına kadar gelenler)</small></div>'+liste("kirilim",LK,"Şu an yok.")+'<div class="bl">📈 Yükselen trend <small>(fiyat &gt; 50g ort. &gt; 200g ort.)</small></div>'+liste("trend",LT,"Şu an yok.")}
  else{
@@ -439,7 +439,7 @@ function ciz(){
   var LK=K.map(function(o){return kart(o,"zirveye "+tr(-o.yz,1)+"% kaldı",'<i>55g zirve '+pf(o.h55)+'</i><i>20 gün '+pc(o.g20)+'</i>')}),LT=T.map(function(o){return kart(o,"20 gün "+pc(o.g20),'<i>55g zirveden '+pc(o.yz,1)+'</i><i>50g ort. üstü</i>')});
   h=fbar+'<div class="bl">🎯 Kırılıma yakın <small>(55 günlük zirvenin %3 altına kadar gelenler)</small></div>'+liste("kirilim",LK,"Şu an yok.")+'<div class="bl">📈 Yükselen trend <small>(fiyat &gt; 50g ort. &gt; 200g ort.)</small></div>'+liste("trend",LT,"Şu an yok.")}
  document.getElementById("ls").innerHTML=h;
- var n={donus:0,trend:0,kirilim:0};U.forEach(function(o){if(o.agr||!onay(o))return;if(o.donus)n.donus++;if(o.trend)n.trend++;if(o.kirilim)n.kirilim++});
+ var n={donus:0,trend:0,kirilim:0};U.forEach(function(o){if(o.agr||!onay(o))return;if(o.donus)n.donus++;else if(o.kirilim)n.kirilim++;else if(o.trend)n.trend++});
  var b=document.querySelectorAll("#tb button"),np=0;U.forEach(function(o){if(o.fm)np++});
  b[0].innerHTML="👀 Takip "+(IZS.length+UZS.length)+"<small>Alıma yaklaşanlar</small>";b[1].innerHTML="🛡️ Destek<small>Dipte destek bulanlar</small>";
  [].forEach.call(b,function(x){x.classList.toggle("on",x.getAttribute("data-g")===G)});
