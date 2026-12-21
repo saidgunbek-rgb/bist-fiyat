@@ -114,12 +114,19 @@ function mumEkle(o,c){/* canli mum: ayni gun ise son mumu degistir, yeni gun ise
 /* ---- cizim ---- */
 function ema(P,n){var k=2/(n+1),r=[],e=P[0];for(var i=0;i<P.length;i++){e=i?P[i]*k+e*(1-k):P[i];r.push(e)}return r}
 function fx(p){return tr(p,p<10?3:2)}
+/* Kart grafigi: en yakin 2 direnc + 2 destek (1 yillik zirve/dip, Fib 0,236-0,786, 200 gunluk ortalama) */
+function srSev(o,m,son){if(son<30)return[];var c=m[son][4],a=Math.max(0,son-249),hi=-1e9,lo=1e9,k;for(k=a;k<=son;k++){hi=Math.max(hi,m[k][2]);lo=Math.min(lo,m[k][3])}
+ var P=[hi,lo];[0.236,0.382,0.5,0.618,0.786].forEach(function(r){P.push(hi-(hi-lo)*r)});
+ try{if(o.P&&o.P.length>=200){if(!o.e200)o.e200=ema(o.P,200);var e=o.e200[son];if(e!=null&&isFinite(e))P.push(e)}}catch(x){}
+ function sc(L,asc){L.sort(function(p,q){return asc?p-q:q-p});var r=[];L.forEach(function(p){if(!r.length||Math.abs(r[r.length-1]-p)/p>0.01)r.push(p)});return r.slice(0,2)}
+ var u=sc(P.filter(function(p){return p>c*1.003}),true),d=sc(P.filter(function(p){return p<c*0.997}),false);
+ return u.map(function(p){return{p:p,d:1}}).concat(d.map(function(p){return{p:p,d:0}}))}
 function spark(o){
  var tb=TAB==="plan"?(o.fm==="donus"?"donus":"trend"):TAB;
- var m=o.fonmu?(o.m||(o.m=o.d.map(function(x){return[x[0],x[1],x[1],x[1],x[1],0]}))):o.d,n=m.length,BAR=62,son=n-1,bas=Math.max(0,son-BAR+1),W=326,HP=(TAB==="plan"&&o.pl)?250:170,HV=40,sl=son-bas+1,st=(W-8)/sl,bw=Math.max(2.2,st*0.66);
+ var m=o.fonmu?(o.m||(o.m=o.d.map(function(x){return[x[0],x[1],x[1],x[1],x[1],0]}))):o.d,n=m.length,BAR=62,son=n-1,bas=Math.max(0,son-BAR+1),W=326,HP=(TAB==="plan"&&o.pl)?250:170,HV=40,sl=son-bas+1,SRA=srSev(o,m,son),GU=SRA.length?64:0,st=(W-8-GU)/sl,bw=Math.max(2.2,st*0.66);
  if(!o.e20){o.e20=ema(o.P,20);o.e50=ema(o.P,50)}
  var lo=Infinity,hi=-Infinity,vm=0,k;for(k=bas;k<=son;k++){lo=Math.min(lo,m[k][3],o.e50[k]);hi=Math.max(hi,m[k][2],o.e50[k]);vm=Math.max(vm,m[k][5]||0)}
- if(tb==="trend"&&o.h55&&TAB!=="plan")hi=Math.max(hi,o.h55);var PS=0,PH=0;if(TAB==="plan"&&o.pl){var cr=hi-lo;PS=o.pl.stop<lo-.7*cr;PH=o.pl.hedef>hi+.7*cr;lo=Math.min(lo,Math.max(o.pl.stop,lo-.7*cr));hi=Math.max(hi,Math.min(o.pl.hedef,hi+.7*cr))}var nv=o.fonmu||vm===0;if(nv)HV=0;var pd=(hi-lo)*.06;lo-=pd;hi+=pd;vm=vm||1;
+ if(tb==="trend"&&o.h55&&TAB!=="plan")hi=Math.max(hi,o.h55);var PS=0,PH=0;if(TAB==="plan"&&o.pl){var cr=hi-lo;PS=o.pl.stop<lo-.7*cr;PH=o.pl.hedef>hi+.7*cr;lo=Math.min(lo,Math.max(o.pl.stop,lo-.7*cr));hi=Math.max(hi,Math.min(o.pl.hedef,hi+.7*cr))}var nv=o.fonmu||vm===0;if(nv)HV=0;var SRL=srSev(o,m,son),cr0=hi-lo;SRL=SRL.filter(function(l){return l.p<=hi+cr0*.25&&l.p>=lo-cr0*.25});SRL.forEach(function(l){hi=Math.max(hi,l.p);lo=Math.min(lo,l.p)});var pd=(hi-lo)*.06;lo-=pd;hi+=pd;vm=vm||1;
  function y(p){return+(HP-4-(p-lo)/(hi-lo)*(HP-14)).toFixed(1)}function x(q){return+(4+(q-bas)*st+st/2).toFixed(1)}function yv(v){return+(HP+8+HV-v/vm*HV).toFixed(1)}
  var g='',e2='',e5='',ust='',av='',fl='';
  for(k=bas;k<=son;k++){var c=m[k],up=c[4]>=c[1],col=up?"#5aa469":"#e0603f",tp=y(Math.max(c[1],c[4])),bt=y(Math.min(c[1],c[4]));
@@ -132,7 +139,10 @@ function spark(o){
  function et(t,px,py,col,anc){return'<text x="'+px+'" y="'+py+'" font-size="9.5" fill="'+col+'" stroke="#0b0c10" stroke-width="3" paint-order="stroke" text-anchor="'+(anc||"start")+'">'+t+'</text>'}
  if(tb==="donus"&&o.dip&&TAB!=="plan"){var di=-1;for(k=bas;k<=son;k++)if(m[k][0]===o.dip)di=k;if(di>=0){var dl=m[di][3];ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(dl)+'" y2="'+y(dl)+'" stroke="#f4c9bd" stroke-dasharray="2 3" stroke-opacity=".7"/><circle cx="'+x(di)+'" cy="'+(y(dl)+7)+'" r="3" fill="#f4c9bd"/>'+et("Dip "+fx(dl),x(di)+(x(di)>W*.7?-6:6),y(dl)+16,"#f4c9bd",x(di)>W*.7?"end":"start")}}
  if(tb==="trend"&&o.h55&&TAB!=="plan"){ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(o.h55)+'" y2="'+y(o.h55)+'" stroke="#86efac" stroke-dasharray="4 3"/>'+et("55g zirve "+fx(o.h55),W-6,y(o.h55)-4,"#86efac","end")}
- var ls=m[son][4];ust+='<line x1="'+x(son)+'" x2="'+(W-2)+'" y1="'+y(ls)+'" y2="'+y(ls)+'" stroke="#e6e6ee" stroke-width=".7"/>';
+ var SRY=SRL.map(function(l){return{y:y(l.p),d:l.d,p:l.p}}).sort(function(a,b){return a.y-b.y}),SLY=[];SRY.forEach(function(l,i){var t=l.y+3.5;if(i&&t<SLY[i-1]+11)t=SLY[i-1]+11;SLY.push(t)});
+ SRY.forEach(function(l,i){var cl=l.d?"#ef7a6b":"#4ade80";ust+='<line x1="4" x2="'+(W-GU)+'" y1="'+l.y+'" y2="'+l.y+'" stroke="'+cl+'" stroke-opacity=".85" stroke-width="1" stroke-dasharray="5 3"/><text x="'+(W-3)+'" y="'+SLY[i].toFixed(1)+'" font-size="9.5" fill="'+cl+'" text-anchor="end">'+(l.d?"Direnç ":"Destek ")+fx(l.p)+'</text>'});
+ if(SRA.length&&!SRA.some(function(l){return l.d}))ust+='<text x="'+(W-3)+'" y="11" font-size="8.5" fill="#ef7a6b" fill-opacity=".85" text-anchor="end">Zirvede</text><text x="'+(W-3)+'" y="21" font-size="8.5" fill="#ef7a6b" fill-opacity=".85" text-anchor="end">üstte direnç yok</text>';
+ var ls=m[son][4];ust+='<line x1="'+x(son)+'" x2="'+(W-2-GU)+'" y1="'+y(ls)+'" y2="'+y(ls)+'" stroke="#e6e6ee" stroke-width=".7"/>';
  if(TAB==="plan"&&o.pl){var pl=o.pl;
   if(pl.ht==="en yakın direnç"&&pl.h2>pl.hedef*1.01){var t2="2. hedef "+fx(pl.h2)+" ("+pc((pl.h2/ls-1)*100,0)+")";
    if(pl.h2<=hi)ust+='<line x1="4" x2="'+(W-4)+'" y1="'+y(pl.h2)+'" y2="'+y(pl.h2)+'" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="2 4"/>'+et(t2,W-6,y(pl.h2)-4,"#4ade80","end");
