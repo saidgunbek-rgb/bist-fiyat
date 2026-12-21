@@ -124,19 +124,25 @@ function srSev(o,m,son){if(son<30)return[];var c=m[son][4],a=Math.max(0,son-249)
 /* ---- ana ekran direnc uyarisi (index.html gizli iframe ?alarm=1) ---- */
 var AL=/[?&]alarm=1/.test(location.search);
 function alarmHesap(o){var m=o.d,n=m.length,son=n-1;if(son<30)return null;var c=m[son][4];if(!(c>0))return null;
+ var bugun=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(new Date()),cs=(m[son][0]===bugun&&acikMi())?son-1:son;
  var a=Math.max(0,son-249),hi=-1e9,lo=1e9,k;for(k=a;k<=son;k++){hi=Math.max(hi,m[k][2]);lo=Math.min(lo,m[k][3])}
- var L=[{p:hi,t:"1 yıl zirvesi"}];[[0.236,"Fibonacci 0,236"],[0.382,"Fibonacci 0,382"],[0.5,"Fibonacci 0,5"],[0.618,"Fibonacci 0,618"],[0.786,"Fibonacci 0,786"]].forEach(function(r){L.push({p:hi-(hi-lo)*r[0],t:r[1]})});
+ var L=[{p:hi,t:"1 yıl zirvesi"}];[0.236,0.382,0.5,0.618,0.786].forEach(function(r){L.push({p:hi-(hi-lo)*r,t:"Direnç"})});
  try{if(o.P&&o.P.length>=200){if(!o.e200)o.e200=ema(o.P,200);var e=o.e200[son];if(e!=null&&isFinite(e))L.push({p:e,t:"200 günlük ortalama"})}}catch(x){}
- var best=null;L.forEach(function(l){var gap=(l.p/c-1)*100,d=null;
-  if(gap>0&&gap<=0.5)d="dirence";else if(gap>0.5&&gap<=2)d="yaklasiyor";
-  else if(gap<=0&&gap>=-3){var gec=false;for(var j=Math.max(0,son-3);j<son;j++)if(m[j][4]<l.p)gec=true;if(gec)d="gecti"}
-  if(!d)return;if(!best||Math.abs(gap)<Math.abs(best.gap))best={d:d,gap:gap,p:l.p,t:l.t}});
- if(!best)return null;best.k=o.k;best.ad=o.ad||o.k;best.c=c;best.g1=o.g1;return best}
+ L.sort(function(x,y){return x.p-y.p});
+ function sonraki(p0){for(var q=0;q<L.length;q++)if(L[q].p>p0*1.01)return L[q].p;return null}
+ var best=null;L.forEach(function(l){var gap=(l.p/c-1)*100,d=null,N=0;
+  if(c>l.p){for(var j=cs;j>=Math.max(0,cs-6)&&m[j][4]>l.p;j--)N++;
+   if(-gap<=4){if(N>=2&&N<=6)d="teyit";else if(N<2)d="teyitsiz"}}
+  else{if(gap<=0.5)d="dirence";else if(gap<=2)d="yaklasiyor";
+   if(gap<=3){for(var j2=Math.max(0,cs-2);j2<=cs;j2++)if(m[j2][4]>l.p)d="geri"}}
+  if(!d)return;if(!best||Math.abs(gap)<Math.abs(best.gap))best={d:d,n:N,gap:gap,p:l.p,t:l.t}});
+ if(!best)return null;var nx=sonraki(Math.max(c,best.p));best.nx=nx;best.nxg=nx?(nx/c-1)*100:null;
+ best.k=o.k;best.ad=o.ad||o.k;best.c=c;best.g1=o.g1;return best}
 function alarmGonder(){try{
  var H=U.filter(function(o){return o.tur==="hisse"&&o.d&&o.d.length>30}).map(function(o){var amt=0;o.d.slice(-20).forEach(function(x){amt+=x[4]*(x[5]||0)});return{o:o,amt:amt}});
  H.sort(function(a,b){return b.amt-a.amt});var out=[];
  H.slice(0,30).forEach(function(h,i){var r=alarmHesap(h.o);if(r){r.drk=i+1;out.push(r)}});
- var sira={dirence:0,gecti:1,yaklasiyor:2};out.sort(function(a,b){return sira[a.d]-sira[b.d]||Math.abs(a.gap)-Math.abs(b.gap)});
+ var sira={teyit:0,teyitsiz:1,dirence:2,yaklasiyor:3,geri:4};out.sort(function(a,b){return sira[a.d]-sira[b.d]||Math.abs(a.gap)-Math.abs(b.gap)});
  parent.postMessage({dirAlarm:out},"*")}catch(e){parent.postMessage({dirAlarm:[],hata:1},"*")}}
 function spark(o){
  var tb=TAB==="plan"?(o.fm==="donus"?"donus":"trend"):TAB;
