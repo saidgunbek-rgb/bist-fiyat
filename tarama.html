@@ -37,10 +37,10 @@ details summary{cursor:pointer;font-size:14px;font-weight:600;padding:2px 0}deta
 <div class="sub" id="sub">BIST 100 hisselerini tarar.</div>
 <div id="yk"><div class="pr"><b id="pb"></b></div><div class="nt" id="pt">Veriler alınıyor…</div></div>
 <div id="uy"></div>
-<div class="stp">1. Ne arıyorsun?</div><div class="tabs w" id="tb"><button data-g="takip" class="on"></button><button data-g="destek"></button></div>
+<div class="stp">1. Ne arıyorsun?</div><div class="tabs w" id="tb"><button data-g="takip" class="on"></button><button data-g="destek"></button><button data-g="tum"></button></div>
 <div id="sbw"></div><div id="fbw"></div><div id="arw"><div class="stp" id="arl"></div><input id="ara" type="search" placeholder="🔍 Hisse veya fon kodu yaz (örn. IJC)" autocomplete="off"></div>
 
-<div id="ls"></div>
+<div id="ls"></div><div id="tmw" style="display:none"><iframe id="tmf" title="Tüm hisseler" scrolling="no" style="width:100%;border:0;height:600px;background:transparent;display:block"></iframe></div>
 <div class="card"><details><summary>Nasıl taranıyor?</summary><ul>
 <li>Taranan evren: <b>BIST 100</b> hisseleri, hisse/tematik fonlar, gram altın ve gram gümüş. Fon ve altın-gümüşte hacim verisi olmadığından hacim ölçütleri yalnız hisselere uygulanır.</li><li><b>Direnç:</b> fiyatın üstündeki en yakın tepe (son 1 yılda, solunda ve sağında 5 gün daha düşük kalmış zirve). "Dirence %x kaldı", fiyatın o seviyeye uzaklığıdır. <b>En hacimli yükseliş günü:</b> dipten sonra yeşil kapanan günler içinde hacmi 20 günlük ortalamaya göre en yüksek olan gün.</li>
 <li><b>✅ Puan:</b> ölçütler: dönüş, yükselen trend, kırılıma yakın ve (hisselerde) temeli güçlü. Kaç tanesini sağladığı tik olarak gösterilir. Hacim puana girmez: BIST 100 geçmiş testinde hacimde ilk 20 olmanın ve hacim artışının sonraki getiriyi öngörmediği, hacimde ilk 20’nin kıyasın hafif gerisinde kaldığı görüldü.</li><li><b>📊 Hacim:</b> son işlem gününün <b>TL hacmi</b> (adet × fiyat) en yüksek olanlar. "Hacim katı" son günün hacminin 20 günlük ortalamaya oranıdır.</li>
@@ -61,7 +61,7 @@ function gt(t){var a=t.split("-");return a[2]+"."+a[1]}
 function pf(p){return tr(p,p<10?4:2)}
 function mlyn(v){return v>=1e9?tr(v/1e9,1)+" mlr TL":tr(v/1e6,0)+" mn TL"}
 var DVIEW="kart";try{DVIEW=localStorage.getItem("gp_dv")==="tek"?"tek":"kart"}catch(e){}
-var U=[],LIVE="",TAB="izleme",ARA="",SUB={takip:"izleme",destek:"destek"},FX={},DK={buy:{on:1,v:50},temel:{on:1},dip:{on:1,v:10},test:{on:1,v:2},react:{on:0},viol:{on:0,v:1},usd:{on:0,v:20}},MIN=2,TG=false,RK=2,TUT=500000,KAR=null,BTS=null,FLT="all",LIM={dest:99,sira:6,uzh:6,uzf:6,uzm:6,izh:6,izf:6,izm:6,izle:6,plan:10,puan:15,hacim:15,donus:15,trend:15,kirilim:15};
+var U=[],LIVE="",TAB="izleme",ARA="",SUB={takip:"izleme",destek:"destek",tum:"tum"},FX={},DK={buy:{on:1,v:50},temel:{on:1},dip:{on:1,v:10},test:{on:1,v:2},react:{on:0},viol:{on:0,v:1},usd:{on:0,v:20}},MIN=2,TG=false,RK=2,TUT=500000,KAR=null,BTS=null,FLT="all",LIM={dest:99,sira:6,uzh:6,uzf:6,uzm:6,izh:6,izf:6,izm:6,izle:6,plan:10,puan:15,hacim:15,donus:15,trend:15,kirilim:15};
 var ADI={GRAM:"Gram altın",GGUM:"Gram gümüş",ONS:"Ons altın (USD)",XAG:"Ons gümüş (USD)"};
 /* ---- veri ---- */
 function J(u,gun){return fetch(RAW+u+"?d="+(gun?new Date().toISOString().slice(0,10):Date.now()),{cache:gun?"default":"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
@@ -334,7 +334,7 @@ function uzlist(F){
  return F.filter(function(o){return !o.fm&&!o.agr}).map(function(o){o.te=o.tur==="hisse"?temel(o):null;o.ek=eksik(o)?null:uzak(o);return o}).filter(function(o){return o.ek&&(o.tur!=="hisse"||(o.te&&o.te.r>=0.6))}).sort(function(a,b){return ((b.tur==="hisse")-(a.tur==="hisse"))||((b.te?b.te.r:0)-(a.te?a.te.r:0))||(a.ek[2]-b.ek[2])})}
 function bolum(L,k){var o="";[["hisse",k+"h","📈 Hisse"],["fon",k+"f","💼 Fon"],["maden",k+"m","🪙 Altın-Gümüş"]].forEach(function(r){var x=L.filter(function(q){return q.tur===r[0]});if(x.length)o+='<div class="bl">'+r[2]+' <small>('+x.length+')</small></div>'+liste(r[1],x.map(function(q){return ikart(q,k==="uz")}),"")});return o||'<div class="bos">Şu an bu filtreyle yok.</div>'}
 function araOk(o){if(!ARA)return true;var q=ARA.toLocaleUpperCase("tr"),k=(o.k||"").toLocaleUpperCase("tr"),a=(o.ad||"").toLocaleUpperCase("tr");return k.indexOf(q)>=0||a.indexOf(q)>=0}
-function grp(){return TAB==="destek"?"destek":TAB==="sira"?"sira":(TAB==="izleme"||TAB==="uzak"||TAB==="aday")?"takip":"tarama"}
+function grp(){return TAB==="tum"?"tum":TAB==="destek"?"destek":TAB==="sira"?"sira":(TAB==="izleme"||TAB==="uzak"||TAB==="aday")?"takip":"tarama"}
 var KURAL=[
  {id:"buy",ad:"🏢 Büyük şirket",opt:[30,50,100],f:function(v){return"Hacimde ilk "+v}},
  {id:"temel",ad:"💪 Temeli güçlü",d:"Ölçütlerin %60'ı+"},
@@ -400,7 +400,10 @@ function sirkart(o,i){
  return'<button class="sr" data-k="'+esc(o.k)+'" data-t="'+o.tur+'"><span class="sn">'+(i+1)+'</span><span class="sm"><span class="sa"><b>'+esc(o.k)+'</b><i>'+(o.tur==="hisse"?"Hisse":o.tur==="fon"?"Fon":"Maden")+'</i>'+PFC(o)+'<span class="sf">'+pf(o.son)+' <em class="'+(o.g1>=0?"pos":"neg")+'">'+pc(o.g1,2)+'</em></span></span>'+
  '<span class="sb">'+CH(fa)+CH('🛑 Stop <b class="r">'+pf(p.stop)+'</b> ('+pc(-p.rk,0)+')')+CH('🎯 Hedef <b class="g">'+pf(p.hedef)+'</b> ('+pc(p.hp,0)+')')+'</span>'+
  '<span class="sb">'+CH('Geçmiş '+g)+(o.tur==='hisse'?'<span class="ch tl" data-kar="'+esc(o.k)+'">Temel '+te+' ›</span>':CH('Temel '+te))+CH('Hedef mesafesi '+he)+(function(){var w=stwt(o);return CH('Supertrend '+(w.st?"✅":"➖"))+CH('WaveTrend '+(w.wt?"✅":"➖"))})()+(o.spek?CH('🌊 oynak'):'')+'</span></span></button>'}
+function tumCiz(){var b=document.querySelectorAll("#tb button");[].forEach.call(b,function(x){x.classList.toggle("on",x.getAttribute("data-g")==="tum")});b[2].innerHTML="📋 Tüm hisseler<small>Hepsi, grafik durumuyla</small>";["sbw","fbw","arw","ls"].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display="none"});document.getElementById("tmw").style.display="";var f=document.getElementById("tmf");if(!f.getAttribute("src"))f.setAttribute("src","analiz.html?k=hisse&liste=1&frame=2&v="+Date.now());boyla()}
 function ciz(){
+ if(TAB==="tum"){tumCiz();return}
+ ["sbw","fbw","arw","ls"].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display=""});document.getElementById("tmw").style.display="none";
  if(FLT==="pf")FLT="all";
  var F=U.filter(function(o){return (FLT==="all"||o.tur===FLT)&&araOk(o)}),h="",ds=U.length,IZS=izlist(U),UZS=uzlist(U);
  function inTab(o){if(TAB==="sira")return pfOn(o);if(TAB==="uzak")return UZS.indexOf(o)>=0;if(TAB==="izleme")return IZS.indexOf(o)>=0;if(TAB==="plan"){if(!o.fm)return false;if(TG){var t=temel(o);return !!(t&&t.r>=0.6)}return true}if(TAB==="puan")return o.sk!=null&&o.sk>=MIN;if(TAB==="aday")return !o.agr&&!!(o.donus||o.kirilim||o.trend)&&onay(o);return !!(o.kirilim||o.trend)}
@@ -445,7 +448,7 @@ function ciz(){
  document.getElementById("ls").innerHTML=h;
  var n={donus:0,trend:0,kirilim:0};U.forEach(function(o){if(o.agr||!onay(o))return;if(o.donus)n.donus++;else if(o.kirilim)n.kirilim++;else if(o.trend)n.trend++});
  var b=document.querySelectorAll("#tb button"),np=0;U.forEach(function(o){if(o.fm)np++});
- b[0].innerHTML="👀 Takip "+(IZS.length+UZS.length)+"<small>Alıma yaklaşanlar</small>";b[1].innerHTML="🛡️ Destek<small>Dipte destek bulanlar</small>";
+ b[0].innerHTML="👀 Takip "+(IZS.length+UZS.length)+"<small>Alıma yaklaşanlar</small>";b[1].innerHTML="🛡️ Destek<small>Dipte destek bulanlar</small>";b[2].innerHTML="📋 Tüm hisseler<small>Hepsi, grafik durumuyla</small>";
  [].forEach.call(b,function(x){x.classList.toggle("on",x.getAttribute("data-g")===G)});
  var sb="";
  if(G==="takip"){sb='<div class="stp">2. Ne kadar yakın?</div><div class="tabs" id="st"><button data-st="izleme"'+(TAB==="izleme"?' class="on"':'')+'>👀 Çok yakın '+IZS.length+'</button><button data-st="uzak"'+(TAB==="uzak"?' class="on"':'')+'>🔭 Biraz uzak '+UZS.length+'</button><button data-st="aday"'+(TAB==="aday"?' class="on"':'')+'>🎯 Adaylar '+(n.donus+n.trend+n.kirilim)+'</button></div><div class="nt" style="margin:0 0 6px">'+(TAB==="aday"?'🎯 <b>Adaylar</b><br>Dönüşe geçenler, kırılıma yaklaşanlar ve yükselen trenddekiler.':TAB==="izleme"?'👀 <b>Yükselişe girmesine az kalanlar (fark %0-5)</b><br>Fark: kısa vadeli ortalamanın (50 gün) uzun vadeliye (200 gün) uzaklığı. Aday değil, takip listesi.':'🔭 <b>Yükselişe girmesine biraz var (fark %5-10)</b><br>Fark: kısa vadeli ortalamanın (50 gün) uzun vadeliye (200 gün) uzaklığı. Aday değil, uzaktan takip.')+'</div>'}
@@ -478,6 +481,8 @@ document.getElementById("ls").onclick=function(e){
  var kb=e.target.closest("[data-kar]");if(kb){var kk=kb.getAttribute("data-kar"),ku="karlilik.html?ac="+encodeURIComponent(kk);if(FR){try{parent.postMessage({grafikAc:ku,ad:kk+" · Karlılık"},"*");return}catch(x){}}location.href=ku;return}
  var b=e.target.closest("button[data-k]");if(!b)return;var t=b.getAttribute("data-t"),k=b.getAttribute("data-k"),u="analiz.html?k="+(t==="maden"?"altin":t)+"&s="+encodeURIComponent(k);
  if(FR){try{parent.postMessage({grafikAc:u,ad:k},"*");return}catch(x){}}location.href=u};
+window.addEventListener("message",function(e){var f=document.getElementById("tmf");if(!f||e.source!==f.contentWindow||!e.data)return;if(e.data.anH){f.style.height=Math.max(200,Math.min(30000,+e.data.anH))+"px";boyla()}
+ if(typeof e.data.grafikAc==="string"&&/^analiz\.html\?/.test(e.data.grafikAc)){var u=e.data.grafikAc,k=String(e.data.ad||"").slice(0,40);if(FR){try{parent.postMessage({grafikAc:u,ad:k},"*");return}catch(x){}}location.href=u}});
 /* ---- baslat ---- */
 var TOP=7,POOLY="5 yıl";
 Promise.all([guv(J("bist100.json",1)),AL?Promise.resolve(null):guv(J("altin.json",1)),AL?Promise.resolve(null):guv(J("fon-analiz.json",1)),AL?Promise.resolve(null):guv(J("karlilik.json",1)),tekrar("analiz.json",3)].map(function(p,i){return p.then(function(x){ilerle(i+1,TOP);return x})})).then(function(R){
