@@ -1,13 +1,13 @@
 /* Araçlar ortak tema (12.2026): canlı degrade zemin, renkli cam kartlar. Sayfa rengi html[data-tema] ya da analiz.html sınıfları ile gelir. */
-:root{--ta:#153e9f;--tb:#2563c9;--bg:#2f3fb8;--card:rgba(255,255,255,.12);--card2:rgba(255,255,255,.16);--mut:rgba(255,255,255,.74);--tx:#fff;--ln:rgba(255,255,255,.2);--p:#e0e7ff;--g:#86efac;--r:#fca5a5;--y:#fde68a}
+:root{--ta:#153e9f;--tb:#2563c9;--bg:#17181c;--card:rgba(255,255,255,.12);--card2:rgba(255,255,255,.16);--mut:rgba(255,255,255,.74);--tx:#fff;--ln:rgba(255,255,255,.2);--p:#e0e7ff;--g:#86efac;--r:#fca5a5;--y:#fde68a}
 html[data-tema=altin],html.altmod{--ta:#8a4106;--tb:#c26a0a}
 html[data-tema=fon],html.fonmod{--ta:#43209f;--tb:#6d3fd1}
 html[data-tema=nakit]{--ta:#1f5640;--tb:#2d7a58}
 html[data-tema=endeks]{--ta:#0a5a54;--tb:#0d8a80}
-html{background:#2a2fb8}
+html{background:#17181c}
 body{background:transparent!important;color:#fff!important}
 /* Arka plan ayri sabit katmanda: kaydirirken her karede yeniden cizilmez (takilma onlenir) */
-body::before{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:radial-gradient(90% 40% at 85% 0%,rgba(94,234,212,.35),transparent 60%),radial-gradient(80% 40% at 0% 25%,rgba(167,139,250,.35),transparent 60%),linear-gradient(180deg,#3a2fc8 0%,#2f4bb0 40%,#1f6f8a 100%);will-change:transform;transform:translateZ(0)}
+body::before{content:"";position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#1b1c21 0%,#17181c 55%,#141519 100%);will-change:transform;transform:translateZ(0)}
 a{color:#e0e7ff}
 body>a:first-child,a.geri{display:inline-flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;color:#fff;margin-bottom:6px}
 h1{font-size:22px!important;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 3px 12px rgba(0,0,0,.3);margin:4px 0 2px!important}
@@ -63,7 +63,7 @@ details.tk,.tk{color:#fff}
 .emabilgi{background:linear-gradient(135deg,#0b5f78,#0a86a6)!important;border:1px solid rgba(255,255,255,.3)!important;color:#fff;border-radius:14px!important}
 .emabilgi summary{color:#fff!important}
 /* analiz grafik kartı koyu kalır */
-#kart{background:linear-gradient(#12142a,#0d0f1f) padding-box,linear-gradient(135deg,#60a5fa,#a78bfa,#2dd4bf) border-box!important;border:2px solid transparent!important;border-radius:18px!important;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 24px rgba(96,165,250,.25)!important;padding:10px 8px 6px!important}
+#kart{background:linear-gradient(#1c1e23,#15161a) padding-box,linear-gradient(135deg,#60a5fa,#a78bfa,#2dd4bf) border-box!important;border:2px solid transparent!important;border-radius:18px!important;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 24px rgba(96,165,250,.25)!important;padding:10px 8px 6px!important}
 #kart .hd{align-items:center!important;padding:0 4px 6px!important;border-bottom:1px solid rgba(255,255,255,.10);margin-bottom:6px}
 #kart .hd b{font-size:15px!important;line-height:1.2;color:#fff}
 #kart .hd .pr{display:inline-block;background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff!important;border-radius:999px;padding:3px 11px;font-size:15px!important;box-shadow:0 3px 10px rgba(20,184,166,.45)}
@@ -72,10 +72,10 @@ details.tk,.tk{color:#fff}
 #kart canvas{border-radius:10px}
 #kart .wtt{color:#c4c9e8!important}
 /* karar özeti ve grafik: eski renk değişkenleri korunur */
-#kkutu,#kart,#kkutu *{--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--ln:#3a3d55;--p:#8b7cf6;--g:#26a69a;--r:#ef5350;--y:#facc15}
+#kkutu,#kart,#kkutu *{--card:#1f2126;--card2:#2a2c33;--mut:#9a9ab0;--tx:#e6e6ee;--ln:#3b3e46;--p:#8b7cf6;--g:#26a69a;--r:#ef5350;--y:#facc15}
 html.fonmod .g-a{background:linear-gradient(135deg,#43209f,#6d3fd1)!important}html.fonmod .g-a .row button.on{color:#5b21b6!important}
 /* grafik içeren tüm kartlar koyu kalır (mum/çizgi renkleri net okunsun) */
-.card:has(canvas),.card:has(svg),details.tum:has(canvas),details#orank{border-radius:16px!important;background:linear-gradient(#12142a,#0d0f1f) padding-box,linear-gradient(135deg,#60a5fa,#a78bfa,#2dd4bf) border-box!important;border:2px solid transparent!important;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 24px rgba(96,165,250,.25)!important}
+.card:has(canvas),.card:has(svg),details.tum:has(canvas),details#orank{border-radius:16px!important;background:linear-gradient(#1c1e23,#15161a) padding-box,linear-gradient(135deg,#60a5fa,#a78bfa,#2dd4bf) border-box!important;border:2px solid transparent!important;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 24px rgba(96,165,250,.25)!important}
 .card:has(canvas) .sec button,.card:has(svg) .sec button{background:rgba(255,255,255,.10)!important}
 .card:has(canvas) .sec button.on,.card:has(svg) .sec button.on{background:#fff!important;color:#1e3a8a!important}
 .card:has(canvas) .tabs b.on,.card:has(canvas) .cp.on{background:#fff!important;color:#1e3a8a!important}
@@ -85,7 +85,7 @@ html.fonmod .g-a{background:linear-gradient(135deg,#43209f,#6d3fd1)!important}ht
 #kart,#kart *,.card:has(canvas),.card:has(canvas) *,.card:has(svg),.card:has(svg) *,details#orank,details#orank *{text-shadow:none}
 
 /* === Öneri B (12.2026): renk üstte ve çerçevede, veri koyu zeminde. Yeşil/kırmızı sayılar koyu zeminde net okunur === */
-.card,.kt,.it,.main,.vdg,.bx,.src,.uyar,.grp,.in{background:linear-gradient(180deg,rgba(18,22,48,.90),rgba(11,14,32,.94))!important;border:1px solid rgba(255,255,255,.16)!important;border-top:4px solid var(--tb)!important;box-shadow:0 8px 18px rgba(0,0,0,.35)!important;text-shadow:none!important;backdrop-filter:none!important}
+.card,.kt,.it,.main,.vdg,.bx,.src,.uyar,.grp,.in{background:linear-gradient(180deg,rgba(34,36,42,.96),rgba(28,30,35,.98))!important;border:1px solid rgba(255,255,255,.16)!important;border-top:4px solid var(--tb)!important;box-shadow:0 8px 18px rgba(0,0,0,.35)!important;text-shadow:none!important;backdrop-filter:none!important}
 .in.open{border-color:rgba(255,255,255,.4)!important;border-top:4px solid var(--tb)!important}
 .grp.g-h{--tb:#3b82f6}.grp.g-z{--tb:#14b8a6}.grp.g-g{--tb:#8b5cf6}.grp.g-y{--tb:#94a3b8}.grp.g-a{--tb:#f59e0b}
 html.fonmod .grp.g-a{--tb:#8b5cf6}
@@ -106,18 +106,18 @@ html[data-tema] .flt button.on,html[data-tema] .sec button.on,html.fonmod .row b
 th{color:#c8d0ee!important}
 .card:has(canvas),.card:has(svg),details#orank{border-top:4px solid var(--tb)!important}
 /* Fonlar, Temettü gibi değişkenle boyanan sayfalar: kart zemini koyu lacivert, şerit sayfa renginde */
-:root{--card:rgba(11,15,36,.90);--card2:rgba(255,255,255,.10);--ln:rgba(255,255,255,.18);--mut:#b4bddb;--p:#c4b5fd}
+:root{--card:rgba(28,30,35,.96);--card2:rgba(255,255,255,.10);--ln:rgba(255,255,255,.18);--mut:#b4bddb;--p:#c4b5fd}
 .kbas,.seg,details.sut,.tw,.kic,.ksg,.mg div{border:1px solid rgba(255,255,255,.16)!important;border-top:4px solid var(--tb)!important;box-shadow:0 8px 18px rgba(0,0,0,.35)}
 .seg button.on,.ch.on,.pre button.on,.flt button.on{background:var(--tb)!important;color:#fff!important;border-color:#fff!important}
 /* Düzeltmeler: yarı saydam kalan kutular ve düğmeler koyu zemine alındı */
-#kar,.kbas,.kic{background:rgba(11,15,36,.92)!important}
-.tbs button,.pre button,.ch{background:rgba(11,15,36,.9)!important;color:#dbe3ff!important;border:1px solid rgba(255,255,255,.22)!important}
+#kar,.kbas,.kic{background:rgba(28,30,35,.96)!important}
+.tbs button,.pre button,.ch{background:rgba(28,30,35,.96)!important;color:#dbe3ff!important;border:1px solid rgba(255,255,255,.22)!important}
 .tbs button.on,.pre button.on,.ch.on{background:var(--tb)!important;color:#fff!important;border-color:#fff!important}
-input,select,textarea{background:rgba(11,15,36,.92)!important}
+input,select,textarea{background:rgba(28,30,35,.96)!important}
 .kt .ch,.card .ch{background:transparent!important;border:0!important}
 .card .ch.on{background:transparent!important}
 /* Son düzeltmeler */
-html.fonmod .g-a{background:linear-gradient(180deg,rgba(18,22,48,.90),rgba(11,14,32,.94))!important}
+html.fonmod .g-a{background:linear-gradient(180deg,rgba(34,36,42,.96),rgba(28,30,35,.98))!important}
 .card:has(canvas) .sec button,.card:has(svg) .sec button{background:rgba(255,255,255,.08)!important;color:#dbe3ff!important}
 .card:has(canvas) .sec button.on,.card:has(svg) .sec button.on,.card:has(canvas) .tabs b.on,.card:has(canvas) .cp.on{background:var(--tb)!important;color:#fff!important;border-color:#fff!important}
 #kar,.kbas,.kic{border-radius:14px!important}

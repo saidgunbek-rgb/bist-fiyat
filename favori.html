@@ -1,9 +1,9 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12131c">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#17181c">
 <title>Favoriler</title>
 <style>
-:root{--bg:#12131c;--card:#1b1d2a;--card2:#242739;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--r:#f87171;--p:#8b7cf6;--ln:#3a3d55}
+:root{--bg:#17181c;--card:#1f2126;--card2:#2a2c33;--mut:#9a9ab0;--tx:#e6e6ee;--g:#4ade80;--y:#facc15;--r:#f87171;--p:#8b7cf6;--ln:#3b3e46}
 *{box-sizing:border-box}body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--tx);font-family:Roboto,Arial,sans-serif;padding:16px}
 h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f0957a);-webkit-background-clip:text;background-clip:text;color:transparent}
 body.fr h1{display:none}body.fr{padding:4px 2px}
@@ -58,7 +58,7 @@ body.fr .sub{display:none}
 var FR=/[?&]frame=/.test(location.search);if(FR)document.body.classList.add("fr");
 /* 19.12.2026: Analiz baglantisi grafigi pencere olarak acar (ana sayfada), Kapat ile kapanir */
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-gp]");if(!a)return;e.preventDefault();var u=a.getAttribute("href"),ad=a.getAttribute("data-gp");
- if(FR){try{parent.postMessage({grafikAc:u,ad:ad},"*");return}catch(x){}}if(!window.__grafikPencere){(function(){if(window.__grafikPencere)return;var st=document.createElement("style");st.textContent="#gpov{position:fixed;inset:0;z-index:9999;background:#12131c;display:none;flex-direction:column}#gpov.ac{display:flex}#gpov .gph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#1b1d2a;border-bottom:1px solid #3a3d55;color:#e6e6ee;font:700 16px Roboto,Arial,sans-serif}#gpov .gph a{color:#b9b0ff;font-size:12.5px;font-weight:600;text-decoration:none;margin-right:auto;margin-left:10px}#gpov button{background:#3a1c1c;color:#fca5a5;border:1px solid #f87171;border-radius:10px;padding:8px 14px;font:700 14px Roboto,Arial,sans-serif}#gpov iframe{flex:1;width:100%;border:0;background:#1b1d2a}";document.head.appendChild(st);
+ if(FR){try{parent.postMessage({grafikAc:u,ad:ad},"*");return}catch(x){}}if(!window.__grafikPencere){(function(){if(window.__grafikPencere)return;var st=document.createElement("style");st.textContent="#gpov{position:fixed;inset:0;z-index:9999;background:#17181c;display:none;flex-direction:column}#gpov.ac{display:flex}#gpov .gph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#1f2126;border-bottom:1px solid #3b3e46;color:#e6e6ee;font:700 16px Roboto,Arial,sans-serif}#gpov .gph a{color:#b9b0ff;font-size:12.5px;font-weight:600;text-decoration:none;margin-right:auto;margin-left:10px}#gpov button{background:#3a1c1c;color:#fca5a5;border:1px solid #f87171;border-radius:10px;padding:8px 14px;font:700 14px Roboto,Arial,sans-serif}#gpov iframe{flex:1;width:100%;border:0;background:#1f2126}";document.head.appendChild(st);
 var ov=document.createElement("div");ov.id="gpov";ov.innerHTML='<div class="gph"><span id="gpad"></span><button type="button" id="gpkp">✕ Kapat</button></div><iframe id="gpfr" title="Grafik"></iframe>';document.body.appendChild(ov);
 var fr=ov.querySelector("#gpfr"),acik=false;function kapat(geri){if(!acik)return;acik=false;ov.classList.remove("ac");try{fr.contentWindow.location.replace("about:blank")}catch(x){fr.src="about:blank"};document.documentElement.style.overflow="";if(!geri)try{if(history.state&&history.state.gp)history.back()}catch(e){}}
 window.__grafikPencere=function(url,ad){ov.querySelector("#gpad").textContent=ad||"";var u2=url+(url.indexOf("?")<0?"?":"&")+"sade=1&v="+Date.now();try{fr.contentWindow.location.replace(u2)}catch(x){fr.src=u2};ov.classList.add("ac");acik=true;document.documentElement.style.overflow="hidden";try{history.pushState({gp:1},"")}catch(e){}};
