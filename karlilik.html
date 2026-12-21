@@ -29,7 +29,7 @@ tr.d td{padding:0;border-top:0}#wrap{position:relative}#gah{position:absolute;le
 .nbo{font-size:12.5px;line-height:1.45;margin:2px 0 6px}details.nbd{margin-top:4px}details.nbd summary{font-size:11.5px;color:var(--p);cursor:pointer;padding:4px 0}
 .nbt{display:flex;gap:5px;margin:2px 0 6px;flex-wrap:wrap}.nbb{font:inherit;font-size:11px;padding:6px 10px;border-radius:12px;border:0;background:var(--card2);color:#cfd3e8;cursor:pointer}.nbb.on{background:var(--p);color:#fff}
 .ara{position:relative;margin:10px 0 2px}.ara input{width:100%;font:inherit;font-size:14.5px;padding:11px 40px 11px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--card2);color:var(--tx);outline:0;-webkit-appearance:none;appearance:none}.ara input:focus{border-color:var(--p)}.ara input::placeholder{color:var(--mut)}.ara input::-webkit-search-cancel-button{display:none}.ara button{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;background:#3b3e46;color:#cfd3e8;width:27px;height:27px;border-radius:50%;font-size:13px;display:none;padding:0}.ara.dolu button{display:block}.sbl{font-size:12.5px;font-weight:600;margin:12px 0 2px}
-#not summary{cursor:pointer;color:var(--mut,#9aa0b8);font-size:13px;padding:4px 0}</style></head><body>
+body.kart{padding:0 2px 4px!important}body.kart #geri,body.kart h1,body.kart .stab,body.kart #sub,body.kart #uyari,body.kart #arak,body.kart .chips,body.kart #not,body.kart .gaac,body.kart #gah,body.kart .say{display:none!important}body.kart table{margin:0}body.kart #app{zoom:.9}body.kart #wrap{margin:0}#not summary{cursor:pointer;color:var(--mut,#9aa0b8);font-size:13px;padding:4px 0}</style></head><body>
 <div class="gnav" id="geri"><button type="button" class="gn1">‹ Geri</button><a class="gn2" href="index.html?s=arac">🧰 Araçlar</a><a class="gn3" href="index.html">🏠 Panel</a></div><style>.gnav{display:flex;align-items:center;gap:8px;margin:0 0 8px;position:sticky;top:0;z-index:40;padding:6px 0;background:rgba(23,24,28,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.gnav>*{display:inline-flex!important;align-items:center;border:1px solid rgba(255,255,255,.35)!important;background:rgba(255,255,255,.16)!important;color:#fff!important;border-radius:999px!important;padding:6px 13px!important;font-size:13px!important;font-weight:700!important;text-decoration:none;font-family:inherit;cursor:pointer;margin:0!important}.gnav .gn3{margin-left:auto!important}</style><script>(function(){var b=document.querySelector(".gnav .gn1");b.onclick=function(){if(history.length>1)history.back();else location.href="index.html?s=arac"}})()</script>
 <h1>📊 Karlılık · BIST</h1>
 <div class="stab"><button id="s1" class="on">📊 Karlılık</button><button id="s2">🔎 Değer yatırımcısı</button></div>
@@ -41,6 +41,7 @@ tr.d td{padding:0;border-top:0}#wrap{position:relative}#gah{position:absolute;le
 <div id="dgr" style="display:none"><iframe id="dgf" title="Değer yatırımcısı taraması" scrolling="no" style="width:100%;height:700px;border:0;display:block;background:transparent"></iframe></div>
 <script>
 (function(){
+var KART=(/[?&]kart=1/.test(location.search)&&/[?&]ac=([A-Z0-9]+)/.exec(location.search)||[])[1]||"";if(KART)document.body.className+=" kart";
 var RAW="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/karlilik.json",D=null,SEC={roe:1},FLT={},GR="s",AC={},EN="BIST30";
 var AD={AEFES:"Anadolu Efes",AKBNK:"Akbank",ASELS:"Aselsan",ASTOR:"Astor Enerji",BIMAS:"BİM",EKGYO:"Emlak Konut",ENKAI:"Enka İnşaat",EREGL:"Ereğli Demir Çelik",FROTO:"Ford Otosan",GARAN:"Garanti BBVA",GUBRF:"Gübre Fabrikaları",ISCTR:"İş Bankası",KCHOL:"Koç Holding",KRDMD:"Kardemir",MGROS:"Migros",PETKM:"Petkim",PGSUS:"Pegasus",SAHOL:"Sabancı Holding",SASA:"Sasa Polyester",SISE:"Şişecam",TAVHL:"TAV Havalimanları",TCELL:"Turkcell",THYAO:"Türk Hava Yolları",TOASO:"Tofaş",TRALT:"Türk Altın",TRMET:"TR Anadolu Metal",TTKOM:"Türk Telekom",TUPRS:"Tüpraş",VAKBN:"VakıfBank",YKBNK:"Yapı Kredi"};
 function $(i){return document.getElementById(i)}
@@ -131,7 +132,8 @@ function aramaHtml(q){var L=aramaBul(q);
 function render(){
   var arama=Q.trim();$("chips").style.display=$("chips2").style.display=arama?"none":"";
   if(!D||!D.stocks){$("app").innerHTML='<div class="warn">Karlılık verisi henüz hazır değil. Veri botu ilk çalıştırıldığında burası dolar.</div>';return}
-  AY=(D.stocks[Object.keys(D.stocks)[0]]||{}).ay||9;var uy=function(k,e){return(D.stocks[k].endeks||["BIST30"]).indexOf(e)>=0},say={BIST30:0,BIST50:0,BIST100:0};Object.keys(D.stocks).forEach(function(k){for(var e in say)if(uy(k,e))say[e]++});
+  AY=(D.stocks[Object.keys(D.stocks)[0]]||{}).ay||9;if(KART&&D.stocks[KART]){AC={};AC[KART]=true;$("chips").style.display=$("chips2").style.display="none";$("app").innerHTML=tablo([KART],D.stocks[KART].grup==="UFRS",false);Array.prototype.forEach.call(document.querySelectorAll("tr.h"),function(t){t.onclick=null});setTimeout(function(){try{parent.postMessage({karH:Math.ceil(document.body.getBoundingClientRect().height)+4,k:KART},"*")}catch(e){}},60);return}
+  var uy=function(k,e){return(D.stocks[k].endeks||["BIST30"]).indexOf(e)>=0},say={BIST30:0,BIST50:0,BIST100:0};Object.keys(D.stocks).forEach(function(k){for(var e in say)if(uy(k,e))say[e]++});
   if(!say[EN])EN="BIST30";var keys=sirala(Object.keys(D.stocks).filter(function(k){return uy(k,EN)}));
   var bk=keys.filter(function(k){return D.stocks[k].grup==="UFRS"}),sk=keys.filter(function(k){return D.stocks[k].grup!=="UFRS"}),
     coklu=Object.keys(SEC).filter(function(z){return SEC[z]}).length>1,L=GR==="b"?bk:sk;
@@ -157,7 +159,7 @@ function uyar(d){var h="";
 /* Grafik analizi: tek bir analiz.html (em=1) cercevesi sayfa acilinca arka planda yuklenir; hisseye dokununca yalniz hisse degistirilir (ani). */
 var GA={hazir:false,k:null,h:600,yuklendi:false,acik:null};
 document.addEventListener("click",function(e){var b=e.target.closest(".gaac");if(!b)return;e.stopPropagation();GA.acik=b.dataset.ga;render()});
-function gaYukle(k){if(GA.yuklendi)return;GA.yuklendi=true;$("gaf").src="analiz.html?k=hisse&em=1&s="+encodeURIComponent(k||"THYAO")+"&v="+Date.now()}
+function gaYukle(k){if(KART||GA.yuklendi)return;GA.yuklendi=true;$("gaf").src="analiz.html?k=hisse&em=1&s="+encodeURIComponent(k||"THYAO")+"&v="+Date.now()}
 function gaKonum(){var p=$("gay"),g=$("gah"),w=$("wrap");if(!p){g.className="";return}
   var k=p.getAttribute("data-k");gaYukle(k);
   if(GA.hazir&&GA.k!==k){try{$("gaf").contentWindow.postMessage({secK:k},"*")}catch(e){}}
