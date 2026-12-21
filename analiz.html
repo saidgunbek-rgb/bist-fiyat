@@ -132,6 +132,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 </div></details>
 <details class="grp g-y"><summary class="gl">👆 Grafiği kullanma</summary><div class="yk">Grafikte: dokun = o noktanın fiyatı ve günün değerleri · basılı tut ve gezdir = artı imleci (yatay çizgi fiyatı gösterir) · sağa/sola kaydır = geçmişe git · iki parmak = yakınlaş/uzaklaş · sağdaki fiyat ekseninde yukarı/aşağı kaydır = mumları uzat/kısalt (yatayda grafiğin her yerinde) · çift dokun = sıfırla</div></details>
 <div id="pmtop"></div>
+<div class="card" id="degkutu" style="display:none;margin:8px 0;padding:9px 11px;background:linear-gradient(135deg,#0c3b3a,#0f5a55);border:1px solid #2dd4bf;box-shadow:0 0 0 1px rgba(45,212,191,.15)"></div>
 <div class="card" id="kart">
   <div class="hd"><b id="ad"></b><span><span class="pr" id="fiyat"></span> <span id="pbs" style="display:none;gap:3px;margin-right:4px"><button class="yb on" data-p="TL">₺ TL</button><button class="yb" data-p="USD">$ USD</button></span><button class="yb" id="gfav" title="Favorilere ekle" style="display:none">☆ Favori</button><button class="yb" id="yatay" title="Yatay tam ekran">⤢ Yatay</button><button class="yb" id="kapat">✕ Kapat</button></span></div>
   <div class="ta" id="ta"></div>
@@ -143,6 +144,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
   <div class="wtt" id="rsit"></div>
   <canvas id="rsi" height="110"></canvas>
 </div>
+<details class="tum" id="bilgik" style="border:1px solid #4a4d57;margin-top:10px"><summary style="font-size:15px">📊 Analiz bilgileri <span style="font-weight:400;color:#9aa0ab;font-size:12.5px">· dokun: aç / kapat</span></summary><div style="margin-top:10px">
 <div class="card" id="kseviye" style="display:none"></div>
 <div id="teyit" style="display:none"><span id="teys"></span></div>
 <div id="kkutu"><div id="karar"></div>
@@ -151,6 +153,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 <details class="tum" id="haberk" style="display:none"><summary>📰 Haber akışı</summary><div id="haber" style="margin-top:8px"></div></details>
 <div class="bx" id="yorum"></div>
 <div class="src" id="kaynak"></div>
+</div></details>
 <script>
 (function(){
 "use strict";
@@ -851,7 +854,25 @@ function ENDK(k){return !!(H&&H.stocks[k]&&H.stocks[k].grup==="endeks");}
 /* BIST 100 endeksi seciliyken: "hisse" yerine "endeks", fiyat seviyeleri "TL" yerine "puan" */
 function endeksle(){if(!ENDK(SEC))return;["oneri","karar"].forEach(function(id){var el=document.getElementById(id);if(!el)return;
   var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),t;while((t=w.nextNode()))t.nodeValue=t.nodeValue.replace(/Bu hissede/g,"Bu endekste").replace(/bu hissede/g,"bu endekste").replace(/Bu hissenin/g,"Bu endeksin").replace(/bu hissenin/g,"bu endeksin").replace(/hissenin/g,"endeksin").replace(/(\d) TL\b/g,"$1 puan");});}
-function degerlendir(){try{degerlendir0();}finally{urunle();try{endeksle();}catch(e){}}}
+/* Degerleme: F/K ve PD/DD bilanco verisinden (karlilik.json); fiyat guncel oldugu icin oran bugunku fiyata gore yenilenir (kar/ozkaynak sabit) */
+var KARL=null,KARLB=0;
+function karlYukle(){if(KARL||KARLB)return;KARLB=1;var u=[B100_URL.replace("bist100.json","karlilik.json"),"karlilik.json"],i=0;
+  function dene(){if(i>=u.length){KARLB=0;return}fetch(u[i++]+"?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.stocks)throw 0;KARL=j;KARLB=0;try{degGoster()}catch(e){}}).catch(dene)}dene()}
+function degGoster(){var el=document.getElementById("degkutu");if(!el)return;
+  if(ALTN(SEC)||FONMOD||ENDK(SEC)||!D||!D.length){el.style.display="none";return}
+  if(!KARL){karlYukle();el.style.display="none";return}
+  var s=KARL.stocks[SEC];if(!s||!s.deger){el.style.display="none";return}
+  var c=D[D.length-1][4],p0=s.ham&&s.ham.fiyat,r=(p0>0&&c>0)?c/p0:1,ok=r>0.6&&r<1.6,k=ok?r:1,fk=s.deger.fk||{},pd=s.deger.pddd||{};
+  var tur=function(x){return x.toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1})};
+  function chip(ad,x,esik,not){var v,ic,nt=not||"";
+    if(x.durum==="zarar"||(x.v!=null&&x.v<=0&&ad==="F/K")){v="zarar";ic="➖"}
+    else if(x.v==null||x.durum==="celisiyor"){v="doğrulanamadı";ic="➖"}
+    else{v=tur(x.v*k);ic=(x.v*k>0&&x.v*k<=esik)?"✅":"➖";if(x.durum==="tek")nt=" · tek kaynak"}
+    return'<span style="display:inline-block;margin:2px 10px 2px 0;white-space:nowrap"><span style="color:#b7e4df">'+ad+'</span> <b>'+v+'</b> '+ic+'<span style="color:#b7e4df;font-size:11px">'+nt+'</span></span>'}
+  el.innerHTML='<div style="font-size:12.5px;color:#99f6e4;font-weight:700;margin-bottom:3px">💰 Değerleme <span style="color:#b7e4df;font-weight:400">· bugünkü fiyata göre</span></div><div style="font-size:14px">'+chip("F/K",fk,15)+chip("PD/DD",pd,2.5)+'</div>'
+   +'<div style="font-size:11px;color:#b7e4df;margin-top:3px">Bilanço '+esc(s.donem||"")+' · kâr ve özkaynak bilançodan, fiyat güncel. ✅: F/K 15 altı, PD/DD 2,5 altı.'+(ok?"":" Fiyat bilanço tarihinden çok farklı; oran yaklaşık.")+'</div>';
+  el.style.display=""}
+function degerlendir(){try{degerlendir0();}finally{urunle();try{endeksle();}catch(e){}try{degGoster()}catch(e){}}}
 function degerlendir0(){var n=D.length-1,o=durumlar(D,IND,n),z=seviyeler(D,IND,n),c=z.c,E=IND.ema,K=SEC,R1=[],R2=[];
   function yz(v){return "%"+f1(Math.abs(v)*100);}
   function sat(L,ik,lb,vl,ton,ds,ad,gec,dot){L.push({ik:ik,lb:lb,vl:vl,ton:ton,ds:ds,ad:ad,gec:gec,dot:dot});}
