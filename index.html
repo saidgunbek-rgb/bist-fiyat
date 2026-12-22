@@ -1132,8 +1132,8 @@ window.__dipAc=function(){
 yukle();setInterval(yukle,300000);
 })();
 </script>
-<script>(function(){var f=document.getElementById("phfr"),a=document.getElementById("cla");if(!f||!a)return;var c=document.createElement("div");c.className="card";c.id="cph";c.style.cssText="padding:0;height:0;overflow:hidden;border:0;margin:0";f.style.marginBottom="0";f.style.height="0";c.appendChild(f);var s=document.getElementById("sbos");s.parentNode.insertBefore(c,s);
-window.addEventListener("message",function(e){if(e.source===f.contentWindow&&e.data&&e.data.phH){c.style.cssText=(+e.data.phH>20)?"padding:8px":"padding:0;height:0;overflow:hidden;border:0;margin:0";}});
+<script>(function(){var f=document.getElementById("phfr"),a=document.getElementById("cla");if(!f||!a)return;var c=document.createElement("div");c.className="card";c.id="cph";c.style.cssText="padding:0;height:0;overflow:hidden;border:0;margin:0";f.style.marginBottom="0";f.style.height="0";c.appendChild(f);var s=document.getElementById("sbos");s.parentNode.insertBefore(c,s);c.setAttribute("data-sk","arac");var on0=document.querySelector("#tb button.on");c.style.display=on0&&on0.getAttribute("data-s")==="arac"?"":"none";
+window.addEventListener("message",function(e){if(e.source===f.contentWindow&&e.data&&e.data.phH){var dsp=c.style.display;c.style.cssText=(+e.data.phH>20)?"padding:8px":"padding:0;height:0;overflow:hidden;border:0;margin:0";c.style.display=dsp;}});
 function y(){try{window.__panelYukle&&window.__panelYukle();}catch(x){}}y();setInterval(function(){try{f.contentWindow.location.replace("analiz.html?panel=1&v="+Date.now())}catch(x){}},6e5);})();</script>
 <script>(function(){/* Araclar: gruplu ve renkli kartlar (11.12.2026). Baglantilar ve adresler ayni kalir. */
 var box=document.querySelector("#cla .arg");if(!box)return;
