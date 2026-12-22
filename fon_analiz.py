@@ -28,6 +28,22 @@ def oku(ad, varsayilan=None):
 
 EK_FON = ["GSP"]
 
+# Altin / gumus / kiymetli maden fonlari (panelde Fon sekmesi > "Degerli metal"). Kodlar TEFAS listesinden;
+# verisi gelmeyen ya da pasif fon dosyaya yazilmaz (eksik listesine duser), sistem kendi kendine atlar.
+DEGERLI_METAL = {
+    "AFO": "AK PORTFÖY ALTIN FONU", "AU1": "A1 CAPİTAL PORTFÖY ALTIN FONU", "BLT": "BULLS PORTFÖY ALTIN FONU",
+    "DBA": "DENİZ PORTFÖY ALTIN FONU", "FAL": "ONE PORTFÖY ALTIN FONU", "FIB": "FİBA PORTFÖY ALTIN FONU",
+    "GGK": "INVEO PORTFÖY ALTIN FON", "GTA": "GARANTİ PORTFÖY ALTIN FONU", "HAI": "AHLATCI PORTFÖY ALTIN FONU",
+    "HBF": "HSBC PORTFÖY ALTIN FONU", "KMN": "YAPI KREDİ PORTFÖY KIYMETLİ MADENLER KATILIM FONU",
+    "MKG": "AKTİF PORTFÖY ALTIN KATILIM FONU", "NAU": "NEO PORTFÖY ALTIN FONU",
+    "NKR": "NEO PORTFÖY KIYMETLİ MADENLER FONU", "OJK": "QNB PORTFÖY ALTIN FONU", "PAF": "PARDUS PORTFÖY ALTIN FONU",
+    "PEA": "PERFORM PORTFÖY ALTIN FONU", "PIR": "PİRAMİT PORTFÖY ALTIN FONU", "PTN": "PHİLLİP PORTFÖY ALTIN FONU",
+    "RPG": "ROTA PORTFÖY ALTIN FONU", "TRO": "TRIVE PORTFÖY ALTIN FONU", "TTA": "İŞ PORTFÖY ALTIN FONU",
+    "TUA": "TEB PORTFÖY ALTIN FONU", "UP1": "ÜNLÜ PORTFÖY ALTIN FONU",
+    "GMC": "TEB PORTFÖY GÜMÜŞ FON SEPETİ FONU", "GTZ": "GARANTİ PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+    "TPC": "TEB PORTFÖY KIYMETLİ MADENLER FON SEPETİ FONU", "KUT": "KUVEYT TÜRK PORTFÖY KIYMETLİ MADENLER KATILIM FONU",
+}
+
 
 def fon_listesi():
     """{kod: (ad, tur)} hisse (fonlar.json) + tematik (yabanci.json)."""
@@ -47,6 +63,9 @@ def fon_listesi():
         if k not in out:
             ad = ((nf or {}).get(k) or {}).get("ad") if isinstance((nf or {}).get(k), dict) else None
             out[k] = (ad or k, "Kâr payı")
+    for k, ad in DEGERLI_METAL.items():
+        if k not in out:
+            out[k] = (ad, "Gümüş" if "GÜMÜŞ" in ad else "Altın" if "ALTIN" in ad else "Değerli metal")
     return out
 
 
