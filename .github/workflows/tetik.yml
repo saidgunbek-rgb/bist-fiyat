@@ -217,3 +217,38 @@ jobs:
               fi
             done
           fi
+          # ---- HISSE 4 SAAT BEKCISI (23.12.2026): hisse-4s.json beklenen muma gelmediyse hisse-4s.yml baslatilir.
+          # 14:25'ten sonra bugunun sabah mumu, 18:30'dan sonra ogleden sonra mumu, 20:00'den sonra gunluk mumla dogrulanmis hali beklenir.
+          if [ "$H" -ge 9 ]; then
+            python3 - <<'PY' > dorts.txt || true
+          import json, datetime
+          tr = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
+          bugun, sa = tr.date().isoformat(), (tr.hour, tr.minute)
+          o = tr.date() - datetime.timedelta(days=1)
+          while o.weekday() >= 5:
+              o -= datetime.timedelta(days=1)
+          dun = o.isoformat() + " 14:00"
+          try:
+              j = json.load(open("hisse-4s.json", encoding="utf-8"))
+          except Exception:
+              j = {}
+          son = bugun + " 14:00" if sa >= (18, 30) else bugun + " 10:00" if sa >= (14, 25) else dun
+          dogru = bugun + " 14:00" if sa >= (20, 0) else dun
+          try:
+              gunluk = (json.load(open("bist100.json", encoding="utf-8")).get("updated") or "") + " 14:00"
+          except Exception:
+              gunluk = ""
+          dogru = min(dogru, gunluk)      # gunluk veri daha gelmediyse dogrulama beklenmez
+          if (j.get("son") or "") < son or (j.get("dogru") or "") < dogru:
+              print("var")
+          PY
+            if [ -s dorts.txt ]; then
+              SON=$(gh run list --workflow hisse-4s.yml --limit 1 --json status,createdAt --jq '.[0] | "\(.status) \(.createdAt)"' 2>/dev/null || echo "")
+              DURUM=${SON%% *}; ZAMAN=${SON#* }
+              YAS=999999
+              if [ -n "$ZAMAN" ] && [ "$ZAMAN" != "$SON" ]; then YAS=$(( ( $(date +%s) - $(date -d "$ZAMAN" +%s 2>/dev/null || echo 0) ) / 60 )); fi
+              if [ "$DURUM" = "in_progress" ] || [ "$DURUM" = "queued" ] || [ "$DURUM" = "waiting" ] || [ "$DURUM" = "pending" ]; then echo "hisse-4s.yml zaten calisiyor, atlandi."
+              elif [ "$YAS" -lt 55 ]; then echo "hisse-4s.yml $YAS dk once baslatildi, bekleniyor."
+              else baslat hisse-4s.yml; fi
+            fi
+          fi

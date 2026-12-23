@@ -1,0 +1,47 @@
+# Hisselerin 10 yillik donus noktalari: dip-gecmis.json. Dosya 6 gunden yeni ve tamsa bot hemen biter; eksik hisse varsa yalniz onu tamamlar.
+name: Gecmis dip (10 yil)
+
+on:
+  schedule:
+    - cron: "43 3 * * *"
+    - cron: "13 10 * * *"
+    - cron: "53 19 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["dip_gecmis.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dip-gecmis
+  cancel-in-progress: false
+
+jobs:
+  dip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: borsapy kur
+        continue-on-error: true
+        run: pip install borsapy 2>&1 | tail -1
+      - name: Eski dipleri bul
+        run: python3 -u dip_gecmis.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          for f in dip-gecmis.json dip-gecmis-kontrol.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Gecmis dip verisi"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 7
+          done
+          exit 1

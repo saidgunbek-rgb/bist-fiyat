@@ -1,0 +1,46 @@
+# BIST 100 hisselerinin 4 saatlik mumlari: hisse-4s.json (+ hisse-4s-kontrol.json)
+# 14:27 sabah mumu, 18:37 ogleden sonra mumu (gecici); 20:07 ve 22:27 gunluk mumla dogrulanmis hali. tetik.yml gecikirse baslatir.
+name: Hisse 4 saatlik
+
+on:
+  schedule:
+    - cron: "27 11 * * 1-5"
+    - cron: "37 15 * * 1-5"
+    - cron: "7 17 * * 1-5"
+    - cron: "27 19 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hisse-4s
+  cancel-in-progress: false
+
+jobs:
+  hisse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: borsapy kur
+        continue-on-error: true
+        run: pip install borsapy 2>&1 | tail -1
+      - name: 4 saatlik mumlari al, dogrula
+        run: python3 hisse_4s.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          for f in hisse-4s.json hisse-4s-kontrol.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Hisse 4 saatlik veri"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 7
+          done
+          exit 1
