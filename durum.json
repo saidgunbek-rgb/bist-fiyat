@@ -1,7 +1,7 @@
 {
  "bist": {
-  "b": 10929.59,
-  "d": "2026-12-22",
+  "b": null,
+  "d": "2026-12-23",
   "gunler": {
    "2026-12-09": true,
    "2026-12-10": true,
@@ -14,9 +14,7 @@
    "2026-12-21": true,
    "2026-12-22": false
   },
-  "kaynaklar": [
-   "borsapy"
-  ],
+  "kaynaklar": [],
   "teyit": false
  },
  "deneme": {
@@ -27,6 +25,10 @@
   "fiyat|2026-12-22": {
    "n": 2,
    "son": "2026-12-23T15:42"
+  },
+  "fiyat|2026-12-23": {
+   "n": 1,
+   "son": "2026-12-23T19:08"
   },
   "fon|2026-12-21": {
    "n": 1,
@@ -52,6 +54,10 @@
    "n": 1,
    "son": "2026-12-22T21:37"
   },
+  "kap|2026-12-23 18": {
+   "n": 0,
+   "son": null
+  },
   "karne|2026-12-21": {
    "n": 4,
    "son": "2026-12-21T21:07"
@@ -59,6 +65,10 @@
   "karne|2026-12-22": {
    "n": 5,
    "son": "2026-12-22T23:47"
+  },
+  "karne|2026-12-23": {
+   "n": 0,
+   "son": null
   },
   "kutuphane|2026-12-21": {
    "n": 1,
@@ -74,48 +84,48 @@
   "t": "2026-12-23",
   "y": 30.08
  },
- "islem_gunu": "2026-12-22",
+ "islem_gunu": "2026-12-23",
  "kaynaklar": {
   "fiyat": {
-   "deneme": 2,
+   "deneme": 1,
    "durum": "deneniyor",
    "maks": 4,
-   "not": "BIST 100 kapanışı iki kaynakla teyit edilemedi",
-   "saat": "2026-12-22T20:54:34Z",
-   "veri": "2026-12-22"
+   "not": "Teyit edilemeyen: THYAO, FROTO, SASA",
+   "saat": "2026-12-23T12:43:11Z",
+   "veri": "2026-12-23"
   },
   "fon": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
-   "saat": "2026-12-23T07:19:37Z",
+   "not": "Bugünün fon taraması yok",
+   "saat": "2026-12-23T14:12:11Z",
    "veri": "2026-12-23"
   },
   "kap": {
    "deneme": 0,
-   "durum": "ok",
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "Son KAP taraması gecikti",
    "saat": "2026-12-23 15:25",
    "veri": "2026-12-23 15:25"
   },
   "karne": {
-   "deneme": 5,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "bugünün hesabı yok",
    "saat": "2026-12-23T12:19:28Z",
-   "veri": "2026-12-22"
+   "veri": "2026-12-23"
   },
   "kutuphane": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
+   "not": "bugünün verisi yok",
    "saat": "2026-12-22T22:58:40Z",
    "veri": "2026-12-23"
   }
  },
- "kontrolAt": "2026-12-23T12:42:44Z"
+ "kontrolAt": "2026-12-23T16:08:00Z"
 }
