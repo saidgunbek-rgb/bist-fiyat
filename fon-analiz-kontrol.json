@@ -1,17 +1,107 @@
 {
- "zaman": "2026-12-22 17:59",
- "durum": "tamam: 145 fon yazildi, 0 eski kayit korundu, 0 eksik",
- "fon_sayisi": 145,
- "yazilan": 145,
+ "zaman": "2026-12-23 07:52",
+ "durum": "tamam: 212 fon yazildi, 0 eski kayit korundu, 1 eksik",
+ "fon_sayisi": 213,
+ "yazilan": 212,
  "korunan": [],
- "eksik": [],
- "dogrulama_yok": [],
+ "eksik": [
+  "NKR"
+ ],
+ "dogrulama_yok": [
+  "AFO",
+  "AU1",
+  "BAI",
+  "BLT",
+  "DBA",
+  "DMG",
+  "EPJ",
+  "EPK",
+  "FAK",
+  "FAL",
+  "FIB",
+  "FMG",
+  "FPG",
+  "GGK",
+  "GLL",
+  "GMC",
+  "GMI",
+  "GOL",
+  "GTA",
+  "GTZ",
+  "GUF",
+  "GUK",
+  "GUM",
+  "HAI",
+  "HAM",
+  "HBF",
+  "IAY",
+  "ICA",
+  "IOG",
+  "KAN",
+  "KCR",
+  "KGM",
+  "KMF",
+  "KMN",
+  "KUT",
+  "KZL",
+  "KZU",
+  "LKF",
+  "MJG",
+  "MKG",
+  "NAK",
+  "NAU",
+  "NJF",
+  "OGD",
+  "OIL",
+  "OJK",
+  "OTJ",
+  "PA2",
+  "PAF",
+  "PEA",
+  "PIR",
+  "PKF",
+  "PTN",
+  "RBA",
+  "RJG",
+  "RPG",
+  "TAL",
+  "TCA",
+  "TPC",
+  "TRO",
+  "TTA",
+  "TUA",
+  "UP1",
+  "VFO",
+  "VLT",
+  "YKT",
+  "YZG"
+ ],
  "reddedilen": [],
  "tefas_saglik": {
-  "zaman": "2026-12-22 18:00",
+  "zaman": "2026-12-23 07:53",
   "denemeler": [
-   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44262 satir",
-   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 38271 satir"
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44259 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40283 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40330 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44681 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44486 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 38273 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44058 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 35724 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 37542 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 39338 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA <HTTPError 429: 'Too Many Requests'>",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3"
   ],
   "calisan": [
    "https://fonturkey.com.tr",
@@ -25,7 +115,425 @@
    ],
    "durum": "guncellenemedi (yedek: TEFAS yeni API kullanilir)"
   },
-  "toplu_YAT": "2001 fon, 2 pencere"
+  "toplu_YAT": "2001 fon, 2 pencere",
+  "kesif": {
+   "bulunan": [],
+   "notlar": []
+  }
  },
- "bosluk": []
+ "bosluk": [],
+ "gecmis_not": "2026-02-11..2026-03-12 araligi alinamadi; sonraki calismada tekrar denenecek",
+ "gecmis_pencere": 8,
+ "gecmis_bekleyen": [
+  "AFO",
+  "AU1",
+  "BAI",
+  "BLT",
+  "DBA",
+  "DMG",
+  "EPJ",
+  "EPK",
+  "FAK",
+  "FAL",
+  "FIB",
+  "FMG",
+  "FPG",
+  "GGK",
+  "GLL",
+  "GMC",
+  "GMI",
+  "GOL",
+  "GTA",
+  "GTZ",
+  "GUF",
+  "GUK",
+  "GUM",
+  "HAI",
+  "HAM",
+  "HBF",
+  "IAY",
+  "ICA",
+  "IOG",
+  "KAN",
+  "KCR",
+  "KGM",
+  "KMF",
+  "KMN",
+  "KUT",
+  "KZL",
+  "KZU",
+  "LKF",
+  "MJG",
+  "MKG",
+  "NAK",
+  "NAU",
+  "NJF",
+  "NKR",
+  "OGD",
+  "OIL",
+  "OJK",
+  "OTJ",
+  "PA2",
+  "PAF",
+  "PEA",
+  "PIR",
+  "PKF",
+  "PTN",
+  "RBA",
+  "RJG",
+  "RPG",
+  "TAL",
+  "TCA",
+  "TPC",
+  "TRO",
+  "TTA",
+  "TUA",
+  "UP1",
+  "VFO",
+  "VLT",
+  "YKT",
+  "YZG"
+ ],
+ "metal": {
+  "AFO": [
+   "AK PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "AU1": [
+   "A1 CAPİTAL PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "BAI": [
+   "BV PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   117
+  ],
+  "BLT": [
+   "BULLS PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "DBA": [
+   "DENİZ PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "DMG": [
+   "DENİZ PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+   "Gümüş",
+   195
+  ],
+  "EPJ": [
+   "EMLAK KATILIM PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   20
+  ],
+  "EPK": [
+   "EMAA BLUE PORTFÖY KIYMETLİ MADENLER KATILIM FON SEPETİ FONU",
+   "Değerli metal",
+   195
+  ],
+  "FAK": [
+   "FONMAP PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "FAL": [
+   "ONE PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "FIB": [
+   "FİBA PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "FMG": [
+   "QNB PORTFÖY GÜMÜŞ SERBEST FON",
+   "Gümüş",
+   195
+  ],
+  "FPG": [
+   "FİBA PORTFÖY GÜMÜŞ SERBEST FON",
+   "Gümüş",
+   195
+  ],
+  "GGK": [
+   "INVEO PORTFÖY ALTIN FON",
+   "Altın",
+   195
+  ],
+  "GLL": [
+   "GOLDEN GLOBAL PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   89
+  ],
+  "GMC": [
+   "TEB PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+   "Gümüş",
+   194
+  ],
+  "GMI": [
+   "AK PORTFÖY GÜMÜŞ SERBEST FON",
+   "Gümüş",
+   195
+  ],
+  "GOL": [
+   "GARANTİ PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "GTA": [
+   "GARANTİ PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "GTZ": [
+   "GARANTİ PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+   "Gümüş",
+   194
+  ],
+  "GUF": [
+   "İŞ PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+   "Gümüş",
+   149
+  ],
+  "GUK": [
+   "GARANTİ PORTFÖY GÜMÜŞ KATILIM SERBEST FON",
+   "Gümüş",
+   194
+  ],
+  "GUM": [
+   "AK PORTFÖY GÜMÜŞ FON SEPETI FONU",
+   "Gümüş",
+   194
+  ],
+  "HAI": [
+   "AHLATCI PORTFÖY ALTIN FONU",
+   "Altın",
+   139
+  ],
+  "HAM": [
+   "HEDEF PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "HBF": [
+   "HSBC PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "IAY": [
+   "INVEO PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "ICA": [
+   "TEB PORTFÖY ICBC TURKEY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "IOG": [
+   "İŞ PORTFÖY GÜMÜŞ SERBEST FON",
+   "Gümüş",
+   195
+  ],
+  "KAN": [
+   "KUVEYT TÜRK PORTFÖY ALTIN KATILIM SERBEST FON",
+   "Altın",
+   194
+  ],
+  "KCR": [
+   "AK PORTFÖY KÜLÇE ALTIN KATILIM FONU",
+   "Altın",
+   120
+  ],
+  "KGM": [
+   "KUVEYT TÜRK PORTFÖY GÜMÜŞ KATILIM FON SEPETİ FONU",
+   "Gümüş",
+   194
+  ],
+  "KMF": [
+   "AZİMUT PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "KMN": [
+   "YAPI KREDİ PORTFÖY KIYMETLİ MADENLER KATILIM FONU",
+   "Değerli metal",
+   195
+  ],
+  "KUT": [
+   "KUVEYT TÜRK PORTFÖY KIYMETLİ MADENLER KATILIM FONU",
+   "Değerli metal",
+   194
+  ],
+  "KZL": [
+   "KUVEYT TÜRK PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   194
+  ],
+  "KZU": [
+   "KUVEYT TÜRK PORTFÖY İKİNCİ ALTIN KATILIM FONU",
+   "Altın",
+   194
+  ],
+  "LKF": [
+   "İŞ PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   134
+  ],
+  "MJG": [
+   "AKTİF PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+   "Gümüş",
+   195
+  ],
+  "MKG": [
+   "AKTİF PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "NAK": [
+   "NEO PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "NAU": [
+   "NEO PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "NJF": [
+   "NUROL PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "NKR": [
+   "NEO PORTFÖY KIYMETLİ MADENLER FONU",
+   "Değerli metal",
+   0
+  ],
+  "OGD": [
+   "OYAK PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "OIL": [
+   "OSMANLI PORTFÖY ALTIN FON SEPETİ FONU",
+   "Altın",
+   195
+  ],
+  "OJK": [
+   "QNB PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "OTJ": [
+   "OYAK PORTFÖY KIYMETLİ MADENLER KATILIM FON SEPETİ FONU",
+   "Değerli metal",
+   194
+  ],
+  "PA2": [
+   "PUSULA PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   128
+  ],
+  "PAF": [
+   "PARDUS PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "PEA": [
+   "PERFORM PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "PIR": [
+   "PİRAMİT PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "PKF": [
+   "ATA PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "PTN": [
+   "PHİLLİP PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "RBA": [
+   "ALBARAKA PORTFÖY BEREKET VAKFI NA DESTEK ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "RJG": [
+   "RE-PIE PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "RPG": [
+   "ROTA PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "TAL": [
+   "ATLAS PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "TCA": [
+   "ZİRAAT PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   195
+  ],
+  "TPC": [
+   "TEB PORTFÖY KIYMETLİ MADENLER FON SEPETİ FONU",
+   "Değerli metal",
+   194
+  ],
+  "TRO": [
+   "TRIVE PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "TTA": [
+   "İŞ PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "TUA": [
+   "TEB PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "UP1": [
+   "ÜNLÜ PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "VFO": [
+   "V PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   140
+  ],
+  "VLT": [
+   "VAKIF KATILIM PORTFÖY ALTIN KATILIM FONU",
+   "Altın",
+   140
+  ],
+  "YKT": [
+   "YAPI KREDİ PORTFÖY ALTIN FONU",
+   "Altın",
+   195
+  ],
+  "YZG": [
+   "YAPI KREDİ PORTFÖY GÜMÜŞ FON SEPETİ FONU",
+   "Gümüş",
+   194
+  ]
+ }
 }
