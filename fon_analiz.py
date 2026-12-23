@@ -161,6 +161,16 @@ def temizle(seri):
     return {x: seri[x] for x in t if x not in atla and seri[x] > 0}
 
 
+def kopuk(seri):
+    """Bir gunde yariya inen ya da ikiye katlanan fiyat (pay bolunmesi ya da kaynak hatasi): en son boyle gunun tarihi."""
+    t = sorted(seri)
+    son = None
+    for a, b in zip(t, t[1:]):
+        if not 0.5 < seri[b] / seri[a] < 2:
+            son = b
+    return son
+
+
 def _CEVAP_VAR():
     return bool(getattr(tefas_yeni, "_CEVAP", None)) and not getattr(tefas_yeni, "_OLU", None)
 
@@ -282,8 +292,15 @@ def main():
             birlesik = {str(t): float(p) for t, p in eskis}
             # yeni gelen gunler eklenir; eski gunler degismez (yalniz yeni kaynak onaylandiysa)
             for t, p in seri.items():
-                birlesik.setdefault(t, p)
+                e = birlesik.setdefault(t, p)
+                if ok and 0.0005 < abs(p / e - 1) < 0.2:      # TEFAS o gunun fiyatini sonradan duzeltmis; kaynak onayli oldugu icin yenisi alinir
+                    birlesik[t] = p
+                    KONTROL.setdefault("duzeltilen", []).append([kod, t, e, p])
             birlesik = temizle(birlesik)
+            kg = kopuk(birlesik)                          # fiyat olcegi degismis: iki farkli olcek ayni grafige konmaz
+            if kg:
+                KONTROL.setdefault("kopuk", {})[kod] = kg
+                birlesik = {t: p for t, p in birlesik.items() if t >= kg}
             son = sorted(birlesik)[-SAKLA:]
             yeni_st[kod] = {"ad": ad, "tur": tur, "grup": "altin", "fon": 1, "kaynak": kaynak,
                             "s": [[t, round(birlesik[t], 6)] for t in son]}

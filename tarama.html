@@ -135,7 +135,7 @@ function mumEkle(o,c){/* canli mum: ayni gun ise son mumu degistir, yeni gun ise
  var g=c.g;if(!o||o.fonmu)return;var d=o.d,L=d.length;
  if(o.tur==="maden"&&g[0]<d[L-1][0]&&c.dt===d[L-1][0]){var sb=d[L-1];g=[sb[0],sb[1],Math.max(sb[2],g[4]),Math.min(sb[3],g[4]),g[4],0]}
  if(g[0]<d[L-1][0])return;var m=[g[0],g[1],g[2],g[3],g[4],g[5]||0];
- var yd=d.slice();if(g[0]===d[L-1][0])yd[L-1]=m;else yd.push(m);
+ var yd=d.slice();if(g[0]===d[L-1][0]){m[5]=Math.max(m[5],d[L-1][5]||0);yd[L-1]=m}else yd.push(m);
  o.d=yd;o.P=yd.map(function(x){return x[4]});o.L=yd.length;o.son=g[4];o.t=g[0];o.canli=(g[0]>d[L-1][0]||acikMi())?(c.s||"1"):false;if(o.canli&&c.s>(window.__lv||""))window.__lv=c.s;o.g1=(o.P[o.L-1]/o.P[o.L-2]-1)*100}
 /* ---- cizim ---- */
 function ema(P,n){var k=2/(n+1),r=[],e=P[0];for(var i=0;i<P.length;i++){e=i?P[i]*k+e*(1-k):P[i];r.push(e)}return r}

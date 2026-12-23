@@ -213,6 +213,7 @@ def hisse_verisi(kod, eski, bp_var):
         hatalar += ["isyatirim " + h for h in h2]
         seri, say, kayit = av.birlestir(K)
     eskiler = {r[0]: r for r in (eski or {}).get("d", [])}
+    av.hacim_koru(seri, eskiler)
     mevcut = {r[0] for r in seri}
     # Daha once iki kaynakla dogrulanmis hicbir gun silinmez: bir kaynak o an eksik/gec verirse (tek kaynakta kalan gun "islem yok" sayilir)
     # onceki dogrulanmis mum korunur. (15 Aralik kapanisinin sabah calismasinda silinmesi bu yuzden oldu.)

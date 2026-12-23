@@ -79,6 +79,7 @@ def ana():
     for k in FONLAR:
         kt = kontrol["fonlar"].setdefault(k, {})
         s, kay = seri_dosyadan(k)
+        dosya, canli = dict(s), {}
         kaynaklar = [kay] if kay else []
         # Dosyadaki seri TEFAS fon botlarina bagli; onlar bozulursa fiyat gelmez. Bu yuzden canli kaynaklar da denenir
         # (ilk veri veren kullanilir): once TEFAS'in yeni JSON adresi, olmazsa borsapy.
@@ -92,6 +93,7 @@ def ana():
             except Exception as e:
                 kt.setdefault("canli_hata", []).append(ad + ": " + repr(e)[:120]); continue
             if c:
+                canli = c
                 for d, p in c.items():
                     if d not in s:
                         s[d] = p
@@ -111,6 +113,11 @@ def ana():
                 kt.setdefault("atlanan", []).append(d); continue
             mevcut = days.get(d, {}).get("p", {}).get(k)
             if mevcut:
+                # TEFAS bir gunun fiyatini sonradan duzeltirse: iki kaynak (bot serisi + canli TEFAS) ayni degerdeyse duzeltilir
+                if abs(mevcut / p - 1) > 0.0005 and d in dosya and d in canli and abs(dosya[d] / canli[d] - 1) <= 0.0005:
+                    days[d]["p"][k] = round(canli[d], 6)
+                    kt.setdefault("duzeltilen", []).append([d, mevcut, canli[d]])
+                    continue
                 if abs(mevcut / p - 1) > 0.005:
                     kt.setdefault("celiski", []).append([d, mevcut, p])
                 continue               # yazilmis gun degismez

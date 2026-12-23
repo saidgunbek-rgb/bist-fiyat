@@ -153,6 +153,30 @@ def mum_tamam(m):
         and m["h"] >= max(m["o"], m["c"]) - 0.011
 
 
+TASMA = 2 ** 30
+
+
+def hacim_sec(v, digerleri):
+    """23.12.2026: Yahoo, 1 milyari asan hacimlerde bir gun sonra tam 2^30 (1.073.741.824) eksik deger veriyor (SASA 18 ve 21 Aralik).
+    Kapanisi ayni olan diger kaynagin hacmi belirgin (1,4 kat) buyukse o alinir; eksik hacim yazilmaz."""
+    v = int(v) if v else 0
+    w = max([int(x) for x in digerleri if x] or [0])
+    return w if w > 1.4 * v else v
+
+
+def hacim_koru(seri, eskiler):
+    """Onceki kayitta ayni kapanisla duran hacim, yenisinden 2^30'un kati kadar buyukse (kirpilma) onceki korunur."""
+    n = 0
+    for r in seri:
+        e = eskiler.get(r[0])
+        if e and len(e) > 5 and e[4] == r[4] and e[5] > r[5]:
+            k = round((e[5] - r[5]) / TASMA)
+            if k >= 1 and abs((e[5] - r[5]) - k * TASMA) <= 0.01 * TASMA:
+                r[5] = e[5]
+                n += 1
+    return n
+
+
 def birlestir(K):
     """K: {kaynak: {tarih: mum}} -> (seri, sayac, kayitlar). Seri: [[tarih, a, y, d, k, hacim], ...]
 
@@ -190,7 +214,9 @@ def birlestir(K):
                               mum["kaynak"]: [mum["h"], mum["l"]], s: [o["h"], o["l"]]})
             break
         c = mum["c"]
-        v = mum.get("v")
+        v = hacim_sec(mum.get("v"), [m_[d][s].get("v") for s in destek if s != mum["kaynak"]])
+        if v > 1.4 * (mum.get("v") or 0) and mum.get("v"):
+            say["hacim_duzeltilen"] = say.get("hacim_duzeltilen", 0) + 1
         kabul[d] = [d, round(mum["o"], 2), round(max(mum["h"], mum["o"], c), 2), round(min(mum["l"], mum["o"], c), 2),
                     c, int(v) if v else 0]
 
@@ -402,6 +428,7 @@ def main():
         seri, say, kayit = birlestir(K)
         # Bu calismada kesinlestirilemeyen gun, daha once dogrulanip kaydedilmisse o deger korunur (bosluk kalmaz)
         eskiler = {r[0]: r for r in (eski.get(kod) or {}).get("d", [])}
+        hacim_koru(seri, eskiler)
         mevcut = {r[0] for r in seri}
         korunan_gun = [x["tarih"] for x in kayit if x["tarih"] in eskiler and x["tarih"] not in mevcut]  # daha once dogrulanmis her gun korunur (kaynak takilsa da gun silinmez)
         if korunan_gun:
