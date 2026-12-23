@@ -46,6 +46,34 @@ def metal_turu(ad):
     return "Altın" if altin else "Gümüş" if gumus else None
 
 
+ARA = 20              # TEFAS kisa surede ~10 sorgudan sonra "cok fazla istek" (429) diyor: sorgular arasi bekleme (sn)
+
+
+def pencere_al(a, b):
+    """a..b arasi tum fonlar. Alinamazsa 90 sn bekleyip 10 gunluk parcalarla dener; bir parca bile eksikse None."""
+    def sor(x, y):
+        return tefas_yeni.sorgula("YAT", "", datetime.datetime.combine(x, datetime.time()),
+                                  datetime.datetime.combine(y, datetime.time()))
+    rows = sor(a, b)
+    if rows:
+        return rows
+    if time.time() - BASLA > BUTCE - 180:
+        return None
+    time.sleep(90)
+    out, bas = [], a
+    while bas <= b:
+        bit = min(bas + datetime.timedelta(days=9), b)
+        if time.time() - BASLA > BUTCE:
+            return None
+        r = sor(bas, bit)
+        if not r and (bit - bas).days >= 4:
+            return None
+        out += r or []
+        bas = bit + datetime.timedelta(days=1)
+        time.sleep(ARA)
+    return out or None
+
+
 def gecmis_tamamla(T, hedef, kapsam, ilk):
     """Yeni fonlarin gecmisi: 30 gunluk pencerede TUM fonlar tek sorguda gelir, hedef fonlar icinden alinir.
     kapsam[kod] = gecmisi eksiksiz cekilmis en eski gun. Sure dolarsa durur; sonraki calisma kaldigi yerden surer."""
@@ -57,8 +85,8 @@ def gecmis_tamamla(T, hedef, kapsam, ilk):
         ust = max(kapsam[k] for k in kalan)
         b = _gun(ust) - datetime.timedelta(days=1)
         a = max(b - datetime.timedelta(days=29), _gun(ilk))
-        rows = tefas_yeni.sorgula("YAT", "", datetime.datetime.combine(a, datetime.time()),
-                                  datetime.datetime.combine(b, datetime.time())) if a <= b else [{}]
+        time.sleep(ARA)
+        rows = pencere_al(a, b) if a <= b else [{}]
         if not rows:
             KONTROL["gecmis_not"] = "%s..%s araligi alinamadi; sonraki calismada tekrar denenecek" % (a, b)
             break
@@ -74,7 +102,6 @@ def gecmis_tamamla(T, hedef, kapsam, ilk):
                 kapsam[k] = a.isoformat()
         n += 1
         print("gecmis:", a, b, len(kalan), "fon", flush=True)
-        time.sleep(1)
     KONTROL["gecmis_pencere"] = n
     KONTROL["gecmis_bekleyen"] = [k for k in hedef if kapsam[k] > ilk]
 
@@ -220,11 +247,11 @@ def main():
     KONTROL["fon_sayisi"] = len(liste)
 
     # Yeni eklenen fonlarin gecmisi (toplu ve sureli)
-    kapsam = {k: v for k, v in (eski.get("kapsam") or {}).items() if k in liste}
+    kapsam = {k: v for k, v in (eski.get("kapsam") or {}).items() if k in liste and (eski_st.get(k) or {}).get("s")}
     if gecmis_var:
         for kod in liste:
-            if not ((eski_st.get(kod) or {}).get("s")) and len(T.get(kod) or {}) >= 5:
-                kapsam[kod] = (simdi.date() - datetime.timedelta(days=45)).isoformat()
+            if not ((eski_st.get(kod) or {}).get("s")) and len(T.get(kod) or {}) >= 20:   # 20 gunden yeni fonun cekilecek gecmisi yok
+                kapsam.setdefault(kod, (simdi.date() - datetime.timedelta(days=45)).isoformat())
     try:
         gecmis_tamamla(T, sorted(kapsam), kapsam, ilk)
     except Exception as e:
