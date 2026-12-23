@@ -76,7 +76,7 @@ function J(u,gun){return fetch(RAW+u+"?d="+(gun?new Date().toISOString().slice(0
 function ilerle(n,m){document.getElementById("pb").style.width=Math.round(n*100/m)+"%";document.getElementById("pt").textContent=m===n?"":"Veriler alınıyor… "+n+"/"+m}
 function tekrar(u,n){return J(u,1).catch(function(){return n>1?new Promise(function(r){setTimeout(r,1500)}).then(function(){return tekrar(u,n-1)}):null})}
 function guv(p){return p.then(function(x){return x},function(){return null})}
-var CAN={},KEYS=[],GU={},GBZ="";function rowTm(o){var c=CAN[o.k];if(o.tur==="fon")return"";var z,eski=false;
+var CAN={},KEYS=[],GU={},GBZ="";function rowTm(o){var c=CAN[o.k];if(o.tur==="fon"){var ft=o.t||"",fm="";U.forEach(function(x){if(x.tur==="fon"&&x.t>fm)fm=x.t});return ft&&ft<fm?'<em class="tm eski">'+gt(ft).slice(0,5)+"</em>":""}var z,eski=false;
  if(o.tur==="maden"){z=madenSaat(o);if(!z)return"";eski=z.length>5}
  else{if(!c||!c.s||!c.g||!c.g[0])return"";z=guSaat(c.g[0]+" "+c.s);if(!z)return"";if(GBZ&&GBZ.slice(0,10)===c.g[0]){var a=c.s.split(":"),b=GBZ.slice(11).split(":");eski=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1])>=20}else if(GBZ)eski=true}
  return'<em class="tm'+(eski?" eski":"")+'">'+(z.length>5?z.slice(0,5):z)+"</em>"}
