@@ -6,7 +6,8 @@
 #   BIST kapanis fiyatlari ......... 18:37'de bir kez (fiyat.yml); 18:23'teki kendi zamanlamasi de aynen duruyor
 #   FON TAHMINI .................... 09:07, 11:07 ve 18:37 (fon-tahmin.yml)
 #   PORTFOY FON FIYATI ............. 10:07-17:07 saat basi ve 18:37 (fon-fiyat.yml)
-#   FON BEKCISI .................... 11:07 - 18:37: fon verisi (fon/yabanci/borclanma/para) o gunun fiyatina gelmediyse ilgili botu baslatir
+#   FON FIYAT BEKCISI .............. 07:07 - 18:37: Plan/Analiz (fon-analiz.json) ve portfoy (fon-fiyat.json) fonlari bugunun fiyatina gelmediyse baslatir
+#   FON BEKCISI .................... 10:07 - 18:37: fon verisi (fon/yabanci/borclanma/para) o gunun fiyatina gelmediyse ilgili botu baslatir
 #   AKSAM BEKCISI .................. 18:45 - 23:59: kapanis sonrasi botlarin dosyasi beklenen saatten sonra yazilmadiysa
 #                                    (GitHub zamanlayicisi gecikti/atladi) botu yeniden baslatir; Veri kontrol'u de calistirir.
 #   SABAH BEKCISI .................. 08:00 - 18:29: bist100.json ve analiz.json'daki son kapanis tarihi, beklenen son is gunune ulasmadiysa
@@ -17,7 +18,7 @@ name: Tetikleyici
 on:
   workflow_dispatch:
   schedule:
-    - cron: "37 5-7 * * 1-5"        # yedek: hafta ici 08:37, 09:37, 10:37 (Turkiye saati); sabah bekcisi cron-job.org cagirmasa da calisir
+    - cron: "7,37 4-7 * * 1-5"      # yedek: hafta ici 07:07 - 10:37 (Turkiye saati); sabah bekcisi cron-job.org cagirmasa da calisir
     - cron: "17,47 16-20 * * 1-5"   # yedek: hafta ici 19:17 - 23:47 (Turkiye saati); cron-job.org cagirmasa da aksam bekcisi calisir
 
 permissions:
@@ -157,8 +158,41 @@ jobs:
           if { [ "$H" -ge 10 ] && [ "$H" -le 17 ] && [ "$M" -lt 30 ]; } || { [ "$H" -eq 18 ] && [ "$M" -ge 30 ]; }; then
             baslat fon-fiyat.yml
           fi
+          # ---- FON FIYAT BEKCISI (23.12.2026): TEFAS bugunun fiyatini sabah erkenden yayimliyor; fon-analiz.yml ise yalniz GitHub
+          # zamanlayicisina bagliydi ve 22.12'de 17:33'e kadar hic calismadi (IJC dunku fiyatta kaldi). Artik her cagrida bakilir:
+          # portfoydeki fonlardan biri ya da Plan fonlarinin %5'inden fazlasi bugunun fiyatinda degilse bot baslatilir.
+          # Tekrar araligi: 12:00'ye kadar 25 dk, sonra 85 dk (resmi tatilde bosuna donmesin).
+          if [ "$H" -ge 7 ] && [ "$H" -le 18 ]; then
+            python3 - <<'PY' > fongec.txt || true
+          import json, datetime
+          bugun = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).date().isoformat()
+          def oku(a):
+              try: return json.load(open(a, encoding="utf-8"))
+              except Exception: return {}
+          days = oku("fon-fiyat.json").get("days") or {}
+          portfoy = set(k for v in days.values() for k in (v.get("p") or {}))
+          if any(k not in ((days.get(bugun) or {}).get("p") or {}) for k in portfoy) or not days:
+              print("fon-fiyat.yml portfoy-fonu-geride")
+          st = oku("fon-analiz.json").get("stocks") or {}
+          geri = [k for k, v in st.items() if not v.get("s") or v["s"][-1][0] < bugun]
+          if not st or len(geri) > 0.05 * len(st) or any(k in geri for k in portfoy):
+              print("fon-analiz.yml %d/%d-fon-geride" % (len(geri), len(st)))
+          PY
+            cat fongec.txt
+            ARALIK=25; if [ "$H" -ge 12 ]; then ARALIK=85; fi
+            while read -r WF NEDEN; do
+              [ -z "$WF" ] && continue
+              SON=$(gh run list --workflow "$WF" --limit 1 --json status,createdAt --jq '.[0] | "\(.status) \(.createdAt)"' 2>/dev/null || echo "")
+              DURUM=${SON%% *}; ZAMAN=${SON#* }
+              YAS=999999
+              if [ -n "$ZAMAN" ] && [ "$ZAMAN" != "$SON" ]; then YAS=$(( ( $(date +%s) - $(date -d "$ZAMAN" +%s 2>/dev/null || echo 0) ) / 60 )); fi
+              if [ "$DURUM" = "in_progress" ] || [ "$DURUM" = "queued" ] || [ "$DURUM" = "waiting" ] || [ "$DURUM" = "pending" ]; then echo "$WF zaten calisiyor, atlandi."
+              elif [ "$YAS" -lt "$ARALIK" ]; then echo "$WF $YAS dk once baslatildi, bekleniyor."
+              else echo "$WF ($NEDEN)"; baslat "$WF"; fi
+            done < fongec.txt
+          fi
           # ---- Fon bekcisi: veri tarihi beklenen gunden gerideyse ilgili botu baslat ----
-          if [ "$H" -ge 11 ] && [ "$H" -le 18 ]; then
+          if [ "$H" -ge 10 ] && [ "$H" -le 18 ]; then
             BEKLENEN=$(TZ=Europe/Istanbul date +%F)
             for cift in fon.yml:fonlar.json yabanci.yml:yabanci.json borclanma.yml:borclanma.json para.yml:para.json; do
               WF=${cift%%:*}; JS=${cift##*:}
