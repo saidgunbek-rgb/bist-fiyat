@@ -160,7 +160,7 @@ jobs:
           fi
           # ---- FON FIYAT BEKCISI (23.12.2026): TEFAS bugunun fiyatini sabah erkenden yayimliyor; fon-analiz.yml ise yalniz GitHub
           # zamanlayicisina bagliydi ve 22.12'de 17:33'e kadar hic calismadi (IJC dunku fiyatta kaldi). Artik her cagrida bakilir:
-          # portfoydeki fonlardan biri ya da Plan fonlarinin %5'inden fazlasi bugunun fiyatinda degilse bot baslatilir.
+          # portfoydeki fonlardan biri ya da Plan fonlarindan TEK BIRI bile bugunun fiyatinda degilse bot baslatilir; hepsi gelene kadar surer.
           # Tekrar araligi: 12:00'ye kadar 25 dk, sonra 85 dk (resmi tatilde bosuna donmesin).
           if [ "$H" -ge 7 ] && [ "$H" -le 18 ]; then
             python3 - <<'PY' > fongec.txt || true
@@ -174,8 +174,10 @@ jobs:
           if any(k not in ((days.get(bugun) or {}).get("p") or {}) for k in portfoy) or not days:
               print("fon-fiyat.yml portfoy-fonu-geride")
           st = oku("fon-analiz.json").get("stocks") or {}
-          geri = [k for k, v in st.items() if not v.get("s") or v["s"][-1][0] < bugun]
-          if not st or len(geri) > 0.05 * len(st) or any(k in geri for k in portfoy):
+          # 7 gunden eski kalan fon kapanmis/durmus sayilir, onun icin bot tekrar tekrar baslatilmaz
+          canli = (datetime.date.fromisoformat(bugun) - datetime.timedelta(days=7)).isoformat()
+          geri = [k for k, v in st.items() if v.get("s") and canli <= v["s"][-1][0] < bugun]
+          if not st or geri:
               print("fon-analiz.yml %d/%d-fon-geride" % (len(geri), len(st)))
           PY
             cat fongec.txt
