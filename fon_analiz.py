@@ -6,6 +6,7 @@
 import datetime
 import json
 import os
+import re
 import sys
 import time
 
@@ -28,21 +29,54 @@ def oku(ad, varsayilan=None):
 
 EK_FON = ["GSP"]
 
-# Altin / gumus / kiymetli maden fonlari (panelde Fon sekmesi > "Degerli metal"). Kodlar TEFAS listesinden;
-# verisi gelmeyen ya da pasif fon dosyaya yazilmaz (eksik listesine duser), sistem kendi kendine atlar.
-DEGERLI_METAL = {
-    "AFO": "AK PORTFÖY ALTIN FONU", "AU1": "A1 CAPİTAL PORTFÖY ALTIN FONU", "BLT": "BULLS PORTFÖY ALTIN FONU",
-    "DBA": "DENİZ PORTFÖY ALTIN FONU", "FAL": "ONE PORTFÖY ALTIN FONU", "FIB": "FİBA PORTFÖY ALTIN FONU",
-    "GGK": "INVEO PORTFÖY ALTIN FON", "GTA": "GARANTİ PORTFÖY ALTIN FONU", "HAI": "AHLATCI PORTFÖY ALTIN FONU",
-    "HBF": "HSBC PORTFÖY ALTIN FONU", "KMN": "YAPI KREDİ PORTFÖY KIYMETLİ MADENLER KATILIM FONU",
-    "MKG": "AKTİF PORTFÖY ALTIN KATILIM FONU", "NAU": "NEO PORTFÖY ALTIN FONU",
-    "NKR": "NEO PORTFÖY KIYMETLİ MADENLER FONU", "OJK": "QNB PORTFÖY ALTIN FONU", "PAF": "PARDUS PORTFÖY ALTIN FONU",
-    "PEA": "PERFORM PORTFÖY ALTIN FONU", "PIR": "PİRAMİT PORTFÖY ALTIN FONU", "PTN": "PHİLLİP PORTFÖY ALTIN FONU",
-    "RPG": "ROTA PORTFÖY ALTIN FONU", "TRO": "TRIVE PORTFÖY ALTIN FONU", "TTA": "İŞ PORTFÖY ALTIN FONU",
-    "TUA": "TEB PORTFÖY ALTIN FONU", "UP1": "ÜNLÜ PORTFÖY ALTIN FONU",
-    "GMC": "TEB PORTFÖY GÜMÜŞ FON SEPETİ FONU", "GTZ": "GARANTİ PORTFÖY GÜMÜŞ FON SEPETİ FONU",
-    "TPC": "TEB PORTFÖY KIYMETLİ MADENLER FON SEPETİ FONU", "KUT": "KUVEYT TÜRK PORTFÖY KIYMETLİ MADENLER KATILIM FONU",
-}
+# Altin / gumus / kiymetli maden fonlari elle yazilmaz: TEFAS'in o gunku listesindeki RESMI fon adina gore bulunur.
+METAL_TUR = ("Altın", "Gümüş", "Değerli metal")
+BASLA = time.time()
+BUTCE = 14 * 60       # yeni fonlarin gecmisi icin en fazla bu kadar sure; yetmezse kalan kisim sonraki calismada tamamlanir
+
+
+def metal_turu(ad):
+    a = " " + re.sub(r"[^A-ZÇĞİÖŞÜ0-9]+", " ", str(ad or "").replace("i", "İ").upper()) + " "
+    a = a.replace(" ALTIN PORTFÖY ", " ")
+    if " ÖZEL " in a:
+        return None                                   # kisiye ozel fonlar halka acik degil
+    altin, gumus = " ALTIN " in a, " GÜMÜŞ " in a
+    if " KIYMETLİ MADEN" in a or " DEĞERLİ MADEN" in a or (altin and gumus):
+        return "Değerli metal"
+    return "Altın" if altin else "Gümüş" if gumus else None
+
+
+def gecmis_tamamla(T, hedef, kapsam, ilk):
+    """Yeni fonlarin gecmisi: 30 gunluk pencerede TUM fonlar tek sorguda gelir, hedef fonlar icinden alinir.
+    kapsam[kod] = gecmisi eksiksiz cekilmis en eski gun. Sure dolarsa durur; sonraki calisma kaldigi yerden surer."""
+    n = 0
+    while time.time() - BASLA < BUTCE:
+        kalan = [k for k in hedef if kapsam[k] > ilk]
+        if not kalan:
+            break
+        ust = max(kapsam[k] for k in kalan)
+        b = _gun(ust) - datetime.timedelta(days=1)
+        a = max(b - datetime.timedelta(days=29), _gun(ilk))
+        rows = tefas_yeni.sorgula("YAT", "", datetime.datetime.combine(a, datetime.time()),
+                                  datetime.datetime.combine(b, datetime.time())) if a <= b else [{}]
+        if not rows:
+            KONTROL["gecmis_not"] = "%s..%s araligi alinamadi; sonraki calismada tekrar denenecek" % (a, b)
+            break
+        ks = set(kalan)
+        for x in rows:
+            k = str(x.get("fonKodu") or "").upper().strip()
+            if k in ks:
+                t, p = tefas_yeni._tarih(x.get("tarih")), float(x.get("fiyat") or 0)
+                if t and p > 0:
+                    T.setdefault(k, {})[t] = p
+        for k in kalan:
+            if kapsam[k] == ust:
+                kapsam[k] = a.isoformat()
+        n += 1
+        print("gecmis:", a, b, len(kalan), "fon", flush=True)
+        time.sleep(1)
+    KONTROL["gecmis_pencere"] = n
+    KONTROL["gecmis_bekleyen"] = [k for k in hedef if kapsam[k] > ilk]
 
 
 def fon_listesi():
@@ -63,9 +97,6 @@ def fon_listesi():
         if k not in out:
             ad = ((nf or {}).get(k) or {}).get("ad") if isinstance((nf or {}).get(k), dict) else None
             out[k] = (ad or k, "Kâr payı")
-    for k, ad in DEGERLI_METAL.items():
-        if k not in out:
-            out[k] = (ad, "Gümüş" if "GÜMÜŞ" in ad else "Altın" if "ALTIN" in ad else "Değerli metal")
     return out
 
 
@@ -166,9 +197,10 @@ def main():
     # Ilk calismada ~3 yil cekilir; sonraki calismalarda sadece son 45 gun (eski kayit zaten var), eksik araliklar ayrica doldurulur.
     gecmis_var = sum(1 for v in eski_st.values() if len(v.get("s") or []) >= 200) >= 0.5 * len(liste)
     try:
-        T = tefas_yeni.toplu("YAT", gun=45 if gecmis_var else GUN)["seri"]
+        TT = tefas_yeni.toplu("YAT", gun=45 if gecmis_var else GUN)
+        T, SON = TT["seri"], TT["son"]
     except Exception as e:
-        T = {}
+        T, SON = {}, {}
         KONTROL["toplu_hata"] = repr(e)[:160]
     T = {k: dict(v) for k, v in T.items()}
     ilk = (simdi.date() - datetime.timedelta(days=GUN - 30)).isoformat()
@@ -177,19 +209,34 @@ def main():
     except Exception as e:
         KONTROL["bosluk_hata"] = repr(e)[:160]
 
+    # Altin/gumus fonlari: once kayitli olanlar (TEFAS cevap vermezse kaybolmasin), sonra bugunku resmi listede bulunanlar
+    for kod, v in eski_st.items():
+        if v.get("tur") in METAL_TUR and kod not in liste:
+            liste[kod] = (v.get("ad") or kod, v["tur"])
+    for kod, x in SON.items():
+        tur = metal_turu(x.get("fonUnvan"))
+        if tur and (kod not in liste or liste[kod][1] in METAL_TUR):
+            liste[kod] = (x.get("fonUnvan"), tur)
+    KONTROL["fon_sayisi"] = len(liste)
+
+    # Yeni eklenen fonlarin gecmisi (toplu ve sureli)
+    kapsam = {k: v for k, v in (eski.get("kapsam") or {}).items() if k in liste}
+    if gecmis_var:
+        for kod in liste:
+            if not ((eski_st.get(kod) or {}).get("s")) and len(T.get(kod) or {}) >= 5:
+                kapsam[kod] = (simdi.date() - datetime.timedelta(days=45)).isoformat()
+    try:
+        gecmis_tamamla(T, sorted(kapsam), kapsam, ilk)
+    except Exception as e:
+        KONTROL["gecmis_hata"] = repr(e)[:160]
+    kapsam = {k: v for k, v in kapsam.items() if v > ilk}
+
     yeni_st = {}
     for kod, (ad, tur) in sorted(liste.items()):
         eskis = ((eski_st.get(kod) or {}).get("s")) or []
         seri = dict(T.get(kod) or {})
         kaynak = "TEFAS yeni API"
-        if not eskis and len(seri) < 200:                 # yeni eklenen fon: gecmisini tek basina cek
-            try:
-                g = tefas_yeni.gecmis(kod, gun=GUN)
-                if len(g) > len(seri):
-                    seri = dict(g)
-            except Exception:
-                pass
-        if len(seri) < 20 and len(eskis) < 20:            # hic veri yoksa yedek kaynaklari dene
+        if len(seri) < 20 and len(eskis) < 20 and tur not in METAL_TUR and time.time() - BASLA < BUTCE:   # hic veri yoksa yedek kaynaklari dene
             try:
                 lst, kay = tefas_yeni.seri_herhangi(kod)
                 seri = {str(t): float(p) for t, p in lst}
@@ -225,8 +272,9 @@ def main():
         KONTROL["durum"] = "hic veri alinamadi; dosya degistirilmedi"
         yaz_kontrol(); return 1
     son_gun = max((s["s"][-1][0] for s in yeni_st.values() if s.get("s")), default="")
+    KONTROL["metal"] = {k: [v[0], v[1], len((yeni_st.get(k) or {}).get("s") or [])] for k, v in sorted(liste.items()) if v[1] in METAL_TUR}
     KONTROL["durum"] = "tamam: %d fon yazildi, %d eski kayit korundu, %d eksik" % (KONTROL["yazilan"], len(KONTROL["korunan"]), len(KONTROL["eksik"]))
-    json.dump({"updated": son_gun, "updatedAt": KONTROL["zaman"], "tatil": TATIL, "stocks": yeni_st}, open(DOSYA, "w", encoding="utf-8"),
+    json.dump({"updated": son_gun, "updatedAt": KONTROL["zaman"], "tatil": TATIL, "kapsam": kapsam, "stocks": yeni_st}, open(DOSYA, "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     yaz_kontrol()
     return 0
