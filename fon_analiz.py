@@ -27,7 +27,7 @@ def oku(ad, varsayilan=None):
         return varsayilan
 
 
-EK_FON = ["GSP"]
+EK_FON = ["GSP", "KPA", "KPD", "AYA", "FBC"]     # nakit kar payi fonlari: gun ici fiyat bekcisi bunlari da izler
 
 # Altin / gumus / kiymetli maden fonlari elle yazilmaz: TEFAS'in o gunku listesindeki RESMI fon adina gore bulunur.
 METAL_TUR = ("Altın", "Gümüş", "Değerli metal")
