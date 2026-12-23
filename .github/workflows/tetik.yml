@@ -86,6 +86,16 @@ jobs:
                   u = ""
               if u < d.isoformat():
                   print(wf, js, u or "okunamadi", d.isoformat())
+          # 23.12.2026: Karlilik (temel puan) yalniz GitHub zamanlayicisina bagliydi; dunku 22:10 calismasi atlandiysa sabah tamamlanir
+          k = tr.date() - datetime.timedelta(days=1)
+          while k.weekday() >= 5:
+              k -= datetime.timedelta(days=1)
+          try:
+              ku = (json.load(open("karlilik.json")).get("updatedAt") or "")[:16]
+          except Exception:
+              ku = ""
+          if ku < k.isoformat() + "T18:00":
+              print("karlilik.yml", "karlilik.json", ku or "okunamadi", k.isoformat())
           PY
             cat sabah.txt
             while read -r WF JS U BEK; do
@@ -109,6 +119,7 @@ jobs:
           tr = simdi + datetime.timedelta(hours=3)
           LISTE = [("fiyat.yml", "prices.json", "18:23"), ("bist100-4s.yml", "bist100-4s.json", "18:27"),
                    ("analiz.yml", "analiz.json", "19:07"), ("altin.yml", "altin.json", "19:17"),
+                   ("karlilik.yml", "karlilik.json", "22:10"),
                    ("bist100.yml", "bist100.json", "19:17"), ("fon-analiz.yml", "fon-analiz.json", "21:40")]
           for wf, js, sa in LISTE:
               hh, mm = map(int, sa.split(":"))
