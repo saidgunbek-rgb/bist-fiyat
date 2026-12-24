@@ -3,11 +3,16 @@
 # Dogrulanamayan gunde eski deger korunur, yanlis fiyat yazilmaz. Ayrintilar prices.json icindeki "kontrol" bolumunde.
 # Yeni hisse alinca asagidaki HISSELER satirini degistir (virgulle ayir, orn: "THYAO,PGSUS,ASELS").
 # Panelde yazdigin ad borsa kodundan farkliysa: PANELADI=BORSAKODU yaz, orn: AKBANK=AKBNK
+# 24.12.2026 HIZLI KAPANIS: is 18:07'de baslar, 18:20:30'u bekler, sonra eksik kalmayana kadar dakikada bir dener (en gec 18:58).
+#   Olculdu (16-23.12, 6 gun x 100 hisse): Yahoo'da 18:05 ve sonrasi damgali hisse fiyati resmi kapanisla hep ayniydi, 18:00 damgali olan degildi.
+#   Endekste 18:05 damgasi bir gun yanlisti, bu yuzden 18:06 ve sonrasi aranir. Daha erken damgali fiyat bugunun kapanisi sayilmaz.
+# Kayit: Enpara botu ayni anda prices.json yazinca kayit cakisip kayboluyordu. Artik her kayitta en guncel dosya alinip uzerine islenir.
 name: BIST kapanis fiyatlari
 
 on:
   schedule:
-    - cron: "23 15 * * 1-5"   # 18:23 Turkiye saati, hafta ici
+    - cron: "8 15 * * 1-5"    # 18:08 Turkiye saati, hafta ici (kapanisi bekler)
+    - cron: "23 15 * * 1-5"   # 18:23 yedek
   workflow_dispatch:           # elle calistirma dugmesi
 
 permissions:
@@ -15,12 +20,13 @@ permissions:
   actions: write      # zamanlamanin kendiliginden kapanmasini onlemek icin
 
 concurrency:
-  group: karne-veri
+  group: kapanis-fiyat
   cancel-in-progress: false
 
 jobs:
   guncelle:
     runs-on: ubuntu-latest
+    timeout-minutes: 65
     env:
       HISSELER: "THYAO,FROTO,SASA"
     steps:
@@ -30,10 +36,12 @@ jobs:
         continue-on-error: true
         run: pip install borsapy 2>&1 | tail -1
 
-      - name: Fiyatlari al ve dogrula
+      - name: Fiyatlari al, dogrula ve kaydet
         run: |
-          python3 - <<'PY'
-          import json, os, sys, time, datetime, urllib.request
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          python3 -u - <<'PY'
+          import json, os, subprocess, sys, time, datetime, urllib.request
 
           UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
           syms, kodlar = [], {}
@@ -45,10 +53,14 @@ jobs:
               ad = ad.strip()
               syms.append(ad)
               kodlar[ad] = (kod.strip() or ad)
-          now = datetime.datetime.utcnow()
-          ist = now + datetime.timedelta(hours=3)
+          def simdi():
+              return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=3)
+
+          ist = simdi()
           bugun = ist.strftime("%Y-%m-%d")
-          kapanis_oldu = (ist.hour, ist.minute) >= (18, 20)
+          SON_DENEME = (18, 58)        # bugunun kapanisi icin son deneme saati
+          TATIL_SAATI = (18, 45)       # bu saatte hicbir kaynakta bugun yoksa tatil sayilir
+          DAMGASIZ = (18, 40)          # yarim gun gibi durumlarda bu saatten sonra damga aranmaz
 
           def get(url):
               return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30))
@@ -61,8 +73,14 @@ jobs:
               return x if x == x and x > 0 else None
 
           # ---- Kaynak 1: Yahoo (ham kapanis + gunun en dusuk/en yuksek fiyati)
-          def yahoo(sym):
-              r = get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=1mo&interval=1d" % sym)["chart"]["result"][0]
+          def yahoo(sym, damga=(18, 5)):
+              for host in ("query1", "query2"):
+                  try:
+                      r = get("https://%s.finance.yahoo.com/v8/finance/chart/%s?range=1mo&interval=1d" % (host, sym))["chart"]["result"][0]
+                      break
+                  except Exception:
+                      if host == "query2":
+                          raise
               off = r["meta"].get("gmtoffset", 10800)
               q = r["indicators"]["quote"][0]
               out = {}
@@ -71,6 +89,13 @@ jobs:
                   if c:
                       d = datetime.datetime.utcfromtimestamp(t + off).strftime("%Y-%m-%d")
                       out[d] = {"c": round(c, 2), "lo": sayi(q["low"][i]), "hi": sayi(q["high"][i])}
+              # Bugunun degeri kapanis seansindan (18:05+) onceki damgayi tasiyorsa kapanis degildir
+              t = simdi()
+              if damga and bugun in out and (t.hour, t.minute) < DAMGASIZ:
+                  z = datetime.datetime.utcfromtimestamp((r["meta"].get("regularMarketTime") or 0) + off)
+                  if z.strftime("%Y-%m-%d") != bugun or (z.hour, z.minute) < damga:
+                      print(sym, "bugunun kapanisi kesinlesmedi, damga", z.strftime("%H:%M"))
+                      del out[bugun]
               return out
 
           # ---- Kaynak 2: Is Yatirim (Borsa Istanbul verisi)
@@ -131,88 +156,134 @@ jobs:
                       kayit[d] = "dogrulanamadi: %s" % json.dumps(deg)
               return sonuc, kayit
 
-          sonuc, hata, kontrol = {}, [], {}
-          for s in syms:
-              K = {}
-              for ad, fn in (("yahoo", lambda: yahoo(kodlar[s] + ".IS")), ("isyatirim", lambda: isyatirim(kodlar[s])),
-                             ("borsapy", lambda: borsapy_fiyat(kodlar[s]))):
+          def endeks():
+              """BIST 100: Yahoo (18:06+ damgali). 18:40'tan sonra Yahoo'da bugun yoksa borsapy."""
+              out = {}
+              try:
+                  out = {d: v["c"] for d, v in yahoo("XU100.IS", (18, 6)).items()}
+              except Exception as e:
+                  print("HATA XU100 yahoo", e)
+              t = simdi()
+              if bugun not in out and (t.hour, t.minute) >= DAMGASIZ:
                   try:
-                      K[ad] = fn()
+                      v = borsapy_fiyat("XU100")
+                      if bugun in v:
+                          out[bugun] = v[bugun]["c"]
+                          print("XU100 borsapy'den alindi")
                   except Exception as e:
-                      K[ad] = {}
-                      print("HATA", s, ad, e)
-              dog, kayit = dogrula(K)
-              if dog:
-                  sonuc[s] = dog
-              else:
-                  hata.append(s)
-              kontrol[s] = {d: kayit[d] for d in sorted(kayit)[-5:]}
-              print(s, "dogrulanan gun:", len(dog), "| son gunler:", kontrol[s])
+                      print("HATA XU100 borsapy", e)
+              return out
 
           def tek(sym):
               try:
-                  return {d: v["c"] for d, v in yahoo(sym).items()}
+                  return {d: v["c"] for d, v in yahoo(sym, None).items()}
               except Exception as e:
                   print("HATA", sym, e)
-                  hata.append(sym)
                   return {}
 
-          # Endeks, doviz ve altin: panelde kar/zarar hesabina girmez, Yahoo'dan alinir
-          bist = tek("XU100.IS")
-          ekstra = {"altin": tek("GC=F"), "usd": tek("USDTRY=X"), "eur": tek("EURTRY=X")}
+          def tur():
+              """Bir deneme: (yazilacak gunler, kontrol kaydi, bugunun eksikleri, bugun herhangi bir kaynakta var mi)."""
+              t = simdi()
+              kapanis_oldu = (t.hour, t.minute) >= (18, 20)
+              sonuc, kontrol, bugun_var = {}, {}, False
+              for s in syms:
+                  K = {}
+                  for ad, fn in (("yahoo", lambda: yahoo(kodlar[s] + ".IS")), ("isyatirim", lambda: isyatirim(kodlar[s])),
+                                 ("borsapy", lambda: borsapy_fiyat(kodlar[s]))):
+                      try:
+                          K[ad] = fn()
+                      except Exception as e:
+                          K[ad] = {}
+                          print("HATA", s, ad, e)
+                  # Yahoo'da kapanis kesinlesmeden diger iki kaynagin ayni (erken) degeri de kapanis sayilmaz
+                  bugun_var = bugun_var or any(bugun in v for v in K.values())
+                  if (t.hour, t.minute) < DAMGASIZ and bugun not in K["yahoo"]:
+                      for v in K.values():
+                          v.pop(bugun, None)
+                  dog, kayit = dogrula(K)
+                  if dog:
+                      sonuc[s] = dog
+                  kontrol[s] = {d: kayit[d] for d in sorted(kayit)[-5:]}
+                  print(s, "dogrulanan gun:", len(dog), "| son gunler:", kontrol[s])
 
-          try:
-              veri = json.load(open("prices.json"))
-          except Exception:
-              veri = {}
-          gunler = veri.setdefault("days", {})
-
-          tarihler = set(bist)
-          for s in sonuc:
-              tarihler |= set(sonuc[s])
-          eklenen = 0
-          for d in sorted(tarihler):
-              if d == bugun and not kapanis_oldu:
-                  continue
-              g = gunler.setdefault(d, {"p": {}})
-              g.setdefault("p", {})
+              # Endeks, doviz ve altin: panelde kar/zarar hesabina girmez
+              bist = endeks()
+              bugun_var = bugun_var or bugun in bist
+              ekstra = {"altin": tek("GC=F"), "usd": tek("USDTRY=X"), "eur": tek("EURTRY=X")}
+              gunler = {}
+              tarihler = set(bist)
               for s in sonuc:
-                  if d in sonuc[s]:  # sadece dogrulanmis fiyat yazilir; dogrulanamayan gunde eski deger korunur
-                      g["p"][s] = sonuc[s][d]
-                      eklenen += 1
-              if d in bist:
-                  g["b"] = bist[d]
-                  eklenen += 1
-              ons, usd, eur = ekstra["altin"].get(d), ekstra["usd"].get(d), ekstra["eur"].get(d)
-              if usd:
-                  g["u"] = round(usd, 4)
-              if eur:
-                  g["e"] = round(eur, 4)
-              if ons and usd:
-                  g["g"] = round(ons / 31.1035 * usd, 2)
+                  tarihler |= set(sonuc[s])
+              for d in sorted(tarihler):
+                  if d == bugun and not kapanis_oldu:
+                      continue
+                  g = {"p": {s: sonuc[s][d] for s in sonuc if d in sonuc[s]}}   # sadece dogrulanmis fiyat
+                  if d in bist:
+                      g["b"] = bist[d]
+                  ons, usd, eur = ekstra["altin"].get(d), ekstra["usd"].get(d), ekstra["eur"].get(d)
+                  if usd:
+                      g["u"] = round(usd, 4)
+                  if eur:
+                      g["e"] = round(eur, 4)
+                  if ons and usd:
+                      g["g"] = round(ons / 31.1035 * usd, 2)
+                  gunler[d] = g
+              b = gunler.get(bugun) or {}
+              eksik = [s for s in syms if s not in (b.get("p") or {})] + ([] if b.get("b") else ["XU100"])
+              return gunler, kontrol, eksik, bugun_var
 
-          if not eklenen:
-              print("Hic fiyat alinamadi")
+          def kaydet(gunler, kontrol):
+              """Her denemede dosyanin en guncel hali alinir ve yalniz bu botun degerleri islenir: baska botun kaydi silinmez, cakisma olmaz."""
+              sh = lambda *a: subprocess.run(a, capture_output=True, text=True)
+              for i in range(8):
+                  if sh("git", "fetch", "origin", "main").returncode == 0 and sh("git", "reset", "--hard", "FETCH_HEAD").returncode == 0:
+                      veri = json.load(open("prices.json"))   # bozuksa burada durur, ustune bos dosya yazilmaz
+                      tum = veri.setdefault("days", {})
+                      for d, g in gunler.items():
+                          h = tum.setdefault(d, {"p": {}})
+                          h.setdefault("p", {}).update(g["p"])
+                          h.update({k: v for k, v in g.items() if k != "p"})
+                      veri["updated"] = bugun
+                      veri["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                      veri["kontrol"] = kontrol
+                      json.dump(veri, open("prices.json", "w"), indent=1, sort_keys=True)
+                      sh("git", "add", "prices.json")
+                      sh("git", "commit", "-m", "Kapanis fiyatlari")
+                      r = sh("git", "push", "origin", "HEAD:main")
+                      if r.returncode == 0:
+                          print("Kaydedildi", simdi().strftime("%H:%M:%S"))
+                          return True
+                      print("Kayit tekrar denenecek:", r.stderr[-200:])
+                  time.sleep(2 + 2 * i)
+              return False
+
+          # ---- 18:00-18:20 arasinda baslayan calisma kapanisin kesinlesmesini bekler
+          if ist.weekday() < 5 and (18, 0) <= (ist.hour, ist.minute) < (18, 20):
+              bek = (ist.replace(hour=18, minute=20, second=30, microsecond=0) - ist).total_seconds()
+              print("Kapanis bekleniyor: %d sn" % bek, flush=True)
+              time.sleep(bek)
+
+          onceki_eksik, kaydedildi = None, False
+          while True:
+              t0 = time.time()
+              gunler, kontrol, eksik, bugun_var = tur()
+              t = simdi()
+              ara = t.weekday() < 5 and (18, 20) <= (t.hour, t.minute) < SON_DENEME and bool(eksik)
+              if ara and not bugun_var and (t.hour, t.minute) >= TATIL_SAATI:
+                  print("Bugun hicbir kaynakta yok (tatil olabilir)")
+                  ara = False
+              print(t.strftime("%H:%M:%S"), "bugunun eksigi:", eksik or "yok", flush=True)
+              # Yeni bir sey geldiyse ya da is bitiyorsa hemen kaydet
+              if gunler and (not ara or eksik != onceki_eksik):
+                  kaydedildi = kaydet(gunler, kontrol)
+              onceki_eksik = eksik if kaydedildi else None
+              if not ara:
+                  break
+              time.sleep(max(5, 60 - (time.time() - t0)))
+          if not kaydedildi:
+              print("Fiyat alinamadi ya da kaydedilemedi")
               sys.exit(1)
-          veri["updated"] = bugun
-          veri["updatedAt"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-          veri["kontrol"] = kontrol
-          json.dump(veri, open("prices.json", "w"), indent=1, sort_keys=True)
-          print("Tamam:", eklenen, "fiyat yazildi. Dogrulanamayan:", hata)
           PY
-
-      - name: Kaydet
-        run: |
-          git config user.name "fiyat-bot"
-          git config user.email "fiyat-bot@users.noreply.github.com"
-          git add prices.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Kapanis fiyatlari"
-          for i in 1 2 3; do
-            git pull --rebase origin main && git push && exit 0
-            sleep 5
-          done
-          exit 1
 
       - name: Zamanlamayi canli tut
         continue-on-error: true

@@ -3,7 +3,7 @@
 #   Enpara gram altin / gumus .... 09:07 - 18:37 (enpara.yml)
 #   Analiz verisi (hisse gun ici) .. 10:07 - 17:37 (analiz.yml)
 #   ANLIK FIYAT .................... 09:37 - 18:07 (anlik.yml): her calisma ~32 dk boyunca 5 dk'da bir kaydeder; yenisi siraya konur
-#   BIST kapanis fiyatlari ......... 18:37'de bir kez (fiyat.yml); 18:23'teki kendi zamanlamasi de aynen duruyor
+#   BIST kapanis fiyatlari ......... 18:07 (fiyat.yml 18:20'yi bekler, eksik kalmayana kadar dakikada bir dener) ve 18:37 (yedek)
 #   FON TAHMINI .................... 09:07, 11:07 ve 18:37 (fon-tahmin.yml)
 #   PORTFOY FON FIYATI ............. 10:07-17:07 saat basi ve 18:37 (fon-fiyat.yml)
 #   FON FIYAT BEKCISI .............. 07:07 - 18:37: Plan/Analiz (fon-analiz.json) ve portfoy (fon-fiyat.json) fonlari bugunun fiyatina gelmediyse baslatir
@@ -159,7 +159,7 @@ jobs:
           if { [ "$H" -eq 9 ] && [ "$M" -ge 30 ]; } || { [ "$H" -ge 10 ] && [ "$H" -le 17 ]; } || { [ "$H" -eq 18 ] && [ "$M" -lt 15 ]; }; then
             baslat anlik.yml
           fi
-          if [ "$H" -eq 18 ] && [ "$M" -ge 30 ]; then baslat fiyat.yml; fi
+          if [ "$H" -eq 18 ]; then baslat fiyat.yml; fi
           # ---- Fon tahmini: sabah (09, 11) ve kapanistan sonra (18:30+) ----
           if [ "$H" -eq 9 ] || [ "$H" -eq 11 ] || { [ "$H" -eq 18 ] && [ "$M" -ge 30 ]; }; then
             DURUM=$(gh run list --workflow fon-tahmin.yml --limit 1 --json status --jq '.[0].status' 2>/dev/null || echo "")
