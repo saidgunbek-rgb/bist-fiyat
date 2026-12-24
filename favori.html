@@ -198,6 +198,8 @@ function donusDurum(d){var m=d.m,n=m.length,i,q;if(n<150)return'<i>Dönüş: ver
  for(i=n-120;i<n-1-KURAL.yasMax&&!tb;i++){var s2=sinyalP(H,i,P_GENIS);if(s2)tb=s2}
  if(tb){var sn=m[n-1][4],ok=sn>H.e50[n-1]&&sn>tb.giris;if(ok)for(q=tb.i+1;q<n;q++)if(m[q][3]<=tb.stop){ok=false;break}if(ok)return'<i class="tt">Dönüş: 3 · trendde</i><i>Giriş '+fx(tb.giris)+' · Stop '+fx(tb.stop)+'</i>'}
  var z=hazirlik(H);if(z)return'<i class="gc">Dönüş: 1 · dipte destek</i><i>Direnç '+fx(z.direnc)+' · Taban altı '+fx(z.stop)+'</i>';
+ if(m[n-1][4]>H.e20[n-1]&&H.e20[n-1]>H.e50[n-1]){var j=n-90,ik=false;for(i=n-90;i<n;i++)if(m[i][3]<m[j][3])j=i;for(i=Math.max(0,j-40);i<Math.min(n,j+41);i++)if(Math.abs(i-j)>=5&&m[i][3]<=m[j][3]*1.03){ik=true;break}
+  return'<i class="yn">Yükselişte · '+(ik?'dönüş kalıbı yok':'ikinci dip olmadı')+'</i>'}
  return'<i>Dönüş: aşamada değil</i>'}
 var TUR={h:"Hisse",f:"Fon",a:"Altın"};
 function linkler(f,d){var c=encodeURIComponent(f.k),L=[];
