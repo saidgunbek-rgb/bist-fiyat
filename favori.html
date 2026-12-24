@@ -26,7 +26,7 @@ body.fr .sub{display:none}
 .fv .fb{display:block;margin-top:8px}.fv .fb svg{flex:1;min-width:0}.fv .fb .m3{font-size:12px;color:var(--mut);white-space:nowrap;text-align:right}
 .fv .fc{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
 .chp i,.fc i{font-style:normal;font-size:12px;border:1px solid var(--ln);border-radius:10px;padding:3px 8px;color:var(--mut);background:var(--card2)}
-.fc i.yn{color:var(--g);border-color:#2d6a45}.fc i.tt{color:#7dd3fc;border-color:#2f5d78}.fc i.gc{color:var(--y);border-color:#6b5a1a}
+.fc i.ds{color:#fb923c;border-color:#7a4a1e}.fc i.yn{color:var(--g);border-color:#2d6a45}.fc i.tt{color:#7dd3fc;border-color:#2f5d78}.fc i.gc{color:var(--y);border-color:#6b5a1a}
 .fc .sp{flex:1}
 .zv{font-size:12.5px;color:var(--mut);margin:0 0 6px}.zv b{color:#38bdf8}.zv strong{color:var(--tx)}
 .zm{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:3px;padding:0 2px}
@@ -200,7 +200,10 @@ function donusDurum(d){var m=d.m,n=m.length,i,q;if(n<150)return'<i>Dönüş: ver
  var z=hazirlik(H);if(z)return'<i class="gc">Dönüş: 1 · dipte destek</i><i>Direnç '+fx(z.direnc)+' · Taban altı '+fx(z.stop)+'</i>';
  if(m[n-1][4]>H.e20[n-1]&&H.e20[n-1]>H.e50[n-1]){var j=n-90,ik=false;for(i=n-90;i<n;i++)if(m[i][3]<m[j][3])j=i;for(i=Math.max(0,j-40);i<Math.min(n,j+41);i++)if(Math.abs(i-j)>=5&&m[i][3]<=m[j][3]*1.03){ik=true;break}
   return'<i class="yn">Yükselişte · '+(ik?'dönüş kalıbı yok':'ikinci dip olmadı')+'</i>'}
- return'<i>Dönüş: aşamada değil</i>'}
+ var sc=m[n-1][4],u20=sc>H.e20[n-1],u50=sc>H.e50[n-1],lw=Math.min.apply(null,m.slice(-40).map(function(r){return r[3]})),tp='dipten %'+fx((sc/lw-1)*100,0);
+ if(u20)return'<i class="tt">Toparlanıyor · '+tp+(u50?' · ortalama üstü':' · 50 günlük altında')+'</i>';
+ if(u50)return'<i class="gc">Geri çekilme · 20 günlük altında</i>';
+ return'<i class="ds">Düşüşte · ortalamaların altında</i>'}
 var TUR={h:"Hisse",f:"Fon",a:"Altın"};
 function linkler(f,d){var c=encodeURIComponent(f.k),L=[];
  if(f.t==='h'){L.push(['📋 Hisse analizi','analiz.html?k=hisse&s='+c])}
