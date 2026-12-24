@@ -75,10 +75,11 @@ button.rb.on{background:var(--bd);color:var(--tx)}
 .ac summary{cursor:pointer;font-weight:700;color:var(--b1);font-size:13px;padding:2px 0}.ac[open] summary{margin-bottom:6px}
 .vd{border-radius:10px;margin:-6px 0 12px;font-size:12.5px;line-height:1.5;padding:7px 12px;background:rgba(127,127,127,.12);color:var(--mut)}
 .vd summary{cursor:pointer;list-style:none;font-weight:600}.vd summary::-webkit-details-marker{display:none}.vd summary.vsm{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:3px 12px;white-space:normal;font-size:12px;line-height:1.45}.vd summary.vsm span{white-space:nowrap}.vd summary b{font-weight:600;margin-right:6px;white-space:nowrap}
-.vd.ok{background:var(--posbg);color:var(--pos)}.vd.bk{background:#fff4dc;color:#a15c00}.vd.no{background:#ffe8d6;color:#b54708}
+.vd.ok{background:var(--posbg);color:var(--pos)}.vd.bk{background:#fff4dc;color:#a15c00}.ast.bk{background:#fff4dc;color:#a15c00}.vd.no{background:#ffe8d6;color:#b54708}
 .vd .vs{color:var(--tx);font-weight:400;padding:6px 0;border-top:1px solid rgba(127,127,127,.25)}.vd .vs:first-of-type{margin-top:6px}.vd .vs small{display:block;color:var(--mut);font-size:11.5px}
-:root[data-theme="dark"] .vd.bk{background:#3a2a10;color:#ffcf70}:root[data-theme="dark"] .vd.no{background:#3d2312;color:#ffb27a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vd.bk{background:#3a2a10;color:#ffcf70}:root:not([data-theme="light"]) .vd.no{background:#3d2312;color:#ffb27a}}
+:root[data-theme="dark"] .vd.bk{background:#3a2a10;color:#ffcf70}
+:root[data-theme="dark"] .ast.bk{background:#3a2a10;color:#ffcf70}:root[data-theme="dark"] .vd.no{background:#3d2312;color:#ffb27a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vd.bk{background:#3a2a10;color:#ffcf70}:root:not([data-theme="light"]) .ast.bk{background:#3a2a10;color:#ffcf70}:root:not([data-theme="light"]) .vd.no{background:#3d2312;color:#ffb27a}}
 .ast{padding:10px 12px;border-radius:10px;margin:0 0 12px;font-size:13.5px;font-weight:600;line-height:1.45}.ast.ok{background:var(--posbg);color:var(--pos)}.ast.no{background:var(--negbg);color:var(--neg)}.ast.na{background:rgba(127,127,127,.14);color:var(--mut)}
 .dk h2{margin:0 0 8px}
 #dik.uy{border-top-color:#f97316;background:#fff6ec;box-shadow:0 2px 12px rgba(249,115,22,.18)}#dik.uy h2{color:#e2580b;display:flex;align-items:center;gap:8px}
@@ -611,16 +612,36 @@ document.getElementById("dt").value=today();
 document.getElementById("td").value=today();
 document.getElementById("vd").value=today();
 function ist(){var o={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false,weekday:"short"}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value;});return{d:o.year+"-"+o.month+"-"+o.day,h:+o.hour%24,m:+o.minute,w:o.weekday};}
-function expDay(){var n=ist(),we=n.w==="Sat"||n.w==="Sun";if(!we&&(n.h>18||(n.h===18&&n.m>=30)))return{d:n.d,due:1};var dt=new Date(n.d+"T12:00:00Z");do{dt.setUTCDate(dt.getUTCDate()-1);}while(dt.getUTCDay()===0||dt.getUTCDay()===6);return{d:dt.toISOString().slice(0,10),due:0,today:!we};}
+var STAT={"01-01":1,"04-23":1,"05-01":1,"05-19":1,"07-15":1,"08-30":1,"10-29":1};
+function expDay(){var n=ist(),kap=n.w==="Sat"||n.w==="Sun"||!!STAT[n.d.slice(5)];if(!kap&&(n.h>18||(n.h===18&&n.m>=21)))return{d:n.d,due:1};var dt=new Date(n.d+"T12:00:00Z");do{dt.setUTCDate(dt.getUTCDate()-1);}while(dt.getUTCDay()===0||dt.getUTCDay()===6||STAT[dt.toISOString().slice(5,10)]);return{d:dt.toISOString().slice(0,10),due:0,today:!kap};}
 function setAst(c,t){var e=document.getElementById("ast");if(e){e.className="ast "+c;e.textContent=t;}}
 function renderAst(f){
   var ex=expDay(),day=f&&f.days&&f.days[ex.d],m=pos(ex.d),miss=[];
-  for(var k in m){if(m[k].q>0&&!(day&&day.p&&day.p[k]>0))miss.push(k);}
+  for(var k in m){if(m[k].q>0&&!(day&&day.p&&day.p[k]>0)&&!(/^GRAM/.test(k)&&enpGec(ENP&&ENP[k])))miss.push(k);}
   if(!(day&&day.b>0))miss.push("BIST 100");
   var man=S.d.filter(function(z){return z.d===ex.d;})[0];
   if(day&&!miss.length){var tm="";try{if(f.updatedAt)tm=" ("+new Date(f.updatedAt).toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"})+")";}catch(e){}
-    setAst("ok","✅ Otomatik güncelleme tamam: "+trDate(ex.d)+" kapanışları alındı"+tm+"."+(ex.today?" Bugünün güncellemesi 18:23’te çalışacak.":""));}
-  else setAst("no","❌ Otomatik güncelleme yok: "+trDate(ex.d)+" kapanışları gelmedi"+(miss.length&&day?" ("+miss.join(", ")+" eksik)":"")+"."+(man?" Bu günün fiyatları elle girilmiş, panelde mevcut.":" Fiyatları elle girebilirsin.")+" Tatil günü olabilir.");}
+    setAst("ok","✅ Otomatik güncelleme tamam: "+trDate(ex.d)+" kapanışları alındı"+tm+"."+(ex.today?" Bugünün kapanışları 18:20’den sonra gelir.":""));}
+  /* 24.12.2026: kirmizi uyari yok. Kapanis gelmediyse sari "alınıyor" yazar ve kendiliginden denemeye devam eder; gelmeden yesil yazmaz */
+  else if(AST_KAP===ex.d)setAst("ok","✅ "+trDate(ex.d)+" borsa kapalı, son kapanış geçerli.");
+  else setAst("bk","⏳ "+trDate(ex.d)+" kapanışları alınıyor"+(miss.length?" ("+miss.join(", ")+" bekleniyor)":"")+". Gelince burası kendiliğinden yenilenir.");}
+/* Kapanis iki bagimsiz yoldan gelir: 1) prices.json (GitHub botu) 2) canli fiyat kaynaklari (Worker, anlik.json, gunici.json).
+   2. yolda yalniz bugunun tarihli ve kapanis seansi damgali deger alinir: hisse 18:05+, BIST 100 18:06+ (16-23.12'de 100 hissede resmi kapanisla ayni).
+   Eksik varken 18:20-19:30 arasi 20 sn'de, diger saatlerde 5 dk'da bir bakilir; tamamsa istek atilmaz. */
+var AST_T=0,AST_KAP="";
+function astEksik(ex){var x=FEED&&FEED.days&&FEED.days[ex.d],m=pos(ex.d),e=[];for(var k in m)if(m[k].q>0&&!/^GRAM/.test(k)&&!(x&&x.p&&x.p[k]>0))e.push(k);if(!(x&&x.b>0))e.push("XU100");return e;}
+function astYedek(gun,ek){var R="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",t="?t="+Date.now();
+  function al(j){if(!j||!j.gunici)return;var g={p:{}},v=false;ek.forEach(function(k){var x=j.gunici[k],s=String((j.saat||{})[k]||"");if(!x||x[0]!==gun||!(x[4]>0)||!/^\d\d:\d\d/.test(s)||s<(k==="XU100"?"18:06":"18:05"))return;v=true;if(k==="XU100")g.b=x[4];else g.p[k]=x[4];});
+    if(!v)return;var f=FD.days[gun]||{};for(var k in g.p)if(f.p&&f.p[k]>0)delete g.p[k];if(f.b>0)delete g.b;
+    var d={};d[gun]=g;addFeed({days:d,updated:gun,updatedAt:new Date().toISOString().slice(0,19)+"Z"});}
+  function iste(u,son){fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){al(j);if(son)son(j);}).catch(function(){});}
+  iste("https://gnbk-anlik.saidgunbek.workers.dev/?s="+ek.concat(ek.indexOf("XU100")<0?["XU100"]:[]).join(",")+"&t="+Date.now(),function(j){var x=j&&j.gunici&&j.gunici.XU100,n=ist();if(n.d===gun&&n.h>=19&&x&&x[0]&&x[0]<gun){AST_KAP=gun;if(FEED)renderAst(FEED);}});
+  iste(R+"anlik.json"+t);iste(R+"gunici.json"+t);}
+function astBak(){if(document.hidden||!feedUrl())return;var n=ist(),ex=expDay(),ek=astEksik(ex),ak=ex.due&&(n.h===18||(n.h===19&&n.m<30));
+  if(!ek.length||AST_KAP===ex.d){var b=document.getElementById("ast");if(b&&FEED&&(!/^ast ok/.test(b.className)||b.textContent.indexOf(trDate(ex.d))<0))renderAst(FEED);return;}
+  if(FEED)renderAst(FEED);
+  if(Date.now()-AST_T<(ak?19e3:29e4))return;AST_T=Date.now();loadUrl();if(ex.due)astYedek(ex.d,ek);}
+setTimeout(astBak,2500);setInterval(astBak,10000);document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(astBak,800)});
 var DBR=null,LT="",AUTO=0,FEED=undefined;
 var _all=all;all=function(){_all();try{pushT();}catch(e){}try{var gk=document.getElementById("gtk");if(gk){var q=pos("9999-12-31"),a=["BIST 100"];for(var k in q){if(q[k].q>0)a.unshift(k);}gk.textContent=a.join(", ");}}catch(e){}};
 function pushT(){if(!DBR)return;var m=pos("9999-12-31"),t=[];for(var k in m){if(m[k].q>0)t.push(k);}var key=t.join(",");if(key===LT)return;LT=key;DBR.doc("feed/meta").set({tickers:t,updated:today()}).catch(function(){});}
@@ -630,7 +651,7 @@ function addFeed(f){if(!f)return;var ds=f.days||{};Object.keys(ds).forEach(funct
 var DEFURL="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/prices.json";
 function feedUrl(){try{return localStorage.getItem("bist-feed-url")||DEFURL;}catch(e){return DEFURL;}}
 function loadUrl(){var u=feedUrl();if(!u)return;
-  fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){addFeed(j);}).catch(function(){if(FEED===undefined)setAst("no","❌ GitHub fiyat dosyası okunamadı. Adresi “Otomatik fiyat ayarı” sekmesinde kontrol et.");});}
+  fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){addFeed(j);}).catch(function(){if(FEED===undefined)setAst("bk","⏳ Bağlantı bekleniyor. Gelince burası kendiliğinden yenilenir.");});}
 function mergeFeed(f){var days=S.t.length?((f&&f.days)||{}):{},ch=0,fd=S.t.length?srt(S.t)[0].d:"",last="";if("2026-11-04">fd)fd="2026-11-04";
   var n0=S.d.length;S.d=S.d.filter(function(z){return z.d>=fd||dayv(z)!==null;});if(S.d.length!==n0)ch++;
   Object.keys(days).sort().forEach(function(d){var x=days[d];if(!x||d<fd)return;var rec=S.d.filter(function(z){return z.d===d;})[0];if(!rec){rec={d:d,p:{}};S.d.push(rec);ch++;}
