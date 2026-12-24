@@ -28,6 +28,7 @@ body.fr .sub{display:none}
 .chp i,.fc i{font-style:normal;font-size:12px;border:1px solid var(--ln);border-radius:10px;padding:3px 8px;color:var(--mut);background:var(--card2)}
 .fc i.yn{color:var(--g);border-color:#2d6a45}.fc i.tt{color:#7dd3fc;border-color:#2f5d78}.fc i.gc{color:var(--y);border-color:#6b5a1a}
 .fc .sp{flex:1}
+.zv{font-size:12.5px;color:var(--mut);margin:0 0 6px}.zv b{color:#38bdf8}.zv strong{color:var(--tx)}
 .zm{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:3px;padding:0 2px}
 .lk{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lk a{flex:1;min-width:120px;text-align:center;text-decoration:none;font-size:13px;font-weight:600;color:#c4b5fd;background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:8px 6px}
 .x{background:none;border:1px solid var(--ln);color:var(--mut);border-radius:9px;padding:4px 9px;font-size:12px;cursor:pointer}
@@ -151,7 +152,7 @@ function veri(f){return f.t==="h"?hisse(f.k):f.t==="f"?fon(f.k):altin(f.k)}
 /* ---- çizim ---- */
 function spark(ser){var n=ser.slice(-64),mn=Math.min.apply(null,n),mx=Math.max.apply(null,n),W=330,H=118,sp=mx-mn||1,p=n.map(function(v,i){return(i*W/(n.length-1||1)).toFixed(1)+","+(6+(mx-v)*(H-12)/sp).toFixed(1)}),up=n[n.length-1]>=n[0],c=up?"#4ade80":"#f87171";
  return'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block"><polygon points="0,'+H+' '+p.join(" ")+' '+W+','+H+'" fill="'+c+'" opacity=".12"/><polyline fill="none" stroke="'+c+'" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" points="'+p.join(" ")+'"/></svg>'}
-function mum(m,en,nn){var N=nn||60,all=m.map(function(r){return r[4]}),e20=emaDizi(all,en||20),o=m.slice(-N),e=e20.slice(-N),n=o.length,W=330,H=118,VH=26,GAP=6,ph,mn=1e18,mx=-1e18,vm=0,i;
+function mum(m,en,nn,zv){var N=nn||(zv?90:60),all=m.map(function(r){return r[4]}),e20=emaDizi(all,en||20),o=m.slice(-N),e=e20.slice(-N),n=o.length,W=330,H=118,VH=26,GAP=6,ph,mn=1e18,mx=-1e18,vm=0,i;
  for(i=0;i<n;i++){mn=Math.min(mn,o[i][3]);mx=Math.max(mx,o[i][2]);vm=Math.max(vm,o[i][5]||0)}
  if(!vm){VH=0;GAP=0;H=92}ph=H-VH-GAP;
  var sp=mx-mn||1,cw=W/n,bw=Math.max(1.6,cw*0.62),y=function(v){return 3+(mx-v)*(ph-6)/sp},g='',vg='',L=[];
@@ -159,7 +160,11 @@ function mum(m,en,nn){var N=nn||60,all=m.map(function(r){return r[4]}),e20=emaDi
   g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+y(r[2]).toFixed(1)+'" y2="'+y(r[3]).toFixed(1)+'" stroke="'+c+'" stroke-width="1"/><rect x="'+(x-bw/2).toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,yb-yt).toFixed(1)+'" fill="'+c+'"/>';
   if(vm>0){var vh=(r[5]||0)/vm*(VH-2);vg+='<rect x="'+(x-bw/2).toFixed(1)+'" y="'+(H-vh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.5,vh).toFixed(1)+'" fill="'+c+'" opacity=".55"/>'}
   L.push((x).toFixed(1)+","+y(e[i]).toFixed(1))}
- return'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block">'+g+'<polyline fill="none" stroke="#facc15" stroke-width="1.3" points="'+L.join(" ")+'"/>'+vg+'</svg>'+zaman(o)}
+ var zg='',zz='';if(zv&&n>=56){var zi=n-56;for(i=n-56;i<n-1;i++)if(o[i][2]>o[zi][2])zi=i;var hi=o[zi][2],p=o[n-1][4],yz=y(hi).toFixed(1),t=String(o[zi][0]).split("-"),x0=(n-56)*cw;
+  zg='<rect x="'+x0.toFixed(1)+'" y="0" width="'+(55*cw).toFixed(1)+'" height="'+ph+'" fill="#38bdf8" opacity=".09"/><line x1="'+x0.toFixed(1)+'" x2="'+W+'" y1="'+yz+'" y2="'+yz+'" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 4"/>';
+  g+='<circle cx="'+(zi*cw+cw/2).toFixed(1)+'" cy="'+yz+'" r="4" fill="none" stroke="#38bdf8" stroke-width="1.6"/>';
+  zz='<div class="zv"><b>55 günlük zirve '+fx(hi)+'</b> ('+t[2]+'.'+t[1]+') · '+(p>hi?'✅ kırdı':'<strong>%'+fx((1-p/hi)*100,1)+'</strong> altında')+'</div>'}
+ return zz+'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:'+H+'px;display:block;overflow:visible">'+zg+g+'<polyline fill="none" stroke="#facc15" stroke-width="1.3" points="'+L.join(" ")+'"/>'+vg+'</svg>'+zaman(o)}
 function zaman(o){var n=o.length,ix=[0,Math.round((n-1)/3),Math.round((n-1)*2/3),n-1],h='';ix.forEach(function(i){var t=String(o[i][0]).split("-");h+='<span>'+t[2]+'.'+t[1]+'</span>'});return'<div class="zm">'+h+'</div>'}
 var P_SIKI={pen:40,dusus:0.25,yakin:0.03,aralik:5,hacim:2,govde:1.0,ust:0.7,minR:0.03,maxR:0.12,tampon:0.1};
 var P_GENIS={pen:40,dusus:0.15,yakin:0.03,aralik:5,hacim:1.5,govde:1.0,ust:0.7,minR:0.03,maxR:0.12,tampon:0.1};
@@ -211,7 +216,7 @@ function satir(f){var d=veri(f),ad=f.k,tur='<span class="tp">'+TUR[f.t]+'</span>
  if(f.t==="h")chip=donusDurum(d)+(d.ek?'<i>BIST 100 dışı</i>':'');
  return'<details class="card fv" data-fk="'+f.t+':'+esc(f.k)+'"'+(FOP[f.t+':'+f.k]?' open':'')+'><summary><div class="r1"><span><span class="cv">▶</span><b class="tk">'+esc(f.k)+'</b>'+tur+'</span><span><b class="px">'+fx(fiyat,dec)+'</b><span class="chg '+(ch>=0?"pos":"neg")+'">'+pc(ch,2)+'</span></span></div>'
   +'<div class="r2"><span class="nm">'+esc(d.ad||"")+'</span><span class="dt">3 ay <b class="'+(m3>=0?"pos":"neg")+'">'+pc(m3,1)+'</b> · 6 ay <b class="'+(m6>=0?"pos":"neg")+'">'+pc(m6,1)+'</b></span></div></summary><div class="ic"><div class="dt">'+esc(dt)+'</div>'
-  +'<div class="fb">'+((d.m&&d.m.length>20)?mum(mm)+'<div class="dt" style="text-align:right;font-size:11px">günlük mum</div>':(d.hf&&d.hf.length>12)?mum(d.hf,4,30)+'<div class="dt" style="text-align:right;font-size:11px">haftalık mum</div>':spark(d.ser))+'</div>'
+  +'<div class="fb">'+((d.m&&d.m.length>20)?mum(mm,0,0,f.t==="h")+'<div class="dt" style="text-align:right;font-size:11px">günlük mum</div>':(d.hf&&d.hf.length>12)?mum(d.hf,4,30)+'<div class="dt" style="text-align:right;font-size:11px">haftalık mum</div>':spark(d.ser))+'</div>'
   +linkler(f,d)+'<div class="fc">'+chip+'<span class="sp"></span><button class="x" data-k="'+esc(f.k)+'" data-t="'+f.t+'" type="button">Kaldır</button></div></div></details>'}
 var FOP={};document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.getAttribute&&d.getAttribute('data-fk')){FOP[d.getAttribute('data-fk')]=d.open;boyla()}},true);
 var TM=null;
