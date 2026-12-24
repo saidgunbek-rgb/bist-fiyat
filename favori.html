@@ -29,6 +29,9 @@ body.fr .sub{display:none}
 .fc i.ds{color:#fb923c;border-color:#7a4a1e}.fc i.yn{color:var(--g);border-color:#2d6a45}.fc i.tt{color:#7dd3fc;border-color:#2f5d78}.fc i.gc{color:var(--y);border-color:#6b5a1a}
 .fc .sp{flex:1}
 .zv{font-size:12.5px;color:var(--mut);margin:0 0 6px}.zv b{color:#38bdf8}.zv strong{color:var(--tx)}
+.fv>summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.suruk .fv>.ic{display:none}.suruk .fv .cv{visibility:hidden}.fv.tut{position:relative;z-index:5;border-color:#8b7cf0!important;box-shadow:0 8px 22px rgba(0,0,0,.55);opacity:.97}
+.ipu{font-size:12px;color:var(--mut);margin:0 2px 8px}
 .zm{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:3px;padding:0 2px}
 .lk{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lk a{flex:1;min-width:120px;text-align:center;text-decoration:none;font-size:13px;font-weight:600;color:#c4b5fd;background:var(--card2);border:1px solid var(--ln);border-radius:10px;padding:8px 6px}
 .x{background:none;border:1px solid var(--ln);color:var(--mut);border-radius:9px;padding:4px 9px;font-size:12px;cursor:pointer}
@@ -226,11 +229,12 @@ function satir(f){var d=veri(f),ad=f.k,tur='<span class="tp">'+TUR[f.t]+'</span>
 var FOP={};document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.getAttribute&&d.getAttribute('data-fk')){FOP[d.getAttribute('data-fk')]=d.open;boyla()}},true);
 var TM=null;
 function boyla(){clearTimeout(TM);TM=setTimeout(function(){if(!FR)return;try{parent.postMessage({favH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},60)}
-function ciz(){var a=favOku(),h="";
+var SUR=null,SURB=false;
+function ciz(){if(SUR){SURB=true;return}var a=favOku(),h="";
  a.forEach(function(f){gerek(f.t)});
  $("say").textContent=a.length?("Favorilerin ("+a.length+")"):"Favorilerin";
  if(!a.length)h='<div class="card"><div class="bos">Henüz favori yok.<br>Sağ üstteki <b>➕ Ekle</b> düğmesiyle hisse, fon ya da gram altın/gümüş ekle.</div></div>';
- else a.forEach(function(f){h+=satir(f)});
+ else{if(a.length>1)h='<div class="ipu">↕ Sırayı değiştirmek için satırı basılı tut, kaydır.</div>';a.forEach(function(f){h+=satir(f)})}
  $("liste").innerHTML=h;
  var hv=a.some(function(f){return f.t==="h"}),ek=[];
  $("nt").innerHTML='<details style="margin:6px 0"><summary style="cursor:pointer;color:#9aa0b8;font-size:13px;padding:4px 0">ℹ️ Notlar ve açıklamalar (dokun: aç)</summary><div style="margin-top:6px">Hisselerde piyasa açıkken fiyat canlıdır (yaklaşık 15 dk gecikmeli, satırda saat yazar); değişim dünkü kapanışa göredir. Piyasa kapalıyken son kapanış gösterilir (tarih satırda yazar). Gram altın/gümüşte fiyat Enpara alış fiyatıdır, değişim piyasa serisinden gelir. Dönüş durumu (Dönüş sayfasındaki üç aşama) yalnızca hisselerde, kapanış verisiyle hesaplanır; fonlarda ve altında hacim/mum verisi olmadığı için uygulanmaz. Favorilerin bu cihazda saklanır.</div></details>';
@@ -262,6 +266,33 @@ $("liste").addEventListener("click",function(ev){var b=ev.target.closest("button
 $("gb").addEventListener("click",function(){if(SON)SON();SON=null;$("geri").style.display="none";boyla()});
 window.addEventListener("storage",function(e){if(e.key===LS){MEM=null;ciz()}});
 document.addEventListener("toggle",boyla,true);window.addEventListener("load",boyla);try{new ResizeObserver(boyla).observe(document.body)}catch(e){}
+/* ---- 24.12.2026 siralama: satiri 0,35 sn basili tut, parmakla yukari/asagi kaydir, birak: sira bu telefonda saklanir ---- */
+(function(){var L=$("liste"),bas=null,zm=null,son=0,dn=null;
+ function ustCerceve(){try{return FR&&window.frameElement?window.frameElement:null}catch(e){return null}}
+ function kartlar(){return[].filter.call(L.children,function(x){return x.classList.contains("fv")})}
+ function yer(){var c=SUR.c;c.style.transform="none";var u=c.getBoundingClientRect().top;c.style.transform="translateY("+(SUR.y-SUR.dy-u)+"px)"}
+ function tasi(){var c=SUR.c,h=c.offsetHeight,ust=SUR.y-SUR.dy,p,n;
+  while((n=c.nextElementSibling)&&n.classList.contains("fv")){var r=n.getBoundingClientRect();if(ust+h>r.top+r.height/2){L.insertBefore(n,c);SUR.d=true}else break}
+  while((p=c.previousElementSibling)&&p.classList.contains("fv")){var q=p.getBoundingClientRect();if(ust<q.top+q.height/2){L.insertBefore(p,c.nextSibling);SUR.d=true}else break}
+  yer()}
+ /* parmak ekranin ust/alt kenarina gelince sayfa kendiliginden kayar */
+ function kenar(){if(!SUR)return;var f=ustCerceve(),w=f?window.parent:window,o=f?f.getBoundingClientRect().top:0,y=SUR.y+o,H=w.innerHeight,v=y<110?-7:(y>H-110?7:0);
+  if(v){var a=w.scrollY;w.scrollBy(0,v);var k=w.scrollY-a;if(k){SUR.y+=k;tasi()}}dn=requestAnimationFrame(kenar)}
+ function basla(){zm=null;if(!bas)return;var c=bas.c;if(!c.isConnected){bas=null;return}
+  var dy=bas.y-c.getBoundingClientRect().top;SUR={c:c,y:bas.y,dy:dy,d:false};document.body.classList.add("suruk");c.classList.add("tut");SUR.dy=Math.min(dy,c.offsetHeight-4);yer();
+  try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}dn=requestAnimationFrame(kenar)}
+ function bitir(){clearTimeout(zm);zm=null;bas=null;if(!SUR)return;var c=SUR.c,d=SUR.d;cancelAnimationFrame(dn);
+  if(d){var e=favOku(),y=[];kartlar().forEach(function(x){var b=x.querySelector("button.x");if(!b)return;var t=b.getAttribute("data-t"),k=b.getAttribute("data-k");e.forEach(function(f){if(f.t===t&&f.k===k&&y.indexOf(f)<0)y.push(f)})});
+   e.forEach(function(f){if(y.indexOf(f)<0)y.push(f)});favYaz(y)}
+  c.style.transform="";c.classList.remove("tut");document.body.classList.remove("suruk");SUR=null;son=Date.now();if(SURB){SURB=false;ciz()}boyla()}
+ L.addEventListener("touchstart",function(e){if(SUR||e.touches.length!==1){if(!SUR){clearTimeout(zm);bas=null}return}
+  var u=e.target.closest(".fv>summary,.fv>.fh");if(!u||kartlar().length<2)return;var t=e.touches[0];bas={c:u.parentNode,x:t.clientX,y:t.clientY,sy:t.screenY};clearTimeout(zm);zm=setTimeout(basla,350)},{passive:true});
+ document.addEventListener("touchmove",function(e){var t=e.touches[0];if(SUR){if(e.cancelable)e.preventDefault();SUR.y=t.clientY;tasi();return}
+  if(bas&&(Math.abs(t.screenY-bas.sy)>9||Math.abs(t.clientX-bas.x)>9)){clearTimeout(zm);bas=null}},{passive:false});
+ document.addEventListener("touchend",function(e){if(SUR&&e.cancelable)e.preventDefault();bitir()},{passive:false});document.addEventListener("touchcancel",bitir);
+ L.addEventListener("click",function(e){if(Date.now()-son<400){e.preventDefault();e.stopPropagation()}},true);
+ L.addEventListener("contextmenu",function(e){if(bas||SUR)e.preventDefault()});
+})();
 ciz();
 })();
 </script></body></html>
