@@ -7,6 +7,8 @@
 #   Olculdu (16-23.12, 6 gun x 100 hisse): Yahoo'da 18:05 ve sonrasi damgali hisse fiyati resmi kapanisla hep ayniydi, 18:00 damgali olan degildi.
 #   Endekste 18:05 damgasi bir gun yanlisti, bu yuzden 18:06 ve sonrasi aranir. Daha erken damgali fiyat bugunun kapanisi sayilmaz.
 # Kayit: Enpara botu ayni anda prices.json yazinca kayit cakisip kayboluyordu. Artik her kayitta en guncel dosya alinip uzerine islenir.
+# ZINCIR: kapanis gelir gelmez (gelmezse 18:25'te) Tum hisseler, BIST 100 4 saat, Altin ve Analiz botlari da baslatilir; dosyasi zaten guncel olan atlanir.
+#   Bu botlarin kendi aksam zamanlari (19:07-21:37) aynen durur, ikinci kontrol olarak calisir.
 name: BIST kapanis fiyatlari
 
 on:
@@ -37,6 +39,8 @@ jobs:
         run: pip install borsapy 2>&1 | tail -1
 
       - name: Fiyatlari al, dogrula ve kaydet
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
@@ -263,7 +267,34 @@ jobs:
               print("Kapanis bekleniyor: %d sn" % bek, flush=True)
               time.sleep(bek)
 
-          onceki_eksik, kaydedildi = None, False
+          def zincir():
+              """Kapanis sonrasi botlari baslatir. Dosyasi bugunun kapanisiyla guncel olan ya da zaten calisan bot baslatilmaz."""
+              sh = lambda *a: subprocess.run(a, capture_output=True, text=True)
+              sh("git", "fetch", "origin", "main")
+              esik = bugun + "T15:20"        # 18:20 Turkiye saati (UTC)
+              for wf, js in (("bist100.yml", "bist100.json"), ("bist100-4s.yml", "bist100-4s.json"),
+                             ("altin.yml", "altin.json"), ("analiz.yml", "analiz.json")):
+                  try:
+                      v = json.loads(sh("git", "show", "FETCH_HEAD:" + js).stdout)
+                      tamam = (v.get("updatedAt") or "") >= esik
+                      if js == "bist100.json":   # hisselerin neredeyse hepsinde bugunun mumu olmali
+                          h = v.get("stocks") or {}
+                          tamam = tamam and sum(1 for x in h.values() if x.get("son") == bugun) >= 0.97 * max(1, len(h))
+                      if js == "bist100-4s.json":
+                          tamam = tamam and (v.get("son") or "")[:10] == bugun
+                  except Exception:
+                      tamam = False
+                  if tamam:
+                      print("Zincir:", wf, "guncel")
+                      continue
+                  d = sh("gh", "run", "list", "--workflow", wf, "--limit", "1", "--json", "status", "--jq", ".[0].status").stdout.strip()
+                  if d in ("queued", "in_progress", "waiting", "pending", "requested"):
+                      print("Zincir:", wf, "zaten calisiyor")
+                      continue
+                  r = sh("gh", "workflow", "run", wf, "--ref", "main")
+                  print("Zincir:", wf, "baslatildi" if r.returncode == 0 else "BASLATILAMADI " + r.stderr[-200:], flush=True)
+
+          onceki_eksik, kaydedildi, zincirlendi = None, False, False
           while True:
               t0 = time.time()
               gunler, kontrol, eksik, bugun_var = tur()
@@ -277,6 +308,12 @@ jobs:
               if gunler and (not ara or eksik != onceki_eksik):
                   kaydedildi = kaydet(gunler, kontrol)
               onceki_eksik = eksik if kaydedildi else None
+              if not zincirlendi and bugun_var and t.weekday() < 5 and (18, 20) <= (t.hour, t.minute) < (19, 0) and (not eksik or (t.hour, t.minute) >= (18, 25)):
+                  zincirlendi = True
+                  try:
+                      zincir()
+                  except Exception as e:
+                      print("Zincir hatasi:", e)
               if not ara:
                   break
               time.sleep(max(5, 60 - (time.time() - t0)))
