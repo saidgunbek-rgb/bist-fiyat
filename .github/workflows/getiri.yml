@@ -4,7 +4,7 @@ name: Getiri verisi
 on:
   push:
     branches: [main]
-    paths: ["getiri_veri.py", ".github/workflows/getiri.yml"]
+    paths: ["getiri_veri.py", "fon_getiri.py", ".github/workflows/getiri.yml"]
   schedule:
     - cron: "33 17 * * 1-5"   # hafta ici 20:33 (Turkiye saati)
     - cron: "33 5 * * 2-6"    # sabah yedek calismasi
@@ -27,15 +27,20 @@ jobs:
         run: pip install borsapy 2>&1 | tail -1
       - name: Uzun gecmisi al, dogrula
         run: python3 -u getiri_veri.py
+      - name: Fonlarin 3 ve 5 yil onceki fiyatlari
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python3 -u fon_getiri.py
       - name: Kaydet
+        if: always()
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
-          git add getiri.json
+          for f in getiri.json fon-getiri.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Getiri verisi"
           for i in 1 2 3 4 5; do
-            git pull --rebase origin main && git push && exit 0
+            git pull --rebase --autostash origin main && git push && exit 0
             sleep 10
           done
           exit 1
