@@ -175,13 +175,15 @@ function destekler(m,tam){var n=m.length,p=m[n-1][4],mn=1e18,L=[],i,k,l,dp,u;
  for(i=n-1;i>=Math.max(3,n-250);i--){l=m[i][3];if(l>=mn)continue;mn=l;if(l>=p||i>tam-2)continue;dp=true;for(k=i-1;k<=Math.min(n-1,i+3);k++)if(m[k][3]<l)dp=false;if(!dp)continue;
   u=L[L.length-1];if(u&&l/u.a>.98){u.f=l;u.t=m[i][0]}else{if(L.length===2)break;L.push({f:l,a:l,t:m[i][0]})}}
  return guc(m,L)}
-/* seviye secimi: hic dokunulmamis hissede yalniz yildizlilar acik gelir; dokununca o hissenin tum secimi hatirlanir (1 acik, 0 kapali) */
-var GZ={};try{GZ=JSON.parse(localStorage.getItem("gnbk_sev_v2")||"null");if(!GZ){GZ={};var g1=JSON.parse(localStorage.getItem("gnbk_sev_v1")||"{}")||{};Object.keys(g1).forEach(function(k){GZ[k]={_:1};g1[k].forEach(function(v){GZ[k][v]=0})})}}catch(e){GZ={}}
-function gizli(k,x){var o=GZ[k];if(o){if(o[x.f]!==undefined)return!o[x.f];if(o._)return false}return!x.en}
+/* seviye secimi: her acilista yalniz yildizlilar acik gelir. Secim kaydedilmez; hisse, Favorilerim ya da panel kapanip acilinca yildizlilara doner */
+var GZ={};try{localStorage.removeItem("gnbk_sev_v1");localStorage.removeItem("gnbk_sev_v2")}catch(e){}
+function gizli(k,x){var o=GZ[k];return o&&o[x.f]!==undefined?!o[x.f]:!x.en}
+document.addEventListener("visibilitychange",function(){if(document.hidden)GZ={};else ciz()});
+try{var FE=window.frameElement,FG=false;if(FE){var MO=new MutationObserver(function(){var g=!FE.getClientRects().length;if(g===FG)return;FG=g;if(g)GZ={};else ciz()});for(var fp=FE,fi=0;fp&&fi<5;fi++,fp=fp.parentElement)MO.observe(fp,{attributes:true,attributeFilter:["style","class","hidden"]})}}catch(e){}
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-sv]");if(!b)return;e.preventDefault();
  var k=b.getAttribute("data-sk"),v=b.getAttribute("data-sv"),H=[].slice.call(b.parentNode.querySelectorAll('[data-sv]:not([data-sv="hep"])')),o={},ac=H.some(function(c){return c.classList.contains("kp")});
  H.forEach(function(c){var f=c.getAttribute("data-sv"),a=!c.classList.contains("kp");o[f]=(v==="hep"?ac:f===v?!a:a)?1:0});
- GZ[k]=o;try{localStorage.setItem("gnbk_sev_v2",JSON.stringify(GZ))}catch(x){}ciz()});
+ GZ[k]=o;ciz()});
 function mum(m,en,nn,zv,tam,kod){var N=nn||(zv?90:60),all=m.map(function(r){return r[4]}),e20=emaDizi(all,en||20),o=m.slice(-N),e=e20.slice(-N),n=o.length,W=330,H=118,VH=26,GAP=6,ph,mn=1e18,mx=-1e18,vm=0,i;
  for(i=0;i<n;i++){mn=Math.min(mn,o[i][3]);mx=Math.max(mx,o[i][2]);vm=Math.max(vm,o[i][5]||0)}
  var DR=zv?direncler(m,tam||m.length):[];DR.forEach(function(x){if(x.f>mx&&x.f<mx+(mx-mn)*.15)mx=x.f});var DS=zv?destekler(m,tam||m.length):[];DS.forEach(function(x){if(x.f<mn&&x.f>mn-(mx-mn)*.15)mn=x.f});
@@ -265,7 +267,7 @@ function satir(f){var d=veri(f),ad=f.k,tur='<span class="tp">'+TUR[f.t]+'</span>
   +'<div class="r2"><span class="nm">'+esc(d.ad||"")+'</span><span class="dt">3 ay <b class="'+(m3>=0?"pos":"neg")+'">'+pc(m3,1)+'</b> · 6 ay <b class="'+(m6>=0?"pos":"neg")+'">'+pc(m6,1)+'</b></span></div></summary><div class="ic"><div class="dt">'+esc(dt)+'</div>'
   +'<div class="fb">'+((d.m&&d.m.length>20)?mum(mm,0,0,f.t==="h",d.m.length,f.k)+'<div class="dt" style="text-align:right;font-size:11px">günlük mum</div>':(d.hf&&d.hf.length>12)?mum(d.hf,4,30)+'<div class="dt" style="text-align:right;font-size:11px">haftalık mum</div>':spark(d.ser))+'</div>'
   +linkler(f,d)+'<div class="fc">'+chip+'<span class="sp"></span><button class="x" data-k="'+esc(f.k)+'" data-t="'+f.t+'" type="button">Kaldır</button></div></div></details>'}
-var FOP={};document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.getAttribute&&d.getAttribute('data-fk')){FOP[d.getAttribute('data-fk')]=d.open;boyla()}},true);
+var FOP={};document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.getAttribute&&d.getAttribute('data-fk')){var fk=d.getAttribute('data-fk');FOP[fk]=d.open;if(!d.open&&d.isConnected&&GZ[fk.slice(2)]){delete GZ[fk.slice(2)];ciz()}boyla()}},true);
 var TM=null;
 function boyla(){clearTimeout(TM);TM=setTimeout(function(){if(!FR)return;try{parent.postMessage({favH:Math.ceil(document.body.getBoundingClientRect().height)+8},"*")}catch(e){}},60)}
 var SUR=null,SURB=false;
