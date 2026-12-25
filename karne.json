@@ -96,8 +96,8 @@
    "dy": 11.0,
    "kb": -33.6,
    "mc": 214055100000.0,
-   "pb": 1.14,
-   "pe": 6.79,
+   "pb": 1.09,
+   "pe": 6.59,
    "price": 60.4,
    "roe": 16.6,
    "tek": {
@@ -1187,7 +1187,7 @@
      {
       "ad": "De\u011ferleme",
       "p": 0,
-      "t": "makul (F/K 6,79, PD/DD 1,14)"
+      "t": "makul (F/K 6,59, PD/DD 1,09)"
      },
      {
       "ad": "Uzun trend",
@@ -1211,6 +1211,7 @@
    "vade": "uzun"
   },
   "THYAO": {
+   "asof": "2026-12-25",
    "bdog": {
     "d": "2026/9",
     "kaynak": [],
@@ -1265,6 +1266,10 @@
     "ozet": "Genel tablo zay\u0131f: br\u00fct k\u00e2r marj\u0131 geriledi ve faaliyet k\u00e2r marj\u0131 geriledi.",
     "puan": -4
    },
+   "carry": [
+    "pe",
+    "pb"
+   ],
    "chk": {
     "d": "2026/9",
     "eq": 1135117000000.0,
@@ -2514,5 +2519,5 @@
   }
  },
  "updated": "2026-12-25",
- "updatedAt": "2026-12-25T16:44:05Z"
+ "updatedAt": "2026-12-25T17:13:11Z"
 }
