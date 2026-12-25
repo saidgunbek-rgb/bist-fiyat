@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-26 01:21",
+ "zaman": "2026-12-26 01:48",
  "durum": "tamam: 216 fon yazildi, 0 eski kayit korundu, 1 eksik",
  "fon_sayisi": 217,
  "yazilan": 216,
@@ -10,13 +10,20 @@
  "dogrulama_yok": [],
  "reddedilen": [],
  "tefas_saglik": {
-  "zaman": "2026-12-26 01:21",
+  "zaman": "2026-12-26 01:48",
   "denemeler": [
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA RemoteDisconnected('Remote end closed connection without response')",
    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42241 satir",
-   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42290 satir"
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA RemoteDisconnected('Remote end closed connection without response')",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA RemoteDisconnected('Remote end closed connection without response')",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA RemoteDisconnected('Remote end closed connection without response')",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA RemoteDisconnected('Remote end closed connection without response')",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA RemoteDisconnected('Remote end closed connection without response')",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42290 satir"
   ],
   "calisan": [
-   "https://fonturkey.com.tr",
+   "https://www.tefas.gov.tr",
    "/api/funds/fonGnlBlgSiraliGetirDosya"
   ],
   "kutuphane": {
