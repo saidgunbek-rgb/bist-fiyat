@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-25 12:05",
+ "zaman": "2026-12-26 11:43",
  "fonlar": {
   "d_DHS": "yuzde aralik disi",
   "d_DP4": "yuzde aralik disi",
@@ -14,12 +14,17 @@
   "d_NP1": "yuzde aralik disi",
   "d_NRC": "yuzde aralik disi",
   "d_NVZ": "yuzde aralik disi",
+  "d_ROF": "yuzde aralik disi",
   "d_TAZ": "yuzde aralik disi",
   "d_TPP": "yuzde aralik disi",
   "d_TRN": "yuzde aralik disi",
   "d_YDM": "yuzde aralik disi",
   "d_ZOS": "yuzde aralik disi",
   "d_ZP2": "yuzde aralik disi",
+  "CPT": "ok (dogrudan)",
+  "RPM": "ok (dogrudan)",
+  "PIL": "ok (dogrudan)",
+  "RFM": "ok (dogrudan)",
   "YHK": "ok (dogrudan)",
   "AKU": "ok (dogrudan)",
   "YHZ": "ok (dogrudan)",
@@ -90,7 +95,6 @@
   "AES": "ok (dogrudan)",
   "SGT": "ok (dogrudan)",
   "IJZ": "ok (dogrudan)",
-  "CPT": "ok (dogrudan)",
   "ECA": "ok (dogrudan)",
   "YIT": "ok (dogrudan)",
   "DVT": "ok (dogrudan)",
@@ -107,7 +111,6 @@
   "EBD": "ok (dogrudan)",
   "OJT": "ok (dogrudan)",
   "TGE": "ok (dogrudan)",
-  "RPM": "ok (dogrudan)",
   "YJK": "ok (dogrudan)",
   "YAY": "ok (dogrudan)",
   "ARE": "ok (dogrudan)",
@@ -144,10 +147,9 @@
   "YLC": "ok (dogrudan)",
   "GZH": "ok (dogrudan)",
   "OLD": "ok (dogrudan)",
-  "YJH": "ok (dogrudan)",
   "MTS": "ok (dogrudan)",
+  "YJH": "ok (dogrudan)",
   "DHT": "ok (dogrudan)",
-  "PIL": "ok (dogrudan)",
   "AOY": "ok (dogrudan)",
   "HTK": "ok (dogrudan)",
   "AFT": "ok (dogrudan)",
@@ -160,7 +162,6 @@
   "YZT": "ok (dogrudan)",
   "URA": "ok (dogrudan)",
   "DRT": "ok (dogrudan)",
-  "RFM": "ok (dogrudan)",
   "SGK": "ok (dogrudan)",
   "ZIH": "ok (dogrudan)",
   "ZTS": "ok (dogrudan)"
@@ -168,10 +169,12 @@
  "tani": {},
  "dogrudan": {
   "denemeler": [
-   "fonturkey.com.tr/api/funds/dagilimSiraliGetirDosya YAT: 19733 satir"
+   "fonturkey.com.tr/api/funds/dagilimSiraliGetirDosya HATA RemoteDisconnected('Remote end closed connection without response')",
+   "fonturkey.com.tr/api/funds/dagilimSiraliGetirDosya HATA URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))",
+   "fonturkey.com.tr/api/funds/dagilimSiraliGetirDosya YAT: 19798 satir"
   ],
-  "satir": 19733,
-  "fon": 1964,
+  "satir": 19798,
+  "fon": 1963,
   "ornek": [
    {
     "fonKodu": "AAL",
