@@ -67,12 +67,19 @@ html:not(.ytd) .atw.fg .atr:not(.ath) .c{align-self:stretch;display:flex;flex-di
 html:not(.ytd) .atw.fg .atr:not(.ath) .c.ok{color:#c9ffd9;background:rgba(74,222,128,.3)}html:not(.ytd) .atw.fg .atr:not(.ath) .c small,html:not(.ytd) .atw.fg .atr:not(.ath) .c .esk{font-size:10px;line-height:1.1;margin-top:0}
 }
 @media(max-width:340px){html:not(.ytd) .atw.fg5 .atr{grid-template-columns:27px 76px minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}html:not(.ytd) .atw.fg5 .atr:not(.ath) .ak{padding-left:1px;letter-spacing:-.4px}html:not(.ytd) .atw.fg5 .atr:not(.ath) .c{font-size:11px;letter-spacing:-.5px}html:not(.ytd) .atw.fg5 .atr:not(.ath) .c small,html:not(.ytd) .atw.fg5 .atr:not(.ath) .c .esk{font-size:9px}html:not(.ytd) .atw.fg5 .ath .c{font-size:7.8px}html:not(.ytd) .atw.fg5 .ath .esk{font-size:7.6px}}
+.skb{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:linear-gradient(135deg,#1e3a5f,#27508a);color:#fff;border:1px solid #3b6ca8;border-radius:13px;padding:10px 12px;margin:0 0 8px;font-size:15px;font-weight:700}.skb small{display:block;font-weight:400;font-size:11px;color:#c6d7ee;margin-top:1px}.skb span{flex:1}.skb i{font-style:normal;font-size:13px}
+.ske{border:1px solid var(--ln);border-radius:12px;padding:8px;margin:0 0 10px;background:var(--card,#1f2126)}.skg{font-size:12.5px;font-weight:800;margin:9px 2px 3px}
+.skh,.skr{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 50px 12px;gap:3px;align-items:center;width:100%}.skh{font-size:10px;color:var(--mut);padding:4px 8px 0}.skh>*,.skr>*{text-align:center}.skh>:first-child,.skr>:first-child{text-align:left}
+.skr{background:#26282f;color:#fff;border:1px solid #34363f;border-left:4px solid;border-radius:9px;padding:9px 7px;margin:4px 0 0;font-size:12.5px;font-weight:700}.skb,.skr{font-family:inherit}.skr>:first-child{white-space:nowrap;letter-spacing:-.2px}@media(max-width:340px){.skr{font-size:11.5px}.skr>:first-child{letter-spacing:-.5px}}.skr em{font-style:normal;color:var(--mut);font-size:10px}
+.skd{background:#1b1d22;border:1px solid #34363f;border-top:0;border-radius:0 0 9px 9px;margin:-3px 0 0;padding:8px 9px;font-size:12.5px;line-height:1.4}.skd p{margin:0 0 5px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px}.skd p:last-child{margin:0}.skd b{font-size:11px;color:#93c5fd;padding-top:1px}.skd .w b{color:#fbbf24}
+.ske details{background:#1f2937;border:1px solid #334155;border-radius:9px;padding:7px 9px;font-size:12.5px;line-height:1.4}.ske summary{font-weight:700;cursor:pointer}.ske details p{margin:6px 0 0}.ske details b{color:#93c5fd}.skn{font-size:10.5px;color:var(--mut);line-height:1.5;margin-top:9px}
 </style></head><body>
 <h1>Yatırımcı Planı</h1>
 <div class="sub" id="sub">BIST 100 hisselerini tarar.</div>
 <div id="yk"><div class="pr"><b id="pb"></b></div><div class="nt" id="pt">Veriler alınıyor…</div></div>
 <div id="uy"></div>
 <div class="stp" style="display:none">1. Ne arıyorsun?</div><div class="tabs w" id="tb" style="display:none"><button data-g="takip" class="on"></button><button data-g="destek"></button><button data-g="tum"></button><button data-g="adim" style="order:-1;flex-basis:100%">🪜 Adım adım tarama<small>Tek tablo · 7 adım</small></button></div>
+<div id="skw"></div>
 <div id="sbw"></div><div id="fbw"></div><div id="arw"><div class="stp" id="arl"></div><input id="ara" type="search" placeholder="🔍 Hisse veya fon kodu yaz (örn. IJC)" autocomplete="off"></div>
 
 <div id="ls"></div><div id="ytw"><button id="ytk" type="button">✕ Kapat</button></div><div id="tmw" style="display:none"><iframe id="tmf" title="Tüm hisseler" scrolling="no" style="width:100%;border:0;height:600px;background:transparent;display:block"></iframe></div>
@@ -606,7 +613,23 @@ function adimHtml(){COLK=colkHesap();gucEsik();
  return h}
 
 function tumCiz(){var b=document.querySelectorAll("#tb button");[].forEach.call(b,function(x){x.classList.toggle("on",x.getAttribute("data-g")==="tum")});b[2].innerHTML="📋 Tüm hisseler<small>Hepsi, grafik durumuyla</small>";["sbw","fbw","arw","ls"].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display="none"});document.getElementById("tmw").style.display="";var f=document.getElementById("tmf");if(!f.getAttribute("src"))f.setAttribute("src","analiz.html?k=hisse&liste=1&frame=2&v="+Date.now());boyla()}
-function ciz(){
+/* 2027 sektorler: gorusler sektor.json'dan (elle guncellenir), trend/F-K/3 ay canli hesaplanir; her acilista kapali gelir */
+var SKJ=null,SKY=false,SKA=false,SKO={},SKE=false;
+function skHesap(x){var T=[],g=[],F=[],A=[];x.h.forEach(function(k){var o=U.filter(function(u){return u.tur==="hisse"&&u.k===k})[0];if(!o||!o.d||o.d.length<65)return;T.push(k);var C=o.d.map(function(r){return r[4]}),n=C.length,p=C[n-1];
+  if(n>=200){var a=ema(C,50),b=ema(C,200);if(p>a[n-1]&&p>b[n-1])g.push(k)}A.push((p/C[n-64]-1)*100);var d=KAR&&KAR.stocks&&KAR.stocks[k]&&KAR.stocks[k].deger,f=d&&d.fk&&d.fk.v;if(f>0)F.push(f)});
+ function md(L){if(!L.length)return null;L.sort(function(a,b){return a-b});var m=L.length>>1;return L.length%2?L[m]:(L[m-1]+L[m])/2}return{n:T.length,g:g,fk:md(F),a:md(A)}}
+function skCiz(){var w=document.getElementById("skw");if(!w)return;if(!SKJ&&!SKY){SKY=true;guv(J("sektor.json")).then(function(j){SKJ=j&&j.sektor?j:null;skCiz()})}if(!SKJ||!U.length){w.innerHTML="";return}
+ var h='<button type="button" class="skb" data-sk="ac" aria-expanded="'+SKA+'">📊<span>2027’ye girerken sektörler<small>'+SKJ.sektor.length+' sektör · görüşler '+esc(SKJ.tarih)+'</small></span><i>'+(SKA?'▲':'▼')+'</i></button>';
+ if(SKA){h+='<div class="ske"><details data-ske="1"'+(SKE?' open':'')+'><summary>🎓 Ekonomist ve stratejistler</summary>'+SKJ.eko.map(function(e){return'<p><b>'+esc(e[0])+':</b> '+esc(e[1])+'</p>'}).join('')+'</details>';
+  var G=[["🟢 Öne çıkan","#4ade80"],["🟡 İzlenecek","#fbbf24"],["🟠 Şimdilik zayıf","#fb923c"]],sg=-1;h+='<div class="skh"><span>Sektör</span><span>Kurum</span><span>Trend</span><span>3 ay</span><span></span></div>';
+  SKJ.sektor.forEach(function(x,i){var v=skHesap(x),ac=!!SKO[x.ad];if(x.g!==sg){sg=x.g;h+='<div class="skg" style="color:'+G[sg][1]+'">'+G[sg][0]+'</div>'}
+   h+='<button type="button" class="skr" data-sk="'+i+'" aria-expanded="'+ac+'" style="border-left-color:'+G[x.g][1]+'"><span>'+(i+1)+'. '+esc(x.ad)+'</span><span>'+(x.ku?x.ku+'/'+SKJ.kurum:'–')+'</span><span'+(v.n&&v.g.length*2>=v.n?' style="color:#3dff8a"':'')+'>'+(v.n?v.g.length+'/'+v.n:'–')+'</span><span style="color:'+(v.a>0?'#3dff8a':'#fb923c')+'">'+(v.a==null?'–':(v.a>0?'+':v.a<0?'-':'')+'%'+Math.round(Math.abs(v.a)))+'</span><em>'+(ac?'▲':'▼')+'</em></button>';
+   if(ac)h+='<div class="skd"><p><b>2027</b><span>'+esc(x.b)+'</span></p>'+(x.w?'<p class="w"><b>Uyarı</b><span>'+esc(x.w)+'</span></p>':'')+'<p><b>İzle</b><span>'+esc(x.z)+'</span></p><p><b>F/K</b><span>'+(v.fk==null?'–':tr(v.fk,1))+' · Uzman '+(x.uz?x.uz+'/'+SKJ.uzman:'–')+'</span></p><p><b>Güçlü</b><span>'+(v.g.length?v.g.join(', '):'şu an yok')+'</span></p><p><b>Bakılan</b><span>'+x.h.join(', ')+'</span></p></div>'});
+  h+='<div class="skn"><b>Kurum:</b> '+esc(SKJ.kurumlar)+'<br><b>Uzman:</b> '+esc(SKJ.uzmanlar)+'<br><b>Trend / Güçlü:</b> 50 ve 200 günlük ortalamasının üstündeki hisse<br><b>F/K, 3 ay:</b> sektörün ortanca değeri<br><b>–</b> sayı verilmemiş. Sıralama bir değerlendirmedir, yatırım tavsiyesi değildir.</div></div>'}
+ w.innerHTML=h;boyla()}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#skw [data-sk]");if(!b)return;var k=b.getAttribute("data-sk");if(k==="ac"){SKA=!SKA;SKO={};SKE=false}else{var a=SKJ.sektor[+k].ad;SKO[a]=!SKO[a]}skCiz()});
+document.addEventListener("toggle",function(e){if(e.target.getAttribute&&e.target.getAttribute("data-ske")){SKE=e.target.open;boyla()}},true);
+function ciz(){skCiz();
  if(TAB==="tum"){tumCiz();return}
  ["sbw","fbw","arw","ls"].forEach(function(i){var e=document.getElementById(i);if(e)e.style.display=""});document.getElementById("tmw").style.display="none";
  if(FLT==="pf")FLT="all";
