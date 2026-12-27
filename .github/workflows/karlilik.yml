@@ -9,6 +9,9 @@ name: Karlilik verisi
 on:
   schedule:
     - cron: "10 19 * * 1-5"   # 22:10 Turkiye saati, hafta ici
+  push:
+    branches: [main]
+    paths: ["karlilik_veri.py"]
   workflow_dispatch:
 
 permissions:
