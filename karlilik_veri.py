@@ -115,6 +115,7 @@ def gecmis_yillar(kod, y, fetch):
 
 
 # Dovizle defter tutan sirketler (THYAO, EREGL, ENKAI...): Is Yatirim yil sonu karini enflasyonla buyutulmus, ceyrekleri ilk aciklandigi gibi
+# (27.12.2026: F/K duzeltmesi)
 # saklar. Son 12 ay toplaminda gecen yilin rakami o yil sonunun parasina geri cevrilir; yoksa F/K oldugundan dusuk cikar.
 DOVIZLI = {"BRSAN", "ENKAI", "EREGL", "ISDMR", "PGSUS", "TAVHL", "THYAO"}
 _GECMIS = {}
