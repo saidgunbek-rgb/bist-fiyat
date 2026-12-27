@@ -172,11 +172,13 @@ def main():
             n = []
             # iki bagimsiz yol: o gunku PD; sermaye hic degismediyse duzeltilmis fiyat x sermaye
             pd2 = f[0] * sn if ayni(k, z) else hg * bs if hg and bs else None
+            m = pd2 if ayni(k, z) else pd or pd2
             if pd and pd2 and abs(pd / pd2 - 1) > 0.05:
                 n.append("iki yol tutmuyor %.3f" % (pd / pd2))
+                # donem arasinda bedelsiz: duzeltilmis fiyat x bugunku sermaye de ayni sonucu veriyorsa PD dogrudur; aciklanamayan fark yazilmaz
+                m = pd if sn and abs(pd / (f[0] * sn) - 1) < 0.05 else pd2 if abs(pd / pd2 - 1) < 0.1 else None
             elif not pd and not pd2:
                 n.append("piyasa degeri yok")
-            m = pd2 if ayni(k, z) else pd or pd2
             if z == "2024-07-22" and k in YAYIN:
                 w = YAYIN[k]
                 if w is None:
