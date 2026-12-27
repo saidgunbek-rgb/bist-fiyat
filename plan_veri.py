@@ -4,12 +4,13 @@
 # tutmayan bolum kullanilmaz, uydurulmaz. Hangi hissenin hangi tarihten beri dogrulandigi plan-kontrol.json'a yazilir.
 import datetime, json, statistics, sys, time, urllib.request
 
+SURUM = 2
 ENAZ, ENAZ_ESKI = 60, 25     # bir donemde en az bu kadar hissenin verisi yoksa kac kat tablosu gosterilmez (eski yillarda hisse azdi)
 # 2016 oncesi dususler: ad, zirve, endeks dibi, bir sonraki buyuk dususun zirvesi
 ESKID = [["2006", "2006-02-27", "2006-06-26", "2007-07-23"], ["2007 yaz", "2007-07-23", "2007-08-16", "2007-10-15"],
          ["2008 krizi", "2007-10-15", "2008-11-20", "2010-11-08"], ["2011", "2010-11-08", "2011-11-23", "2013-05-22"],
          ["2013–14", "2013-05-22", "2014-03-03", "2018-01-29"]]
-AD = {"2018": "2018 kur", "2020": "2020 pandemi", "2021": "2021 kur"}
+AD = {"2018": "2018 kur", "2020": "2020 pandemi", "2021": "2021 kur", "2026": "2026 fon krizi"}
 # 2016 oncesi: gunluk veri panelde yok; tablo degerleri (dusus %, zirveden yeni zirveye ay, zirve tarihi)
 ESKI = [["2006", 33.1, 14, "2006-02-26"], ["2007 yaz", 20.0, 2.5, "2007-07-23"], ["2008 krizi", 63.5, 30, "2007-10-15"],
         ["2011", 30.6, 24, "2010-11-08"], ["2013–14", 34.3, 46.8, "2013-05-22"]]
@@ -153,11 +154,17 @@ def tam_gecmis(kod, panel):
     return sorted(S.items()), "; ".join(notlar), cevap
 
 
-def kat_hesap(S, d, bit):
+def pencere(z, d):
+    """Dibin arandigi ilk gun: endeks dibinden 30 gun once, ama dusus baslamadan (zirveden) once degil."""
+    return max(z, ileri(d, -30))
+
+
+def kat_hesap(S, z, d, bit):
     """S: [(tarih, kapanis)]. Hissenin endeks dibine en cok 30 gun uzaktaki kendi dibi -> bir sonraki buyuk dususe kadarki en yuksek kapanisi."""
-    if not S or S[0][0] > ileri(d, -30):
+    bas = pencere(z, d)
+    if not S or S[0][0] > bas:
         return None
-    w = [x for x in S if ileri(d, -30) <= x[0] <= ileri(d, 30)]
+    w = [x for x in S if bas <= x[0] <= ileri(d, 30)]
     if not w:
         return None
     lo = min(w, key=lambda x: x[1])
@@ -174,7 +181,11 @@ def katlar(H, dip, X, D, simdi, onc, eski):
     kon, cek = {}, 0
     for k, d in H.items():
         P = [(r[0], r[4]) for r in d if r[4]]
-        rf, a = dict(P), A.setdefault(k, {})
+        a = A.setdefault(k, {})
+        if a.get("v") != SURUM:          # hesap kurali degisti: bastan hesaplanir
+            a.clear()
+            a["v"] = SURUM
+        rf = dict(P)
         # bolunme olursa saklanan dip fiyatlari panelin yeni duzeyine tasinir
         if a.get("rt") in rf and a.get("rf"):
             c = rf[a["rt"]] / a["rf"]
@@ -184,8 +195,8 @@ def katlar(H, dip, X, D, simdi, onc, eski):
                         a[q[1]][0] *= c
         onceki = []
         for ad, z, dp, bit in DN:
-            if dp >= ileri(P[0][0], 30):
-                r = kat_hesap(P, dp, bit)
+            if pencere(z, dp) >= P[0][0]:
+                r = kat_hesap(P, z, dp, bit)
                 if r:
                     a[z] = [r[0], round(r[1] / r[0], 3)]
             else:
@@ -196,19 +207,24 @@ def katlar(H, dip, X, D, simdi, onc, eski):
             cek += 1
             if S[0][0] < P[0][0] or cevap:
                 for z, dp, bit in onceki:
-                    r = kat_hesap(S, dp, bit)
+                    r = kat_hesap(S, z, dp, bit)
                     if r:
                         a[z] = [r[0], round(r[1] / r[0], 3)]
                 if cevap:
                     a["tam"] = 1
             time.sleep(0.5)
         g = dip.get(k)
+        # dip-gecmis.json bu hissenin eski fiyatini kaynaklar tutmadigi icin kesmisse o tarihten onceki donemler kullanilmaz
+        if g and g.get("bas", "") > "2016-12-30" and a.get("bas") and g["bas"] > ileri(a["bas"], 200):
+            for z, dp, bit in onceki:
+                if pencere(z, dp) < g["bas"] and a.pop(z, None):
+                    print(k, z, "kaynaklar tutmuyor, kullanilmadi")
         if g and g.get("p") and not a.get("tam"):        # gecmis alinamadiysa panelin donus noktalari
             j = next((r for r in P if r[0] >= g["f0"]), None)
             if j:
                 S = [(p[0], p[2] * j[1] / g["c0"]) for p in g["p"] if p[0] < j[0]] + [r for r in P if r[0] >= j[0]]
                 for z, dp, bit in onceki:
-                    r = kat_hesap(S, dp, bit)
+                    r = kat_hesap(S, z, dp, bit)
                     if z not in a and r and r[1] > r[0]:
                         a[z] = [r[0], round(r[1] / r[0], 3)]
         a["rt"], a["rf"] = P[-1]
@@ -228,7 +244,7 @@ def katlar(H, dip, X, D, simdi, onc, eski):
             x = [round(max(v for t, v in X.items() if dp < t <= bit) / X[dp], 2), round(son / X[dp], 2)]
         elif ad in EX:
             x = [EX[ad]["tepe"], round(son / EX[ad]["taban"], 2)]
-        out.append({"ad": ad, "z": z, "d": dp, "x": x, "l": L})
+        out.append({"ad": ad, "z": z, "d": dp, "x": x, "tek": dp < "2012-07-01", "l": L})
     return out, A, kon
 
 
