@@ -248,6 +248,27 @@ def katlar(H, dip, X, D, simdi, onc, eski):
     return out, A, kon
 
 
+def ema(P, n):
+    k, e = 2 / (n + 1), P[0]
+    for x in P[1:]:
+        e = x * k + e * (1 - k)
+    return e
+
+
+def ozet(b, K):
+    """uzun.html icin hisse basina kucuk ozet: [ad, trend (50 ve 200 gunluk ustel ortalamanin ustunde), 3 aylik getiri %, son 750 gunde %9+ hareket sayisi, endeks]"""
+    out = {}
+    for k, v in b["stocks"].items():
+        c = [r[4] for r in v.get("d") or [] if r[4]]
+        if len(c) < 65:
+            continue
+        e = (K.get(k) or {}).get("endeks") or []
+        out[k] = [v.get("ad") or (b.get("adlar") or {}).get(k) or "", None if len(c) < 200 else int(c[-1] > ema(c, 50) and c[-1] > ema(c, 200)),
+                  round((c[-1] / c[-64] - 1) * 100, 2), sum(abs(c[i] / c[i - 1] - 1) >= 0.09 for i in range(max(1, len(c) - 750), len(c))),
+                  30 if "BIST30" in e else 50 if "BIST50" in e else 100]
+    return out
+
+
 def main():
     b, a = oku("bist100.json"), oku("analiz.json")
     if not b or not a:
@@ -272,7 +293,8 @@ def main():
     uz = [T[i] for i in range(0, len(T), 5)]
     uz = sorted(set(uz) | {T[-1]} | {x[q] for x in D + [simdi] for q in ("z", "d", "r")})
     j = {"updatedAt": bug.strftime("%Y-%m-%dT%H:%M:%SZ"), "veri": b.get("updated"), "tablo": [[x[0], x[1], x[2]] for x in ESKI], "dus": D,
-         "simdi": simdi, "eski": eski, "eskiDeneme": den, "uzun": [[t, round(X[t], 1)] for t in uz], "kat": kat}
+         "simdi": simdi, "eski": eski, "eskiDeneme": den, "uzun": [[t, round(X[t], 1)] for t in uz], "kat": kat,
+         "h": ozet(b, (oku("karlilik.json", {}) or {}).get("stocks") or {})}
     json.dump({"endeks": enot, "hisse": kon}, open("plan-kontrol.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump(ham2, open("plan-kat.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     ayni = {k: v for k, v in onc.items() if k != "updatedAt"} == {k: v for k, v in json.loads(json.dumps(j)).items() if k != "updatedAt"}
