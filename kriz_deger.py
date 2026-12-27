@@ -5,9 +5,10 @@ import concurrent.futures, datetime, json, sys, time
 
 import karlilik_veri as kv
 
-SURUM = 1
+SURUM = 2
 SURE = 12 * 60
 T0 = time.time()
+ORNEK = {}
 gun = datetime.date.fromisoformat
 
 
@@ -31,9 +32,10 @@ def sayi(x):
 
 def tekil(kod, a, b):
     f = lambda t: gun(t).strftime("%d-%m-%Y")
-    j = kv.get_json("https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/HisseTekil?hisse=%s&startdate=%s&enddate=%s.json" % (kod, f(a), f(b)))
+    j = kv.get_json("https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/HisseTekil?hisse=%s&startdate=%s&enddate=%s" % (kod, f(a), f(b)))
     out = []
     for x in j.get("value") or []:
+        ORNEK.setdefault("kayit", x)
         t = datetime.datetime.strptime(x["HGDG_TARIH"], "%d-%m-%Y").date().isoformat()
         out.append([t] + [sayi(x.get(q)) for q in ("HGDG_KAPANIS", "HG_KAPANIS", "PD", "SERMAYE")])
     return sorted(r for r in out if r[1])
@@ -116,7 +118,20 @@ def main():
     ham = oku("kriz-deger-ham.json", {}) or {}
     if ham.get("surum") != SURUM:
         ham = {"surum": SURUM, "h": {}}
-    is_ = [(k, z, d) for k in P["h"] for ad, z, d in KR if z in (KT.get(k) or {}) and z not in ham["h"].get(k, {})]
+    K = oku("karlilik.json", {}).get("stocks") or {}
+
+    def ser(k, z=None):
+        D = (B["hisse"].get(k) or {}).get("d") or {}
+        q = "%d/%d" % DONEM[z] if z else (K.get(k) or {}).get("donem")
+        return (D.get(q) or [None] * 3)[2]
+
+    def ayni(k, z):
+        a, b = ser(k), ser(k, z)
+        return bool(a and b and abs(b / a - 1) < 0.002)
+
+    # sermayesi hic degismeyende piyasa degeri = duzeltilmis fiyat x sermaye, sorgu gerekmez; birkaci yine de sorulup iki yol karsilastirilir
+    is_ = [(k, z, d) for k in P["h"] for ad, z, d in KR if z in (KT.get(k) or {}) and not ham["h"].get(k, {}).get(z)
+           and (not ayni(k, z) or k in ("THYAO", "GARAN", "AKBNK", "TCELL", "TTKOM", "PETKM"))]
 
     def al(i):
         k, z, d = i
@@ -126,7 +141,7 @@ def main():
             try:
                 r = tekil(k, max(z, ileri(d, -30)), ileri(d, 30))
                 time.sleep(0.1)
-                return i, min(r, key=lambda x: x[1]) if r else [], None
+                return i, min(r, key=lambda x: x[1]) if r else None, "bos cevap"
             except Exception as e:
                 h = repr(e)[:90]
                 time.sleep(2 * (n + 1))
@@ -135,33 +150,33 @@ def main():
     hata = {}
     with concurrent.futures.ThreadPoolExecutor(4) as ex:
         for (k, z, d), r, h in ex.map(al, is_):
-            if r is None:
+            if not r:                 # bos cevap kaydedilmez, sonraki calismada yeniden sorulur
                 hata[h] = hata.get(h, 0) + 1
             else:
                 ham["h"].setdefault(k, {})[z] = r
-    K = oku("karlilik.json", {}).get("stocks") or {}
     out, kon = {}, {}
     for k in P["h"]:
         D, S = (B["hisse"].get(k) or {}).get("d") or {}, K.get(k)
         if not D or not S:
             continue
-        sn = (D.get(S["donem"]) or [None] * 3)[2]
+        sn = ser(k)
         o = {}
-        for z, r in (ham["h"].get(k) or {}).items():
+        for ad, z, dip in KR:
             f = (KT.get(k) or {}).get(z)
-            if not r or not f:
+            if not f:
                 continue
-            t, c, hg, pd, ser = r
+            r = (ham["h"].get(k) or {}).get(z) or [dip, None, None, None, None]
+            t, c, hg, pd, sr = r
             l, ozk, q = kriz_kar(k, D, z)
-            bs = (D.get("%d/%d" % DONEM[z]) or [None] * 3)[2]
+            bs = ser(k, z)
             n = []
             # iki bagimsiz yol: o gunku PD; sermaye hic degismediyse duzeltilmis fiyat x sermaye
-            pd2 = f[0] * sn if sn and bs and abs(bs / sn - 1) < 0.002 else hg * bs if hg and bs else None
-            if not pd or not pd2:
-                n.append("tek yol")
-            elif abs(pd / pd2 - 1) > 0.05:
+            pd2 = f[0] * sn if ayni(k, z) else hg * bs if hg and bs else None
+            if pd and pd2 and abs(pd / pd2 - 1) > 0.05:
                 n.append("iki yol tutmuyor %.3f" % (pd / pd2))
-            m = pd or (pd2 if sn and bs and abs(bs / sn - 1) < 0.002 else None)
+            elif not pd and not pd2:
+                n.append("piyasa degeri yok")
+            m = pd2 if ayni(k, z) else pd or pd2
             if z == "2024-07-22" and k in YAYIN:
                 w = YAYIN[k]
                 if w is None:
@@ -178,6 +193,7 @@ def main():
     j = {"kriz": KR, "hisse": out}
     print("istek", len(is_), "| hata", hata, "| hisse", len(out), "| uyari", sum(len(v) for v in kon.values()), "| sure %d" % (time.time() - T0))
     json.dump(ham, open("kriz-deger-ham.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    kon["_ornek"], kon["_hata"] = ORNEK, hata
     json.dump(kon, open("kriz-deger-kontrol.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     es = oku("kriz-deger.json", {}) or {}
     if {k: es.get(k) for k in j} != json.loads(json.dumps(j)):
