@@ -1,0 +1,43 @@
+# BIST 100 hisselerinin eski ceyrek bilancolari -> bilanco-gecmis.json (bilanco_gecmis.py)
+name: Bilanco gecmisi
+
+on:
+  push:
+    branches: [main]
+    paths: ["bilanco_gecmis.py", ".github/workflows/bilanco-gecmis.yml"]
+  workflow_run:
+    workflows: ["Karlilik verisi"]
+    types: [completed]
+  schedule:
+    - cron: "22 7 * * 6"   # cumartesi 10:22 (Turkiye saati): yedek
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bilanco-gecmis
+  cancel-in-progress: false
+
+jobs:
+  bilanco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ceyrekleri al
+        run: python3 -u bilanco_gecmis.py
+      - name: Kaydet
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add bilanco-gecmis.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Bilanco gecmisi"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
