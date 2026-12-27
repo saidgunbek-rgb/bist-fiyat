@@ -118,6 +118,9 @@ def gecmis_yillar(kod, y, fetch):
 # (27.12.2026: F/K duzeltmesi)
 # saklar. Son 12 ay toplaminda gecen yilin rakami o yil sonunun parasina geri cevrilir; yoksa F/K oldugundan dusuk cikar.
 DOVIZLI = {"BRSAN", "ENKAI", "EREGL", "ISDMR", "PGSUS", "TAVHL", "THYAO"}
+# Birden cok pay grubu olan sirket: Is Yatirim kar ve ozkaynagi yalniz o grubun payi kadar verir (KRDMD: D grubu 780,2 / toplam 1140 milyon pay),
+# piyasa degeri ise butun gruplarin toplamidir. Ayni tabana getirilir.
+PAY_ORANI = {"KRDMD": 780226002 / 1140000000}
 _GECMIS = {}
 
 
@@ -510,6 +513,8 @@ def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
     bpo = bpo or {}
     ya2 = ya2 or {}
     mc = tv.get("mc") or bpo.get("mc")
+    if mc and kod in PAY_ORANI:
+        mc *= PAY_ORANI[kod]
     zarar = Y.get("net") is not None and Y["net"] < 0
     pb_hesap = mc / ozk if (mc and ozk and ozk > 0) else None
     yozk = yh.get("ozk")
