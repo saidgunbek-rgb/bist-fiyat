@@ -1,0 +1,49 @@
+# Yatirimci Plani, Uzun vade planim: endeks dususleri ve hisselerin kac kat ciktigi -> plan.json (plan_veri.py)
+# Kapanis verisi (BIST 100 verisi) yazilinca kendiliginden calisir. plan-kat.json: hisselerin saklanan eski dip fiyatlari.
+name: Plan verisi
+
+on:
+  push:
+    branches: [main]
+    paths: ["plan_veri.py", ".github/workflows/plan.yml"]
+  workflow_run:
+    workflows: ["BIST 100 verisi"]
+    types: [completed]
+  schedule:
+    - cron: "52 16 * * 1-5"   # hafta ici 19:52 (Turkiye saati)
+    - cron: "52 19 * * 1-5"   # hafta ici 22:52: yedek
+    - cron: "42 5 * * 2-6"    # sabah 08:42: yedek
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plan
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: borsapy kur
+        continue-on-error: true
+        run: pip install borsapy 2>&1 | tail -1
+      - name: Hesapla
+        run: python3 -u plan_veri.py
+      - name: Kaydet
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add plan.json plan-kat.json plan-kontrol.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Plan verisi"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
