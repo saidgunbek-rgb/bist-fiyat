@@ -6,7 +6,7 @@ import concurrent.futures, datetime, json, sys, time
 import karlilik_veri as kv
 
 SURUM = 2
-SURE = 12 * 60
+SURE = 25 * 60
 T0 = time.time()
 ORNEK = {}
 gun = datetime.date.fromisoformat
@@ -46,27 +46,59 @@ DONEM = {"2007-10-15": (2008, 9), "2010-11-08": (2011, 9), "2013-05-22": (2013, 
          "2021-12-16": (2021, 9), "2023-01-02": (2023, 3), "2024-07-22": (2024, 9)}
 # Is Yatirim gecmis karlari bir yil sonraki raporda enflasyona gore buyutulmus haliyle tutar. TUIK TUFE carpanlari ile o gunun parasina cevrilir.
 A2322, A2423, E2524, E2409 = 1.64773, 1.44379, 1.3329, 1.35861
-TUFE = {"2026/9": 1.2432}          # yil sonundan doneme kadar artis; yenileri TCMB sayfasindan okunur
+AYLIK = {2023: "6.65 3.15 2.29 2.39 .04 3.92 9.49 9.09 4.75 3.43 3.28 2.93", 2024: "6.70 4.53 3.16 3.18 3.37 1.64 3.23 2.47 2.97 2.88 2.24 1.03", 2025: "5.03 2.27 2.46 3.00 1.53 1.37 2.06 2.04 3.23 2.55 .87 .89", 2026: "4.84 2.96 1.94 4.18 1.71 .99 1.78 1.84 1.84 2.58 1.11"}     # TUIK aylik TUFE %; yenileri TCMB sayfasindan
 # 14.11.2024 kapanisinda yayimlanan F/K tablosundan (borsagundem.com.tr, 15.11.2024) 12 aylik kar, milyon TL; None: zararda.
 # Sonradan degistirilmis bilancolari yakalamak icin: bizim hesap %6'dan cok saparsa o gun yayimlanan kullanilir.
 YAYIN = {"ODAS": None, "DOHOL": 3294, "SAHOL": 7121, "TCELL": 43440, "TTKOM": 19843, "THYAO": 181937, "ENJSA": None, "AEFES": 19693, "ULKER": 6003, "TUPRS": 62823, "VESTL": None, "DOAS": 10465, "EKGYO": 3770, "PGSUS": 23128, "TAVHL": 8765, "OYAKC": 8245, "TTRAK": 9692, "MGROS": 6364, "KCHOL": 43531, "CCOLA": 20220, "EREGL": 18639, "ENKAI": 24276, "KRDMD": None, "TOASO": 12042, "ARCLK": 891, "ZOREN": 14245, "BRSAN": 1322, "FROTO": 51089, "BIMAS": 21542, "SISE": 18503, "PETKM": 19430, "ASELS": 11760}
 
 
-def tufe(y, p):
-    a = "%d/%d" % (y, p)
-    if a in TUFE:
-        return TUFE[a]
-    try:
-        import re, urllib.request
-        u = "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Verileri/Tuketici+Fiyatlari"
-        h = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40).read().decode("utf-8", "replace")
-        R = {(int(q[1]), int(q[0])): float(q[3]) for q in re.findall(r"(\d\d)-(\d{4})\s+(-?[\d.]+)\s+(-?[\d.]+)", re.sub(r"<[^>]+>", " ", h))}
-        c = 1.0
-        for m in range(1, p + 1):
-            c *= 1 + R[(y, m)] / 100
-        return c
-    except Exception as e:
-        print("tufe okunamadi", a, repr(e)[:80])
+def endeks(gerek=None):
+    """{(yil, ay): TUFE seviyesi}, Aralik 2022 = 1. Tabloda olmayan ay gerekirse TCMB sayfasindan eklenir."""
+    R = {(y, m): float(v) for y, t in AYLIK.items() for m, v in enumerate(t.split(), 1)}
+    if gerek and gerek not in R:
+        try:
+            import re, urllib.request
+            u = "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Verileri/Tuketici+Fiyatlari"
+            h = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40).read().decode("utf-8", "replace")
+            for q in re.findall(r"(\d\d)-(\d{4})\s+(-?[\d.]+)\s+(-?[\d.]+)", re.sub(r"<[^>]+>", " ", h)):
+                R.setdefault((int(q[1]), int(q[0])), float(q[3]))
+        except Exception as e:
+            print("tufe okunamadi", repr(e)[:80])
+    C, c, y, m = {(2022, 12): 1.0}, 1.0, 2023, 1
+    while (y, m) in R:
+        c *= 1 + R[(y, m)] / 100
+        C[(y, m)] = c
+        y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+    return C
+
+
+def donem12(D, banka, y, p, son, C):
+    """Son 12 ay kar ve ozkaynak, (y, p) gununun parasiyla. Is Yatirim'in sakladigi haller:
+    enflasyon muhasebesinde ceyrek kari bir yil sonrasinin, yil sonu kari ve ozkaynagi bir sonraki yil sonunun (son yil: son bilanconun) parasiyladir;
+    dovizle defter tutan sirketlerde (THYAO, EREGL...) yalniz 2024'ten beri yil sonlari boyledir, ceyrekler ilk aciklandigi gibidir."""
+    t = enflasyonlu(D) and not banka
+    g = lambda a, b: D.get("%d/%d" % (a, b)) or [None] * 3
+    sonraki = lambda a: min((a + 1, 12), son)
+
+    def ys(a):                       # yil sonu (a, 12): kendi gununun parasi
+        n, o = g(a, 12)[:2]
+        k = 1.0
+        if not banka and (a >= 2022 if t else a >= 2024) and (a, 12) != son:
+            k = C[sonraki(a)] / C[(a, 12)]
+        return n and n / k, o and o / k
+    if p == 12:
+        return ys(y)
+    a, b, e = ys(y - 1)[0], g(y, p)[0], g(y - 1, p)[0]
+    o = g(y, p)[1]
+    if None in (a, b, e):
+        return None, o
+    if t and y >= 2024:
+        a *= C[(y, p)] / C[(y - 1, 12)]
+        if (y + 1, p) <= son:
+            b /= C[(y + 1, p)] / C[(y, p)]
+    elif t and y == 2023:
+        return None, o               # enflasyonlu ve enflasyonsuz bilanco karisir: hesaplanmaz
+    return a + b - e, o
 
 
 def enflasyonlu(D):
@@ -95,18 +127,38 @@ def kriz_kar(k, D, z):
     return l, g(y, p)[1], "%d/%d" % (y, p)
 
 
-def bugunku(s, D):
-    """[fiyat, F/K ("z": zararda), PD/DD]. Enflasyon muhasebesinde donemler ayni paraya cevrilir."""
+def bilanco_gunu(t):
+    """t gununden onceki son ceyrek sonu"""
+    y, m = int(t[:4]), int(t[5:7])
+    p = (m - 1) // 3 * 3
+    return (y, p) if p else (y - 1, 12)
+
+
+def tepe_deger(D, banka, t, m, son, C):
+    """Tepe gunundeki piyasa degeri m icin [donem, F/K, PD/DD]"""
+    q = min(bilanco_gunu(t), son)
+    if q[0] == 2023 and q[1] < 12 and enflasyonlu(D) and not banka:      # o yilin ara bilancolari enflasyonsuz: yil sonu bilancosu o gunun parasina cevrilir
+        l, o = donem12(D, banka, 2023, 12, son, C)
+        k = C[q] / C[(2023, 12)]
+        l, o, ad = l and l * k, o and o * k, "2023/12"
+    else:
+        (l, o), ad = donem12(D, banka, q[0], q[1], son, C), "%d/%d" % q
+    return [ad, None if not m or l is None else "z" if l <= 0 else round(m / l, 2) if m / l < 200 else None, round(m / o, 3) if m and o and o > 0 else None]
+
+
+def bugunku(s, D, son, C):
+    """[fiyat, F/K ("z": zararda), PD/DD]"""
     d, h = s["deger"], s["ham"]
     dd, fk = (d.get("pddd") or {}).get("v"), d.get("fk") or {}
-    y, p = map(int, s["donem"].split("/"))
     v = fk.get("v") or ("z" if fk.get("durum") == "zarar" else None)
-    if v != "z" and p != 12 and dd and enflasyonlu(D):
-        a, b, e = [(D.get("%d/%d" % q) or [None])[0] for q in ((y - 1, 12), (y, p), (y - 1, p))]
-        c = tufe(y, p)
-        if c and None not in (a, b, e):
-            l = a * c + b - e
-            v = dd * h["ozk"] / l if l > 0 else "z"
+    if dd and s.get("grup") != "UFRS" and son in C:
+        l = donem12(D, False, son[0], son[1], son, C)[0]
+        if l is not None:
+            m = dd * h["ozk"]
+            sr = (D.get("%d/%d" % son) or [None] * 3)[2]
+            if sr and abs(sr * h["fiyat"] / m - 1) < 0.03:
+                m = sr * h["fiyat"]
+            v = "z" if l <= 0 or fk.get("durum") == "zarar" else m / l
     return [h["fiyat"], v if v in (None, "z") else round(v, 2) if v < 200 else None, dd and round(dd, 3)]
 
 
@@ -154,12 +206,72 @@ def main():
                 hata[h] = hata.get(h, 0) + 1
             else:
                 ham["h"].setdefault(k, {})[z] = r
+    # ---- dipten sonraki tepe: bir sonraki buyuk dususe kadarki en yuksek kapanisin gunu ve piyasa degeri (bir kez alinir, "t" altinda saklanir)
+    G, X = (oku("bist100.json", {}) or {}).get("stocks") or {}, (oku("dip-gecmis.json", {}) or {}).get("stocks") or {}
+    HZ = [k["z"] for k in P["kat"]] + [P["simdi"]["z"]]
+    TP = ham.setdefault("t", {})
+
+    def dip_gunu(k, z, dip):
+        r = (ham["h"].get(k) or {}).get(z)
+        return r[0] if r else dip
+
+    def tepe_al(i):
+        k, z, dip = i
+        f, a = KT[k][z], dip_gunu(k, z, dip)
+        b, hedef = min(ileri(HZ[HZ.index(z) + 1], 15), ileri(P["simdi"]["z"], 15)), f[0] * f[1]
+        if time.time() - T0 > SURE:
+            return i, None, "sure"
+        try:
+            t, r = None, None
+            w = [x for x in (G.get(k) or {}).get("d") or [] if a < x[0] <= b and x[4]]
+            if w and G[k]["d"][0][0] <= ileri(a, 30):
+                t = max(w, key=lambda x: x[4])[0]
+            else:
+                w = [x for x in (X.get(k) or {}).get("p") or [] if a < x[0] <= b]
+                w = max(w, key=lambda x: x[1]) if w else None
+                if w and X[k].get("bas", "9") <= a and G.get(k) and G[k]["d"]:
+                    o = next((g[4] for g in G[k]["d"] if g[0] >= X[k]["f0"]), None)       # donus noktalari panelin fiyat duzeyine
+                    if o and abs(w[1] * o / X[k]["c0"] / hedef - 1) < 0.02:
+                        t = w[0]
+            if not t:
+                S = tekil(k, a, b)
+                if len(S) < 0.5 * (gun(b) - gun(a)).days * 0.68:         # uzun aralik eksik gelirse parca parca
+                    S, c = [], a
+                    while c < b:
+                        S += tekil(k, c, min(ileri(c, 89), b))
+                        c = ileri(c, 90)
+                        time.sleep(0.1)
+                S = [x for x in S if x[3]]
+                if not S:
+                    return i, None, "bos cevap"
+                r = max(S, key=lambda x: x[3])
+                t = r[0]
+            if not r and not ayni(k, z):
+                r = next((x for x in reversed(tekil(k, ileri(t, -6), t)) if x[3]), None)
+                if not r:
+                    return i, None, "bos cevap"
+            time.sleep(0.05)
+            return i, [t, r and r[3]], None
+        except Exception as e:
+            return i, None, repr(e)[:90]
+
+    oynak = lambda k: P["h"][k][3] >= 12 and k not in ("BRSAN", "HALKB", "VESTL")
+    tis = [(k, z, dp) for k in P["h"] if not oynak(k) for ad, z, dp in KR if z in (KT.get(k) or {}) and (z not in TP.get(k, {}) or z == KR[-1][1])]
+    with concurrent.futures.ThreadPoolExecutor(4) as ex:
+        for (k, z, dp), r, h in ex.map(tepe_al, tis):
+            if r:
+                TP.setdefault(k, {})[z] = r
+            else:
+                hata["tepe " + h] = hata.get("tepe " + h, 0) + 1
+    print("tepe istenen", len(tis), "| bulunan", sum(len(v) for v in TP.values()))
     out, kon = {}, {}
     for k in P["h"]:
         D, S = (B["hisse"].get(k) or {}).get("d") or {}, K.get(k)
         if not D or not S:
             continue
         sn = ser(k)
+        son = tuple(map(int, S["donem"].split("/")))
+        C = endeks(son if son[0] >= 2023 else None)
         o = {}
         for ad, z, dip in KR:
             f = (KT.get(k) or {}).get(z)
@@ -188,10 +300,14 @@ def main():
                     l = w * 1e6
             fk = None if not m or l is None else "z" if l <= 0 else round(m / l, 2) if m / l < 200 else None
             o[z] = [t, round(f[0], 2), q, fk, round(m / ozk, 3) if m and ozk and ozk > 0 else None]
+            tp = TP.get(k, {}).get(z)
+            if tp:                       # [gun, fiyat, donem, F/K, PD/DD]
+                mt = f[0] * f[1] * sn if ayni(k, z) else tp[1]
+                o[z].append([tp[0], round(f[0] * f[1], 2)] + tepe_deger(D, S.get("grup") == "UFRS", tp[0], mt, son, C))
             if n:
                 kon.setdefault(k, {})[z] = [r, o[z], n]
         if o:
-            out[k] = {"b": bugunku(S, D), "k": o}
+            out[k] = {"b": bugunku(S, D, son, C), "k": o}
     j = {"kriz": KR, "hisse": out}
     print("istek", len(is_), "| hata", hata, "| hisse", len(out), "| uyari", sum(len(v) for v in kon.values()), "| sure %d" % (time.time() - T0))
     json.dump(ham, open("kriz-deger-ham.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
