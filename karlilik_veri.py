@@ -114,6 +114,34 @@ def gecmis_yillar(kod, y, fetch):
     return [sonuc[k] for k in sorted(sonuc)]
 
 
+# Dovizle defter tutan sirketler (THYAO, EREGL, ENKAI...): Is Yatirim yil sonu karini enflasyonla buyutulmus, ceyrekleri ilk aciklandigi gibi
+# saklar. Son 12 ay toplaminda gecen yilin rakami o yil sonunun parasina geri cevrilir; yoksa F/K oldugundan dusuk cikar.
+DOVIZLI = {"BRSAN", "ENKAI", "EREGL", "ISDMR", "PGSUS", "TAVHL", "THYAO"}
+_GECMIS = {}
+
+
+def dovizli(kod):
+    try:
+        if not _GECMIS:
+            _GECMIS.update(json.load(open("bilanco-gecmis.json", encoding="utf-8"))["hisse"])
+        h = _GECMIS[kod]
+        a, b = h["d"]["2022/12"], h["d"].get("2023/3") or h["d"]["2023/6"]
+        return h.get("g") == "XI_29" and b[1] > 0 and a[1] / b[1] <= 1.25
+    except Exception:
+        return kod in DOVIZLI
+
+
+def yil_ici_enflasyon(y, p):
+    """Gecen yil sonundan (y, p) donemine TUFE carpani; bilinmiyorsa None"""
+    try:
+        import kriz_deger
+        C = kriz_deger.endeks((y, p))
+        return C[(y, p)] / C[(y - 1, 12)]
+    except Exception as e:
+        print("enflasyon carpani yok", y, p, repr(e)[:80])
+        return None
+
+
 def is_yatirim(kod, fetch=maliyet, simdi=None):
     for grup in ("XI_29", "UFRS"):
         for (y, p) in aday_donemler(simdi):
@@ -126,7 +154,15 @@ def is_yatirim(kod, fetch=maliyet, simdi=None):
             ozk = A.get("ozk") or A.get("ozk_alt")
             if not net or not ozk or not net[0] or not ozk[0]:
                 continue
-            r = {"y": y, "p": p, "grup": grup}
+            r = {"y": y, "p": p, "grup": grup, "duz": 1}
+            if grup == "XI_29" and p != 12 and dovizli(kod):
+                c = yil_ici_enflasyon(y, p)
+                if c:
+                    for k in ("satis", "brut", "faal", "amort", "amort2", "net", "net_alt"):
+                        if A.get(k) and A[k][1] is not None:
+                            A[k][1] /= c
+                else:
+                    r["duz"] = 0            # carpan sonra gelir: bir sonraki calismada yeniden denenir
             ltm = {}
             for k in ("satis", "brut", "faal"):
                 ltm[k] = toplam12(A.get(k), p)
@@ -489,6 +525,15 @@ def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
     # Zarar: hicbir kaynak pozitif F/K vermiyorsa ve bilancodaki 12 aylik net kar eksiyse F/K anlamsizdir
     if zarar or (d["fk"]["durum"] == "yok" and ltm is not None and ltm <= 0):
         d["fk"] = {"v": None, "durum": "zarar", "kaynak": []}
+    elif not banka and mc and ltm is not None:
+        # Banka disi: esas olan resmi bilancodaki son 12 ay (enflasyon muhasebesinde donemler ayni paradadir). Diger siteler farkli paradaki
+        # ceyrekleri toplar; onlar yalniz teyit icindir.
+        if ltm <= 0:
+            d["fk"] = {"v": None, "durum": "zarar", "kaynak": []}
+        elif mc / ltm > 200:
+            d["fk"] = {"v": None, "durum": "yok", "kaynak": ["KAP 12 ay"], "not": "12 aylik kar sifira yakin"}
+        else:
+            d["fk"] = kap(mc / ltm, [x for x in fk_adaylar if x[0] != "KAP 12 ay"], "oran")
     # FAVOK (12 ay) ve FD/FAVOK: banka degil. Iki bagimsiz kaynak: TradingView ve Yahoo. Firma degeri (FD) TradingView'dan.
     if banka:
         d["favok"] = {"v": None, "durum": "banka", "kaynak": []}
@@ -575,7 +620,7 @@ ANAHTAR = ("pddd", "fk", "favok", "fd_favok")
 
 def eksik(h):
     """Dort ana oranda dogrulanmamis ve aranmasi anlamli olan var mi? (zarar ve banka beklenen durumlardir)"""
-    return [m for m in ANAHTAR if h["deger"][m]["durum"] not in ("dogrulandi", "zarar", "banka")]
+    return [m for m in ANAHTAR if h["deger"][m]["durum"] not in ("dogrulandi", "kap", "zarar", "banka")]
 
 
 # ---------------- Calistirma plani ----------------
@@ -626,11 +671,13 @@ def paralel(isler, f, bitis, adet=6, is_siniri=120):
         return dict(sonuc)
 
 
-def yenilenmeli(kayit, simdi):
+def yenilenmeli(kayit, simdi, kod=None):
     if not kayit or not kayit.get("iy"):
         return True
     if kayit["iy"].get("grup") == "XI_29" and ("bs" not in kayit["iy"] or "gecmis" not in kayit["iy"] or "amort" not in (kayit["iy"].get("ltm") or {}) or "ytd_ly" not in kayit["iy"]):
         return True        # borc/nakit kalemleri sonradan eklendi: eski onbellek kayitlari bir kez yenilenir
+    if kayit["iy"].get("grup") == "XI_29" and not kayit["iy"].get("duz") and dovizli(kod):
+        return True        # dovizle defter tutanlarda 12 aylik toplam yeni kuralla hesaplanir
     yas = simdi - kayit.get("t", 0)
     en_yeni = aday_donemler()[0]
     if [kayit["iy"].get("y"), kayit["iy"].get("p")] != list(en_yeni) and yas > 20 * 3600:
@@ -672,7 +719,7 @@ def main():
 
     # 3) Bilanco: yalniz gerekenler, paralel ve butceli. BIST30 once.
     simdi = time.time()
-    yenile = [k for k in evren if yenilenmeli(ob.get(k), simdi)]
+    yenile = [k for k in evren if yenilenmeli(ob.get(k), simdi, k)]
     yenile.sort(key=lambda k: (k not in BIST30, k in ob, ob.get(k, {}).get("t", 0)))
 
     def bilanco(kod):
