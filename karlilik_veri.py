@@ -521,6 +521,8 @@ def hisse(kod, iy, yh, tv, bpo=None, ya2=None):
     pb_yahoo = mc / yozk if (mc and yozk and yozk > 0) else None
     d["pddd"] = uzlas([("TradingView", tv.get("pddd")), ("borsapy", bpo.get("pddd")), ("KAP ozkaynagi", pb_hesap),
                        ("Yahoo ozkaynagi", pb_yahoo), ("Yahoo ozet", ya2.get("pddd"))], "oran")
+    if pb_hesap:         # piyasa degeri / son resmi bilancodaki ozkaynak kesin sonuctur; digerleri yalniz teyit icindir
+        d["pddd"] = kap(pb_hesap, [("TradingView", tv.get("pddd")), ("borsapy", bpo.get("pddd")), ("Yahoo ozkaynagi", pb_yahoo), ("Yahoo ozet", ya2.get("pddd"))], "oran")
     ltm = iy["ltm"].get("net")
     yn = yh.get("net")
     fk_adaylar = [("TradingView", tv.get("fk")), ("borsapy", bpo.get("fk")),

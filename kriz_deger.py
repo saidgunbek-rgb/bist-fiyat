@@ -147,18 +147,12 @@ def tepe_deger(D, banka, t, m, son, C):
 
 
 def bugunku(s, D, son, C):
-    """[fiyat, F/K ("z": zararda), PD/DD]"""
+    """[fiyat, F/K ("z": zararda), PD/DD]. Karlilik sayfasiyla ayni rakam (F/K orada resmi bilancodaki son 12 aydan hesaplanir);
+    PD/DD = fiyat / hisse basina ozkaynak."""
     d, h = s["deger"], s["ham"]
-    dd, fk = (d.get("pddd") or {}).get("v"), d.get("fk") or {}
-    v = fk.get("v") or ("z" if fk.get("durum") == "zarar" else None)
-    if dd and s.get("grup") != "UFRS" and son in C:
-        l = donem12(D, False, son[0], son[1], son, C)[0]
-        if l is not None:
-            m = dd * h["ozk"]
-            sr = (D.get("%d/%d" % son) or [None] * 3)[2]
-            if sr and abs(sr * h["fiyat"] / m - 1) < 0.03:
-                m = sr * h["fiyat"]
-            v = "z" if l <= 0 or fk.get("durum") == "zarar" else m / l
+    fk, df = d.get("fk") or {}, (d.get("defter") or {}).get("v")
+    dd = h["fiyat"] / df if df and h.get("fiyat") else (d.get("pddd") or {}).get("v")
+    v = "z" if fk.get("durum") == "zarar" else fk.get("v") if fk.get("durum") != "celisiyor" else None
     return [h["fiyat"], v if v in (None, "z") else round(v, 2) if v < 200 else None, dd and round(dd, 3)]
 
 
