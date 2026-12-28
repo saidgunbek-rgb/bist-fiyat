@@ -28,7 +28,7 @@ details summary{cursor:pointer}#uyk{color:var(--mut);font-size:13px;text-align:c
 .dgo{background:#282a30;border:1px solid #373a43;border-left:4px solid #7dd3fc;border-radius:10px;padding:8px 10px;margin:9px 0 5px}.dg4{grid-template-columns:repeat(4,1fr)}
 .dgl{display:grid;grid-template-columns:18px minmax(0,1fr) 90px 94px;gap:5px;align-items:center;padding:7px 2px;border:0;border-bottom:1px solid #30343d;width:100%;background:none;color:inherit;font-size:13px}.dgl>*{text-align:right}.dgl>:nth-child(2){text-align:left;font-weight:700}.dgl em{font-style:normal;color:#7f8696;font-size:11px}.dgl.m{color:#a9afbd;font-size:11.5px}.dgl.m>:nth-child(2){font-weight:400}
 </style></head><body data-b="plan">
-<div class="usk" id="usk"><button type="button" class="on" data-usk="plan">📌 Planım</button><button type="button" data-usk="dus">📉 Düşüşler</button><button type="button" data-usk="deg" style="display:none">⚖️ Değerleme</button></div>
+<div class="usk" id="usk"><button type="button" class="on" data-usk="plan">📊 Sektörler</button><button type="button" data-usk="dus">📉 Düşüşler</button><button type="button" data-usk="deg" style="display:none">⚖️ Değerleme</button></div>
 <div id="skw" class="bpl"></div><div id="uvw"></div><div id="dgw" class="plb bdg"></div><div id="uyk">Açılıyor…</div>
 <script>
 var RAW="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",FR=/[?&]frame=/.test(location.search),BT=null,U=[],KAR=null;if(FR)document.body.classList.add("fr");
@@ -37,7 +37,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function tr(x,d){return Number(x).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function trNow(){var n=new Date(Date.now()+108e5);return{g:n.toISOString().slice(0,10),d:n.getUTCDay(),m:n.getUTCHours()*60+n.getUTCMinutes()}}
 function J(u){return fetch(RAW+u+"?d="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-var SKJ=null,SKY=false,SKA=false,SKO={},SKE=false;
+var SKJ=null,SKY=false,SKA=true,SKO={},SKE=false;
 function skHesap(x){var n=0,g=[],F=[],A=[];x.h.forEach(function(k){var o=plH(k);if(!o)return;n++;if(o.tr)g.push(k);A.push(o.a3);var q=plG(k);if(q&&q.fk>0)F.push(q.fk)});
  function md(L){if(!L.length)return null;L.sort(function(a,b){return a-b});var m=L.length>>1;return L.length%2?L[m]:(L[m-1]+L[m])/2}return{n:n,g:g,fk:md(F),a:md(A)}}
 function skCiz(){var w=document.getElementById("skw");if(!w)return;if(!SKJ||!U.length){w.innerHTML="";return}
@@ -53,19 +53,14 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 document.addEventListener("toggle",function(e){if(e.target.getAttribute&&e.target.getAttribute("data-ske")){SKE=e.target.open;boyla()}},true);
 /* ---- Uzun vade planim (plan.json: plan_veri.py) ---- */
 document.addEventListener("toggle",function(e){if(e.target.getAttribute&&e.target.getAttribute("data-uvx")){UVX=e.target.open;boyla()}},true);
-var PLJ=null,PLY=false,PLT=0,UVK="",UVKT=false,UVX=false,UVKS="50",UVA=true,UVS="",UVF=null,UVN=false;
+var PLJ=null,PLY=false,PLT=0,UVK="",UVKT=false,UVX=false,UVKS="50",UVA=true,UVS="",UVN=false;
 var ADT={THYAO:"Türk Hava Yolları",GARAN:"Garanti Bankası",MPARK:"MLP Sağlık",TOASO:"Tofaş",BIMAS:"BİM",TAVHL:"TAV Havalimanları",ISCTR:"İş Bankası",AKBNK:"Akbank",YKBNK:"Yapı Kredi",VAKBN:"VakıfBank",HALKB:"Halkbank",TSKB:"TSKB",ALBRK:"Albaraka Türk",TUPRS:"Tüpraş",FROTO:"Ford Otosan",ASELS:"Aselsan",SAHOL:"Sabancı Holding",KCHOL:"Koç Holding",EREGL:"Ereğli Demir Çelik",ISDMR:"İskenderun Demir Çelik",SISE:"Şişecam",MGROS:"Migros",SOKM:"Şok Marketler",TCELL:"Turkcell",TTKOM:"Türk Telekom",PGSUS:"Pegasus",ENKAI:"Enka İnşaat",ALARK:"Alarko Holding",ARCLK:"Arçelik",AEFES:"Anadolu Efes",AGHOL:"Anadolu Grubu",CCOLA:"Coca-Cola İçecek",DOHOL:"Doğan Holding",DOAS:"Doğuş Otomotiv",ANSGR:"Anadolu Sigorta",ANHYT:"Anadolu Hayat",TURSG:"Türkiye Sigorta",ISMEN:"İş Yatırım",AHGAZ:"Ahlatcı Doğalgaz",AKCNS:"Akçansa",CIMSA:"Çimsa",OYAKC:"Oyak Çimento",BRSAN:"Borusan Boru",EKGYO:"Emlak Konut",ENJSA:"Enerjisa",ENERY:"Enerya",AKSEN:"Aksa Enerji",AKSA:"Aksa Akrilik",OTKAR:"Otokar",TTRAK:"Türk Traktör",ULKER:"Ülker",TABGD:"TAB Gıda",MAVI:"Mavi",ECILC:"Eczacıbaşı İlaç",GUBRF:"Gübre Fabrikaları",EGGUB:"Ege Gübre",HEKTS:"Hektaş",PETKM:"Petkim",SASA:"Sasa",TKFEN:"Tekfen Holding",VESTL:"Vestel",ZOREN:"Zorlu Enerji",AYGAZ:"Aygaz",TRGYO:"Torunlar GYO",SNGYO:"Sinpaş GYO",RGYAS:"Rönesans Gayrimenkul",GLYHO:"Global Yatırım Holding",FENER:"Fenerbahçe",ASTOR:"Astor Enerji",KORDS:"Kordsa",TUKAS:"Tukaş",RYSAS:"Reysaş Lojistik",EGEEN:"Ege Endüstri",ALTNY:"Altınay Savunma"};
 function plAd(k){var o=plH(k);return ADT[k]||(o&&o.ad)||""}
 function plH(k){for(var i=0;i<U.length;i++)if(U[i].tur==="hisse"&&U[i].k===k)return U[i];return null}
 function plG(k){var s=KAR&&KAR.stocks&&KAR.stocks[k];if(!s)return null;var d=s.deger||{};function v(m){var x=d[m];return x&&x.v!=null&&isFinite(x.v)?x.v:null}return{net:v("net_ytd"),yoy:v("net_q_yoy"),fk:v("fk"),dn:s.donem||""}}
-var UVD="Kötü haber tek başına satış nedenim değil. Önce yukarıdaki nedene bak.",UVV={h:[],n:""};
+var UVD="Kötü haber tek başına satış nedenim değil. Önce Değerleme’ye bak.",UVV={h:[],n:""};
 try{var _uv=JSON.parse(localStorage.getItem("gp_uvp")||"null");if(_uv&&Array.isArray(_uv.h))UVV={h:_uv.h.filter(function(x){return x&&x.k}),n:String(_uv.n||"")}}catch(e){}
 function uvSakla(){try{localStorage.setItem("gp_uvp",JSON.stringify(UVV));return true}catch(e){return false}}
-var UVT={zarar:"Şirket zarara geçerse",ceyrek:"Çeyrek kârı düşerse",kendi:"Kendi nedenim"};
-function uvDur(x){if(x.s==="kendi")return'<div class="uvm">👁️ Bunu kendin takip et.</div>';var g=plG(x.k),v=g?(x.s==="ceyrek"?g.yoy:g.net):null;if(v==null)return'<div class="uvm">Bilanço verisi yok, kendin bak.</div>';var dn=' <small>('+esc(g.dn)+' bilançosu)</small>';if(x.s==="ceyrek")return v>0?'<div class="plp">✅ Bugün satış nedenim yok: çeyrek kârı arttı'+dn+'</div>':'<div class="plo">⚠️ Satış nedenim oluştu: çeyrek kârı düştü'+dn+'</div>';return v>0?'<div class="plp">✅ Bugün satış nedenim yok: şirket kârda'+dn+'</div>':'<div class="plo">⚠️ Satış nedenim oluştu: şirket zararda'+dn+'</div>'}
-function uvForm(){var x=UVF.i>=0?UVV.h[UVF.i]:{k:"",n:"",p:4,a:0,s:"zarar",y:""},i,h='<div class="plr s0 uvf"><label>Hisse kodu<input id="uvk" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="THYAO" value="'+esc(x.k)+'"></label><label>Neden alıyorum?<textarea id="uvn" maxlength="200" rows="2">'+esc(x.n)+'</textarea></label><label>Kaç parçada alacağım?<select id="uvp">';
- for(i=1;i<=12;i++)h+='<option'+(i===x.p?" selected":"")+'>'+i+'</option>';h+='</select></label><label>Ne olursa satarım?<select id="uvs">';for(i in UVT)h+='<option value="'+i+'"'+(i===x.s?" selected":"")+'>'+UVT[i]+'</option>';
- return h+'</select></label><label id="uvyl"'+(x.s==="kendi"?"":' style="display:none"')+'>Nedenimi yazayım<textarea id="uvy" maxlength="200" rows="2">'+esc(x.y||"")+'</textarea></label><div class="uve" id="uve"></div><div class="uvb"><button type="button" class="on" data-pl="uvkay">Kaydet</button><button type="button" data-pl="uvvaz">Vazgeç</button>'+(UVF.i>=0?'<button type="button" data-pl="uvsil">Sil</button>':"")+'</div></div>'}
 function uvSure(a){return a>=22?tr(a/12,1).replace(",0","")+" yıl":a<6?tr(a,1).replace(",0","")+" ay":a<1?"1 ay":Math.round(a)+" ay"}
 function uvDe(a){return a<1?Math.max(1,Math.round(a*30.4))+" günde":uvSure(a).replace("yıl","yılda").replace("ay","ayda")}
 var UVR=["#fb923c","#7dd3fc","#c4b5fd","#4ade80","#f9a8d4","#a3e635","#fda4af","#67e8f9"];
@@ -109,10 +104,8 @@ function uvGraf(){if(!PLJ)return"";var E=(PLJ.eski||[]).concat(PLJ.dus),S=PLJ.si
  if(e){var kd=uvKisa(e);h+='<h5>🔍 Bugünü eski bir düşüşle karşılaştır</h5><div class="uvc">'+E.map(function(x){var k=uvKisa(x);return'<button type="button" data-pl="uvs" data-v="'+k+'"'+(k===kd?' class="on"':'')+'>'+k+'</button>'}).join("")+'</div><div class="uvl"><span style="color:#7dd3fc">━ '+kd+'</span><span style="color:#fbbf24">━ Bugün</span></div>'+uvKars(e)+'<div class="uvo"><b style="color:#7dd3fc">'+(kd==="Pandemi"?"Pandemide":kd+" düşüşü")+'</b> '+uvDe(e.dipay)+' dibe indi, '+uvDe(e.ay)+' zirveye döndü.</div><div class="uvo"><b style="color:#fbbf24">Bugün</b> '+(sn>-0.5?"borsa zirvesinde.":ay<1?"zirvenin %"+tr(-sn,1)+" altındayız.":tr(ay,1).replace(",0","")+" aydır zirvenin altındayız, henüz dönmedi.")+'</div>'}
  var Tb=(PLJ.tablo||[]).map(function(x){return[x[0],x[1],uvSure(x[2]),"#8b92a3"]});PLJ.dus.forEach(function(x,i){Tb.push([x.ad,-x.dus,uvSure(x.ay),UVR[i%UVR.length]])});if(S.dus<=-20)Tb.push([S.z.slice(0,4)==="2026"?"2026 fon krizi":S.z.slice(0,4)+" şimdi",-S.dus,tr(ay,1).replace(",0","")+" aydır","#fbbf24"]);
  var mk=Math.max.apply(null,Tb.map(function(x){return x[1]}));h+='<h5>📉 Geçmişteki büyük düşüşler</h5><div class="uvt m"><span>Dönem</span><span></span><span>Düşüş</span><em>Dönüş</em></div>'+Tb.map(function(x){return'<div class="uvt"><span>'+esc(x[0])+'</span><span class="t"><i style="width:'+Math.round(x[1]/mk*100)+'%;background:'+x[3]+'"></i></span><b>-%'+tr(x[1],1)+'</b><em>'+x[2]+'</em></div>'}).join("")+'<small>Dönüş: zirveden yeni zirveye kadar geçen süre. Bunlar endeksin, yani 100 hissenin ortalaması. Tek tek hisseler çok daha erken dönebilir, hiç dönmeyebilir de.</small>'+uvKat();return h}
-function uvCiz(zor){var w=document.getElementById("uvw");if(!w)return;if(!U.length){w.innerHTML="";return}if((UVF||UVN)&&!zor)return;
- var h='';if(UVA){h+='<div class="plb bpl"><h5>📌 Hisselerim</h5>';
-  UVV.h.forEach(function(x,i){if(UVF&&UVF.i===i){h+=uvForm();return}var p=Math.max(1,Math.min(12,+x.p||1)),a=Math.max(0,Math.min(p,+x.a||0)),j;h+='<div class="plr s0"><div class="plu"><span><b>'+esc(x.k)+'</b> <small>'+esc(plAd(x.k))+'</small></span><button type="button" class="uvd" data-pl="uvduz" data-v="'+i+'">✏️ Düzenle</button></div>'+(x.n?'<div class="uvs"><small>Neden aldım?</small>'+esc(x.n)+'</div>':'')+'<div class="uvs"><small>'+p+' parçanın '+a+' tanesi alındı · dokunup işaretle</small><div class="uvp">';for(j=1;j<=p;j++)h+='<button type="button" aria-label="'+j+'. parça" data-pl="uvpar" data-v="'+i+'" data-n="'+j+'"'+(j<=a?' class="v"':'')+'><i></i></button>';h+='</div></div><div class="uvs"><small>Ne olursa satarım?</small>'+esc(x.s==="kendi"?(x.y||UVT.kendi):UVT[x.s]||UVT.zarar)+'</div><div class="uvs">'+uvDur(x)+'</div></div>'});
-  if(UVF&&UVF.i<0)h+=uvForm();else if(!UVF)h+='<button type="button" class="uva" data-pl="uvekle">＋ Hisse ekle</button>';
+function uvCiz(zor){var w=document.getElementById("uvw");if(!w)return;if(!U.length){w.innerHTML="";return}if(UVN&&!zor)return;
+ var h='';if(UVA){h+='<div class="plb bpl">';
   h+='<div class="plr s1"><div class="plu"><b class="uvh">Korktuğum gün için notum</b>'+(UVN?'':'<button type="button" class="uvd" data-pl="uvnot">✏️</button>')+'</div>'+(UVN?'<div class="uvf"><textarea id="uvnt" maxlength="400" rows="3">'+esc(UVV.n||UVD)+'</textarea><div class="uvb"><button type="button" class="on" data-pl="uvnk">Kaydet</button><button type="button" data-pl="uvnv">Vazgeç</button></div></div>':esc(UVV.n||UVD))+'</div></div><div class="plb bdu">'+uvGraf()+'</div>'}
  w.innerHTML=h;boyla()}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pl]");if(!b)return;var k=b.getAttribute("data-pl"),v=b.getAttribute("data-v"),el=function(i){return document.getElementById(i)};
@@ -120,19 +113,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  else if(k==="uvkt")UVKT=!UVKT;
  else if(k==="uvks"){UVKS=v;UVKT=false}
  else if(k==="uvs"){UVS=v}
- else if(k==="uvekle"){UVF={i:-1};UVN=false}
- else if(k==="uvduz"){UVF={i:+v};UVN=false}
- else if(k==="uvvaz")UVF=null;
- else if(k==="uvsil"){if(b.getAttribute("data-on")!=="1"){b.setAttribute("data-on","1");b.textContent="Silinsin mi?";return}UVV.h.splice(UVF.i,1);UVF=null;uvSakla()}
- else if(k==="uvpar"){var x=UVV.h[+v],n=+b.getAttribute("data-n");x.a=(+x.a===n)?n-1:n;uvSakla()}
- else if(k==="uvnot"){UVN=true;UVF=null}
+ else if(k==="uvnot")UVN=true;
  else if(k==="uvnv")UVN=false;
  else if(k==="uvnk"){UVV.n=el("uvnt").value.trim();UVN=false;uvSakla()}
- else if(k==="uvkay"){var kd=el("uvk").value.trim().toLocaleUpperCase("tr").replace(/İ/g,"I").replace(/[^A-Z0-9]/g,""),ht=el("uve");if(kd.length<3){ht.textContent="Hisse kodunu yaz, örneğin THYAO.";boyla();return}if(!plH(kd)&&!UVF.ok){UVF.ok=true;ht.textContent=kd+" BIST 100 içinde yok. Doğruysa bir daha Kaydet’e bas; bilançosunu panel kontrol edemez.";boyla();return}
-  var es=UVF.i>=0?UVV.h[UVF.i]:{a:0},y={k:kd,n:el("uvn").value.trim(),p:+el("uvp").value,s:el("uvs").value,y:el("uvy").value.trim()};y.a=Math.min(+es.a||0,y.p);if(UVF.i>=0)UVV.h[UVF.i]=y;else UVV.h.push(y);if(!uvSakla()){ht.textContent="Telefon kaydetmeye izin vermedi.";if(UVF.i<0)UVV.h.pop();else UVV.h[UVF.i]=es;boyla();return}UVF=null}
  else return;var dg=document.querySelector("#uvw .bdu");if(dg&&/^uv(ky|kt|ks|s)$/.test(k)){dg.innerHTML=uvGraf();boyla()}else uvCiz(true)});
-document.addEventListener("change",function(e){if(e.target.id==="uvs"){document.getElementById("uvyl").style.display=e.target.value==="kendi"?"":"none";boyla()}});
-document.addEventListener("input",function(e){if(e.target.id==="uvk"&&UVF)UVF.ok=false});
 
 /* ---- Degerleme (kriz-deger.json: kriz_deger.py) ---- */
 var DGA=false,DGJ=null,DGH="THYAO",DGK="",DGE="30",DGT=false,DGQ="d";
@@ -160,7 +144,7 @@ function dgCiz(){var w=document.getElementById("dgw");if(!DGJ||!U.length)return;
  var e=K[0];K.forEach(function(k){if(k[1]===DGK)e=k});var R=[];L.forEach(function(k){var o=DGJ.hisse[k],q=o.k[e[1]];if(q&&DGQ==="t")q=q[5];if(q&&plH(k).en<=+DGE)R.push([k,q,o.b])});
  var s=function(r){return r[1][3]>0&&r[2][1]>0?r[2][1]/r[1][3]:1e6+(r[1][4]>0&&r[2][2]>0?r[2][2]/r[1][4]:1e6)};R.sort(function(a,c){return s(a)-s(c)});var n=DGT?R.length:Math.min(10,R.length);
  h+='<h5>📋 Bütün hisseler</h5><div class="uvc" style="grid-template-columns:1fr 1fr;margin-bottom:6px">'+[["d","Dibe göre"],["t","Tepeye göre"]].map(function(q){return'<button type="button" data-dg="q" data-v="'+q[0]+'"'+(q[0]===DGQ?' class="on"':'')+'>'+q[1]+'</button>'}).join("")+'</div><div class="uvc dg4">'+K.map(function(k){return'<button type="button" data-dg="k" data-v="'+k[1]+'"'+(k===e?' class="on"':'')+'>'+dgAd(k)+'</button>'}).join("")+'</div><div class="uvc uvc3">'+["30","50","100"].map(function(q){return'<button type="button" data-dg="e" data-v="'+q+'"'+(q===DGE?' class="on"':'')+'>BIST '+q+'</button>'}).join("")+'</div><div class="uvn">'+dgAd(e)+(DGQ==="t"?' sonrası tepe':' dibi')+' → bugün · '+(R.some(function(r){return r[1][3]!=null})?'F/K’sı':'PD/DD’si')+' en çok ucuzlayan üstte</div><div class="dgl m"><em></em><span>Hisse</span><span>F/K</span><span>PD/DD</span></div>'+R.slice(0,n).map(function(r,i){return'<button type="button" class="dgl" data-dg="h" data-v="'+r[0]+'"><em>'+(i+1)+'</em><span>'+r[0]+'</span>'+dgC(r[1][3],r[2][1],1)+dgC(r[1][4],r[2][2],2)+'</button>'}).join("")+(R.length>10?'<button type="button" class="uva" data-dg="t">'+(DGT?'Kısalt':'Tümünü göster ('+R.length+' hisse)')+'</button>':'')+'<small>Hisseye dokununca bütün krizleri yukarıda açılır.<br><b>Yakın:</b> fark %10’dan az. <b>Zarar:</b> şirket zararda, F/K olmaz.<br>2023 ve sonrası enflasyona göre düzeltildi; daha eski krizlerle PD/DD kıyası yaklaşıktır, bugünü olduğundan ucuz gösterebilir.</small>';
- w.innerHTML=h;if(!DGA){DGA=true;if(!UVV.h.length&&!UVF&&!UVN&&document.body.getAttribute("data-b")==="plan")document.querySelector("[data-usk=deg]").click()}boyla()}
+ w.innerHTML=h;if(!DGA){DGA=true;if(!UVN&&document.body.getAttribute("data-b")==="plan")document.querySelector("[data-usk=deg]").click()}boyla()}
 document.getElementById("dgw").addEventListener("click",function(e){var b=e.target.closest("[data-dg]");if(!b)return;var k=b.getAttribute("data-dg"),v=b.getAttribute("data-v");if(k==="k"){DGK=v;DGT=false}else if(k==="e"){DGE=v;DGT=false}else if(k==="q")DGQ=v;else if(k==="t")DGT=!DGT;else DGH=v;dgCiz();if(k==="h")this.scrollIntoView()});
 document.getElementById("dgw").addEventListener("change",function(e){if(e.target.id==="dgs"){DGH=e.target.value;dgCiz()}});
 /* ---- yukleme: gelen dosya hemen cizilir, gelmeyen kendiliginden yeniden denenir ---- */
