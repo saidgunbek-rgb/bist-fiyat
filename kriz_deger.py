@@ -302,6 +302,13 @@ def main():
                 kon.setdefault(k, {})[z] = [r, o[z], n]
         if o:
             out[k] = {"b": bugunku(S, D, son, C), "k": o}
+            # suren krizde: son buyuk dususten sonraki tepe ve ondan sonraki en dusuk kapanis [gun, dip, tepe gunu, tepe]
+            w = [(x[0], x[4]) for x in (G.get(k) or {}).get("d") or [] if x[4] and x[0] >= dip_gunu(k, KR[-1][1], KR[-1][2])]
+            if len(w) > 30 and P["simdi"]["dus"] <= -20:
+                ust = max((x for x in w if x[0] <= ileri(P["simdi"]["z"], 15)), key=lambda x: x[1])
+                alt = min((x for x in w if x[0] >= ust[0]), key=lambda x: x[1])
+                if alt[1] < ust[1]:
+                    out[k]["d"] = [alt[0], round(alt[1], 2), ust[0], round(ust[1], 2)]
     j = {"kriz": KR, "hisse": out}
     print("istek", len(is_), "| hata", hata, "| hisse", len(out), "| uyari", sum(len(v) for v in kon.values()), "| sure %d" % (time.time() - T0))
     json.dump(ham, open("kriz-deger-ham.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
