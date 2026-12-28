@@ -321,7 +321,7 @@ def reel(A, C):
         return C[min((y, m), son)]
     for k, a in A.items():
         for z, r in (a.get("s") or {}).items():
-            if z in a:
+            if z in a and (int(r[0][:4]), int(r[0][5:7])) in C:         # 2008 oncesi dususler tabloda yok
                 bas, q = C[(int(r[0][:4]), int(r[0][5:7]))], []
                 for i, v in enumerate(r[1:], 1):
                     e = c(r[0], i) if v not in ("y", None) else None
