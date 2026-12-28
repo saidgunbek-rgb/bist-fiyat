@@ -193,12 +193,15 @@ def katlar(H, dip, X, D, simdi, onc, eski):
                 for q in DN:
                     if q[1] in a:
                         a[q[1]][0] *= c
-        onceki = []
+        onceki, sn, S = [], a.setdefault("s", {}), None
         for ad, z, dp, bit in DN:
             if pencere(z, dp) >= P[0][0]:
                 r = kat_hesap(P, z, dp, bit)
                 if r:
                     a[z] = [r[0], round(r[1] / r[0], 3)]
+                    q = dipten_sonra(P, z, dp, r[0])
+                    if q:
+                        sn[z] = q
             else:
                 onceki.append((z, dp, bit))
         if onceki and not a.get("tam") and a.get("den") != bugun:
@@ -213,6 +216,20 @@ def katlar(H, dip, X, D, simdi, onc, eski):
                 if cevap:
                     a["tam"] = 1
             time.sleep(0.5)
+        # dipten 1, 2, 3 yil sonrasi: eski donemler icin tam gecmisten bir kez alinir
+        ek = [q for q in onceki if q[0] in a and q[0] not in sn]
+        if ek and not a.get("stam") and a.get("sden") != bugun:
+            cv = cevap if S else False
+            if not S:
+                S, n, cv = tam_gecmis(k, d)
+                time.sleep(0.5)
+            a["sden"] = bugun
+            for z, dp, bit in ek:
+                q = dipten_sonra(S, z, dp, a[z][0])
+                if q:
+                    sn[z] = q
+            if cv:
+                a["stam"] = 1
         g = dip.get(k)
         # dip-gecmis.json bu hissenin eski fiyatini kaynaklar tutmadigi icin kesmisse o tarihten onceki donemler kullanilmaz
         if g and g.get("bas", "") > "2016-12-30" and a.get("bas") and g["bas"] > ileri(a["bas"], 200):
@@ -246,6 +263,71 @@ def katlar(H, dip, X, D, simdi, onc, eski):
             x = [EX[ad]["tepe"], round(son / EX[ad]["taban"], 2)]
         out.append({"ad": ad, "z": z, "d": dp, "x": x, "tek": dp < "2012-07-01", "l": L})
     return out, A, kon
+
+
+# TUIK aylik TUFE % (TCMB tablosu). 2023 ve sonrasi kriz_deger.py'dedir (yeni aylar TCMB'den kendiliginden eklenir).
+TUFE = {2008: ".80 1.29 .96 1.68 1.49 -.36 .58 -.24 .45 2.60 .83 -.41", 2009: ".29 -.34 1.10 .02 .64 .11 .25 -.30 .39 2.41 1.27 .53",
+        2010: "1.85 1.45 .58 .60 -.36 -.56 -.48 .40 1.23 1.83 .03 -.30", 2011: ".41 .73 .42 .87 2.42 -1.43 -.41 .73 .75 3.27 1.73 .58",
+        2012: ".56 .56 .41 1.52 -.21 -.90 -.23 .56 1.03 1.96 .38 .38", 2013: "1.65 .30 .66 .42 .15 .76 .31 -.10 .77 1.80 .01 .46",
+        2014: "1.98 .43 1.13 1.34 .40 .31 .45 .09 .14 1.90 .18 -.44", 2015: "1.10 .71 1.19 1.63 .56 -.51 .09 .40 .89 1.55 .67 .21",
+        2016: "1.82 -.02 -.04 .78 .58 .47 1.16 -.29 .18 1.44 .52 1.64", 2017: "2.46 .81 1.02 1.31 .45 -.27 .15 .52 .65 2.08 1.49 .69",
+        2018: "1.02 .73 .99 1.87 1.62 2.61 .55 2.30 6.30 2.67 -1.44 -.40", 2019: "1.06 .16 1.03 1.69 .95 .03 1.36 .86 .99 2.00 .38 .74",
+        2020: "1.35 .35 .57 .85 1.36 1.13 .58 .86 .97 2.13 2.30 1.25", 2021: "1.68 .91 1.08 1.68 .89 1.94 1.80 1.12 1.25 2.39 3.51 13.58",
+        2022: "11.10 4.81 5.46 7.25 2.98 4.95 2.37 1.46 3.08 3.54 2.88 1.18"}
+
+
+def tufe():
+    """{(yil, ay): seviye}"""
+    C, c = {}, 1.0
+    for y in sorted(TUFE):
+        for m, v in enumerate(TUFE[y].split(), 1):
+            c *= 1 + float(v) / 100
+            C[(y, m)] = c
+    import kriz_deger
+    t = datetime.date.today().replace(day=1) - datetime.timedelta(days=1)          # son biten ay
+    for q, v in kriz_deger.endeks((t.year, t.month)).items():
+        C.setdefault(q, c * v)
+    return C
+
+
+def yil_ileri(t, n):
+    return (gun("%d%s" % (int(t[:4]) + n, "-02-28" if t[4:] == "-02-29" else t[4:]))).isoformat()
+
+
+def dipten_sonra(S, z, d, taban):
+    """Hissenin dip gununden 1, 2, 3 yil sonraki kapanisi / dip kapanisi (temettu haric): [dip gunu, k1, k2, k3]. "y": o gun gelmedi, None: veri yok"""
+    w = [x for x in S if pencere(z, d) <= x[0] <= ileri(d, 30)]
+    if not w or S[0][0] > pencere(z, d):
+        return None
+    lo = min(w, key=lambda x: x[1])
+    if abs(lo[1] / taban - 1) > 0.01:            # tabloda gosterilen dip fiyatiyla ayni olmali
+        return None
+    r = [lo[0]]
+    for n in (1, 2, 3):
+        t = yil_ileri(lo[0], n)
+        f = next((x[1] for x in S if t <= x[0] <= ileri(t, 14)), None)
+        r.append("y" if t > S[-1][0] else f and round(f / lo[1], 4))
+    return r
+
+
+def reel(A, C):
+    """Enflasyondan arindirilmis getiri %: {kod: {donem: [1 yil, 2 yil, 3 yil, dip gunu]}}"""
+    son, out = max(C), {}
+
+    def c(t, n):
+        y, m = int(t[:4]) + n, int(t[5:7])
+        if (y, m) > son and (y - son[0]) * 12 + m - son[1] > 2:       # enflasyon verisi eskiyse hesaplanmaz
+            return None
+        return C[min((y, m), son)]
+    for k, a in A.items():
+        for z, r in (a.get("s") or {}).items():
+            if z in a:
+                bas, q = C[(int(r[0][:4]), int(r[0][5:7]))], []
+                for i, v in enumerate(r[1:], 1):
+                    e = c(r[0], i) if v not in ("y", None) else None
+                    q.append(round((v * bas / e - 1) * 100) if e else "y" if v == "y" else None)
+                out.setdefault(k, {})[z] = q + [r[0]]
+    return out
 
 
 def ema(P, n):
@@ -289,11 +371,16 @@ def main():
         eski, enot = endeks_eski(X)
         den = bug.date().isoformat()
     kat, ham2, kon = katlar(H, dip, X, D, simdi, ham, eski)
+    try:
+        son3 = reel(ham2, tufe())
+    except Exception as e:             # bu tablo hesaplanamazsa digerleri yine yazilir, son dogru hali korunur
+        print("dipten sonra hesaplanamadi", repr(e)[:120])
+        son3 = onc.get("son") or {}
     T = [t for t in sorted(X) if t >= "2017-06-01"]
     uz = [T[i] for i in range(0, len(T), 5)]
     uz = sorted(set(uz) | {T[-1]} | {x[q] for x in D + [simdi] for q in ("z", "d", "r")})
     j = {"updatedAt": bug.strftime("%Y-%m-%dT%H:%M:%SZ"), "veri": b.get("updated"), "tablo": [[x[0], x[1], x[2]] for x in ESKI], "dus": D,
-         "simdi": simdi, "eski": eski, "eskiDeneme": den, "uzun": [[t, round(X[t], 1)] for t in uz], "kat": kat,
+         "simdi": simdi, "eski": eski, "eskiDeneme": den, "son": son3, "uzun": [[t, round(X[t], 1)] for t in uz], "kat": kat,
          "h": ozet(b, (oku("karlilik.json", {}) or {}).get("stocks") or {})}
     json.dump({"endeks": enot, "hisse": kon}, open("plan-kontrol.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump(ham2, open("plan-kat.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
