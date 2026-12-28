@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-28 18:37",
+ "zaman": "2026-12-28 19:44",
  "faktor": {
   "000001.SS:k": "ok",
   "ASML.AS:k": "ok",
@@ -1129,12 +1129,12 @@
    "tur": "tema",
    "faktor": [
     "XLE:a",
-    "XLF:s",
-    "MOO:a"
+    "VGK:a",
+    "IGV:a"
    ],
-   "mae": 1.506,
-   "kor": 0.402,
-   "sd": 1.923,
+   "mae": 1.153,
+   "kor": 0.657,
+   "sd": 1.866,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "SGT": {
@@ -1171,14 +1171,7 @@
    "mae": 0.955,
    "kor": 0.86,
    "sd": 2.281,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "SMH:s": "2026-12-24",
-    "XU100.IS:k": "2026-12-28",
-    "EEM:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "ECA": {
    "tur": "tema",
@@ -1202,14 +1195,19 @@
    "mae": 0.783,
    "kor": 0.913,
    "sd": 2.189,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "SMH:s": "2026-12-24",
-    "XU100.IS:k": "2026-12-28",
-    "XLK:a": "2026-12-28"
-   }
+   "durum": "tahmin yazildi"
+  },
+  "DVT": {
+   "tur": "tema",
+   "faktor": [
+    "^NDX:a",
+    "XU100.IS:k",
+    "GLD:s"
+   ],
+   "mae": 0.379,
+   "kor": 0.931,
+   "sd": 1.366,
+   "durum": "tahmin yazildi"
   },
   "GZG": {
    "tur": "tema",
@@ -1222,25 +1220,6 @@
    "kor": 0.643,
    "sd": 0.662,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "DVT": {
-   "tur": "tema",
-   "faktor": [
-    "^NDX:a",
-    "XU100.IS:k",
-    "GLD:s"
-   ],
-   "mae": 0.397,
-   "kor": 0.927,
-   "sd": 1.364,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^NDX:a": "2026-12-28",
-    "XU100.IS:k": "2026-12-28",
-    "GLD:s": "2026-12-24"
-   }
   },
   "GBG": {
    "tur": "tema",
@@ -1261,9 +1240,9 @@
     "XU100.IS:k",
     "IBB:a"
    ],
-   "mae": 0.252,
-   "kor": 0.955,
-   "sd": 1.399,
+   "mae": 0.249,
+   "kor": 0.956,
+   "sd": 1.398,
    "durum": "tahmin yazildi"
   },
   "BVV": {
@@ -1319,6 +1298,18 @@
    "ek": "Asya/Avrupa",
    "durum": "tahmin yazildi"
   },
+  "SSK": {
+   "tur": "tema",
+   "faktor": [
+    "XLV:a",
+    "ESPO:s",
+    "MOO:s"
+   ],
+   "mae": 0.272,
+   "kor": 0.887,
+   "sd": 0.616,
+   "durum": "tahmin yazildi"
+  },
   "BTE": {
    "tur": "tema",
    "faktor": [
@@ -1330,25 +1321,6 @@
    "kor": 0.518,
    "sd": 0.969,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "SSK": {
-   "tur": "tema",
-   "faktor": [
-    "XLV:a",
-    "ESPO:s",
-    "MOO:s"
-   ],
-   "mae": 0.259,
-   "kor": 0.895,
-   "sd": 0.599,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "XLV:a": "2026-12-28",
-    "ESPO:s": "2026-12-24",
-    "MOO:s": "2026-12-24"
-   }
   },
   "RPM": {
    "tur": "tema",
@@ -1393,8 +1365,8 @@
     "XU100.IS:k",
     "IBB:a"
    ],
-   "mae": 0.345,
-   "kor": 0.962,
+   "mae": 0.343,
+   "kor": 0.963,
    "sd": 1.552,
    "durum": "tahmin yazildi"
   },
@@ -1432,14 +1404,7 @@
    "mae": 0.586,
    "kor": 0.901,
    "sd": 1.74,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^NDX:a": "2026-12-28",
-    "SMH:s": "2026-12-24",
-    "XLI:a": "2026-12-28"
-   }
+   "durum": "tahmin yazildi"
   },
   "YAY": {
    "tur": "tema",
@@ -1451,14 +1416,7 @@
    "mae": 0.871,
    "kor": 0.903,
    "sd": 2.494,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "XLK:a": "2026-12-28",
-    "SMH:s": "2026-12-24",
-    "GLD:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "ARE": {
    "tur": "tema",
@@ -1482,14 +1440,7 @@
    "mae": 0.499,
    "kor": 0.885,
    "sd": 1.232,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^NDX:a": "2026-12-28",
-    "XU100.IS:k": "2026-12-28",
-    "SLV:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "IRT": {
    "tur": "tema",
@@ -1501,14 +1452,7 @@
    "mae": 0.596,
    "kor": 0.915,
    "sd": 1.595,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^NDX:a": "2026-12-28",
-    "XU100.IS:k": "2026-12-28",
-    "GLD:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "GBV": {
    "tur": "tema",
@@ -1532,14 +1476,7 @@
    "mae": 0.565,
    "kor": 0.897,
    "sd": 1.52,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^NDX:a": "2026-12-28",
-    "XU100.IS:k": "2026-12-28",
-    "BLOK:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "AFA": {
    "tur": "tema",
@@ -1587,14 +1524,7 @@
    "mae": 0.254,
    "kor": 0.965,
    "sd": 1.18,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^GSPC:a": "2026-12-28",
-    "ESPO:s": "2026-12-24",
-    "XLI:a": "2026-12-28"
-   }
+   "durum": "tahmin yazildi"
   },
   "HOY": {
    "tur": "tema",
@@ -1630,14 +1560,7 @@
    "mae": 0.342,
    "kor": 0.898,
    "sd": 0.966,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^NDX:a": "2026-12-28",
-    "GLD:a": "2026-12-28",
-    "XLI:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "RTG": {
    "tur": "tema",
@@ -1649,14 +1572,7 @@
    "mae": 0.6,
    "kor": 0.923,
    "sd": 1.94,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "XLK:s": "2026-12-24",
-    "XU100.IS:k": "2026-12-28",
-    "QQQ:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "AFV": {
    "tur": "tema",
@@ -1668,14 +1584,7 @@
    "mae": 0.333,
    "kor": 0.869,
    "sd": 0.881,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "VGK:a": "2026-12-28",
-    "QQQ:s": "2026-12-24",
-    "ESPO:a": "2026-12-28"
-   }
+   "durum": "tahmin yazildi"
   },
   "MTV": {
    "tur": "tema",
@@ -1696,9 +1605,9 @@
     "XU100.IS:k",
     "BLOK:a"
    ],
-   "mae": 0.36,
-   "kor": 0.941,
-   "sd": 1.337,
+   "mae": 0.344,
+   "kor": 0.95,
+   "sd": 1.338,
    "durum": "tahmin yazildi"
   },
   "GMD": {
@@ -1733,8 +1642,8 @@
     "IGV:s"
    ],
    "mae": 0.491,
-   "kor": 0.573,
-   "sd": 0.606,
+   "kor": 0.58,
+   "sd": 0.614,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "ZTG": {
@@ -1744,9 +1653,9 @@
     "XU100.IS:k",
     "XLE:s"
    ],
-   "mae": 0.322,
-   "kor": 0.675,
-   "sd": 0.504,
+   "mae": 0.317,
+   "kor": 0.679,
+   "sd": 0.506,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "NTI": {
@@ -1780,8 +1689,8 @@
     "XU100.IS:k",
     "GLD:a"
    ],
-   "mae": 0.596,
-   "kor": 0.791,
+   "mae": 0.587,
+   "kor": 0.796,
    "sd": 0.959,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
@@ -1819,14 +1728,7 @@
    "mae": 0.478,
    "kor": 0.929,
    "sd": 1.6,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^GSPC:s": "2026-12-24",
-    "XU100.IS:k": "2026-12-28",
-    "BLOK:a": "2026-12-28"
-   }
+   "durum": "tahmin yazildi"
   },
   "VCY": {
    "tur": "tema",
@@ -1859,17 +1761,10 @@
     "XU100.IS:k",
     "IGV:s"
    ],
-   "mae": 0.494,
-   "kor": 0.876,
-   "sd": 1.237,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^NDX:a": "2026-12-28",
-    "XU100.IS:k": "2026-12-28",
-    "IGV:s": "2026-12-24"
-   }
+   "mae": 0.482,
+   "kor": 0.882,
+   "sd": 1.236,
+   "durum": "tahmin yazildi"
   },
   "TMZ": {
    "tur": "tema",
@@ -1893,14 +1788,7 @@
    "mae": 0.705,
    "kor": 0.853,
    "sd": 1.563,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^NDX:a": "2026-12-28",
-    "ICLN:s": "2026-12-24",
-    "SLV:a": "2026-12-28"
-   }
+   "durum": "tahmin yazildi"
   },
   "TAR": {
    "tur": "tema",
@@ -1936,14 +1824,7 @@
    "mae": 0.432,
    "kor": 0.87,
    "sd": 0.956,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "XLI:a": "2026-12-28",
-    "VGK:s": "2026-12-24",
-    "ICLN:a": "2026-12-28"
-   }
+   "durum": "tahmin yazildi"
   },
   "MTS": {
    "tur": "tema",
@@ -1952,9 +1833,9 @@
     "VGK:s",
     "MOO:a"
    ],
-   "mae": 0.363,
-   "kor": 0.753,
-   "sd": 0.693,
+   "mae": 0.345,
+   "kor": 0.784,
+   "sd": 0.696,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "GZH": {
@@ -1988,7 +1869,7 @@
     "XU100.IS:k",
     "URA:a"
    ],
-   "mae": 0.564,
+   "mae": 0.565,
    "kor": 0.811,
    "sd": 1.101,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
@@ -2012,8 +1893,8 @@
     "XLI:s",
     "IBB:a"
    ],
-   "mae": 0.55,
-   "kor": 0.778,
+   "mae": 0.548,
+   "kor": 0.78,
    "sd": 1.121,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
@@ -2027,14 +1908,7 @@
    "mae": 0.686,
    "kor": 0.935,
    "sd": 2.205,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "^NDX:a": "2026-12-28",
-    "SMH:s": "2026-12-24",
-    "XLV:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "FLY": {
    "tur": "tema",
@@ -2070,14 +1944,7 @@
    "mae": 0.569,
    "kor": 0.927,
    "sd": 1.831,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "XLK:a": "2026-12-28",
-    "XU100.IS:k": "2026-12-28",
-    "GLD:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "EVM": {
    "tur": "tema",
@@ -2086,9 +1953,9 @@
     "XLE:a",
     "XU100.IS:k"
    ],
-   "mae": 0.413,
-   "kor": 0.889,
-   "sd": 1.056,
+   "mae": 0.399,
+   "kor": 0.895,
+   "sd": 1.06,
    "durum": "tahmin yazildi"
   },
   "YTD": {
@@ -2101,14 +1968,7 @@
    "mae": 1.05,
    "kor": 0.886,
    "sd": 2.237,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "SMH:a": "2026-12-28",
-    "IBB:a": "2026-12-28",
-    "GLD:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "MTD": {
    "tur": "tema",
@@ -2136,7 +1996,7 @@
    "bek": "2026-12-28",
    "N": "2026-12-29",
    "vN": {
-    "XLI:s": "2026-12-24",
+    "XLI:s": "2026-12-28",
     "XU100.IS:k": "2026-12-28",
     "TRY=X:k": "2026-12-24"
    }
@@ -2151,14 +2011,7 @@
    "mae": 0.699,
    "kor": 0.947,
    "sd": 2.117,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-28",
-   "N": "2026-12-29",
-   "vN": {
-    "XLK:a": "2026-12-28",
-    "XU100.IS:k": "2026-12-28",
-    "SMH:s": "2026-12-24"
-   }
+   "durum": "tahmin yazildi"
   },
   "DRT": {
    "tur": "tema",
@@ -2167,9 +2020,9 @@
     "XU100.IS:k",
     "ESPO:a"
    ],
-   "mae": 0.327,
-   "kor": 0.946,
-   "sd": 1.321,
+   "mae": 0.309,
+   "kor": 0.952,
+   "sd": 1.326,
    "durum": "tahmin yazildi"
   },
   "RFM": {
@@ -2179,7 +2032,7 @@
     "XLE:a",
     "GLD:a"
    ],
-   "mae": 0.494,
+   "mae": 0.493,
    "kor": 0.81,
    "sd": 0.963,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
@@ -2222,7 +2075,7 @@
   }
  },
  "son_tarih": {
-  "000001.SS:k": "2026-12-28",
+  "000001.SS:k": "2026-12-25",
   "ASML.AS:k": "2026-12-24",
   "BLOK:k": "2026-12-24",
   "BLOK:a": "2026-12-28",
@@ -2276,37 +2129,37 @@
   "^GDAXI:k": "2026-12-23",
   "^GSPC:k": "2026-12-24",
   "^GSPC:a": "2026-12-28",
-  "^HSI:k": "2026-12-28",
+  "^HSI:k": "2026-12-24",
   "^KS11:k": "2026-12-24",
   "^N225:k": "2026-12-25",
   "^NDX:k": "2026-12-24",
   "^NDX:a": "2026-12-28",
   "^STOXX50E:k": "2026-12-23",
-  "^TWII:k": "2026-12-28",
-  "^NDX:s": "2026-12-24",
-  "^GSPC:s": "2026-12-24",
-  "QQQ:s": "2026-12-24",
-  "XLK:s": "2026-12-24",
-  "SMH:s": "2026-12-24",
-  "SOXX:s": "2026-12-24",
-  "XLV:s": "2026-12-24",
-  "IBB:s": "2026-12-24",
-  "CIBR:s": "2026-12-24",
-  "GLD:s": "2026-12-24",
-  "SLV:s": "2026-12-24",
-  "MOO:s": "2026-12-24",
-  "BOTZ:s": "2026-12-24",
-  "IGV:s": "2026-12-24",
-  "VGK:s": "2026-12-24",
-  "EEM:s": "2026-12-24",
-  "BLOK:s": "2026-12-24",
-  "ESPO:s": "2026-12-24",
-  "XLF:s": "2026-12-24",
-  "XLE:s": "2026-12-24",
-  "XLI:s": "2026-12-24",
-  "ITA:s": "2026-12-24",
-  "ICLN:s": "2026-12-24",
-  "URA:s": "2026-12-24",
+  "^TWII:k": "2026-12-24",
+  "^NDX:s": "2026-12-28",
+  "^GSPC:s": "2026-12-28",
+  "QQQ:s": "2026-12-28",
+  "XLK:s": "2026-12-28",
+  "SMH:s": "2026-12-28",
+  "SOXX:s": "2026-12-28",
+  "XLV:s": "2026-12-28",
+  "IBB:s": "2026-12-28",
+  "CIBR:s": "2026-12-28",
+  "GLD:s": "2026-12-28",
+  "SLV:s": "2026-12-28",
+  "MOO:s": "2026-12-28",
+  "BOTZ:s": "2026-12-28",
+  "IGV:s": "2026-12-28",
+  "VGK:s": "2026-12-28",
+  "EEM:s": "2026-12-28",
+  "BLOK:s": "2026-12-28",
+  "ESPO:s": "2026-12-28",
+  "XLF:s": "2026-12-28",
+  "XLE:s": "2026-12-28",
+  "XLI:s": "2026-12-28",
+  "ITA:s": "2026-12-28",
+  "ICLN:s": "2026-12-28",
+  "URA:s": "2026-12-28",
   "^STOXX50E:e": "2026-12-28",
   "^GDAXI:e": "2026-12-28",
   "^FTSE:e": "2026-12-23",
@@ -2314,7 +2167,7 @@
   "ASML.AS:e": "2026-12-28"
  },
  "bar_son": {
-  "000001.SS/1d": "2026-12-28",
+  "000001.SS/1d": "2026-12-25",
   "ASML.AS/1d": "2026-12-28",
   "BLOK/1d": "2026-12-28",
   "BOTZ/1d": "2026-12-28",
@@ -2345,12 +2198,12 @@
   "^FTSE/1d": "2026-12-24",
   "^GDAXI/1d": "2026-12-28",
   "^GSPC/1d": "2026-12-28",
-  "^HSI/1d": "2026-12-28",
+  "^HSI/1d": "2026-12-24",
   "^KS11/1d": "2026-12-24",
   "^N225/1d": "2026-12-25",
   "^NDX/1d": "2026-12-28",
   "^STOXX50E/1d": "2026-12-28",
-  "^TWII/1d": "2026-12-28",
+  "^TWII/1d": "2026-12-24",
   "^NDX/1h": "2026-12-28",
   "^GSPC/1h": "2026-12-28",
   "QQQ/1h": "2026-12-28",
