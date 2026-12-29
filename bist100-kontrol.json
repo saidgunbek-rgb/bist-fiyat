@@ -6,22 +6,28 @@
    "bollinger_bands",
    "component_symbols",
    "components",
+   "dema",
    "ema",
    "heikin_ashi",
+   "hhv",
    "history",
    "history_with_indicators",
    "info",
+   "llv",
    "macd",
+   "mom",
    "obv",
+   "roc",
    "rsi",
-   "scan",
    "sma",
    "stochastic",
+   "supertrend",
    "symbol",
-   "ta_signals",
-   "ta_signals_all_timeframes",
    "technicals",
-   "vwap"
+   "tema",
+   "tilson_t3",
+   "vwap",
+   "wma"
   ],
   "borsapy": [
    "AEFES",
@@ -401,17 +407,16 @@
  "hisseler": {
   "AEFES": {
    "ozet": {
-    "iki_kaynak": 1249,
+    "iki_kaynak": 1247,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 2,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 15
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 17
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -467,17 +472,16 @@
   },
   "AGHOL": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 19
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -565,16 +569,16 @@
   },
   "AHGAZ": {
    "ozet": {
-    "iki_kaynak": 999,
+    "iki_kaynak": 998,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": 0,
+    "islem_yok": 3,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 2
+    "onceki_dogrulanmis": 3
    },
    "kaynak_gun": {
-    "yahoo": 1002,
-    "borsapy": 1004
+    "yahoo": 1001,
+    "borsapy": 1002
    },
    "hatalar": [],
    "alinmayan": [
@@ -598,17 +602,16 @@
   },
   "AKBNK": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -696,28 +699,19 @@
   },
   "AKCNS": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 19
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 21.02,
-      "borsapy": 20.84
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
     {
      "tarih": "2022-11-09",
      "kapanislar": {
@@ -794,15 +788,15 @@
   },
   "AKFYE": {
    "ozet": {
-    "iki_kaynak": 947,
+    "iki_kaynak": 946,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
+    "islem_yok": 1,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 2
+    "onceki_dogrulanmis": 3
    },
    "kaynak_gun": {
-    "yahoo": 949,
+    "yahoo": 948,
     "borsapy": 949
    },
    "hatalar": [],
@@ -827,17 +821,16 @@
   },
   "AKSA": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 22
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -933,16 +926,16 @@
   },
   "AKSEN": {
    "ozet": {
-    "iki_kaynak": 1243,
+    "iki_kaynak": 1241,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 22
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -1038,16 +1031,16 @@
   },
   "ALARK": {
    "ozet": {
-    "iki_kaynak": 1243,
+    "iki_kaynak": 1241,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 22
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -1143,17 +1136,16 @@
   },
   "ALBRK": {
    "ozet": {
-    "iki_kaynak": 1248,
+    "iki_kaynak": 1246,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 2,
-    "hacim_duzeltilen": 3,
-    "onceki_dogrulanmis": 15
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 17
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -1209,15 +1201,15 @@
   },
   "ALTNY": {
    "ozet": {
-    "iki_kaynak": 655,
+    "iki_kaynak": 654,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
+    "islem_yok": 1,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 2
+    "onceki_dogrulanmis": 3
    },
    "kaynak_gun": {
-    "yahoo": 657,
+    "yahoo": 656,
     "borsapy": 657
    },
    "hatalar": [],
@@ -1242,16 +1234,16 @@
   },
   "ANHYT": {
    "ozet": {
-    "iki_kaynak": 1247,
+    "iki_kaynak": 1245,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 16
+    "onceki_dogrulanmis": 18
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -1315,17 +1307,16 @@
   },
   "ANSGR": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -1365,7 +1356,7 @@
      "tarih": "2022-12-16",
      "kapanislar": {
       "yahoo": 4.24,
-      "borsapy": 4.32
+      "borsapy": 4.33
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -1405,16 +1396,16 @@
   },
   "ARCLK": {
    "ozet": {
-    "iki_kaynak": 1248,
+    "iki_kaynak": 1246,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 15
+    "onceki_dogrulanmis": 17
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -1470,16 +1461,16 @@
   },
   "ASELS": {
    "ozet": {
-    "iki_kaynak": 1243,
+    "iki_kaynak": 1241,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 22
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -1535,7 +1526,7 @@
      "tarih": "2022-12-12",
      "kapanislar": {
       "yahoo": 29.15,
-      "borsapy": 29.42
+      "borsapy": 29.43
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -1575,15 +1566,15 @@
   },
   "ASTOR": {
    "ozet": {
-    "iki_kaynak": 983,
+    "iki_kaynak": 982,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": 0,
+    "islem_yok": 3,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 1
+    "onceki_dogrulanmis": 2
    },
    "kaynak_gun": {
-    "yahoo": 985,
+    "yahoo": 984,
     "borsapy": 985
    },
    "hatalar": [],
@@ -1603,24 +1594,17 @@
     "iki_kaynak": 1075,
     "cozulen": 0,
     "islem_yok": 2,
-    "atlanan": 73,
+    "atlanan": 72,
     "hl_farkli": 0,
     "onceki_dogrulanmis": 106
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254,
+    "isyatirim": 21
    },
    "hatalar": [],
    "alinmayan": [
-    {
-     "tarih": "2021-12-24",
-     "kapanislar": {
-      "yahoo": 11.62,
-      "borsapy": 20.88
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
     {
      "tarih": "2021-12-27",
      "kapanislar": {
@@ -1852,22 +1836,29 @@
       "borsapy": 23.8
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-02-04",
+     "kapanislar": {
+      "yahoo": 13.36,
+      "borsapy": 24.0
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
   },
   "BERA": {
    "ozet": {
-    "iki_kaynak": 1247,
+    "iki_kaynak": 1245,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 16
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 18
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -1931,17 +1922,16 @@
   },
   "BIMAS": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 19
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -2016,30 +2006,21 @@
       "borsapy": 271.0
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 245.25,
-      "borsapy": 243.38
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
   },
   "BINHO": {
    "ozet": {
-    "iki_kaynak": 690,
+    "iki_kaynak": 689,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
+    "islem_yok": 1,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 2
+    "onceki_dogrulanmis": 3
    },
    "kaynak_gun": {
-    "yahoo": 692,
-    "borsapy": 779
+    "yahoo": 691,
+    "borsapy": 692
    },
    "hatalar": [],
    "alinmayan": [
@@ -2055,7 +2036,7 @@
      "tarih": "2024-09-06",
      "kapanislar": {
       "yahoo": 14.54,
-      "borsapy": 14.43
+      "borsapy": 14.44
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
@@ -2063,17 +2044,16 @@
   },
   "BRSAN": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -2153,16 +2133,16 @@
   },
   "BRYAT": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -2242,17 +2222,16 @@
   },
   "BTCIM": {
    "ozet": {
-    "iki_kaynak": 1251,
+    "iki_kaynak": 1249,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 2,
-    "hacim_duzeltilen": 4,
-    "onceki_dogrulanmis": 13
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 15
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -2292,28 +2271,19 @@
   },
   "CANTE": {
    "ozet": {
-    "iki_kaynak": 232,
+    "iki_kaynak": 231,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 14,
-    "onceki_dogrulanmis": 1032
+    "onceki_dogrulanmis": 1033
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
-    {
-     "tarih": "2021-12-24",
-     "kapanislar": {
-      "yahoo": 0.6,
-      "borsapy": 0.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
     {
      "tarih": "2021-12-27",
      "kapanislar": {
@@ -2545,32 +2515,32 @@
       "borsapy": 0.81
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-02-04",
+     "kapanislar": {
+      "yahoo": 0.96,
+      "borsapy": 0.81
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
   },
   "CCOLA": {
    "ozet": {
-    "iki_kaynak": 604,
+    "iki_kaynak": 603,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": 350,
+    "islem_yok": 2,
+    "atlanan": 348,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 301
+    "onceki_dogrulanmis": 302
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
-    {
-     "tarih": "2021-12-24",
-     "kapanislar": {
-      "yahoo": 89.6,
-      "borsapy": 8.15
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
     {
      "tarih": "2021-12-27",
      "kapanislar": {
@@ -2802,21 +2772,29 @@
       "borsapy": 10.05
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-02-04",
+     "kapanislar": {
+      "yahoo": 110.0,
+      "borsapy": 10.0
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
   },
   "CIMSA": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 17
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -2888,17 +2866,17 @@
   },
   "CVKMD": {
    "ozet": {
-    "iki_kaynak": 149,
+    "iki_kaynak": 147,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
+    "islem_yok": 1,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 780
+    "onceki_dogrulanmis": 782
    },
    "kaynak_gun": {
-    "yahoo": 929,
+    "yahoo": 928,
     "borsapy": 929,
-    "isyatirim": 64
+    "isyatirim": 63
    },
    "hatalar": [],
    "alinmayan": [
@@ -3146,17 +3124,16 @@
   },
   "CWENE": {
    "ozet": {
-    "iki_kaynak": 910,
+    "iki_kaynak": 909,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 2
+    "islem_yok": 1,
+    "atlanan": -1,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 3
    },
    "kaynak_gun": {
-    "yahoo": 912,
-    "borsapy": 915
+    "yahoo": 911,
+    "borsapy": 912
    },
    "hatalar": [],
    "alinmayan": [
@@ -3182,14 +3159,14 @@
    "ozet": {
     "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
     "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -3206,22 +3183,6 @@
      "kapanislar": {
       "yahoo": 82.1,
       "borsapy": 80.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 123.6,
-      "borsapy": 125.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 139.5,
-      "borsapy": 138.1
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -3277,16 +3238,16 @@
   },
   "DOHOL": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 17
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -3358,17 +3319,16 @@
   },
   "ECILC": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 18
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -3435,30 +3395,21 @@
       "borsapy": 29.54
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 47.88,
-      "borsapy": 48.12
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
   },
   "ECZYT": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -3546,17 +3497,16 @@
   },
   "EGEEN": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 3,
-    "onceki_dogrulanmis": 17
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -3628,17 +3578,16 @@
   },
   "EGGUB": {
    "ozet": {
-    "iki_kaynak": 1247,
+    "iki_kaynak": 1245,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 16
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 18
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -3702,17 +3651,16 @@
   },
   "EKGYO": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 8,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -3800,15 +3748,15 @@
   },
   "ENERY": {
    "ozet": {
-    "iki_kaynak": 840,
+    "iki_kaynak": 839,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 1
+    "islem_yok": 1,
+    "atlanan": -1,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 2
    },
    "kaynak_gun": {
-    "yahoo": 841,
+    "yahoo": 840,
     "borsapy": 841
    },
    "hatalar": [],
@@ -3825,16 +3773,16 @@
   },
   "ENJSA": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 17
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -3906,16 +3854,16 @@
   },
   "ENKAI": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 17
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -3987,15 +3935,15 @@
   },
   "ENTRA": {
    "ozet": {
-    "iki_kaynak": 149,
+    "iki_kaynak": 148,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
+    "islem_yok": 1,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 533
+    "onceki_dogrulanmis": 534
    },
    "kaynak_gun": {
-    "yahoo": 682,
+    "yahoo": 681,
     "borsapy": 682
    },
    "hatalar": [],
@@ -4244,17 +4192,16 @@
   },
   "EREGL": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -4334,15 +4281,15 @@
   },
   "EUREN": {
    "ozet": {
-    "iki_kaynak": 520,
+    "iki_kaynak": 519,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": 0,
+    "islem_yok": 2,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 621
+    "onceki_dogrulanmis": 622
    },
    "kaynak_gun": {
-    "yahoo": 1142,
+    "yahoo": 1141,
     "borsapy": 1141
    },
    "hatalar": [],
@@ -4591,32 +4538,24 @@
   },
   "FENER": {
    "ozet": {
-    "iki_kaynak": 251,
+    "iki_kaynak": 250,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": 744,
+    "islem_yok": 3,
+    "atlanan": 742,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 259
+    "onceki_dogrulanmis": 260
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
     {
-     "tarih": "2021-12-24",
-     "kapanislar": {
-      "yahoo": 28.58,
-      "borsapy": 0.99
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
      "tarih": "2021-12-27",
      "kapanislar": {
       "yahoo": 28.08,
-      "borsapy": 0.97
+      "borsapy": 0.91
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4624,7 +4563,7 @@
      "tarih": "2021-12-28",
      "kapanislar": {
       "yahoo": 27.5,
-      "borsapy": 0.95
+      "borsapy": 0.89
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4632,7 +4571,7 @@
      "tarih": "2021-12-29",
      "kapanislar": {
       "yahoo": 28.0,
-      "borsapy": 0.97
+      "borsapy": 0.9
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4640,7 +4579,7 @@
      "tarih": "2021-12-30",
      "kapanislar": {
       "yahoo": 27.82,
-      "borsapy": 0.96
+      "borsapy": 0.9
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4648,7 +4587,7 @@
      "tarih": "2021-12-31",
      "kapanislar": {
       "yahoo": 28.16,
-      "borsapy": 0.97
+      "borsapy": 0.91
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4656,7 +4595,7 @@
      "tarih": "2022-01-03",
      "kapanislar": {
       "yahoo": 29.12,
-      "borsapy": 1.01
+      "borsapy": 0.94
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4664,7 +4603,7 @@
      "tarih": "2022-01-04",
      "kapanislar": {
       "yahoo": 29.2,
-      "borsapy": 1.01
+      "borsapy": 0.94
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4672,7 +4611,7 @@
      "tarih": "2022-01-05",
      "kapanislar": {
       "yahoo": 29.12,
-      "borsapy": 1.01
+      "borsapy": 0.94
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4680,7 +4619,7 @@
      "tarih": "2022-01-06",
      "kapanislar": {
       "yahoo": 30.32,
-      "borsapy": 1.05
+      "borsapy": 0.98
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4688,7 +4627,7 @@
      "tarih": "2022-01-07",
      "kapanislar": {
       "yahoo": 30.0,
-      "borsapy": 1.04
+      "borsapy": 0.97
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4696,7 +4635,7 @@
      "tarih": "2022-01-10",
      "kapanislar": {
       "yahoo": 30.9,
-      "borsapy": 1.07
+      "borsapy": 1.0
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4704,7 +4643,7 @@
      "tarih": "2022-01-11",
      "kapanislar": {
       "yahoo": 29.12,
-      "borsapy": 1.01
+      "borsapy": 0.94
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4712,7 +4651,7 @@
      "tarih": "2022-01-12",
      "kapanislar": {
       "yahoo": 28.82,
-      "borsapy": 1.0
+      "borsapy": 0.93
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4720,7 +4659,7 @@
      "tarih": "2022-01-13",
      "kapanislar": {
       "yahoo": 28.8,
-      "borsapy": 1.0
+      "borsapy": 0.93
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4728,7 +4667,7 @@
      "tarih": "2022-01-14",
      "kapanislar": {
       "yahoo": 29.02,
-      "borsapy": 1.0
+      "borsapy": 0.94
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4736,7 +4675,7 @@
      "tarih": "2022-01-17",
      "kapanislar": {
       "yahoo": 28.64,
-      "borsapy": 0.99
+      "borsapy": 0.92
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4744,7 +4683,7 @@
      "tarih": "2022-01-18",
      "kapanislar": {
       "yahoo": 27.76,
-      "borsapy": 0.96
+      "borsapy": 0.9
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4752,7 +4691,7 @@
      "tarih": "2022-01-19",
      "kapanislar": {
       "yahoo": 28.28,
-      "borsapy": 0.98
+      "borsapy": 0.91
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4760,7 +4699,7 @@
      "tarih": "2022-01-20",
      "kapanislar": {
       "yahoo": 28.0,
-      "borsapy": 0.97
+      "borsapy": 0.9
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4768,7 +4707,7 @@
      "tarih": "2022-01-21",
      "kapanislar": {
       "yahoo": 27.78,
-      "borsapy": 0.96
+      "borsapy": 0.9
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4776,7 +4715,7 @@
      "tarih": "2022-01-24",
      "kapanislar": {
       "yahoo": 26.04,
-      "borsapy": 0.9
+      "borsapy": 0.84
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4784,7 +4723,7 @@
      "tarih": "2022-01-25",
      "kapanislar": {
       "yahoo": 26.1,
-      "borsapy": 0.9
+      "borsapy": 0.84
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4792,7 +4731,7 @@
      "tarih": "2022-01-26",
      "kapanislar": {
       "yahoo": 25.92,
-      "borsapy": 0.9
+      "borsapy": 0.84
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4800,7 +4739,7 @@
      "tarih": "2022-01-27",
      "kapanislar": {
       "yahoo": 25.92,
-      "borsapy": 0.9
+      "borsapy": 0.84
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4808,7 +4747,7 @@
      "tarih": "2022-01-28",
      "kapanislar": {
       "yahoo": 26.8,
-      "borsapy": 0.93
+      "borsapy": 0.86
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4816,7 +4755,7 @@
      "tarih": "2022-01-31",
      "kapanislar": {
       "yahoo": 26.82,
-      "borsapy": 0.93
+      "borsapy": 0.87
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4824,7 +4763,7 @@
      "tarih": "2022-02-01",
      "kapanislar": {
       "yahoo": 26.82,
-      "borsapy": 0.93
+      "borsapy": 0.87
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4832,7 +4771,7 @@
      "tarih": "2022-02-02",
      "kapanislar": {
       "yahoo": 27.48,
-      "borsapy": 0.95
+      "borsapy": 0.89
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -4840,7 +4779,15 @@
      "tarih": "2022-02-03",
      "kapanislar": {
       "yahoo": 27.4,
-      "borsapy": 0.95
+      "borsapy": 0.88
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-02-04",
+     "kapanislar": {
+      "yahoo": 26.78,
+      "borsapy": 0.86
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
@@ -4848,16 +4795,16 @@
   },
   "FROTO": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -4945,17 +4892,16 @@
   },
   "GARAN": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -5035,15 +4981,15 @@
   },
   "GLRMK": {
    "ozet": {
-    "iki_kaynak": 487,
+    "iki_kaynak": 486,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
+    "islem_yok": 1,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 1
+    "onceki_dogrulanmis": 2
    },
    "kaynak_gun": {
-    "yahoo": 488,
+    "yahoo": 487,
     "borsapy": 488
    },
    "hatalar": [],
@@ -5060,17 +5006,16 @@
   },
   "GLYHO": {
    "ozet": {
-    "iki_kaynak": 1249,
+    "iki_kaynak": 1247,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 3,
-    "onceki_dogrulanmis": 15
+    "onceki_dogrulanmis": 17
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -5126,15 +5071,15 @@
   },
   "GRSEL": {
    "ozet": {
-    "iki_kaynak": 1192,
+    "iki_kaynak": 1191,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": 0,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 10
+    "islem_yok": 2,
+    "atlanan": -1,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 11
    },
    "kaynak_gun": {
-    "yahoo": 1203,
+    "yahoo": 1202,
     "borsapy": 1202
    },
    "hatalar": [],
@@ -5223,16 +5168,16 @@
   },
   "GUBRF": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 17
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -5304,16 +5249,17 @@
   },
   "GWIND": {
    "ozet": {
-    "iki_kaynak": 1243,
+    "iki_kaynak": 1242,
     "cozulen": 0,
     "islem_yok": 3,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 19
+    "atlanan": -10,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1254,
-    "borsapy": 1255
+    "yahoo": 1252,
+    "borsapy": 1254,
+    "isyatirim": 21
    },
    "hatalar": [],
    "alinmayan": [
@@ -5401,16 +5347,16 @@
   },
   "HALKB": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 17
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -5482,28 +5428,19 @@
   },
   "HEKTS": {
    "ozet": {
-    "iki_kaynak": 579,
+    "iki_kaynak": 578,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 7,
-    "onceki_dogrulanmis": 684
+    "onceki_dogrulanmis": 685
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
-    {
-     "tarih": "2021-12-24",
-     "kapanislar": {
-      "yahoo": 3.98,
-      "borsapy": 1.75
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
     {
      "tarih": "2021-12-27",
      "kapanislar": {
@@ -5556,7 +5493,7 @@
      "tarih": "2022-01-04",
      "kapanislar": {
       "yahoo": 4.6,
-      "borsapy": 2.03
+      "borsapy": 2.02
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -5735,22 +5672,29 @@
       "borsapy": 1.76
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-02-04",
+     "kapanislar": {
+      "yahoo": 3.93,
+      "borsapy": 1.73
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
   },
   "ISCTR": {
    "ozet": {
-    "iki_kaynak": 1247,
+    "iki_kaynak": 1245,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 2,
-    "hacim_duzeltilen": 17,
-    "onceki_dogrulanmis": 16
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 1,
+    "onceki_dogrulanmis": 18
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -5814,17 +5758,16 @@
   },
   "ISDMR": {
    "ozet": {
-    "iki_kaynak": 1240,
+    "iki_kaynak": 1238,
     "cozulen": 0,
-    "islem_yok": 7,
-    "atlanan": -9,
+    "islem_yok": 8,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1250
+    "yahoo": 1253,
+    "borsapy": 1249
    },
    "hatalar": [],
    "alinmayan": [
@@ -5904,16 +5847,16 @@
   },
   "ISMEN": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -6001,17 +5944,16 @@
   },
   "KARSN": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 18
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -6091,27 +6033,19 @@
   },
   "KATMR": {
    "ozet": {
-    "iki_kaynak": 428,
+    "iki_kaynak": 427,
     "cozulen": 0,
-    "islem_yok": 3,
-    "atlanan": -9,
+    "islem_yok": 4,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 834
+    "onceki_dogrulanmis": 835
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1254
+    "yahoo": 1253,
+    "borsapy": 1253
    },
    "hatalar": [],
    "alinmayan": [
-    {
-     "tarih": "2021-12-24",
-     "kapanislar": {
-      "yahoo": 1.21,
-      "borsapy": 0.89
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
     {
      "tarih": "2021-12-27",
      "kapanislar": {
@@ -6343,20 +6277,28 @@
       "borsapy": 0.8
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-02-04",
+     "kapanislar": {
+      "yahoo": 1.12,
+      "borsapy": 0.82
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
   },
   "KCAER": {
    "ozet": {
-    "iki_kaynak": 522,
+    "iki_kaynak": 521,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": 225,
+    "islem_yok": 2,
+    "atlanan": 224,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 378
+    "onceki_dogrulanmis": 379
    },
    "kaynak_gun": {
-    "yahoo": 1126,
+    "yahoo": 1125,
     "borsapy": 1125
    },
    "hatalar": [],
@@ -6605,16 +6547,16 @@
   },
   "KCHOL": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 17
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -6686,17 +6628,16 @@
   },
   "KORDS": {
    "ozet": {
-    "iki_kaynak": 1250,
+    "iki_kaynak": 1248,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 3,
-    "hacim_duzeltilen": 3,
-    "onceki_dogrulanmis": 14
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 16
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -6744,16 +6685,16 @@
   },
   "KRDMD": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -6762,14 +6703,6 @@
      "kapanislar": {
       "yahoo": 16.43,
       "borsapy": 16.57
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 12.36,
-      "borsapy": 12.75
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -6833,15 +6766,15 @@
   },
   "LMKDC": {
    "ozet": {
-    "iki_kaynak": 709,
+    "iki_kaynak": 708,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": 0,
+    "islem_yok": 2,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 2
+    "onceki_dogrulanmis": 3
    },
    "kaynak_gun": {
-    "yahoo": 711,
+    "yahoo": 710,
     "borsapy": 712
    },
    "hatalar": [],
@@ -6866,17 +6799,16 @@
   },
   "MAVI": {
    "ozet": {
-    "iki_kaynak": 1249,
+    "iki_kaynak": 1247,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 2,
-    "onceki_dogrulanmis": 15
+    "onceki_dogrulanmis": 17
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -6932,17 +6864,16 @@
   },
   "MGROS": {
    "ozet": {
-    "iki_kaynak": 1248,
+    "iki_kaynak": 1246,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 2,
-    "hacim_duzeltilen": 2,
-    "onceki_dogrulanmis": 15
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 1,
+    "onceki_dogrulanmis": 17
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -6998,17 +6929,16 @@
   },
   "MPARK": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 17
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -7080,15 +7010,15 @@
   },
   "OBAMS": {
    "ozet": {
-    "iki_kaynak": 703,
+    "iki_kaynak": 702,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": 0,
+    "islem_yok": 2,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 2
+    "onceki_dogrulanmis": 3
    },
    "kaynak_gun": {
-    "yahoo": 706,
+    "yahoo": 705,
     "borsapy": 705
    },
    "hatalar": [],
@@ -7113,16 +7043,16 @@
   },
   "ODAS": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -7210,16 +7140,16 @@
   },
   "OTKAR": {
    "ozet": {
-    "iki_kaynak": 1241,
+    "iki_kaynak": 1239,
     "cozulen": 0,
-    "islem_yok": 4,
-    "atlanan": -9,
+    "islem_yok": 5,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 22
    },
    "kaynak_gun": {
-    "yahoo": 1253,
-    "borsapy": 1255
+    "yahoo": 1251,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -7315,17 +7245,16 @@
   },
   "OYAKC": {
    "ozet": {
-    "iki_kaynak": 1250,
+    "iki_kaynak": 1248,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 14
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 16
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -7373,15 +7302,15 @@
   },
   "PAHOL": {
    "ozet": {
-    "iki_kaynak": 277,
+    "iki_kaynak": 276,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
+    "islem_yok": 1,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 20
+    "onceki_dogrulanmis": 1
    },
    "kaynak_gun": {
-    "yahoo": 277,
+    "yahoo": 276,
     "borsapy": 277
    },
    "hatalar": [],
@@ -7389,16 +7318,16 @@
   },
   "PETKM": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 19
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -7486,17 +7415,16 @@
   },
   "PGSUS": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 19
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -7584,32 +7512,32 @@
   },
   "RGYAS": {
    "ozet": {
-    "iki_kaynak": 667,
+    "iki_kaynak": 666,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
+    "islem_yok": 1,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1
+    "onceki_dogrulanmis": 1
    },
    "kaynak_gun": {
-    "yahoo": 667,
-    "borsapy": 670
+    "yahoo": 666,
+    "borsapy": 667
    },
    "hatalar": [],
    "alinmayan": []
   },
   "RYSAS": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -7689,16 +7617,16 @@
   },
   "SAHOL": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 18
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -7778,17 +7706,16 @@
   },
   "SASA": {
    "ozet": {
-    "iki_kaynak": 916,
+    "iki_kaynak": 914,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 15,
-    "hacim_duzeltilen": 134,
-    "onceki_dogrulanmis": 348
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 14,
+    "onceki_dogrulanmis": 350
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8036,16 +7963,16 @@
   },
   "SISE": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 17
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8117,17 +8044,16 @@
   },
   "SNGYO": {
    "ozet": {
-    "iki_kaynak": 1251,
+    "iki_kaynak": 1249,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 2,
-    "onceki_dogrulanmis": 13
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 15
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8167,16 +8093,16 @@
   },
   "SOKM": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8264,15 +8190,15 @@
   },
   "TABGD": {
    "ozet": {
-    "iki_kaynak": 794,
+    "iki_kaynak": 793,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": 0,
+    "islem_yok": 2,
+    "atlanan": -1,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 1
+    "onceki_dogrulanmis": 2
    },
    "kaynak_gun": {
-    "yahoo": 795,
+    "yahoo": 794,
     "borsapy": 796
    },
    "hatalar": [],
@@ -8289,16 +8215,16 @@
   },
   "TAVHL": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 18
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8378,16 +8304,16 @@
   },
   "TCELL": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8475,16 +8401,16 @@
   },
   "TCKRC": {
    "ozet": {
-    "iki_kaynak": 588,
+    "iki_kaynak": 587,
     "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 1
+    "islem_yok": 1,
+    "atlanan": -1,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 2
    },
    "kaynak_gun": {
-    "yahoo": 589,
-    "borsapy": 592
+    "yahoo": 588,
+    "borsapy": 589
    },
    "hatalar": [],
    "alinmayan": [
@@ -8500,17 +8426,16 @@
   },
   "THYAO": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1244,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 2,
-    "onceki_dogrulanmis": 17
+    "islem_yok": 3,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8582,16 +8507,16 @@
   },
   "TKFEN": {
    "ozet": {
-    "iki_kaynak": 1243,
+    "iki_kaynak": 1241,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 21
+    "onceki_dogrulanmis": 23
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8695,17 +8620,16 @@
   },
   "TOASO": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8793,17 +8717,16 @@
   },
   "TRALT": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8883,16 +8806,16 @@
   },
   "TRENJ": {
    "ozet": {
-    "iki_kaynak": 1243,
+    "iki_kaynak": 1241,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 22
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -8988,17 +8911,16 @@
   },
   "TRGYO": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
     "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 2,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 18
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1253
    },
    "hatalar": [],
    "alinmayan": [
@@ -9078,16 +9000,16 @@
   },
   "TRMET": {
    "ozet": {
-    "iki_kaynak": 1243,
+    "iki_kaynak": 1241,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 22
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -9183,17 +9105,16 @@
   },
   "TSKB": {
    "ozet": {
-    "iki_kaynak": 1248,
+    "iki_kaynak": 1246,
     "cozulen": 0,
     "islem_yok": 2,
-    "atlanan": -9,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 2,
-    "onceki_dogrulanmis": 15
+    "onceki_dogrulanmis": 17
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1253
    },
    "hatalar": [],
    "alinmayan": [
@@ -9249,17 +9170,16 @@
   },
   "TTKOM": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
     "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 19
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1253
    },
    "hatalar": [],
    "alinmayan": [
@@ -9347,16 +9267,16 @@
   },
   "TTRAK": {
    "ozet": {
-    "iki_kaynak": 1243,
+    "iki_kaynak": 1241,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 22
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -9452,28 +9372,19 @@
   },
   "TUKAS": {
    "ozet": {
-    "iki_kaynak": 476,
+    "iki_kaynak": 475,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
+    "islem_yok": 2,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 3,
-    "onceki_dogrulanmis": 788
+    "onceki_dogrulanmis": 789
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
-    {
-     "tarih": "2021-12-24",
-     "kapanislar": {
-      "yahoo": 1.36,
-      "borsapy": 0.45
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
     {
      "tarih": "2021-12-27",
      "kapanislar": {
@@ -9705,21 +9616,29 @@
       "borsapy": 0.47
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-02-04",
+     "kapanislar": {
+      "yahoo": 1.41,
+      "borsapy": 0.46
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
   },
   "TUPRS": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -9799,17 +9718,16 @@
   },
   "TURSG": {
    "ozet": {
-    "iki_kaynak": 1252,
+    "iki_kaynak": 1250,
     "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 2,
-    "onceki_dogrulanmis": 12
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 14
    },
    "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
+    "yahoo": 1254,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -9841,16 +9759,16 @@
   },
   "ULKER": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -9,
+    "islem_yok": 3,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1254
    },
    "hatalar": [],
    "alinmayan": [
@@ -9938,16 +9856,16 @@
   },
   "VAKBN": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1243,
     "cozulen": 0,
     "islem_yok": 2,
-    "atlanan": -9,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1253
    },
    "hatalar": [],
    "alinmayan": [
@@ -10027,16 +9945,16 @@
   },
   "VESTL": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1242,
     "cozulen": 0,
     "islem_yok": 2,
-    "atlanan": -9,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1253
    },
    "hatalar": [],
    "alinmayan": [
@@ -10124,17 +10042,16 @@
   },
   "YKBNK": {
    "ozet": {
-    "iki_kaynak": 1243,
+    "iki_kaynak": 1241,
     "cozulen": 0,
     "islem_yok": 2,
-    "atlanan": -9,
+    "atlanan": -11,
     "hl_farkli": 0,
-    "hacim_duzeltilen": 6,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 22
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1253
    },
    "hatalar": [],
    "alinmayan": [
@@ -10230,17 +10147,16 @@
   },
   "ZOREN": {
    "ozet": {
-    "iki_kaynak": 1250,
+    "iki_kaynak": 1248,
     "cozulen": 0,
     "islem_yok": 2,
-    "atlanan": -9,
-    "hl_farkli": 1,
-    "hacim_duzeltilen": 1,
-    "onceki_dogrulanmis": 13
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 15
    },
    "kaynak_gun": {
-    "yahoo": 1255,
-    "borsapy": 1255
+    "yahoo": 1253,
+    "borsapy": 1253
    },
    "hatalar": [],
    "alinmayan": [
@@ -10280,12 +10196,12 @@
   }
  },
  "liste_durumu": "dogrulandi (borsapy, bloomberght, mynet)",
- "updatedAt": "2026-12-28T16:46:36Z",
+ "updatedAt": "2026-12-29T00:38:53Z",
  "yenilenen": 100,
  "kismi": false,
  "hisse_sayisi": 100,
  "korunan": [],
  "eksik": [],
  "yapilmayan": [],
- "sure_sn": 246
+ "sure_sn": 673
 }
