@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-29 18:21",
+ "zaman": "2026-12-29 18:26",
  "faktor": {
   "000001.SS:k": "ok",
   "ASML.AS:k": "ok",
@@ -1202,6 +1202,18 @@
     "CIBR:k": "2026-12-28"
    }
   },
+  "AES": {
+   "tur": "tema",
+   "faktor": [
+    "XLE:a",
+    "VGK:a",
+    "IGV:a"
+   ],
+   "mae": 1.125,
+   "kor": 0.669,
+   "sd": 1.878,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
   "SGT": {
    "tur": "tema",
    "faktor": [
@@ -1501,9 +1513,9 @@
     "XU100.IS:k",
     "MOO:a"
    ],
-   "mae": 0.378,
+   "mae": 0.379,
    "kor": 0.954,
-   "sd": 1.546,
+   "sd": 1.547,
    "durum": "faktor degeri henuz kesinlesmedi",
    "bek": "2026-12-29",
    "N": "2026-12-30",
@@ -2080,25 +2092,6 @@
     "XU100.IS:k": "2026-12-28"
    }
   },
-  "MTS": {
-   "tur": "tema",
-   "faktor": [
-    "ICLN:a",
-    "VGK:a",
-    "XU100.IS:k"
-   ],
-   "mae": 0.279,
-   "kor": 0.861,
-   "sd": 0.656,
-   "durum": "faktor degeri henuz kesinlesmedi",
-   "bek": "2026-12-29",
-   "N": "2026-12-30",
-   "vN": {
-    "ICLN:a": "2026-12-29",
-    "VGK:a": "2026-12-29",
-    "XU100.IS:k": "2026-12-28"
-   }
-  },
   "GZH": {
    "tur": "tema",
    "faktor": [
@@ -2110,6 +2103,25 @@
    "kor": 0.839,
    "sd": 1.237,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "MTS": {
+   "tur": "tema",
+   "faktor": [
+    "ICLN:a",
+    "VGK:a",
+    "XU100.IS:k"
+   ],
+   "mae": 0.263,
+   "kor": 0.874,
+   "sd": 0.664,
+   "durum": "faktor degeri henuz kesinlesmedi",
+   "bek": "2026-12-29",
+   "N": "2026-12-30",
+   "vN": {
+    "ICLN:a": "2026-12-29",
+    "VGK:a": "2026-12-29",
+    "XU100.IS:k": "2026-12-28"
+   }
   },
   "OLD": {
    "tur": "tema",
@@ -2142,9 +2154,9 @@
     "XLI:s",
     "IBB:a"
    ],
-   "mae": 0.548,
+   "mae": 0.543,
    "kor": 0.781,
-   "sd": 1.119,
+   "sd": 1.12,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "PIL": {
@@ -2154,9 +2166,9 @@
     "XU100.IS:k",
     "URA:a"
    ],
-   "mae": 0.544,
+   "mae": 0.55,
    "kor": 0.819,
-   "sd": 1.098,
+   "sd": 1.102,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "AOY": {
@@ -2178,7 +2190,7 @@
     "GLD:s",
     "BLOK:s"
    ],
-   "mae": 1.16,
+   "mae": 1.159,
    "kor": 0.399,
    "sd": 1.042,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
@@ -2345,7 +2357,7 @@
     "MOO:a"
    ],
    "mae": 0.348,
-   "kor": 0.895,
+   "kor": 0.894,
    "sd": 0.965,
    "durum": "faktor degeri henuz kesinlesmedi",
    "bek": "2026-12-29",
