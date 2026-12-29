@@ -31,12 +31,16 @@ jobs:
         run: pip install borsapy 2>&1 | tail -1
       - name: 4 saatlik mumlari al, dogrula
         run: python3 hisse_4s.py
+      - name: BIST 100 ve BIST Banka sabah mumu (14:10 calismasi gecikirse buradan gelir)
+        continue-on-error: true
+        run: |
+          if [ "$(TZ=Europe/Istanbul date +%H)" -ge 14 ] && [ "$(TZ=Europe/Istanbul date +%H)" -lt 17 ]; then python3 bist100_4s.py --gunici; fi
       - name: Kaydet
         if: always()
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
-          for f in hisse-4s.json hisse-4s-kontrol.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in hisse-4s.json hisse-4s-kontrol.json bist100-4s.json bist100-4s-endeks.json bist100-4s-gunici-kontrol.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && exit 0
           git commit -m "Hisse 4 saatlik veri"
           for i in 1 2 3 4 5; do
