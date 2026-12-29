@@ -1,27 +1,26 @@
 {
- "updatedAt": "2026-12-28T17:17:39Z",
- "updated": "2026-12-28",
+ "updatedAt": "2026-12-29T01:47:35Z",
+ "updated": "2026-12-29",
  "bist": {
-  "a1": 0.6,
-  "a3": -12.3,
+  "a1": null,
+  "a3": null,
   "a6": -22.63,
   "y1": -2.22,
-  "y3": 49.31,
-  "y5": 496.78,
+  "y3": null,
+  "y5": null,
   "d1": -0.27,
   "mdd": -29.59,
-  "vol": 25.65,
+  "vol": 26.06,
   "reel_y1": -24.83
  },
  "enf": {
   "y": 30.08,
-  "t": "2026-12-28",
+  "t": "2026-12-29",
   "k": "borsapy:latest"
  },
  "fonlar": [
   {
    "k": "ZBJ",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ZİRAAT PORTFÖY BAŞAK PARA PİYASASI (TL) FONU",
    "kat": "Para Piyasası Fonu Para Piyasası Şemsiye Fonu YAT",
    "banka": "Ziraat Bankası",
@@ -34,12 +33,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 5.878472,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: ZBJ')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 3.28,
-    "gr": 14.07
+    "vol": 0.46,
+    "gr": 100.3
    },
    "g": {
     "a1": 3.13,
@@ -52,28 +50,32 @@
     "ytd": 45.39,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 904,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3"
    ],
-   "puan": 60,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1243,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 59,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "AIS",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY PARA PİYASASI KATILIM FONU",
    "kat": "Katılım Fonu Katılım Şemsiye Fonu YAT",
    "banka": "Akbank",
@@ -86,12 +88,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.122131,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: AIS')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 3.11,
-    "gr": 14.77
+    "vol": 0.3,
+    "gr": 153.1
    },
    "g": {
     "a1": 3.23,
@@ -99,33 +100,39 @@
     "a6": 20.64,
     "y1": 45.93,
     "y3": 220.49,
+    "y5": 412.38,
     "reel_y1": 12.18,
     "w1": 0.72,
     "ytd": 45.23,
     "d1": 0.31
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
+   ],
    "celiski": [],
-   "gun": 904,
+   "gun": 1258,
    "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
-    4,
-    4
+    2,
+    2
    ],
    "puan": 63,
-   "her_yonu": true,
-   "kosul": 5,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "BGP",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY ÜÇÜNCÜ PARA PİYASASI (TL) FONU",
    "kat": "Para Piyasası Fonu Para Piyasası Şemsiye Fonu YAT",
    "banka": "Akbank",
@@ -138,12 +145,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 7.425195,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: BGP')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 3.3,
-    "gr": 13.87
+    "vol": 0.41,
+    "gr": 111.63
    },
    "g": {
     "a1": 3.2,
@@ -151,33 +157,39 @@
     "a6": 20.69,
     "y1": 45.77,
     "y3": 263.46,
+    "y5": 486.78,
     "reel_y1": 12.06,
     "w1": 0.74,
     "ytd": 45.02,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 904,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 67,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 70,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "GPZ",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY ÜÇÜNCÜ PARA PİYASASI FONU",
    "kat": "Para Piyasası Fonu Para Piyasası Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
@@ -190,12 +202,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 2.227884,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: GPZ')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 3.22,
-    "gr": 14.14
+    "vol": 0.45,
+    "gr": 101.18
    },
    "g": {
     "a1": 3.09,
@@ -203,33 +214,38 @@
     "a6": 20.68,
     "y1": 45.53,
     "y3": 41.01,
+    "y5": 106.9,
     "reel_y1": 11.88,
     "w1": 0.76,
     "ytd": 44.79,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 591,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y5"
    ],
-   "puan": 43,
+   "celiski": [],
+   "gun": 945,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 41,
    "her_yonu": false,
    "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 14
    }
   },
   {
    "k": "GPN",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY PARA PİYASASI KATILIM (TL) FONU",
    "kat": "Katılım Fonu Katılım Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
@@ -242,12 +258,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.581151,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: GPN')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 2.93,
-    "gr": 15.49
+    "vol": 0.31,
+    "gr": 146.45
    },
    "g": {
     "a1": 3.24,
@@ -259,28 +274,31 @@
     "ytd": 44.69,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 285,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
    ],
-   "puan": 74,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 307,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 71,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "DL2",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY İKİNCİ PARA PİYASASI (TL) FONU",
    "kat": "Para Piyasası Fonu Para Piyasası Şemsiye Fonu YAT",
    "banka": "DenizBank",
@@ -293,12 +311,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 2.808174,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: DL2')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 3.28,
-    "gr": 13.75
+    "vol": 0.53,
+    "gr": 85.08
    },
    "g": {
     "a1": 3.1,
@@ -310,28 +327,31 @@
     "ytd": 44.36,
     "d1": 0.29
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 578,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
    ],
-   "puan": 32,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 621,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 34,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "IOO",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY İKİNCİ PARA PİYASASI (TL) FONU",
    "kat": "Para Piyasası Fonu Para Piyasası Şemsiye Fonu YAT",
    "banka": "İş Bankası",
@@ -344,12 +364,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 5.2118,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: IOO')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 3.23,
-    "gr": 13.85
+    "vol": 0.55,
+    "gr": 81.31
    },
    "g": {
     "a1": 2.95,
@@ -362,28 +381,32 @@
     "ytd": 43.98,
     "d1": 0.3
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 904,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3"
    ],
-   "puan": 26,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1144,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 23,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "KPI",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY PARA PİYASASI KATILIM (TL) FONU",
    "kat": "Katılım Fonu Katılım Şemsiye Fonu YAT",
    "banka": "İş Bankası",
@@ -396,12 +419,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.668941,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: KPI')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 3.11,
-    "gr": 14.36
+    "vol": 0.22,
+    "gr": 203.05
    },
    "g": {
     "a1": 3.16,
@@ -413,28 +435,31 @@
     "ytd": 43.96,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 327,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
    ],
-   "puan": 40,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 349,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 44,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "PPI",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY ÜÇÜNCÜ PARA PİYASASI (TL) FONU",
    "kat": "Para Piyasası Fonu Para Piyasası Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -447,12 +472,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 2.587937,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: PPI')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.04,
-    "vol": 3.33,
-    "gr": 13.41
+    "vol": 0.6,
+    "gr": 74.4
    },
    "g": {
     "a1": 3.03,
@@ -464,28 +488,31 @@
     "ytd": 43.91,
     "d1": 0.3
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
+   ],
    "celiski": [],
-   "gun": 541,
+   "gun": 584,
    "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
-    4,
-    4
+    2,
+    2
    ],
    "puan": 10,
-   "her_yonu": true,
-   "kosul": 5,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "DLY",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY PARA PİYASASI (TL) FONU",
    "kat": "Para Piyasası Fonu Para Piyasası Şemsiye Fonu YAT",
    "banka": "DenizBank",
@@ -498,12 +525,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 6.870231,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: DLY')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 3.23,
-    "gr": 13.8
+    "vol": 0.45,
+    "gr": 99.02
    },
    "g": {
     "a1": 3.04,
@@ -511,33 +537,39 @@
     "a6": 19.98,
     "y1": 44.56,
     "y3": 253.39,
+    "y5": 455.26,
     "reel_y1": 11.13,
     "w1": 0.69,
     "ytd": 43.84,
     "d1": 0.29
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 904,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 16,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 18,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 26,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 27,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "ZPO",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ZİRAAT PORTFÖY PARA PİYASASI KATILIM FONU",
    "kat": "Katılım Fonu Katılım Şemsiye Fonu YAT",
    "banka": "Ziraat Bankası",
@@ -550,7 +582,6 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.184214,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: ZPO')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.39,
@@ -563,30 +594,32 @@
     "w1": 0.72,
     "d1": 0.31
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3"
+   ],
    "celiski": [],
    "gun": 115,
    "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
-    2,
-    2
+    0,
+    0
    ],
    "puan": null,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
     "kac": 0,
-    "toplam": 26,
+    "toplam": 27,
     "seri": 0,
     "her_yonu_gun": 0
    }
   }
  ],
  "atlanan_sayi": {
-  "banka fonu değil": 113,
-  "para piyasası fonu değil": 1850,
-  "getirisi teyit edilemeyen": 16,
-  "serbest fon": 17
+  "para piyasası fonu değil": 2206,
+  "banka fonu değil": 118,
+  "TEFAS'ta işlem görmüyor": 16,
+  "serbest fon": 18
  }
 }
