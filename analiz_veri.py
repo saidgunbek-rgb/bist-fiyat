@@ -140,6 +140,31 @@ def endeks_temiz(seri):
     return seri
 
 
+def endeks_tamamla(seri, K, say, kayit, stocks):
+    """Yahoo endekslerde bazi islem gunlerini hic vermiyor (ornek: 25.12.2026). Hisselerin islem gordugu dogrulanmis bir gunde yalniz borsapy
+    varsa ve borsapy bir onceki dogrulanmis gunle birebir tutuyorsa o gun alinir; kaynaklarin FARKLI deger verdigi gun yine alinmaz."""
+    b, y = K.get("borsapy") or {}, K.get("yahoo") or {}
+    say_gun = {}
+    for v in stocks.values():
+        for r in v["d"]:
+            say_gun[r[0]] = say_gun.get(r[0], 0) + 1
+    D = {r[0]: r for r in seri}
+    if not D:
+        return seri
+    ilk, n = min(D), len(stocks)
+    for t in sorted(b):
+        m = b[t]
+        if t in D or t in y or t < ilk or say_gun.get(t, 0) * 2 <= n or not mum_tamam(m):
+            continue
+        o = max(x for x in D if x < t)
+        if o in b and esit(b[o]["c"], D[o][4]) and abs(m["c"] / D[o][4] - 1) <= 0.11:
+            c = m["c"]
+            D[t] = [t, round(m["o"], 2), round(max(m["h"], m["o"], c), 2), round(min(m["l"], m["o"], c), 2), c, int(m.get("v") or 0)]
+            say["tek_kaynak"] = say.get("tek_kaynak", 0) + 1
+            kayit[:] = [x for x in kayit if x["tarih"] != t] + [{"tarih": t, "kapanislar": {"borsapy": c}, "neden": "islem gunu, yalniz borsapy verdi; komsu gunler tuttugu icin alindi"}]
+    return [D[t] for t in sorted(D)]
+
+
 def isyatirim(kod):
     out, d = {}, BAS
     while d <= BUGUN:
@@ -451,6 +476,8 @@ def main():
                 hatalar.append("%s: %s" % (ad, neden))
                 print("HATA", kod, ad, neden, flush=True)
         seri, say, kayit = birlestir(K)
+        if kod in ENDEKSLER:
+            seri = endeks_tamamla(seri, K, say, kayit, {k: v for k, v in stocks.items() if k not in ENDEKSLER})
         # Bu calismada kesinlestirilemeyen gun, daha once dogrulanip kaydedilmisse o deger korunur (bosluk kalmaz)
         eskiler = {r[0]: r for r in (eski.get(kod) or {}).get("d", [])}
         hacim_koru(seri, eskiler)
