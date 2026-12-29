@@ -1,21 +1,9 @@
 {
  "log": {
-  "surum": "0.14.0",
+  "surum": "0.15.2",
   "tefas_saglik": {
-   "zaman": "2026-12-29 05:35",
+   "zaman": "2026-12-29 10:08",
    "denemeler": [
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
     "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 2007 satir"
    ],
    "calisan": [
@@ -23,16 +11,12 @@
     "/api/funds/fonGnlBlgSiraliGetirDosya"
    ],
    "kutuphane": {
-    "once": "0.14.0",
+    "once": "0.15.2",
     "durum": "guncel"
-   },
-   "kesif": {
-    "bulunan": [],
-    "notlar": []
    }
   },
   "notlar": [
-   "screen_funds(fund_type: str = 'YAT', founder: str | None = None, min_return_1m: float | None = None, min_return_3m: float | None = None, min_return_6m: float | None = None, min_return_ytd: float | None = None, min_return_1y: float | None = None, min_return_3y: float | None = None, limit: int = 50) -",
+   "screen_funds(fund_type: str = 'YAT', founder: str | None = None, min_return_1m: float | None = None, min_return_3m: float | None = None, min_return_6m: float | None = None, min_return_ytd: float | None = None, min_return_1y: float | None = None, min_return_3y: float | None = None, limit: int | None ",
    "search_funds(query: str, limit: int = 20) -> list[dict[str, typing.Any]]",
    "compare_funds(fund_codes: list[str]) -> dict[str, typing.Any]",
    "Fund.history(self, period: str = '1mo', start: datetime.datetime | str | None = None, end: datetime.datetime | str | None = None) -> pandas.DataFrame",
