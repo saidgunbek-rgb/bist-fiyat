@@ -1,27 +1,26 @@
 {
- "updatedAt": "2026-12-28T17:11:43Z",
- "updated": "2026-12-28",
+ "updatedAt": "2026-12-29T01:26:58Z",
+ "updated": "2026-12-29",
  "bist": {
-  "a1": 0.6,
-  "a3": -12.3,
+  "a1": null,
+  "a3": null,
   "a6": -22.63,
   "y1": -2.22,
-  "y3": 49.31,
-  "y5": 496.78,
+  "y3": null,
+  "y5": null,
   "d1": -0.27,
   "mdd": -29.59,
-  "vol": 25.65,
+  "vol": 26.06,
   "reel_y1": -24.83
  },
  "enf": {
   "y": 30.08,
-  "t": "2026-12-28",
+  "t": "2026-12-29",
   "k": "borsapy:latest"
  },
  "fonlar": [
   {
    "k": "YBS",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY ÖZEL SEKTÖR BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -34,45 +33,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.164954,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: YBS')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.05,
-    "vol": 3.19,
-    "gr": 14.41
+    "vol": 0.88,
+    "gr": 52.25
    },
    "g": {
     "a1": 3.15,
     "a3": 9.2,
     "a6": 20.26,
     "y1": 45.98,
+    "y3": 228.84,
+    "y5": 434.06,
     "reel_y1": 12.22,
     "w1": 0.7,
     "ytd": 44.31,
     "d1": 0.3
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 95,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 92,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "GUB",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY ÖZEL SEKTÖR BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
@@ -85,12 +90,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 2.909901,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: GUB')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": 0.0,
-    "vol": 3.26,
-    "gr": 13.84
+    "vol": 0.24,
+    "gr": 188.0
    },
    "g": {
     "a1": 3.2,
@@ -102,28 +106,31 @@
     "ytd": 44.38,
     "d1": 0.3
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 605,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
    ],
-   "puan": 94,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 648,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 95,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "BRR",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY İKİNCİ KISA VADELİ BORÇLANMA ARAÇLARI (TL) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Akbank",
@@ -136,12 +143,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.881989,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: BRR')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.46,
-    "vol": 3.54,
-    "gr": 12.71
+    "vol": 1.47,
+    "gr": 30.62
    },
    "g": {
     "a1": 2.95,
@@ -153,28 +159,31 @@
     "ytd": 44.27,
     "d1": 0.28
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 387,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
    ],
-   "puan": 87,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 409,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 86,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "TBV",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY ÖZEL SEKTÖR BORÇLANMA ARAÇLARI (TL) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "İş Bankası",
@@ -187,45 +196,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.463442,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: TBV')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.61,
-    "vol": 3.53,
-    "gr": 12.54
+    "vol": 0.98,
+    "gr": 45.17
    },
    "g": {
     "a1": 3.29,
     "a3": 8.7,
     "a6": 19.84,
     "y1": 44.27,
+    "y3": 239.2,
+    "y5": 429.31,
     "reel_y1": 10.91,
     "w1": 0.73,
     "ytd": 43.51,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 85,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 89,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 22,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 23,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "DBK",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY KISA VADELİ BORÇLANMA ARAÇLARI (TL) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "DenizBank",
@@ -238,45 +253,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.136337,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: DBK')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.04,
-    "vol": 3.06,
-    "gr": 14.16
+    "vol": 0.67,
+    "gr": 64.69
    },
    "g": {
     "a1": 2.92,
     "a3": 8.56,
     "a6": 19.34,
     "y1": 43.34,
+    "y3": 239.89,
+    "y5": 416.27,
     "reel_y1": 10.19,
     "w1": 0.71,
     "ytd": 42.51,
     "d1": 0.28
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 83,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 87,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 24,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 25,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "AYR",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY ÖZEL SEKTÖR BORÇLANMA ARAÇLARI (TL) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Akbank",
@@ -289,45 +310,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.157141,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: AYR')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.99,
-    "vol": 3.41,
-    "gr": 12.7
+    "vol": 1.15,
+    "gr": 37.64
    },
    "g": {
     "a1": 3.25,
     "a3": 8.13,
     "a6": 18.95,
     "y1": 43.29,
+    "y3": 234.23,
+    "y5": 435.95,
     "reel_y1": 10.16,
     "w1": 0.72,
     "ytd": 42.52,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 78,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 80,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 22,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 23,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "DBZ",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY ÖZEL SEKTÖR BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "DenizBank",
@@ -340,45 +367,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.157095,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: DBZ')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -1.48,
-    "vol": 3.74,
-    "gr": 11.47
+    "vol": 1.72,
+    "gr": 24.95
    },
    "g": {
     "a1": 3.25,
     "a3": 7.6,
     "a6": 18.5,
     "y1": 42.91,
+    "y3": 237.24,
+    "y5": 422.4,
     "reel_y1": 9.86,
     "w1": 0.74,
     "ytd": 42.14,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 70,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 76,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 22,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 23,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "IKV",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY İKİNCİ KISA VADELİ BORÇLANMA ARAÇLARI (TL) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "İş Bankası",
@@ -391,12 +424,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.714663,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: IKV')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.66,
-    "vol": 3.52,
-    "gr": 12.11
+    "vol": 1.14,
+    "gr": 37.39
    },
    "g": {
     "a1": 3.06,
@@ -408,28 +440,31 @@
     "ytd": 41.88,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 351,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
    ],
-   "puan": 78,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 373,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 80,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 22,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 23,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "YHT",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY KISA VADELİ BORÇLANMA ARAÇLARI (TL) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -442,45 +477,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.461268,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: YHT')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.47,
-    "vol": 3.47,
-    "gr": 11.58
+    "vol": 1.62,
+    "gr": 24.81
    },
    "g": {
     "a1": 2.46,
     "a3": 7.66,
     "a6": 18.12,
     "y1": 40.19,
+    "y3": 223.85,
+    "y5": 390.69,
     "reel_y1": 7.77,
     "w1": 0.65,
     "ytd": 39.55,
     "d1": 0.26
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 66,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 68,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 22,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 23,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 22
    }
   },
   {
    "k": "TFU",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY TÜFEYE ENDEKSLİ BORÇLANMA ARAÇLARI (TL) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "İş Bankası",
@@ -493,12 +534,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.411969,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: TFU')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.67,
-    "vol": 4.6,
-    "gr": 8.05
+    "vol": 3.45,
+    "gr": 10.74
    },
    "g": {
     "a1": 2.76,
@@ -510,28 +550,31 @@
     "ytd": 36.39,
     "d1": 0.31
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 251,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
    ],
-   "puan": 60,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 273,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 62,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
-    "kac": 21,
-    "toplam": 27,
-    "seri": 18,
+    "kac": 22,
+    "toplam": 28,
+    "seri": 19,
     "her_yonu_gun": 19
    }
   },
   {
    "k": "DBB",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "DenizBank",
@@ -544,45 +587,108 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.124251,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: DBB')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -2.31,
-    "vol": 5.76,
-    "gr": 5.35
+    "mdd": -2.43,
+    "vol": 5.7,
+    "gr": 5.41
    },
    "g": {
     "a1": 2.51,
     "a3": 6.28,
     "a6": 14.7,
     "y1": 30.83,
+    "y3": 157.66,
+    "y5": 340.56,
     "reel_y1": 0.58,
     "w1": 0.58,
     "ytd": 29.32,
     "d1": 0.37
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 51,
-   "her_yonu": true,
-   "kosul": 5,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 55,
+   "her_yonu": false,
+   "kosul": 4,
    "gecmis": {
     "kac": 2,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 21
    }
   },
   {
+   "k": "GA1",
+   "ad": "GARANTİ PORTFÖY BORÇLANMA ARAÇLARI FONU",
+   "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
+   "banka": "Garanti BBVA",
+   "grup": "Özel",
+   "buyukluk": 276836612.03,
+   "yatirimci": 1393.0,
+   "vb": 1.0,
+   "vs": 1.0,
+   "risk": 3.0,
+   "ucret": null,
+   "kurucu": "",
+   "fiyat": 2.181695,
+   "d1_tarih": "2026-12-28",
+   "rk": {
+    "mdd": -3.43,
+    "vol": 6.53,
+    "gr": 4.51
+   },
+   "g": {
+    "a1": 2.26,
+    "a3": 5.84,
+    "a6": 14.27,
+    "y1": 29.45,
+    "y3": 166.77,
+    "y5": 360.87,
+    "reel_y1": -0.48,
+    "w1": 0.62,
+    "ytd": 28.44,
+    "d1": 0.4
+   },
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
+   ],
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 46,
+   "her_yonu": false,
+   "kosul": 3,
+   "gecmis": {
+    "kac": 0,
+    "toplam": 28,
+    "seri": 0,
+    "her_yonu_gun": 5
+   }
+  },
+  {
    "k": "YOT",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -595,45 +701,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 43.71791,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: YOT')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -3.55,
-    "vol": 6.8,
-    "gr": 4.21
+    "mdd": -3.82,
+    "vol": 6.94,
+    "gr": 4.13
    },
    "g": {
     "a1": 2.42,
     "a3": 5.38,
     "a6": 13.32,
     "y1": 28.63,
+    "y3": 147.38,
+    "y5": 378.23,
     "reel_y1": -1.11,
     "w1": 0.65,
     "ytd": 26.6,
     "d1": 0.32
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 38,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 41,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 0,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 5
    }
   },
   {
    "k": "TZT",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ZİRAAT PORTFÖY BORÇLANMA ARAÇLARI (TL) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Ziraat Bankası",
@@ -646,45 +758,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.182792,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: TZT')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -2.19,
-    "vol": 5.88,
-    "gr": 4.67
+    "vol": 5.69,
+    "gr": 4.83
    },
    "g": {
     "a1": 2.1,
     "a3": 5.16,
     "a6": 12.56,
     "y1": 27.47,
+    "y3": 162.21,
+    "y5": 401.61,
     "reel_y1": -2.01,
     "w1": 0.42,
     "ytd": 25.03,
     "d1": 0.28
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 38,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 42,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 0,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 5
    }
   },
   {
    "k": "APT",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY ORTA VADELI BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Akbank",
@@ -697,45 +815,108 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.176315,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: APT')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -5.02,
-    "vol": 8.11,
-    "gr": 3.22
+    "mdd": -5.26,
+    "vol": 7.77,
+    "gr": 3.36
    },
    "g": {
     "a1": 2.97,
     "a3": 5.97,
     "a6": 13.61,
     "y1": 26.11,
+    "y3": 134.23,
+    "y5": 211.73,
     "reel_y1": -3.05,
     "w1": 0.56,
     "ytd": 24.49,
     "d1": 0.4
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
+   ],
    "celiski": [],
-   "gun": 654,
+   "gun": 1258,
    "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
-    4,
-    4
+    2,
+    2
    ],
    "puan": 42,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 0,
-    "toplam": 27,
+    "toplam": 28,
+    "seri": 0,
+    "her_yonu_gun": 4
+   }
+  },
+  {
+   "k": "TI6",
+   "ad": "İŞ PORTFÖY BORÇLANMA ARAÇLARI (TL) FONU",
+   "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
+   "banka": "İş Bankası",
+   "grup": "Özel",
+   "buyukluk": 575582865.93,
+   "yatirimci": 4635.0,
+   "vb": 1.0,
+   "vs": 1.0,
+   "risk": 4.0,
+   "ucret": null,
+   "kurucu": "",
+   "fiyat": 0.058816,
+   "d1_tarih": "2026-12-28",
+   "rk": {
+    "mdd": -4.99,
+    "vol": 7.94,
+    "gr": 3.07
+   },
+   "g": {
+    "a1": 2.21,
+    "a3": 6.07,
+    "a6": 12.7,
+    "y1": 24.35,
+    "y3": 141.07,
+    "y5": 329.6,
+    "reel_y1": -4.4,
+    "w1": 0.63,
+    "ytd": 22.46,
+    "d1": 0.33
+   },
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
+   ],
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 34,
+   "her_yonu": false,
+   "kosul": 3,
+   "gecmis": {
+    "kac": 0,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 4
    }
   },
   {
    "k": "DBH",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY EUROBOND (DÖVİZ) BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "DenizBank",
@@ -748,45 +929,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.406627,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: DBH')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -2.67,
-    "vol": 4.66,
-    "gr": 4.71
+    "mdd": -3.12,
+    "vol": 4.58,
+    "gr": 4.79
    },
    "g": {
     "a1": 2.32,
     "a3": 4.83,
     "a6": 10.05,
     "y1": 21.93,
+    "y3": 121.22,
+    "y5": 621.0,
     "reel_y1": -6.27,
     "w1": 0.56,
     "ytd": 21.56,
     "d1": 0.12
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 33,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 34,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 1,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "IPV",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY EUROBOND BORÇLANMA ARAÇLARI (DÖVİZ) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "İş Bankası",
@@ -799,45 +986,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 83.179487,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: IPV')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -1.24,
-    "vol": 3.15,
-    "gr": 6.86
+    "mdd": -1.5,
+    "vol": 2.77,
+    "gr": 7.81
    },
    "g": {
     "a1": 1.3,
     "a3": 5.0,
     "a6": 10.4,
     "y1": 21.62,
+    "y3": 108.5,
+    "y5": 511.51,
     "reel_y1": -6.5,
     "w1": 0.56,
     "ytd": 21.07,
     "d1": 0.11
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 37,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 33,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 1,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "GPA",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY EUROBOND BORÇLANMA ARAÇLARI (DÖVİZ) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
@@ -850,45 +1043,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 24.596289,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: GPA')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -3.01,
-    "vol": 5.73,
-    "gr": 3.56
+    "mdd": -3.24,
+    "vol": 5.54,
+    "gr": 3.68
    },
    "g": {
     "a1": 2.38,
     "a3": 5.58,
     "a6": 9.22,
     "y1": 20.4,
+    "y3": 112.42,
+    "y5": 526.11,
     "reel_y1": -7.44,
     "w1": 0.73,
     "ytd": 19.99,
     "d1": 0.13
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 30,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 31,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 1,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "TDG",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "İŞ PORTFÖY YABANCI BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "İş Bankası",
@@ -901,45 +1100,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.562545,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: TDG')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -1.8,
-    "vol": 3.77,
-    "gr": 5.23
+    "vol": 3.3,
+    "gr": 5.98
    },
    "g": {
     "a1": 0.87,
     "a3": 7.07,
     "a6": 8.91,
     "y1": 19.72,
+    "y3": 88.53,
+    "y5": 340.44,
     "reel_y1": -7.96,
     "w1": 0.25,
     "ytd": 19.39,
     "d1": 0.11
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 33,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 31,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 1,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "YBE",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY EUROBOND (DOLAR) BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -952,45 +1157,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.925353,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: YBE')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -3.7,
-    "vol": 6.25,
-    "gr": 3.09
+    "mdd": -4.55,
+    "vol": 6.31,
+    "gr": 3.06
    },
    "g": {
     "a1": 1.45,
     "a3": 4.14,
     "a6": 8.05,
     "y1": 19.29,
+    "y3": 111.27,
+    "y5": 516.6,
     "reel_y1": -8.29,
     "w1": 0.75,
     "ytd": 18.81,
     "d1": 0.13
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 13,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 14,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 1,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "AKE",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY EUROBOND (AMERİKAN DOLARI) BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Akbank",
@@ -1003,45 +1214,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.554074,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: AKE')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -2.95,
-    "vol": 5.33,
-    "gr": 3.39
+    "mdd": -3.25,
+    "vol": 5.25,
+    "gr": 3.45
    },
    "g": {
     "a1": 1.92,
     "a3": 4.82,
     "a6": 8.46,
     "y1": 18.09,
+    "y3": 101.28,
+    "y5": 490.99,
     "reel_y1": -9.22,
     "w1": 0.71,
     "ytd": 17.65,
     "d1": 0.13
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 21,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 19,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 1,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "GUV",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "GARANTİ PORTFÖY UZUN VADELİ BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
@@ -1054,12 +1271,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.851269,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: GUV')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -8.56,
-    "vol": 10.87,
-    "gr": 1.58
+    "mdd": -8.63,
+    "vol": 11.1,
+    "gr": 1.55
    },
    "g": {
     "a1": 2.44,
@@ -1071,28 +1287,31 @@
     "ytd": 15.28,
     "d1": 0.36
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
+   ],
    "celiski": [],
-   "gun": 605,
+   "gun": 648,
    "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
-    4,
-    4
+    2,
+    2
    ],
    "puan": 18,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 0,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "AK2",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "AK PORTFÖY UZUN VADELİ BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Akbank",
@@ -1105,45 +1324,51 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.571943,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: AK2')",
    "d1_tarih": "2026-12-28",
    "rk": {
-    "mdd": -6.32,
-    "vol": 9.74,
-    "gr": 1.65
+    "mdd": -6.52,
+    "vol": 9.33,
+    "gr": 1.72
    },
    "g": {
     "a1": 1.79,
     "a3": 2.88,
     "a6": 7.89,
     "y1": 16.05,
+    "y3": 79.09,
+    "y5": 155.95,
     "reel_y1": -10.79,
     "w1": 0.4,
     "ytd": 14.0,
     "d1": 0.33
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 654,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
    ],
-   "puan": 8,
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 6,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 0,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "YVB",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY UZUN VADELİ BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -1156,12 +1381,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.45758,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: YVB')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -8.56,
-    "vol": 10.13,
-    "gr": 1.57
+    "vol": 10.34,
+    "gr": 1.54
    },
    "g": {
     "a1": 2.65,
@@ -1173,28 +1397,31 @@
     "ytd": 13.88,
     "d1": 0.36
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
+   ],
    "celiski": [],
-   "gun": 440,
+   "gun": 483,
    "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
-    4,
-    4
+    2,
+    2
    ],
    "puan": 20,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 0,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "DUV",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "DENİZ PORTFÖY UZUN VADELİ BORÇLANMA ARAÇLARI FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "DenizBank",
@@ -1207,12 +1434,11 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.377725,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: DUV')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -8.86,
-    "vol": 10.98,
-    "gr": 1.27
+    "vol": 11.11,
+    "gr": 1.25
    },
    "g": {
     "a1": 2.43,
@@ -1224,28 +1450,31 @@
     "ytd": 11.94,
     "d1": 0.37
    },
-   "teyit": [],
-   "celiski": [],
-   "gun": 430,
-   "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
-   "istikrar": [
-    4,
-    4
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
    ],
-   "puan": 8,
+   "celiski": [],
+   "gun": 458,
+   "son_tarih": "2026-12-28",
+   "istikrar": [
+    2,
+    2
+   ],
+   "puan": 9,
    "her_yonu": false,
-   "kosul": 4,
+   "kosul": 3,
    "gecmis": {
     "kac": 0,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   },
   {
    "k": "YAE",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY TLREF'E ENDEKSLİ BORÇLANMA ARAÇLARI (TL) FONU",
    "kat": "Borçlanma Araçları Fonu Borçlanma Araçları Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -1258,7 +1487,6 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.32124,
-   "gecmis_hata": "DataNotAvailableError('No history for fund: YAE')",
    "d1_tarih": "2026-12-28",
    "rk": {
     "mdd": -0.51,
@@ -1272,31 +1500,33 @@
     "w1": 0.6,
     "d1": 0.26
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6"
+   ],
    "celiski": [],
    "gun": 205,
    "son_tarih": "2026-12-28",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
-    3,
-    3
+    1,
+    1
    ],
    "puan": null,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
     "kac": 0,
-    "toplam": 27,
+    "toplam": 28,
     "seri": 0,
     "her_yonu_gun": 0
    }
   }
  ],
  "atlanan_sayi": {
-  "borçlanma fonu değil": 1921,
-  "banka fonu değil": 42,
-  "getirisi teyit edilemeyen": 9,
-  "özel fon (sınırlı yatırımcı)": 8,
-  "olağandışı fiyat sıçraması (bölünme/tasfiye)": 2
+  "borçlanma fonu değil": 2279,
+  "banka fonu değil": 46,
+  "TEFAS'ta işlem görmüyor": 9,
+  "özel fon (sınırlı yatırımcı)": 8
  }
 }
