@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-29 04:27",
+ "zaman": "2026-12-29 04:33",
  "faktor": {
   "000001.SS:k": "ok",
   "ASML.AS:k": "ok",
@@ -767,6 +767,25 @@
     "GLD:k": "2026-12-24"
    }
   },
+  "TI2": {
+   "tur": "hisse",
+   "faktor": [
+    "XU100.IS:k",
+    "XLE:k",
+    "CIBR:k"
+   ],
+   "mae": 0.427,
+   "kor": 0.908,
+   "sd": 1.119,
+   "durum": "faktor degeri henuz kesinlesmedi",
+   "bek": "2026-12-28",
+   "N": "2026-12-29",
+   "vN": {
+    "XU100.IS:k": "2026-12-25",
+    "XLE:k": "2026-12-24",
+    "CIBR:k": "2026-12-24"
+   }
+  },
   "YAS": {
    "tur": "hisse",
    "faktor": [
@@ -1067,6 +1086,18 @@
    "mae": 0.72,
    "kor": 0.827,
    "sd": 1.419,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
+  "TI3": {
+   "tur": "hisse",
+   "faktor": [
+    "XU100.IS:k",
+    "CIBR:k",
+    "TRY=X:k"
+   ],
+   "mae": 1.064,
+   "kor": 0.626,
+   "sd": 1.788,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "IDH": {
@@ -1475,7 +1506,7 @@
     "^GSPC:a",
     "MOO:a"
    ],
-   "mae": 0.849,
+   "mae": 0.846,
    "kor": 0.906,
    "sd": 2.363,
    "ek": "Asya/Avrupa",
@@ -1862,7 +1893,7 @@
     "XU100.IS:k"
    ],
    "mae": 0.978,
-   "kor": 0.766,
+   "kor": 0.767,
    "sd": 1.583,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
@@ -2369,8 +2400,8 @@
     "XU100.IS:k",
     "GLD:s"
    ],
-   "mae": 0.894,
-   "kor": 0.801,
+   "mae": 0.893,
+   "kor": 0.802,
    "sd": 2.159,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   }
