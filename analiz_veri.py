@@ -154,14 +154,21 @@ def endeks_tamamla(seri, K, say, kayit, stocks):
     ilk, n = min(D), len(stocks)
     for t in sorted(b):
         m = b[t]
-        if t in D or t in y or t < ilk or say_gun.get(t, 0) * 2 <= n or not mum_tamam(m):
+        if t in D or t in y or t < ilk:
             continue
-        o = max(x for x in D if x < t)
-        if o in b and esit(b[o]["c"], D[o][4]) and abs(m["c"] / D[o][4] - 1) <= 0.11:
-            c = m["c"]
-            D[t] = [t, round(m["o"], 2), round(max(m["h"], m["o"], c), 2), round(min(m["l"], m["o"], c), 2), c, int(m.get("v") or 0)]
+        o, c = max(x for x in D if x < t), m["c"]
+        red = ("hisselerin cogu o gun islem gormedi (%d/%d)" % (say_gun.get(t, 0), n) if say_gun.get(t, 0) * 2 <= n else
+               "borsapy onceki gunde yok" if o not in b else
+               "borsapy onceki gunle tutmuyor (%s / %s)" % (b[o]["c"], D[o][4]) if not esit(b[o]["c"], D[o][4]) else
+               "gunluk degisim %11'den buyuk" if abs(c / D[o][4] - 1) > 0.11 else "")
+        tam = bool(mum_tamam(m))
+        if not red:
+            # acilis/en yuksek/en dusuk eksik ya da tutarsizsa uydurulmaz: yalniz kapanisi gosteren duz mum yazilir
+            a, h, l = (m["o"], m["h"], m["l"]) if tam else (c, c, c)
+            D[t] = [t, round(a, 2), round(max(h, a, c), 2), round(min(l, a, c), 2), c, int(m.get("v") or 0)]
             say["tek_kaynak"] = say.get("tek_kaynak", 0) + 1
-            kayit[:] = [x for x in kayit if x["tarih"] != t] + [{"tarih": t, "kapanislar": {"borsapy": c}, "neden": "islem gunu, yalniz borsapy verdi; komsu gunler tuttugu icin alindi"}]
+        kayit[:] = [x for x in kayit if x["tarih"] != t] + [{"tarih": t, "kapanislar": {"borsapy": c}, "ham": [m.get(q) for q in ("o", "h", "l", "c", "v")],
+                                                             "neden": "alinmadi: " + red if red else "islem gunu, yalniz borsapy verdi; komsu gun tuttugu icin alindi" + ("" if tam else " (yalniz kapanis)")}]
     return [D[t] for t in sorted(D)]
 
 

@@ -132,7 +132,7 @@ canvas{display:block;width:100%;touch-action:pan-y;-webkit-user-select:none;user
 </div></details>
 <details class="grp g-y"><summary class="gl">👆 Grafiği kullanma</summary><div class="yk">Grafikte: dokun = o noktanın fiyatı ve günün değerleri · basılı tut ve gezdir = artı imleci (yatay çizgi fiyatı gösterir) · sağa/sola kaydır = geçmişe git · iki parmak = yakınlaş/uzaklaş · sağdaki fiyat ekseninde yukarı/aşağı kaydır = mumları uzat/kısalt (yatayda grafiğin her yerinde) · çift dokun = sıfırla</div></details>
 <div id="pmtop"></div>
-<div id="degkutu" style="display:none"></div><style>#degkutu{margin:0 0 5px}#degkutu .dgi{display:flex;align-items:baseline;gap:12px;padding:4px 9px;background:#123f42;border:1px solid #2b8f8a;border-radius:8px;color:#a9dcd8;font-size:11.5px;line-height:1.3;white-space:nowrap}#degkutu .dgi b{font-size:12.5px;color:#fff;margin-left:4px}#degkutu .dgi b.y{font-size:11.5px;color:#ffb067}#degkutu .dgn{margin-left:auto;font-size:10.5px}</style>
+<div id="degkutu" style="display:none"></div><style>#degkutu{margin:0 0 5px;order:-1}#degkutu .sdk{background:#123f42;border:1px solid #2b8f8a;border-radius:8px;padding:3px 9px}#degkutu .sdl{display:grid;grid-template-columns:66px 1fr 1fr;gap:6px;align-items:center;padding:4px 0;font-size:11.5px;color:#a9dcd8;line-height:1.25}#degkutu .sdl+.sdl{border-top:1px solid #2b8f8a66}#degkutu .sdl i{font-style:normal;font-weight:700}#degkutu .sdl i.r{color:#ffb067}#degkutu .sdl i.s{color:#86efac}#degkutu .sdl b{font-size:13px;color:#fff}#degkutu .sdl u{text-decoration:none}#degkutu .sdl small{display:block;font-size:10.5px;opacity:.85}#degkutu .sdl button{min-width:0;text-align:left;white-space:nowrap;font:inherit;color:#a9dcd8;background:transparent;border:1px solid #ffffff2e;border-radius:9px;padding:4px 8px;opacity:.62;cursor:pointer}#degkutu .sdl button.on{opacity:1}#degkutu .sdl button.r.on{border-color:#ffb067;background:#ffb06724}#degkutu .sdl button.s.on{border-color:#86efac;background:#86efac24}#degkutu .sdt{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #2b8f8a66;padding:5px 0 3px;font-size:11px;color:#a9dcd8}#degkutu .sdt button{font:700 11.5px Roboto,Arial,sans-serif;color:#fff;background:#1d6266;border:1px solid #2b8f8a;border-radius:999px;padding:4px 12px;cursor:pointer}#degkutu .dgi{display:flex;align-items:baseline;gap:12px;padding:4px 9px;background:#123f42;border:1px solid #2b8f8a;border-radius:8px;color:#a9dcd8;font-size:11.5px;line-height:1.3;white-space:nowrap}#degkutu .dgi b{font-size:12.5px;color:#fff;margin-left:4px}#degkutu .dgi b.y{font-size:11.5px;color:#ffb067}#degkutu .dgn{margin-left:auto;font-size:10.5px}</style>
 <div class="card" id="kart">
   <div class="hd"><b id="ad"></b><span><span class="pr" id="fiyat"></span> <span id="pbs" style="display:none;gap:3px;margin-right:4px"><button class="yb on" data-p="TL">₺ TL</button><button class="yb" data-p="USD">$ USD</button></span><button class="yb" id="gfav" title="Favorilere ekle" style="display:none">☆ Favori</button><button class="yb" id="yatay" title="Yatay tam ekran">⤢ Yatay</button><button class="yb" id="kapat">✕ Kapat</button></span></div>
   <div class="ta" id="ta"></div>
@@ -356,6 +356,10 @@ function ciz(){
     for(var q=0;q<VP.v.length;q++){var y1=Y(VP.lo+(q+1)*VP.st),y2=Y(VP.lo+q*VP.st),ww=VP.v[q]/vmx*W*0.28;x.fillStyle=q>=VP.al&&q<=VP.ust?"rgba(139,124,246,.30)":"rgba(139,124,246,.13)";x.fillRect(W-ww,y1+0.5,ww,Math.max(1,y2-y1-1));}
     x.setLineDash([5,3]);x.strokeStyle="#f59e0b";x.lineWidth=1.2;x.beginPath();x.moveTo(0,Y(VP.poc));x.lineTo(W,Y(VP.poc));x.stroke();x.setLineDash([]);
     FL.push(["POC",Y(VP.poc),"#f59e0b",f2(VP.poc)]);}}
+  /* 29.12.2026: endekslerde ustteki satirdaki destek ve direncler grafikte kesik cizgi; fiyat degistikce yeniden hesaplanir */
+  try{if(ENDK(SEC)&&D.length>120){var SD=sdHesap();[[SD.r,"#ffb067","Direnç","r"],[SD.s,"#86efac","Destek","s"]].forEach(function(q){q[0].forEach(function(l,n){if(!SDA[q[3]+n])return;var y=Y(l[0]);if(y<2||y>HH)return;
+    x.setLineDash([9,5]);x.strokeStyle=q[1];x.lineWidth=1.8;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();x.setLineDash([]);x.lineWidth=1;
+    var e=l[2]&&ACIK.fib?FL.filter(function(g){return Math.abs(g[1]-y)<.6})[0]:null;var yz=Math.round(l[0]).toLocaleString("tr-TR");if(e){e[0]=q[2];e[2]=q[1];e[3]=yz}else FL.push([q[2],y,q[1],yz])})})}}catch(_){}
   /* hacim */
   if(ACIK.hac&&!ALT){var vm=0;for(i=a;i<=b;i++)vm=Math.max(vm,CD[i][5]||0);
     if(vm>0)for(i=a;i<=b;i++){var vh=(CD[i][5]||0)/vm*HH*0.16;x.fillStyle=CD[i][4]>=CD[i][1]?"rgba(38,166,154,.35)":"rgba(239,83,80,.35)";x.fillRect(X(i)-bw*0.35,HH-vh,Math.max(1,bw*0.7),vh);}}
@@ -871,7 +875,24 @@ function endeksle(){if(!ENDK(SEC))return;["oneri","karar"].forEach(function(id){
 var KARL=null,KARLB=0;
 function karlYukle(){if(KARL||KARLB)return;KARLB=1;var u=[B100_URL.replace("bist100.json","karlilik.json"),"karlilik.json"],i=0;
   function dene(){if(i>=u.length){KARLB=0;setTimeout(karlYukle,2e4);return}fetch(u[i++]+"?"+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.stocks)throw 0;KARL=j;KARLB=0;try{degGoster()}catch(e){}}).catch(dene)}dene()}
+/* 29.12.2026: endekslerde grafigin ustunde en yakin destek ve direncler. Kaynak: son 250 gunun Fibonacci seviyeleri (grafikteki cizgilerle ayni)
+   ve son 120 gunun tepe/dipleri (iki yaninda 3'er gun daha dusuk/yuksek olan gunler). Bugunun yarim mumu seviye uretmez, yalniz fiyat olarak kullanilir. */
+function sdHesap(){var n=D.length-1,c=D[n][4],L=[],N=GI?n:n+1,i,j,hi=-1e9,lo=1e9;for(i=Math.max(0,n-249);i<=n;i++){hi=Math.max(hi,D[i][2]);lo=Math.min(lo,D[i][3])}
+  [[0,"1 yıllık tepe"],[.236,"Fib 0,236"],[.382,"Fib 0,382"],[.5,"Fib 0,5"],[.618,"Fib 0,618"],[.786,"Fib 0,786"],[1,"1 yıllık dip"]].forEach(function(f){L.push([hi-(hi-lo)*f[0],f[1],1])});
+  var tg=function(t){return t.slice(8,10)+"."+t.slice(5,7)};
+  for(i=Math.max(3,N-120);i<N-3;i++){var up=1,dn=1;for(j=i-3;j<=i+3;j++){if(j!==i){if(D[j][2]>D[i][2])up=0;if(D[j][3]<D[i][3])dn=0}}
+    if(up)L.push([D[i][2],tg(D[i][0])+" tepesi",0]);if(dn)L.push([D[i][3],tg(D[i][0])+" dibi",0])}
+  function sec(y){var A=L.filter(function(x){return y>0?x[0]>c*1.002:x[0]<c*.998}).sort(function(a,b){return y*(a[0]-b[0])}),o=[];
+    A.forEach(function(x){var e=o.filter(function(q){return Math.abs(q[0]/x[0]-1)<.007})[0];if(!e)o.push(x);else if(x[2]&&!e[2]){e=o.indexOf(e);o[e]=x}});return o.slice(0,2)}
+  return{c:c,r:sec(1),s:sec(-1)}}
+/* her seviye bir dugme: dokununca cizgisi grafikte acilir/kapanir, birden fazlasi acik kalabilir; secim telefonda hatirlanir */
+var SDA={r0:1,r1:1,s0:1,s1:1};try{SDA=Object.assign(SDA,JSON.parse(localStorage.getItem("analiz-sd")||"{}"))}catch(e){}
+function sdSatir(el){var h=sdHesap(),K=[],b=function(ad,L,y){return'<div class="sdl"><i class="'+(y>0?"r":"s")+'">'+ad+'</i>'+(L.length?L.map(function(x,n){var f=(x[0]/h.c-1)*100,k=(y>0?"r":"s")+n;K.push(k);return'<button type="button" data-sd="'+k+'" aria-pressed="'+!!SDA[k]+'" class="'+(y>0?"r":"s")+(SDA[k]?" on":"")+'"><b>'+Math.round(x[0]).toLocaleString("tr-TR")+'</b> <u>'+(f<0?"-":"+")+'%'+Math.abs(f).toFixed(1).replace(".",",")+'</u><small>'+x[1]+'</small></button>'}).join(""):'<span><small>'+(y>0?"1 yılın tepesinde":"1 yılın dibinde")+'</small></span>')+'</div>'};
+  var g=b("▲ Direnç",h.r,1)+b("▼ Destek",h.s,-1),ac=K.some(function(k){return SDA[k]}),t='<div class="sdk">'+g+'<div class="sdt"><span>Dokun: çizgiyi aç / kapat</span><button type="button" data-sd="'+(ac?"yok":"hep")+'">'+(ac?"Hepsini kapat":"Hepsini aç")+'</button></div></div>';
+  if(el.__sd!==t||!el.querySelector(".sdk")){el.innerHTML=t;el.__sd=t}el.style.display="";
+  if(!el.__b){el.__b=1;el.addEventListener("click",function(e){var q=e.target.closest&&e.target.closest("[data-sd]");if(!q)return;var k=q.getAttribute("data-sd");if(k==="hep"||k==="yok")["r0","r1","s0","s1"].forEach(function(z){SDA[z]=k==="hep"?1:0});else SDA[k]=SDA[k]?0:1;try{localStorage.setItem("analiz-sd",JSON.stringify(SDA))}catch(x){}sdSatir(el);ciz()})}}
 function degGoster(){var el=document.getElementById("degkutu");if(!el)return;
+  if(ENDK(SEC)&&D&&D.length>120){sdSatir(el);return}
   if(ALTN(SEC)||FONMOD||ENDK(SEC)||!D||!D.length){el.style.display="none";return}
   if(!KARL){karlYukle();el.style.display="none";return}
   var s=KARL.stocks[SEC];if(!s||!s.deger){el.style.display="none";return}
@@ -1261,7 +1282,7 @@ var DK=null,SONTAP=0;
 function konumY(cv,t){var r=cv.getBoundingClientRect();return DONDUR?r.right-t.clientX:t.clientY-r.top;}
 function hedef(e){var c=e.currentTarget;return c.id==="eks"?document.getElementById("cv"):c;}
 function konum(cv,t){var r=cv.getBoundingClientRect();return DONDUR?t.clientY-r.top:t.clientX-r.left;}
-var SAGW=0;function SAG(){return ACIK.fib||ACIK.vp?SAGW:0;}
+var SAGW=0;function SAG(){return ACIK.fib||ACIK.vp||ENDK(SEC)?SAGW:0;}
 function genislik(cv){var r=cv.getBoundingClientRect();return (DONDUR?r.height:r.width)-EKS-SAG();}
 function gorunum(){var g=gorunen();return{n:g.b-g.a+1,e:g.b};}
 function sinirla(n,e){var L=CD.length;n=Math.max(15,Math.min(L,Math.round(n)));e=Math.max(n-1,Math.min(L-1,Math.round(e)));VIEW={n:n,e:e};}
