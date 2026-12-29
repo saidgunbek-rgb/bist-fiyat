@@ -336,11 +336,21 @@ def yaz(j):
     os.replace(tmp, DOSYA)
 
 
+def endeks_dosyasi():
+    """BIST 100 + BIST Banka mumlari (ana ekrandaki endeks kutusu). Hata olursa ana dosyayi etkilemez."""
+    try:
+        import hisse_4s
+        hisse_4s.endeksler()
+    except BaseException as e:
+        print("endeks dosyasi yazilamadi:", str(e)[:200])
+
+
 if __name__ == "__main__":
     if "--gunici" in sys.argv:
         K = gunici()
         json.dump(K, open(GUNICI_KONTROL_DOSYA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(K["sonuc"])
+        endeks_dosyasi()
         sys.exit(0)
     try:
         main()
@@ -348,4 +358,5 @@ if __name__ == "__main__":
         KONTROL["sonuc"] = "beklenmeyen hata: %s; eski dosya korundu" % str(e)[:200]
     json.dump(KONTROL, open(KONTROL_DOSYA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(KONTROL["sonuc"])
+    endeks_dosyasi()
     sys.exit(0)

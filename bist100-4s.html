@@ -17,7 +17,7 @@ h1{font-size:23px;margin:4px 0 2px;background:linear-gradient(90deg,#8b7cf6,#f09
 .uy{background:#3a3414;border:1px solid var(--y);color:var(--y);border-radius:12px;padding:9px 12px;font-size:12.5px;margin:0 0 10px;line-height:1.45}
 .tk summary{cursor:pointer;font-weight:700;font-size:14px;padding:2px 0}.tk p{font-size:12.8px;line-height:1.55;color:var(--tx);margin:8px 0 0}.tk p b{color:var(--y)}.tk .bk{border-top:1px solid var(--ln);margin-top:10px;padding-top:2px}
 svg{width:100%;height:auto;display:block}
-</style><link rel="stylesheet" href="arac-tema.css"></head><body>
+</style><link rel="stylesheet" href="arac-tema.css"><style>html.em,html.em body{background:#1f2126!important}html.em body{padding:0!important}html.em .gnav,html.em h1{display:none!important}html.em .sub{margin:2px 4px 8px}</style><script>if(/[?&]em=1/.test(location.search))document.documentElement.className+=" em"</script></head><body>
 <div class="gnav" id="gnav"><button type="button" class="gn1">‹ Geri</button><a class="gn2" href="index.html?s=arac">🧰 Araçlar</a><a class="gn3" href="index.html">🏠 Panel</a></div><style>.gnav{display:flex;align-items:center;gap:8px;margin:0 0 8px;position:sticky;top:0;z-index:40;padding:6px 0;background:rgba(23,24,28,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.gnav>*{display:inline-flex!important;align-items:center;border:1px solid rgba(255,255,255,.35)!important;background:rgba(255,255,255,.16)!important;color:#fff!important;border-radius:999px!important;padding:6px 13px!important;font-size:13px!important;font-weight:700!important;text-decoration:none;font-family:inherit;cursor:pointer;margin:0!important}.gnav .gn3{margin-left:auto!important}</style><script>(function(){var b=document.querySelector(".gnav .gn1");b.onclick=function(){if(history.length>1)history.back();else location.href="index.html?s=arac"}})()</script>
 <h1>⏱ BIST 100 · 4 saat</h1>
 <div class="sub" id="alt">Yükleniyor…</div>
@@ -40,7 +40,7 @@ svg{width:100%;height:auto;display:block}
 <div class="nt" id="not" style="display:none"><details style="margin:6px 0"><summary style="cursor:pointer;color:#9aa0b8;font-size:13px;padding:4px 0">ℹ️ Notlar · al/sat önerisi değildir (dokun: aç)</summary><div style="margin-top:6px">Günde 2 mum: 10:00–14:00 ve 14:00–18:00 (Türkiye saati). Mumlar saatlik veriden birleştirilir ve günlük mumla karşılaştırılarak doğrulanır; uyuşmayan ya da eksik saatli gün alınmaz. Gösterge ayarları 4 saatlik mum içindir: EMA 20 ve 50, Supertrend (10, 3), RSI 14. Ölçülen durumu yazar; al-sat önerisi ya da tahmin değildir.</div></details></div>
 <script>
 (function(){
-var D=null,N=100,GN=0;
+var D=null,N=100,GN=0,EN=/[?&]e=XBANK/.test(location.search)?"XBANK":"XU100",EA=EN==="XBANK"?"BIST Banka":"BIST 100";if(/[?&]em=1/.test(location.search))document.querySelector("#tk details").open=false;
 function $(i){return document.getElementById(i);}
 function fx(n,d){return n.toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});}
 function ema(c,n){var o=[],k=2/(n+1),s=0,v=null;for(var i=0;i<c.length;i++){if(i<n-1){o.push(null);s+=c[i];continue;}if(i===n-1){s+=c[i];v=s/n;}else v=c[i]*k+v*(1-k);o.push(v);}return o;}
@@ -90,13 +90,13 @@ function baslat(j){
  if(!D){$("alt").textContent="Veri henüz hazır değil.";$("uy").innerHTML='<div class="uy">4 saatlik veri henüz oluşmadı ya da doğrulanamadı. Bot ilk çalışmasından sonra burada görünecek. Yanlış ya da eksik veri gösterilmez.</div>';return;}
  var G=geciciler(j,DV);GN=G.length;if(GN)D=DV.concat(G);
  var son=DV[DV.length-1][0],bug=new Date(),fark=(bug-new Date(son.slice(0,10)+"T12:00:00"))/86400000;
- $("alt").textContent="BIST 100 endeksi · son doğrulanmış mum "+tr(son)+(j.updated?" · güncelleme "+j.updated:"");
+ $("alt").textContent=EA+" endeksi · son doğrulanmış mum "+tr(son)+(j.updated?" · güncelleme "+j.updated:"");
  if(GN)$("uy").innerHTML='<div class="uy">Gün içi <b>geçici</b> mum gösteriliyor (içi boş çizilir): '+G.map(function(b){return b[0].slice(11);}).join(" ve ")+' mumu, saatlik ve 5 dakikalık veri aynı çıktığı için gösterildi; resmi günlük mumla henüz doğrulanmadı. Kapanıştan sonra doğrulanırsa kalıcı olur, doğrulanmazsa silinir. Göstergeler bu mumu da içerir.'+(j.gecici_updated?" Son gün içi güncelleme "+j.gecici_updated+".":"")+'</div>';
  if(fark>4)$("uy").innerHTML+='<div class="uy">Veri '+Math.floor(fark)+' gün önceye ait görünüyor; bot son günlerde yeni mum ekleyememiş olabilir.</div>';
  $("gc").style.display="";$("dc").style.display="";$("not").style.display="";ciz();
 }
 document.getElementById("sec").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!D)return;N=+b.getAttribute("data-n");Array.prototype.forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});ciz();});
-fetch("bist100-4s.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(baslat).catch(function(){baslat(null);});
+(EN==="XBANK"?fetch("bist100-4s-endeks.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){var x=j.stocks.XBANK;return{surum:2,updated:j.updated,d:x.d,gecici:x.g}}):fetch("bist100-4s.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();})).then(baslat).catch(function(){baslat(null);});
 (function(){
 /* Geri tusu sayfa ici adimlari tek tek geri alir */
 if(top!==self||/[?&](frame|sade|em|panel)=/.test(location.search))return;

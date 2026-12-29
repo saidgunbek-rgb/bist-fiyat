@@ -10,7 +10,7 @@ BUGUN = (SIMDI + datetime.timedelta(hours=3)).date()
 BAS = BUGUN - datetime.timedelta(days=3660)  # 10 yil
 BAS_S = BAS.isoformat()
 EN_AZ_GUN = 120
-ENDEKS = "XU100"  # BIST 100 endeksi: hisse listesinden ayri tutulur (analiz.json -> "endeks")
+ENDEKSLER = {"XU100": "BIST 100", "XBANK": "BIST Banka"}  # endeksler hisse listesinden ayri tutulur (analiz.json -> "endeks")
 HATALI_PARCA = []
 GUNICI = {}  # kod -> bugunun yarim mumu (sadece Yahoo; kesinlesmedi, seriye yazilmaz)
 _TR = SIMDI + datetime.timedelta(hours=3)
@@ -72,7 +72,7 @@ def get(url):
 
 
 def yahoo(kod):
-    if kod == ENDEKS:
+    if kod in ENDEKSLER:
         try:
             r = get("https://query1.finance.yahoo.com/v8/finance/chart/%s.IS?range=10y&interval=1d" % kod)["chart"]["result"][0]
         except Exception:
@@ -99,7 +99,7 @@ def yahoo(kod):
 
 def borsapy_gecmis(kod):
     import borsapy as bp
-    if kod == ENDEKS:
+    if kod in ENDEKSLER:
         try:
             df = bp.Index(kod).history(period="10y")
         except Exception:
@@ -117,6 +117,27 @@ def borsapy_gecmis(kod):
             out[d] = {"o": sayi(row.get("Open")), "h": sayi(row.get("High")), "l": sayi(row.get("Low")), "c": round(c, 2),
                       "v": sayi(row.get("Volume"))}
     return out
+
+
+def isyatirim_endeks(kod):
+    """Endeksin gunluk kapanislari (yalniz kapanis): Yahoo gelmezse borsapy'yi dogrulayan ikinci kaynak."""
+    u = ("https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/ChartData.aspx/IndexHistoricalAll"
+         "?period=1440&from=%s000000&to=%s235959&endeks=%s.E.BIST") % (BAS.strftime("%Y%m%d"), BUGUN.strftime("%Y%m%d"), kod)
+    out = {}
+    for x in get(u).get("data") or []:
+        c = sayi(x[1]) if len(x) > 1 else None
+        t = (datetime.datetime(1970, 1, 1) + datetime.timedelta(seconds=x[0] / 1000 + 10800)).strftime("%Y-%m-%d")
+        if c and BAS_S <= t <= SON_GUN:
+            out[t] = {"c": round(c, 2)}
+    return out
+
+
+def endeks_temiz(seri):
+    """2020'de endekslerden iki sifir atildi: eski gunler duzeltilmemis gelirse (gunluk 2 kattan fazla sicrama) o gunden oncesi alinmaz."""
+    for i in range(len(seri) - 1, 0, -1):
+        if not 0.5 < seri[i][4] / seri[i - 1][4] < 2:
+            return seri[i:]
+    return seri
 
 
 def isyatirim(kod):
@@ -339,8 +360,9 @@ def bitir(stocks, log, korunan):
         print("Hic veri alinamadi; dosya degistirilmedi")
         sys.exit(1)
     endeks = {}
-    if ENDEKS in stocks:
-        endeks[ENDEKS] = dict(stocks.pop(ENDEKS), ad="BIST 100")
+    for k, ad in ENDEKSLER.items():
+        if k in stocks:
+            endeks[k] = dict(stocks.pop(k), ad=ad)
     if not stocks:
         print("Hic hisse verisi alinamadi; dosya degistirilmedi")
         sys.exit(1)
@@ -352,7 +374,8 @@ def bitir(stocks, log, korunan):
             "gunici": gunici, "stocks": stocks, "endeks": endeks, "kontrol": log}
     json.dump(veri, open("analiz.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     # Kucuk dosya: ana ekran, Kutuphane ve Araclar saat listesi 1,5 MB'lik analiz.json'u indirmeden bunu okur
-    json.dump({"updatedAt": veri["updatedAt"], "gunici": gunici}, open("gunici.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    ozet = {k: [v["d"][-1][0], v["d"][-1][4], v["d"][-2][4]] for k, v in endeks.items() if len(v["d"]) > 1}  # ana ekrandaki endeks dugmeleri
+    json.dump({"updatedAt": veri["updatedAt"], "gunici": gunici, "endeks": ozet}, open("gunici.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("Tamam. Korunan:", korunan)
 
 
@@ -380,10 +403,10 @@ def main():
     for _k, _v in (onceki.get("endeks") or {}).items():
         eski.setdefault(_k, _v)
     stocks, log, korunan = {}, {}, []
-    DURUM.update(stocks=stocks, log=log, korunan=korunan, eski=eski, kodlar=kodlar + [ENDEKS])
+    DURUM.update(stocks=stocks, log=log, korunan=korunan, eski=eski, kodlar=kodlar + list(ENDEKSLER))
     threading.Thread(target=_bekci, daemon=True).start()
     # Verisi hic olmayan (yeni eklenen) hisseler once alinir; toplam sure dolarsa kalanlar onceki dogrulanmis verisiyle kalir
-    _sira = sorted(kodlar, key=lambda k: 0 if not (eski.get(k) or {}).get("d") else 1) + [ENDEKS]
+    _sira = sorted(kodlar, key=lambda k: 0 if not (eski.get(k) or {}).get("d") else 1) + list(ENDEKSLER)
     _bas = time.time()
     for kod in _sira:
         if time.time() - _bas > 25 * 60:
@@ -394,8 +417,10 @@ def main():
             continue
         K, hatalar = {}, []
         kaynaklar = [("yahoo", yahoo)] + ([("borsapy", borsapy_gecmis)] if bp_var else [])
-        if kod != ENDEKS:  # Is Yatirim endeks icin sorulmaz; hisse icin ucuncu kaynak olarak her zaman sorulur
+        if kod not in ENDEKSLER:  # hisse icin ucuncu kaynak olarak her zaman sorulur
             kaynaklar.append(("isyatirim", isyatirim))
+        elif kod != "XU100":
+            kaynaklar.append(("isyatirim", isyatirim_endeks))
         # Tum kaynaklar ayni anda sorulur; biri takilirsa digerleri beklemez, takilan kaynak atlanir (tek yola bagli kalinmaz)
         sonuc = {}
 
@@ -435,6 +460,8 @@ def main():
             seri = sorted(seri + [eskiler[t] for t in korunan_gun])
             say["onceki_dogrulanmis"] = len(korunan_gun)
             say["atlanan"] -= len(korunan_gun)
+        if kod in ENDEKSLER:
+            seri = endeks_temiz(seri)
         if len(seri) >= EN_AZ_GUN:
             stocks[kod] = {"ad": adlar.get(kod, ""), "d": seri, "son": seri[-1][0]}
         elif (eski.get(kod) or {}).get("d"):

@@ -1,5 +1,5 @@
 # Anlik (gun ici) fiyat botu: anlik.json
-# Seans icinde 5 dakikada bir portfoydeki hisseler (fiyat.yml HISSELER), BIST 100'deki tum hisseler ve BIST 100 endeksi
+# Seans icinde 5 dakikada bir portfoydeki hisseler (fiyat.yml HISSELER), BIST 100'deki tum hisseler ve BIST 100 ile BIST Banka endeksleri
 # icin son fiyati alir ve hemen kaydeder. Liste bist100.json ve bist250-ek.json'dan (ek 150 hisse) okunur, BIST 100 degisince kendiliginden guncellenir.
 # Kaynak sirasi: 1) Yahoo (query1)  2) Yahoo (query2)  3) TradingView (borsapy) 5 dakikalik mum.
 # Hicbiri gelmezse o hissenin bir onceki anlik degeri (kendi saatiyle) korunur; uydurma deger yazilmaz.
@@ -9,7 +9,7 @@ import json, os, sys, time, datetime, subprocess, urllib.request
 
 TZ = datetime.timedelta(hours=3)
 UA = {"User-Agent": "Mozilla/5.0"}
-ENDEKS = "XU100"
+ENDEKSLER = ("XU100", "XBANK")
 SURE = int(os.environ.get("ANLIK_SURE_SN", str(33 * 60)))  # 30 dk aralikli tetiklemeden biraz uzun: siradaki calisma hep hazir bekler
 ARALIK = 300
 BASLA = time.time()
@@ -38,9 +38,9 @@ def kodlar():
         print("bist250-ek.json okunamadi:", e)
     out = []
     for x in k:
-        if x and x != ENDEKS and x not in out:
+        if x and x not in ENDEKSLER and x not in out:
             out.append(x)
-    return out + [ENDEKS]
+    return out + list(ENDEKSLER)
 
 
 def sayi(x):
@@ -52,7 +52,7 @@ def sayi(x):
 
 
 def yahoo(kod, bugun):
-    semler = (["XU100.IS", "%5EXU100"] if kod == ENDEKS else [kod + ".IS"])
+    semler = ([kod + ".IS", "%5E" + kod] if kod in ENDEKSLER else [kod + ".IS"])
     son = None
     for host, sem in [(h, s_) for s_ in semler for h in ("query1", "query2")]:
         u = "https://%s.finance.yahoo.com/v8/finance/chart/%s?range=1d&interval=5m&includePrePost=false" % (host, sem)
@@ -91,7 +91,7 @@ def yahoo(kod, bugun):
 def tradingview(kod, bugun):
     import borsapy as bp
     df = None
-    for yap in ((lambda: bp.Index(kod).history(period="1d", interval="5m")) if kod == ENDEKS else (lambda: bp.Ticker(kod).history(period="1d", interval="5m")),
+    for yap in ((lambda: bp.Index(kod).history(period="1d", interval="5m")) if kod in ENDEKSLER else (lambda: bp.Ticker(kod).history(period="1d", interval="5m")),
                 (lambda: bp.Ticker(kod).history(period="5d", interval="5m"))):
         try:
             df = yap()

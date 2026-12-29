@@ -8,6 +8,8 @@
   tutmazsa gun yazilmaz ve kontrol dosyasina gecer. Tutan gunde acilis/kapanis/uc degerler gunluk mumla birebir esitlenir.
 - Bedelsiz/bolunme: gunluk veri duzeltilmisse saatlik fiyatlar ayni oranla duzeltilir (dort fiyat da ayni oranda ayrisiyorsa).
 - "g": bugunun BITMIS ama henuz gunluk mumla dogrulanmamis mumlari (gecici). Gun dogrulaninca "d"ye gecer.
+- endeksler(): BIST 100 ve BIST Banka endeksleri icin kucuk ayri dosya (bist100-4s-endeks.json); bist100_4s.py cagirir.
+  Resmi gunluk mum analiz.json "endeks" bolumunden gelir. BIST 100 mumlari bist100-4s.json'dan aynen alinir.
 - Bir hisse alinamazsa eski verisi korunur. Sure butcesi dolarsa kalanlar bir sonraki calismada ilk siraya alinir.
 """
 import json, os, signal, sys, time, datetime, urllib.request
@@ -20,6 +22,8 @@ BUTCE = int(os.environ.get("BUTCE_DK", "24")) * 60
 HISSE_SN = 60
 BASLA = time.time()
 S, O = 14 * 60, 18 * 60
+ENDEKSLER = ("XU100", "XBANK")
+ENDEKS_DOSYA = "bist100-4s-endeks.json"
 
 
 class Sure(BaseException):
@@ -36,7 +40,14 @@ def simdi_tr():
 
 def tv(kod, donem):
     import borsapy as bp
-    df = bp.Ticker(kod).history(period=donem, interval="1h")
+    try:
+        df = bp.Ticker(kod).history(period=donem, interval="1h")
+    except Exception:
+        if kod not in ENDEKSLER:
+            raise
+        df = None
+    if kod in ENDEKSLER and (df is None or not len(df)):
+        df = bp.Index(kod).history(period=donem, interval="1h")
     if df is None or not len(df):
         raise RuntimeError("bos sonuc")
     kol = {str(c).lower(): c for c in df.columns}
@@ -213,6 +224,31 @@ def ortak_son(stocks, alan):
     """Hisselerin en az %95'inde bulunan son mum."""
     L = sorted((max([r[0] for a in alan for r in x.get(a, [])] or [""]) for x in stocks.values()), reverse=True)
     return L[int(len(L) * 0.95) - 1] if L else ""
+
+
+def endeksler():
+    simdi, eski, en = simdi_tr(), oku(ENDEKS_DOSYA).get("stocks") or {}, oku("analiz.json").get("endeks") or {}
+    stocks, K, b = dict(eski), {}, oku("bist100-4s.json")
+    if b.get("d"):
+        son = b["d"][-1][0][:10]
+        stocks["XU100"] = {"d": [r[:5] + [0] for r in b["d"]], "g": [r[:5] + [0] for r in b.get("gecici") or [] if r[0][:10] > son]}
+    for k in ENDEKSLER[1:]:
+        gun = (en.get(k) or {}).get("d") or []
+        if len(gun) < 120:
+            K[k] = "gunluk mum yok"
+            continue
+        try:
+            x, say = hisse(k, gun[-600:], eski.get(k), simdi, K)
+            if x["d"]:
+                stocks[k] = x
+            K.setdefault(k, say)
+        except Exception as e:                         # eldeki dogrulanmis mumlar korunur
+            K[k] = str(e)[:200]
+    if stocks:
+        yaz(ENDEKS_DOSYA, {"updated": simdi.strftime("%d.%m.%Y %H:%M"),
+                           "updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                           "kontrol": K, "stocks": stocks}, separators=(",", ":"))
+    print("endeksler:", {k: (len(v["d"]), len(v["g"])) for k, v in stocks.items()}, K)
 
 
 def main():
