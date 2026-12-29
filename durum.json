@@ -1,9 +1,8 @@
 {
  "bist": {
-  "b": 11043.34,
-  "d": "2026-12-28",
+  "b": 11475.92,
+  "d": "2026-12-29",
   "gunler": {
-   "2026-12-15": true,
    "2026-12-16": true,
    "2026-12-17": true,
    "2026-12-18": true,
@@ -12,7 +11,8 @@
    "2026-12-23": true,
    "2026-12-24": true,
    "2026-12-25": true,
-   "2026-12-28": true
+   "2026-12-28": true,
+   "2026-12-29": true
   },
   "kaynaklar": [
    "yahoo",
@@ -33,9 +33,17 @@
    "n": 1,
    "son": "2026-12-28T21:08"
   },
+  "kap|2026-12-29 18": {
+   "n": 0,
+   "son": null
+  },
   "karne|2026-12-28": {
    "n": 5,
    "son": "2026-12-28T22:37"
+  },
+  "karne|2026-12-29": {
+   "n": 1,
+   "son": "2026-12-29T19:07"
   },
   "kutuphane|2026-12-28": {
    "n": 1,
@@ -47,48 +55,48 @@
   "t": "2026-12-29",
   "y": 30.08
  },
- "islem_gunu": "2026-12-28",
+ "islem_gunu": "2026-12-29",
  "kaynaklar": {
   "fiyat": {
    "deneme": 0,
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-12-29T00:15:19Z",
-   "veri": "2026-12-28"
+   "saat": "2026-12-29T15:38:40Z",
+   "veri": "2026-12-29"
   },
   "fon": {
    "deneme": 0,
-   "durum": "ok",
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
-   "saat": "2026-12-29T07:08:12Z",
+   "not": "Bugünün fon taraması yok",
+   "saat": "2026-12-29T15:11:49Z",
    "veri": "2026-12-29"
   },
   "kap": {
    "deneme": 0,
-   "durum": "ok",
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "Son KAP taraması gecikti",
    "saat": "2026-12-29 16:39",
    "veri": "2026-12-29 16:39"
   },
   "karne": {
-   "deneme": 5,
+   "deneme": 1,
    "durum": "deneniyor",
    "maks": 4,
-   "not": "THYAO fiyatı uyuşmuyor, FROTO fiyatı uyuşmuyor, SASA fiyatı uyuşmuyor · seans kapanınca (18:15 sonrası) yeniden hesaplanacak",
+   "not": "bugünün hesabı yok, THYAO fiyatı uyuşmuyor, FROTO fiyatı uyuşmuyor, SASA fiyatı uyuşmuyor",
    "saat": "2026-12-29T13:31:49Z",
    "veri": "2026-12-29"
   },
   "kutuphane": {
-   "deneme": 1,
-   "durum": "ok",
+   "deneme": 0,
+   "durum": "bekliyor",
    "maks": 4,
-   "not": "",
+   "not": "bugünün verisi yok",
    "saat": "2026-12-29T02:13:52Z",
    "veri": "2026-12-29"
   }
  },
- "kontrolAt": "2026-12-29T13:59:46Z"
+ "kontrolAt": "2026-12-29T16:07:51Z"
 }
