@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-30 17:30",
+ "zaman": "2026-12-30 17:35",
  "faktor": {
   "000001.SS:k": "ok",
   "ASML.AS:k": "ok",
@@ -903,6 +903,18 @@
    "sd": 1.293,
    "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
   },
+  "AES": {
+   "tur": "tema",
+   "faktor": [
+    "XLE:a",
+    "VGK:a",
+    "IGV:a"
+   ],
+   "mae": 1.112,
+   "kor": 0.678,
+   "sd": 1.878,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
   "SGT": {
    "tur": "tema",
    "faktor": [
@@ -1006,9 +1018,9 @@
     "XU100.IS:k",
     "IBB:a"
    ],
-   "mae": 0.239,
+   "mae": 0.24,
    "kor": 0.956,
-   "sd": 1.389,
+   "sd": 1.391,
    "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
   },
   "IJC": {
@@ -1155,6 +1167,18 @@
    "mae": 0.62,
    "kor": 0.903,
    "sd": 1.586,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
+  },
+  "YJK": {
+   "tur": "tema",
+   "faktor": [
+    "^NDX:a",
+    "SMH:s",
+    "XLI:a"
+   ],
+   "mae": 0.599,
+   "kor": 0.883,
+   "sd": 1.637,
    "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
   },
   "BTE": {
@@ -1396,6 +1420,18 @@
    "sd": 1.48,
    "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
   },
+  "ZTG": {
+   "tur": "tema",
+   "faktor": [
+    "MOO:s",
+    "XU100.IS:k",
+    "^GSPC:a"
+   ],
+   "mae": 0.336,
+   "kor": 0.649,
+   "sd": 0.485,
+   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
+  },
   "NTI": {
    "tur": "tema",
    "faktor": [
@@ -1406,18 +1442,6 @@
    "mae": 1.09,
    "kor": 0.727,
    "sd": 1.452,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
-  "ZTG": {
-   "tur": "tema",
-   "faktor": [
-    "MOO:s",
-    "XU100.IS:k",
-    "^GSPC:a"
-   ],
-   "mae": 0.349,
-   "kor": 0.612,
-   "sd": 0.491,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "DTZ": {
@@ -1576,6 +1600,18 @@
    "sd": 1.441,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
+  "MTS": {
+   "tur": "tema",
+   "faktor": [
+    "ICLN:a",
+    "VGK:a",
+    "XU100.IS:k"
+   ],
+   "mae": 0.262,
+   "kor": 0.871,
+   "sd": 0.639,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
+  },
   "OLD": {
    "tur": "tema",
    "faktor": [
@@ -1588,18 +1624,6 @@
    "sd": 0.93,
    "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
   },
-  "MTS": {
-   "tur": "tema",
-   "faktor": [
-    "ICLN:a",
-    "VGK:a",
-    "XU100.IS:k"
-   ],
-   "mae": 0.276,
-   "kor": 0.828,
-   "sd": 0.572,
-   "durum": "gecmis testi tutmadi, tahmin yazilmadi"
-  },
   "PIL": {
    "tur": "tema",
    "faktor": [
@@ -1607,9 +1631,9 @@
     "^GSPC:a",
     "XU100.IS:k"
    ],
-   "mae": 0.745,
-   "kor": 0.711,
-   "sd": 0.973,
+   "mae": 0.726,
+   "kor": 0.718,
+   "sd": 0.992,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
   },
   "AOY": {
@@ -1696,6 +1720,18 @@
    "sd": 1.768,
    "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
   },
+  "YTD": {
+   "tur": "tema",
+   "faktor": [
+    "SMH:a",
+    "IBB:a",
+    "GLD:a"
+   ],
+   "mae": 0.957,
+   "kor": 0.892,
+   "sd": 2.025,
+   "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
+  },
   "URA": {
    "tur": "tema",
    "faktor": [
@@ -1703,9 +1739,9 @@
     "XU100.IS:k",
     "IBB:a"
    ],
-   "mae": 0.662,
+   "mae": 0.664,
    "kor": 0.854,
-   "sd": 1.623,
+   "sd": 1.628,
    "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
   },
   "YZT": {
@@ -1755,8 +1791,8 @@
     "XLE:s",
     "MOO:a"
    ],
-   "mae": 0.361,
-   "kor": 0.885,
+   "mae": 0.359,
+   "kor": 0.886,
    "sd": 0.939,
    "durum": "yeni etiket henuz beklenmiyor (2026-12-31)"
   },
@@ -1783,7 +1819,7 @@
     "XLI:s",
     "GLD:a"
    ],
-   "mae": 0.797,
+   "mae": 0.798,
    "kor": 0.503,
    "sd": 0.91,
    "durum": "gecmis testi tutmadi, tahmin yazilmadi"
@@ -1906,7 +1942,7 @@
   "ICLN/1d": "2026-12-30",
   "IGV/1d": "2026-12-30",
   "ITA/1d": "2026-12-30",
-  "MOO/1d": "2026-12-29",
+  "MOO/1d": "2026-12-30",
   "QQQ/1d": "2026-12-30",
   "SLV/1d": "2026-12-30",
   "SMH/1d": "2026-12-30",
@@ -1942,7 +1978,7 @@
   "CIBR/1h": "2026-12-30",
   "GLD/1h": "2026-12-30",
   "SLV/1h": "2026-12-30",
-  "MOO/1h": "2026-12-29",
+  "MOO/1h": "2026-12-30",
   "BOTZ/1h": "2026-12-30",
   "IGV/1h": "2026-12-30",
   "VGK/1h": "2026-12-30",
