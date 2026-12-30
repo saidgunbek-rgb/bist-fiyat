@@ -121,3 +121,5 @@ html.fonmod .g-a{background:linear-gradient(180deg,rgba(34,36,42,.96),rgba(28,30
 .card:has(canvas) .sec button,.card:has(svg) .sec button{background:rgba(255,255,255,.08)!important;color:#dbe3ff!important}
 .card:has(canvas) .sec button.on,.card:has(svg) .sec button.on,.card:has(canvas) .tabs b.on,.card:has(canvas) .cp.on{background:var(--tb)!important;color:#fff!important;border-color:#fff!important}
 #kar,.kbas,.kic{border-radius:14px!important}
+/* 30.12.2026: Araclar sekmesi kalkti, bolumler ana panelde */
+.gnav .gn2{display:none!important}.gnav .gn3{margin-left:auto}
