@@ -2,21 +2,9 @@
  "log": {
   "surum": "0.15.2",
   "tefas_saglik": {
-   "zaman": "2026-12-30 03:57",
+   "zaman": "2026-12-30 10:08",
    "denemeler": [
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 2007 satir"
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 2001 satir"
    ],
    "calisan": [
     "https://fonturkey.com.tr",
@@ -25,10 +13,6 @@
    "kutuphane": {
     "once": "0.15.2",
     "durum": "guncel"
-   },
-   "kesif": {
-    "bulunan": [],
-    "notlar": []
    }
   },
   "notlar": [
@@ -42,14 +26,14 @@
    "ornek alanlar: ['fund_code', 'name', 'fund_type', 'return_1y']",
    "search_funds(PARA PIYASASI): 1000 kayit, 0 yeni fon",
    "ornek alanlar: ['fund_code', 'name', 'fund_type', 'return_1y']",
-   "TEFAS yeni API (YAT): 2007 kayit, 0 yeni fon",
+   "TEFAS yeni API (YAT): 2001 kayit, 0 yeni fon",
    "ornek alanlar: ['fund_code', 'name', 'price', 'price_date', 'fund_type', 'fund_size', 'investor_count']",
    "son onayli liste (yedek): 11 kayit, 0 yeni fon",
    "ornek alanlar: ['fund_code', 'name', '_kayitli']",
    "Toplam aday fon: 2369",
    "Enflasyon: {'y': 30.08, 't': '2026-12-30', 'k': 'borsapy:latest'}",
-   "BIST100 kaynaklar: {'yahoo': {'a1': 0.6, 'a3': -12.3, 'a6': -22.63, 'y1': -2.22, 'y3': 49.31, 'y5': 496.77, '_risk': {'mdd': -29.59, 'vol': 25.65}, 'd1': -0.27, '_d1t': '2026-12-28'}, 'borsapy': {'a1': 4.55, 'a3': -6.63, 'a6': -19.09, 'y1': 2.91, 'y3': 53.62, 'y5': None, '_risk': {'mdd': -29.59, 'vo",
-   "BIST100 (teyitli): {'a1': None, 'a3': None, 'a6': None, 'y1': None, 'y3': None, 'y5': None, 'd1': None, 'mdd': -29.59, 'vol': 25.65, 'reel_y1': None}",
+   "BIST100 kaynaklar: {'yahoo': {'a1': 4.54, 'a3': -6.63, 'a6': -19.09, 'y1': 2.91, 'y3': 53.62, 'y5': 505.43, '_risk': {'mdd': -29.59, 'vol': 25.65}, 'd1': 3.92, '_d1t': '2026-12-29'}, 'borsapy': {'a1': 4.55, 'a3': -6.63, 'a6': -19.09, 'y1': 2.91, 'y3': 53.62, 'y5': None, '_risk': {'mdd': -29.59, 'vol",
+   "BIST100 (teyitli): {'a1': 4.55, 'a3': -6.63, 'a6': -19.09, 'y1': 2.91, 'y3': 53.62, 'y5': None, 'd1': 3.92, 'mdd': -29.59, 'vol': 25.65, 'reel_y1': -20.89}",
    "Sorgulanacak fon: 45",
    "Listeye giren: 11 | Atlanan: {'para piyasası fonu değil': 2206, 'banka fonu değil': 118, \"TEFAS'ta işlem görmüyor\": 16, 'serbest fon': 18}",
    "Grafik verisi: 11 fon, BIST100 1252 gun"
