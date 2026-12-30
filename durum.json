@@ -12,12 +12,13 @@
    "2026-12-24": true,
    "2026-12-25": true,
    "2026-12-28": true,
-   "2026-12-29": false
+   "2026-12-29": true
   },
   "kaynaklar": [
+   "yahoo",
    "borsapy"
   ],
-  "teyit": false
+  "teyit": true
  },
  "deneme": {
   "fiyat|2026-12-28": {
@@ -67,51 +68,51 @@
  },
  "enf": {
   "k": "borsapy:latest",
-  "t": "2026-12-29",
+  "t": "2026-12-30",
   "y": 30.08
  },
  "islem_gunu": "2026-12-29",
  "kaynaklar": {
   "fiyat": {
    "deneme": 1,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "BIST 100 kapanışı iki kaynakla teyit edilemedi",
-   "saat": "2026-12-29T21:38:08Z",
-   "veri": "2026-12-30"
+   "not": "",
+   "saat": "2026-12-29T21:53:10Z",
+   "veri": "2026-12-29"
   },
   "fon": {
    "deneme": 1,
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-12-29T18:09:04Z",
-   "veri": "2026-12-29"
+   "saat": "2026-12-30T07:08:32Z",
+   "veri": "2026-12-30"
   },
   "kap": {
-   "deneme": 1,
+   "deneme": 0,
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-12-29 21:08",
-   "veri": "2026-12-29 21:08"
+   "saat": "2026-12-30 15:55",
+   "veri": "2026-12-30 15:55"
   },
   "karne": {
    "deneme": 5,
-   "durum": "ok",
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
-   "saat": "2026-12-29T19:39:38Z",
-   "veri": "2026-12-29"
+   "not": "THYAO fiyatı uyuşmuyor, SASA fiyatı uyuşmuyor · seans kapanınca (18:15 sonrası) yeniden hesaplanacak",
+   "saat": "2026-12-30T12:51:54Z",
+   "veri": "2026-12-30"
   },
   "kutuphane": {
    "deneme": 1,
    "durum": "ok",
    "maks": 4,
    "not": "",
-   "saat": "2026-12-29T16:53:11Z",
-   "veri": "2026-12-29"
+   "saat": "2026-12-29T23:55:59Z",
+   "veri": "2026-12-30"
   }
  },
- "kontrolAt": "2026-12-29T21:48:07Z"
+ "kontrolAt": "2026-12-30T13:12:24Z"
 }
