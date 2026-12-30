@@ -1,17 +1,17 @@
 {
- "updatedAt": "2026-12-30T14:30:29Z",
+ "updatedAt": "2026-12-30T18:28:52Z",
  "updated": "2026-12-30",
  "bist": {
-  "a1": 5.16,
-  "a3": -3.67,
-  "a6": -18.5,
-  "y1": 2.58,
-  "y3": 54.07,
-  "y5": 517.56,
-  "d1": 0.29,
+  "a1": 5.23,
+  "a3": -3.6,
+  "a6": -18.45,
+  "y1": 2.64,
+  "y3": 54.17,
+  "y5": 517.97,
+  "d1": 0.36,
   "mdd": -29.59,
   "vol": 25.77,
-  "reel_y1": -21.14
+  "reel_y1": -21.09
  },
  "enf": {
   "y": 30.08,
@@ -361,8 +361,8 @@
    "grup": "Özel",
    "buyukluk": 16858694.85,
    "yatirimci": 558.0,
-   "vb": 1.0,
-   "vs": 2.0,
+   "vb": null,
+   "vs": null,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
@@ -477,6 +477,7 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 6.834889,
+   "gecmis_hata": "APIError('API Error: Failed to fetch history for GKV: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-30",
    "rk": {
     "mdd": -28.6,
@@ -488,7 +489,6 @@
     "a3": -8.92,
     "a6": -15.14,
     "y1": 20.49,
-    "y3": 94.34,
     "reel_y1": -7.37,
     "w1": 4.84,
     "ytd": 18.83,
@@ -498,17 +498,16 @@
     "a1",
     "a3",
     "a6",
-    "y1",
-    "y3"
+    "y1"
    ],
    "celiski": [],
-   "gun": 1114,
+   "gun": 252,
    "son_tarih": "2026-12-30",
    "istikrar": [
     2,
     4
    ],
-   "puan": 57,
+   "puan": 55,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -632,18 +631,19 @@
   },
   {
    "k": "GTM",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "GARANTİ PORTFÖY TEMETTÜ ÖDEYEN ŞİRKETLER HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
    "grup": "Özel",
-   "buyukluk": 733675322.35,
-   "yatirimci": 11614.0,
+   "buyukluk": 714498450.86,
+   "yatirimci": 11659.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "fiyat": 7.202784,
+   "fiyat": 6.97914,
    "d1_tarih": "2026-12-30",
    "rk": {
     "mdd": -19.08,
@@ -662,15 +662,12 @@
     "d1": 3.43
    },
    "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1",
     "y3"
    ],
    "celiski": [],
    "gun": 1109,
    "son_tarih": "2026-12-30",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     2,
     4
@@ -730,7 +727,7 @@
     3,
     4
    ],
-   "puan": 89,
+   "puan": 88,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -895,7 +892,7 @@
     3,
     4
    ],
-   "puan": 69,
+   "puan": 68,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -1005,7 +1002,7 @@
     3,
     4
    ],
-   "puan": 83,
+   "puan": 82,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -1080,8 +1077,8 @@
    "grup": "Özel",
    "buyukluk": 884108958.89,
    "yatirimci": 1723.0,
-   "vb": 1.0,
-   "vs": 2.0,
+   "vb": null,
+   "vs": null,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
@@ -1229,7 +1226,7 @@
     3,
     4
    ],
-   "puan": 62,
+   "puan": 61,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -1398,7 +1395,7 @@
     2,
     4
    ],
-   "puan": 65,
+   "puan": 64,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -1451,7 +1448,7 @@
     4,
     4
    ],
-   "puan": 70,
+   "puan": 69,
    "her_yonu": false,
    "kosul": 4,
    "gecmis": {
@@ -1520,18 +1517,19 @@
   },
   {
    "k": "HVI",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "DENİZ PORTFÖY HOLDİNGLER VE İŞTİRAKLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "DenizBank",
    "grup": "Özel",
-   "buyukluk": 28860551.19,
+   "buyukluk": 28323554.25,
    "yatirimci": 274.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "fiyat": 1.127249,
+   "fiyat": 1.105898,
    "d1_tarih": "2026-12-30",
    "rk": {
     "mdd": -19.29,
@@ -1548,20 +1546,16 @@
     "ytd": 6.38,
     "d1": 2.67
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
    "gun": 295,
    "son_tarih": "2026-12-30",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     2,
     4
    ],
-   "puan": 57,
+   "puan": 56,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -1618,7 +1612,7 @@
     2,
     4
    ],
-   "puan": 50,
+   "puan": 49,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -1948,7 +1942,7 @@
     2,
     4
    ],
-   "puan": 38,
+   "puan": 37,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -2003,7 +1997,7 @@
     2,
     4
    ],
-   "puan": 52,
+   "puan": 51,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -2060,7 +2054,7 @@
     2,
     4
    ],
-   "puan": 45,
+   "puan": 44,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -2114,59 +2108,6 @@
     4
    ],
    "puan": 28,
-   "her_yonu": false,
-   "kosul": 2,
-   "gecmis": {
-    "kac": 0,
-    "toplam": 30,
-    "seri": 0,
-    "her_yonu_gun": 0
-   }
-  },
-  {
-   "k": "GNS",
-   "ad": "GARANTİ PORTFÖY ENERJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
-   "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
-   "banka": "Garanti BBVA",
-   "grup": "Özel",
-   "buyukluk": 60369626.41,
-   "yatirimci": 1165.0,
-   "vb": 1.0,
-   "vs": 2.0,
-   "risk": 6.0,
-   "ucret": null,
-   "kurucu": "",
-   "fiyat": 1.288417,
-   "d1_tarih": "2026-12-30",
-   "rk": {
-    "mdd": -28.89,
-    "vol": 25.36,
-    "gr": 0.07
-   },
-   "g": {
-    "a1": 2.08,
-    "a3": -6.33,
-    "a6": -19.39,
-    "y1": 1.87,
-    "reel_y1": -21.69,
-    "w1": 4.18,
-    "ytd": 1.03,
-    "d1": 2.28
-   },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
-   "celiski": [],
-   "gun": 470,
-   "son_tarih": "2026-12-30",
-   "istikrar": [
-    0,
-    4
-   ],
-   "puan": 41,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -2280,7 +2221,7 @@
     1,
     4
    ],
-   "puan": 46,
+   "puan": 47,
    "her_yonu": false,
    "kosul": 1,
    "gecmis": {
@@ -2337,7 +2278,7 @@
     1,
     4
    ],
-   "puan": 30,
+   "puan": 31,
    "her_yonu": false,
    "kosul": 1,
    "gecmis": {
@@ -2559,7 +2500,7 @@
     0,
     4
    ],
-   "puan": 21,
+   "puan": 22,
    "her_yonu": false,
    "kosul": 1,
    "gecmis": {
@@ -2681,18 +2622,20 @@
   },
   {
    "k": "HIH",
+   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "GARANTİ  PORTFÖY HOLDİNGLER VE İŞTİRAKLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
    "grup": "Özel",
-   "buyukluk": 145650743.53,
-   "yatirimci": 3016.0,
+   "buyukluk": 144998143.47,
+   "yatirimci": 3031.0,
    "vb": 1.0,
    "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
-   "fiyat": 1.196591,
+   "fiyat": 1.181762,
+   "gecmis_hata": "APIError('API Error: Failed to fetch history for HIH: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-30",
    "rk": {
     "mdd": -24.58,
@@ -2709,15 +2652,11 @@
     "ytd": -2.33,
     "d1": 2.37
    },
-   "teyit": [
-    "a1",
-    "a3",
-    "a6",
-    "y1"
-   ],
+   "teyit": [],
    "celiski": [],
    "gun": 387,
    "son_tarih": "2026-12-30",
+   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     1,
     4
@@ -2775,7 +2714,7 @@
     1,
     4
    ],
-   "puan": 35,
+   "puan": 34,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -2846,12 +2785,13 @@
    "grup": "Özel",
    "buyukluk": 99611626.25,
    "yatirimci": 1487.0,
-   "vb": 1.0,
-   "vs": 2.0,
+   "vb": null,
+   "vs": null,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.097214,
+   "gecmis_hata": "ConnectTimeout('timed out')",
    "d1_tarih": "2026-12-30",
    "rk": {
     "mdd": -45.93,
@@ -2875,7 +2815,7 @@
     "y1"
    ],
    "celiski": [],
-   "gun": 480,
+   "gun": 252,
    "son_tarih": "2026-12-30",
    "istikrar": [
     0,
@@ -3157,7 +3097,7 @@
    "gun": 1258,
    "son_tarih": "2026-12-30",
    "istikrar": [
-    1,
+    0,
     4
    ],
    "puan": 27,
@@ -3453,8 +3393,8 @@
    "grup": "Özel",
    "buyukluk": 361998906.11,
    "yatirimci": 7450.0,
-   "vb": 1.0,
-   "vs": 2.0,
+   "vb": null,
+   "vs": null,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
@@ -3793,6 +3733,7 @@
   "banka fonu değil": 386,
   "yabancı hisse fonu": 9,
   "serbest fon": 48,
-  "TEFAS'ta işlem görmüyor": 8
+  "TEFAS'ta işlem görmüyor": 8,
+  "getirisi fiyat geçmişiyle tutmayan": 1
  }
 }
