@@ -2,20 +2,20 @@
  "log": {
   "surum": "0.15.2",
   "tefas_saglik": {
-   "zaman": "2026-12-30 02:00",
+   "zaman": "2026-12-30 03:52",
    "denemeler": [
     "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
     "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
     "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
     "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
     "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA RemoteDisconnected('Remote end closed connection without response')",
     "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA RemoteDisconnected('Remote end closed connection without response')",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA RemoteDisconnected('Remote end closed connection without response')",
     "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
-    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: HATA RemoteDisconnected('Remote end closed connection without response')",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: HATA RemoteDisconnected('Remote end closed connection without response')",
     "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 2007 satir"
    ],
    "calisan": [
@@ -28,7 +28,18 @@
    },
    "kesif": {
     "bulunan": [],
-    "notlar": []
+    "notlar": [
+     "fonturkey.com.tr/: RemoteDisconnected('Remote end closed connection without response')",
+     "fonturkey.com.tr/tr: RemoteDisconnected('Remote end closed connection without response')",
+     "fonturkey.com.tr/tr/fon-analiz: RemoteDisconnected('Remote end closed connection without response')",
+     "fonturkey.com.tr/tr/tarihsel-veriler: RemoteDisconnected('Remote end closed connection without response')",
+     "fonturkey.com.tr/TarihselVeriler.aspx: RemoteDisconnected('Remote end closed connection without response')",
+     "www.tefas.gov.tr/: RemoteDisconnected('Remote end closed connection without response')",
+     "www.tefas.gov.tr/tr: RemoteDisconnected('Remote end closed connection without response')",
+     "www.tefas.gov.tr/tr/fon-analiz: RemoteDisconnected('Remote end closed connection without response')",
+     "www.tefas.gov.tr/tr/tarihsel-veriler: RemoteDisconnected('Remote end closed connection without response')",
+     "www.tefas.gov.tr/TarihselVeriler.aspx: RemoteDisconnected('Remote end closed connection without response')"
+    ]
    }
   },
   "notlar": [
@@ -50,11 +61,12 @@
    "ornek alanlar: ['fund_code', 'name', '_kayitli']",
    "Toplam aday fon: 2369",
    "Enflasyon: {'y': 30.08, 't': '2026-12-30', 'k': 'borsapy:latest'}",
-   "BIST100 kaynaklar: {'yahoo': {'a1': 0.6, 'a3': -12.3, 'a6': -22.63, 'y1': -2.22, 'y3': 49.31, 'y5': 496.77, '_risk': {'mdd': -29.59, 'vol': 25.65}, 'd1': -0.27, '_d1t': '2026-12-28'}, 'borsapy': {'a1': 4.55, 'a3': -6.63, 'a6': -19.09, 'y1': 2.91, 'y3': 53.62, 'y5': None, '_risk': {'mdd': -29.59, 'vo",
-   "BIST100 (teyitli): {'a1': None, 'a3': None, 'a6': None, 'y1': None, 'y3': None, 'y5': None, 'd1': None, 'mdd': -29.59, 'vol': 25.65, 'reel_y1': None}",
+   "BIST100 borsapy HATA APIError('API Error: Failed to fetch closes for XU100: timed out')",
+   "BIST100 kaynaklar: {'yahoo': {'a1': 0.6, 'a3': -12.3, 'a6': -22.63, 'y1': -2.22, 'y3': 49.31, 'y5': 496.77, '_risk': {'mdd': -29.59, 'vol': 25.65}, 'd1': -0.27, '_d1t': '2026-12-28'}}",
+   "BIST100 (teyitli): {'a1': None, 'a3': None, 'a6': None, 'y1': None, 'y3': None, 'y5': None, 'd1': None, 'reel_y1': None}",
    "Sorgulanacak fon: 44",
    "Listeye giren: 27 | Atlanan: {'borçlanma fonu değil': 2279, 'banka fonu değil': 46, \"TEFAS'ta işlem görmüyor\": 9, 'özel fon (sınırlı yatırımcı)': 8}",
-   "Grafik verisi: 27 fon, BIST100 1252 gun"
+   "Grafik verisi: 27 fon, BIST100 1257 gun"
   ],
   "banka_disi_kurucular": {
    "ALLIANZ YASAM VE EMEKLILIK A.S": 2,
