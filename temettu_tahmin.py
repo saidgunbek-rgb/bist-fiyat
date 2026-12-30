@@ -8,15 +8,15 @@ import json, re, time, html, datetime, urllib.request, urllib.parse, collections
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36", "Accept-Language": "tr-TR,tr"}
 SIMDI = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
 BUGUN = SIMDI.date().isoformat()
-BASLA = time.time(); SURE = 17 * 60; KAP_SURE = 9 * 60
+BASLA = time.time(); SURE = 21 * 60; KAP_SURE = 9 * 60
 YIL = SIMDI.year + (1 if SIMDI.month >= 11 else 0)      # panelde gosterilen yil: Kasim'dan itibaren gelecek yil
 ESKIME = 200                                            # gun: bundan eski kurum tahmini silinir
 
 
-def oku(url, n=3):
+def oku(url, n=3, sn=40):
     for i in range(n):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read().decode("utf-8", "replace")
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=sn).read().decode("utf-8", "replace")
         except Exception:
             if i == n - 1:
                 raise
@@ -383,8 +383,6 @@ def kurum_ekle(L, ad, v, tarih):
 
 
 def ana():
-    from concurrent.futures import ThreadPoolExecutor, as_completed
-
     def js(f):
         try:
             return json.load(open(f, encoding="utf-8"))
@@ -402,18 +400,26 @@ def ana():
     K, NO, KS = kap_tara(kod, E, KON["kap"])
     HB = haberler(kod, (SIMDI.date() - datetime.timedelta(days=100)).isoformat(), KON["haber"])
 
-    def bir(k):
-        if time.time() - BASLA > SURE:
-            return k, None, "sure doldu"
-        try:
-            r = kart_coz(k, metin(oku("https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/sirket-karti.aspx?hisse=%s" % k)), TJ); time.sleep(0.2)
-            return k, r, r.pop("uyari", "ok") + ((" · tahmin %s" % r["t"]) if r.get("t") else "")
-        except Exception as e:
-            return k, None, "hata: " + str(e)[:120]
-    KR = {}
-    with ThreadPoolExecutor(4) as ex:
-        for f in as_completed([ex.submit(bir, k) for k in sorted(kod)]):
-            k, r, d = f.result(); KR[k] = r; KON["kart"][k] = d
+    # Sirket kartlari TEK TEK okunur (30.12.2026: ayni anda 4 istek atilinca site yanitlamadi). Once en uzun suredir okunmayan,
+    # sonra BIST 30; okunamayanlar ayni calismada bir kez daha denenir, sure yetmezse sonraki calisma kaldigi yerden surer.
+    KR = {}; sira = sorted(kod, key=lambda k: (EH.get(k, {}).get("g", ""), EN[k], k))
+    for tur in (1, 2, 3):
+        kalan = []; ard = 0
+        for k in sira:
+            if time.time() - BASLA > SURE:
+                KON["kart"].setdefault(k, "sure doldu"); kalan.append(k); continue
+            try:
+                r = kart_coz(k, metin(oku("https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/sirket-karti.aspx?hisse=%s" % k, 1, 25)), TJ); ard = 0
+                KR[k] = r; KON["kart"][k] = r.pop("uyari", "ok") + ((" · tahmin %s" % r["t"]) if r.get("t") else ""); time.sleep(0.8)
+            except ValueError as e:
+                KON["kart"][k] = "hata: " + str(e)[:120]; kalan.append(k); time.sleep(0.8)
+            except Exception as e:
+                KON["kart"][k] = "hata: " + str(e)[:120]; kalan.append(k); ard += 1
+                time.sleep(min(60, 5 * ard))
+        sira = kalan
+        if not sira or time.time() - BASLA > SURE - 40:
+            break
+        time.sleep(20)
     SON = {}; fiyat = {}
     for f in ("bist100.json", "bist250-ek.json"):
         j = js(f)
@@ -454,6 +460,9 @@ def ana():
             h["s"] = 1
         if fiyat.get(k) or e.get("f"):
             h["f"] = fiyat.get(k) or e["f"]
+        g = BUGUN if r else e.get("g")                    # kartin en son okundugu gun
+        if g:
+            h["g"] = g
         SON[k] = h
     z = SIMDI.strftime("%Y-%m-%d %H:%M")
     KON["ozet"] = {"hisse": len(kod), "kart_okunan": sum(1 for r in KR.values() if r), "tahmini_olan": sum(1 for h in SON.values() if h.get("k")), "tahmin_sayisi": sum(len(h.get("k", [])) for h in SON.values()), "aciklanan": sorted(k for k, h in SON.items() if h.get("a"))}
