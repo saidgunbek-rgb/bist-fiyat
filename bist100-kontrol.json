@@ -289,11 +289,11 @@
    "CIMSA",
    "CVKMD",
    "CWENE",
-   "DIRIT",
    "DOAS",
    "DOHOL",
    "ECILC",
    "ECZYT",
+   "EDATA",
    "EGEEN",
    "EGGUB",
    "EKGYO",
@@ -317,6 +317,7 @@
    "ISCTR",
    "ISDMR",
    "ISMEN",
+   "ISVEA",
    "KARSN",
    "KATMR",
    "KCAER",
@@ -365,7 +366,6 @@
    "VAKBN",
    "VESTL",
    "YKBNK",
-   "YYAPI",
    "ZOREN",
    "ZRGYO"
   ],
@@ -380,9 +380,10 @@
    "BRMEN",
    "CMENT",
    "DENGE",
-   "DIRIT",
+   "EDATA",
    "INTEK",
    "ISBIR",
+   "ISVEA",
    "ISYAT",
    "IZINV",
    "KENT",
@@ -394,22 +395,21 @@
    "SMRTG",
    "TBORG",
    "UTPYA",
-   "YYAPI",
    "ZRGYO"
   ]
  },
  "hisseler": {
-  "AEFES": {
+  "TCELL": {
    "ozet": {
-    "iki_kaynak": 1250,
+    "iki_kaynak": 1245,
     "cozulen": 0,
-    "islem_yok": 1,
+    "islem_yok": 2,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 16
+    "onceki_dogrulanmis": 20
    },
    "kaynak_gun": {
-    "yahoo": 1257,
+    "yahoo": 1256,
     "borsapy": 1256
    },
    "hatalar": [],
@@ -417,52 +417,149 @@
     {
      "tarih": "2022-05-10",
      "kapanislar": {
-      "yahoo": 3.1,
-      "borsapy": 3.07
+      "yahoo": 21.02,
+      "borsapy": 20.82
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-06-27",
+     "kapanislar": {
+      "yahoo": 17.65,
+      "borsapy": 17.5
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-11-09",
+     "kapanislar": {
+      "yahoo": 32.02,
+      "borsapy": 32.14
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
     {
      "tarih": "2022-11-17",
      "kapanislar": {
-      "yahoo": 5.36,
-      "borsapy": 5.28
+      "yahoo": 31.18,
+      "borsapy": 30.88
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-11-29",
+     "kapanislar": {
+      "yahoo": 34.28,
+      "borsapy": 34.2
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-12-08",
+     "kapanislar": {
+      "yahoo": 31.92,
+      "borsapy": 31.84
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
     {
      "tarih": "2022-12-16",
      "kapanislar": {
-      "yahoo": 6.76,
-      "borsapy": 6.84
+      "yahoo": 35.28,
+      "borsapy": 35.06
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
     {
      "tarih": "2023-01-05",
      "kapanislar": {
-      "yahoo": 6.75,
-      "borsapy": 6.59
+      "yahoo": 39.16,
+      "borsapy": 37.52
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
     {
      "tarih": "2024-09-06",
      "kapanislar": {
-      "yahoo": 20.79,
-      "borsapy": 20.66
+      "yahoo": 98.0,
+      "borsapy": 96.6
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
     {
      "tarih": "2025-05-08",
      "kapanislar": {
-      "yahoo": 14.85,
-      "borsapy": 14.92
+      "yahoo": 90.05,
+      "borsapy": 90.4
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
+  },
+  "ZOREN": {
+   "ozet": {
+    "iki_kaynak": 1251,
+    "cozulen": 0,
+    "islem_yok": 2,
+    "atlanan": -10,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 14
+   },
+   "kaynak_gun": {
+    "yahoo": 1256,
+    "borsapy": 1256
+   },
+   "hatalar": [],
+   "alinmayan": [
+    {
+     "tarih": "2022-11-17",
+     "kapanislar": {
+      "yahoo": 4.57,
+      "borsapy": 4.6
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2022-12-08",
+     "kapanislar": {
+      "yahoo": 4.17,
+      "borsapy": 4.15
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2023-01-05",
+     "kapanislar": {
+      "yahoo": 3.86,
+      "borsapy": 3.77
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2025-05-08",
+     "kapanislar": {
+      "yahoo": 3.23,
+      "borsapy": 3.26
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    }
+   ]
+  },
+  "AEFES": {
+   "ozet": {
+    "iki_kaynak": 1255,
+    "cozulen": 0,
+    "islem_yok": 2,
+    "atlanan": -11,
+    "hl_farkli": 0,
+    "onceki_dogrulanmis": 11
+   },
+   "kaynak_gun": {
+    "yahoo": 1257,
+    "borsapy": 1255
+   },
+   "hatalar": [],
+   "alinmayan": []
   },
   "AGHOL": {
    "ozet": {
@@ -596,12 +693,12 @@
   },
   "AKBNK": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1246,
     "cozulen": 0,
     "islem_yok": 2,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
     "yahoo": 1256,
@@ -670,14 +767,6 @@
      "kapanislar": {
       "yahoo": 18.77,
       "borsapy": 18.65
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 19.07,
-      "borsapy": 18.06
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -1025,108 +1114,19 @@
   },
   "ALARK": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
+    "islem_yok": 1,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 21
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 28.06,
-      "borsapy": 28.98
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 34.86,
-      "borsapy": 35.86
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 84.15,
-      "borsapy": 79.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 75.15,
-      "borsapy": 74.85
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 78.95,
-      "borsapy": 78.45
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 82.2,
-      "borsapy": 82.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 86.55,
-      "borsapy": 86.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 84.2,
-      "borsapy": 83.6
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 76.65,
-      "borsapy": 73.45
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 94.55,
-      "borsapy": 94.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 88.6,
-      "borsapy": 88.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "ALBRK": {
    "ozet": {
@@ -1390,173 +1390,35 @@
   },
   "ARCLK": {
    "ozet": {
-    "iki_kaynak": 1249,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
+    "islem_yok": 1,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 16
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 70.85,
-      "borsapy": 70.25
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 73.1,
-      "borsapy": 75.65
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 89.15,
-      "borsapy": 89.4
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 94.85,
-      "borsapy": 99.95
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 119.3,
-      "borsapy": 114.6
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 113.0,
-      "borsapy": 113.6
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "ASELS": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
+    "islem_yok": 1,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 21
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 11.95,
-      "borsapy": 12.09
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 11.99,
-      "borsapy": 11.93
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 19.11,
-      "borsapy": 18.87
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 20.47,
-      "borsapy": 20.06
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 23.5,
-      "borsapy": 23.38
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 25.5,
-      "borsapy": 25.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 29.15,
-      "borsapy": 29.43
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 28.8,
-      "borsapy": 28.95
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 31.08,
-      "borsapy": 29.45
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 57.35,
-      "borsapy": 57.15
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 154.6,
-      "borsapy": 154.1
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "ASTOR": {
    "ozet": {
@@ -1585,260 +1447,18 @@
   },
   "AYGAZ": {
    "ozet": {
-    "iki_kaynak": 1077,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": 72,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 106
+    "islem_yok": 1,
+    "atlanan": 0,
+    "hl_farkli": 0
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2021-12-27",
-     "kapanislar": {
-      "yahoo": 11.6,
-      "borsapy": 20.84
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-28",
-     "kapanislar": {
-      "yahoo": 11.88,
-      "borsapy": 21.34
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-29",
-     "kapanislar": {
-      "yahoo": 13.06,
-      "borsapy": 23.46
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-30",
-     "kapanislar": {
-      "yahoo": 12.26,
-      "borsapy": 22.02
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-31",
-     "kapanislar": {
-      "yahoo": 12.49,
-      "borsapy": 22.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-03",
-     "kapanislar": {
-      "yahoo": 12.86,
-      "borsapy": 23.1
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-04",
-     "kapanislar": {
-      "yahoo": 13.05,
-      "borsapy": 23.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-05",
-     "kapanislar": {
-      "yahoo": 13.52,
-      "borsapy": 24.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-06",
-     "kapanislar": {
-      "yahoo": 13.86,
-      "borsapy": 24.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-07",
-     "kapanislar": {
-      "yahoo": 13.71,
-      "borsapy": 24.64
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-10",
-     "kapanislar": {
-      "yahoo": 13.79,
-      "borsapy": 24.78
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-11",
-     "kapanislar": {
-      "yahoo": 13.71,
-      "borsapy": 24.64
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-12",
-     "kapanislar": {
-      "yahoo": 13.99,
-      "borsapy": 25.14
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-13",
-     "kapanislar": {
-      "yahoo": 14.13,
-      "borsapy": 25.38
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-14",
-     "kapanislar": {
-      "yahoo": 13.9,
-      "borsapy": 24.98
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-17",
-     "kapanislar": {
-      "yahoo": 14.03,
-      "borsapy": 25.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-18",
-     "kapanislar": {
-      "yahoo": 13.41,
-      "borsapy": 24.1
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-19",
-     "kapanislar": {
-      "yahoo": 13.89,
-      "borsapy": 24.96
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-20",
-     "kapanislar": {
-      "yahoo": 13.51,
-      "borsapy": 24.28
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-21",
-     "kapanislar": {
-      "yahoo": 13.18,
-      "borsapy": 23.68
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-24",
-     "kapanislar": {
-      "yahoo": 12.44,
-      "borsapy": 22.36
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-25",
-     "kapanislar": {
-      "yahoo": 12.86,
-      "borsapy": 23.1
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-26",
-     "kapanislar": {
-      "yahoo": 12.63,
-      "borsapy": 22.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-27",
-     "kapanislar": {
-      "yahoo": 12.98,
-      "borsapy": 23.32
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-28",
-     "kapanislar": {
-      "yahoo": 12.83,
-      "borsapy": 23.06
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-31",
-     "kapanislar": {
-      "yahoo": 13.2,
-      "borsapy": 23.72
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-01",
-     "kapanislar": {
-      "yahoo": 13.54,
-      "borsapy": 24.32
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-02",
-     "kapanislar": {
-      "yahoo": 13.27,
-      "borsapy": 23.84
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-03",
-     "kapanislar": {
-      "yahoo": 13.25,
-      "borsapy": 23.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-04",
-     "kapanislar": {
-      "yahoo": 13.36,
-      "borsapy": 24.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "BERA": {
    "ozet": {
@@ -2778,84 +2398,19 @@
   },
   "CIMSA": {
    "ozet": {
-    "iki_kaynak": 1247,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
+    "islem_yok": 1,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 4.64,
-      "borsapy": 4.61
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 4.86,
-      "borsapy": 4.91
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 12.98,
-      "borsapy": 12.92
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 12.69,
-      "borsapy": 12.62
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 13.11,
-      "borsapy": 13.07
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 12.8,
-      "borsapy": 12.89
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 13.86,
-      "borsapy": 13.33
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 44.82,
-      "borsapy": 45.08
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "CVKMD": {
    "ozet": {
@@ -3149,85 +2704,10 @@
    ]
   },
   "DOAS": {
-   "ozet": {
-    "iki_kaynak": 1247,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 68.6,
-      "borsapy": 70.65
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 82.1,
-      "borsapy": 80.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 147.2,
-      "borsapy": 147.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 154.0,
-      "borsapy": 152.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 154.5,
-      "borsapy": 159.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 181.0,
-      "borsapy": 173.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 225.0,
-      "borsapy": 224.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 200.5,
-      "borsapy": 202.6
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "hatalar": [
+    "tek hisse suresi (150 sn) doldu"
+   ],
+   "ozet": {}
   },
   "DOHOL": {
    "ozet": {
@@ -3312,84 +2792,19 @@
   },
   "ECILC": {
    "ozet": {
-    "iki_kaynak": 1247,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
+    "islem_yok": 1,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 10.02,
-      "borsapy": 10.81
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 21.3,
-      "borsapy": 22.02
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 21.26,
-      "borsapy": 21.1
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 28.06,
-      "borsapy": 27.12
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 28.98,
-      "borsapy": 28.64
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 31.1,
-      "borsapy": 31.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 33.82,
-      "borsapy": 35.06
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 30.62,
-      "borsapy": 29.54
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "ECZYT": {
    "ozet": {
@@ -3571,76 +2986,19 @@
   },
   "EGGUB": {
    "ozet": {
-    "iki_kaynak": 1248,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
+    "islem_yok": 1,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 17
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 23.44,
-      "borsapy": 23.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 32.58,
-      "borsapy": 32.46
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 33.8,
-      "borsapy": 33.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 37.28,
-      "borsapy": 36.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 43.12,
-      "borsapy": 42.6
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 39.64,
-      "borsapy": 37.88
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 72.25,
-      "borsapy": 72.55
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "EKGYO": {
    "ozet": {
@@ -3847,84 +3205,19 @@
   },
   "ENKAI": {
    "ozet": {
-    "iki_kaynak": 1247,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
+    "islem_yok": 1,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 14.67,
-      "borsapy": 14.54
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 18.01,
-      "borsapy": 18.69
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 25.18,
-      "borsapy": 25.32
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 23.02,
-      "borsapy": 22.94
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 24.5,
-      "borsapy": 24.58
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 27.3,
-      "borsapy": 26.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 33.68,
-      "borsapy": 31.04
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 62.3,
-      "borsapy": 65.05
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "ENTRA": {
    "ozet": {
@@ -4885,92 +4178,19 @@
   },
   "GARAN": {
    "ozet": {
-    "iki_kaynak": 1246,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
+    "islem_yok": 1,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 14.97,
-      "borsapy": 14.93
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 25.04,
-      "borsapy": 24.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 26.86,
-      "borsapy": 26.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 25.82,
-      "borsapy": 26.02
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 27.88,
-      "borsapy": 27.52
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 28.86,
-      "borsapy": 28.76
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 28.92,
-      "borsapy": 27.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 112.1,
-      "borsapy": 110.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 100.1,
-      "borsapy": 100.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "GLRMK": {
    "ozet": {
@@ -5252,7 +4472,7 @@
    "kaynak_gun": {
     "yahoo": 1255,
     "borsapy": 1256,
-    "isyatirim": 22
+    "isyatirim": 23
    },
    "hatalar": [],
    "alinmayan": [
@@ -5953,260 +5173,19 @@
   },
   "KATMR": {
    "ozet": {
-    "iki_kaynak": 430,
+    "iki_kaynak": 1254,
     "cozulen": 0,
-    "islem_yok": 3,
+    "islem_yok": 2,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 834
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1255
+    "borsapy": 1254
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2021-12-27",
-     "kapanislar": {
-      "yahoo": 1.24,
-      "borsapy": 0.91
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-28",
-     "kapanislar": {
-      "yahoo": 1.21,
-      "borsapy": 0.89
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-29",
-     "kapanislar": {
-      "yahoo": 1.22,
-      "borsapy": 0.89
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-30",
-     "kapanislar": {
-      "yahoo": 1.2,
-      "borsapy": 0.88
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-31",
-     "kapanislar": {
-      "yahoo": 1.2,
-      "borsapy": 0.88
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-03",
-     "kapanislar": {
-      "yahoo": 1.22,
-      "borsapy": 0.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-04",
-     "kapanislar": {
-      "yahoo": 1.2,
-      "borsapy": 0.88
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-05",
-     "kapanislar": {
-      "yahoo": 1.21,
-      "borsapy": 0.89
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-06",
-     "kapanislar": {
-      "yahoo": 1.18,
-      "borsapy": 0.87
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-07",
-     "kapanislar": {
-      "yahoo": 1.22,
-      "borsapy": 0.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-10",
-     "kapanislar": {
-      "yahoo": 1.23,
-      "borsapy": 0.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-11",
-     "kapanislar": {
-      "yahoo": 1.21,
-      "borsapy": 0.89
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-12",
-     "kapanislar": {
-      "yahoo": 1.21,
-      "borsapy": 0.89
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-13",
-     "kapanislar": {
-      "yahoo": 1.2,
-      "borsapy": 0.88
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-14",
-     "kapanislar": {
-      "yahoo": 1.19,
-      "borsapy": 0.87
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-17",
-     "kapanislar": {
-      "yahoo": 1.2,
-      "borsapy": 0.88
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-18",
-     "kapanislar": {
-      "yahoo": 1.14,
-      "borsapy": 0.84
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-19",
-     "kapanislar": {
-      "yahoo": 1.16,
-      "borsapy": 0.85
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-20",
-     "kapanislar": {
-      "yahoo": 1.13,
-      "borsapy": 0.83
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-21",
-     "kapanislar": {
-      "yahoo": 1.12,
-      "borsapy": 0.82
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-24",
-     "kapanislar": {
-      "yahoo": 1.09,
-      "borsapy": 0.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-25",
-     "kapanislar": {
-      "yahoo": 1.09,
-      "borsapy": 0.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-26",
-     "kapanislar": {
-      "yahoo": 1.11,
-      "borsapy": 0.81
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-27",
-     "kapanislar": {
-      "yahoo": 1.11,
-      "borsapy": 0.81
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-28",
-     "kapanislar": {
-      "yahoo": 1.1,
-      "borsapy": 0.81
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-31",
-     "kapanislar": {
-      "yahoo": 1.12,
-      "borsapy": 0.82
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-01",
-     "kapanislar": {
-      "yahoo": 1.12,
-      "borsapy": 0.82
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-02",
-     "kapanislar": {
-      "yahoo": 1.11,
-      "borsapy": 0.81
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-03",
-     "kapanislar": {
-      "yahoo": 1.09,
-      "borsapy": 0.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-04",
-     "kapanislar": {
-      "yahoo": 1.12,
-      "borsapy": 0.82
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "KCAER": {
    "ozet": {
@@ -6467,84 +5446,19 @@
   },
   "KCHOL": {
    "ozet": {
-    "iki_kaynak": 1247,
+    "iki_kaynak": 1255,
     "cozulen": 0,
-    "islem_yok": 2,
+    "islem_yok": 1,
     "atlanan": -10,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
+    "onceki_dogrulanmis": 10
    },
    "kaynak_gun": {
     "yahoo": 1256,
-    "borsapy": 1256
+    "borsapy": 1255
    },
    "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 41.2,
-      "borsapy": 41.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 39.32,
-      "borsapy": 40.48
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 61.6,
-      "borsapy": 61.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 67.3,
-      "borsapy": 67.95
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 71.95,
-      "borsapy": 72.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 81.0,
-      "borsapy": 76.85
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 186.5,
-      "borsapy": 184.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 140.0,
-      "borsapy": 140.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
+   "alinmayan": []
   },
   "KORDS": {
    "ozet": {
@@ -6781,2812 +5695,90 @@
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     }
    ]
-  },
-  "MGROS": {
-   "ozet": {
-    "iki_kaynak": 1255,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 10
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
-   },
-   "hatalar": [],
-   "alinmayan": []
-  },
-  "MPARK": {
-   "ozet": {
-    "iki_kaynak": 1247,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 1,
-    "onceki_dogrulanmis": 18
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 32.48,
-      "borsapy": 32.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 33.4,
-      "borsapy": 33.64
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 71.6,
-      "borsapy": 71.25
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 79.65,
-      "borsapy": 79.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 78.6,
-      "borsapy": 78.35
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 80.1,
-      "borsapy": 79.65
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 86.25,
-      "borsapy": 86.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 316.25,
-      "borsapy": 314.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "OBAMS": {
-   "ozet": {
-    "iki_kaynak": 705,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": 0,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 2
-   },
-   "kaynak_gun": {
-    "yahoo": 708,
-    "borsapy": 707
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 6.08,
-      "borsapy": 6.05
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 13.86,
-      "borsapy": 13.98
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "ODAS": {
-   "ozet": {
-    "iki_kaynak": 1245,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 2.48,
-      "borsapy": 2.46
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 3.1,
-      "borsapy": 3.15
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 11.35,
-      "borsapy": 11.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 10.69,
-      "borsapy": 10.63
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 11.89,
-      "borsapy": 11.98
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 12.22,
-      "borsapy": 12.11
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 11.26,
-      "borsapy": 11.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 10.14,
-      "borsapy": 9.77
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 7.15,
-      "borsapy": 7.1
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 4.79,
-      "borsapy": 4.83
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "OTKAR": {
-   "ozet": {
-    "iki_kaynak": 1242,
-    "cozulen": 0,
-    "islem_yok": 4,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 21
-   },
-   "kaynak_gun": {
-    "yahoo": 1254,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 84.54,
-      "borsapy": 84.1
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 86.9,
-      "borsapy": 88.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 126.28,
-      "borsapy": 129.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 150.78,
-      "borsapy": 151.98
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 185.16,
-      "borsapy": 186.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 189.66,
-      "borsapy": 190.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 198.06,
-      "borsapy": 199.94
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 192.84,
-      "borsapy": 193.4
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 204.14,
-      "borsapy": 198.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 446.75,
-      "borsapy": 440.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 397.0,
-      "borsapy": 400.25
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "OYAKC": {
-   "ozet": {
-    "iki_kaynak": 1251,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 15
-   },
-   "kaynak_gun": {
-    "yahoo": 1257,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 3.13,
-      "borsapy": 3.03
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 3.15,
-      "borsapy": 3.21
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 5.15,
-      "borsapy": 5.27
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 5.22,
-      "borsapy": 4.97
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-04-09",
-     "kapanislar": {
-      "yahoo": 15.08,
-      "borsapy": 15.19
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "PAHOL": {
-   "ozet": {
-    "iki_kaynak": 279,
-    "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
-    "hl_farkli": 0
-   },
-   "kaynak_gun": {
-    "yahoo": 279,
-    "borsapy": 279
-   },
-   "hatalar": [],
-   "alinmayan": []
-  },
-  "PETKM": {
-   "ozet": {
-    "iki_kaynak": 1245,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 10.25,
-      "borsapy": 10.18
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 9.3,
-      "borsapy": 9.26
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 14.18,
-      "borsapy": 14.14
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 14.41,
-      "borsapy": 14.28
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 16.32,
-      "borsapy": 16.24
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 17.59,
-      "borsapy": 17.67
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 18.08,
-      "borsapy": 19.18
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 19.3,
-      "borsapy": 18.36
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 23.82,
-      "borsapy": 23.62
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 16.27,
-      "borsapy": 16.37
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "PGSUS": {
-   "ozet": {
-    "iki_kaynak": 1246,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
-   },
-   "kaynak_gun": {
-    "yahoo": 1257,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 27.15,
-      "borsapy": 26.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 37.34,
-      "borsapy": 38.06
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 80.0,
-      "borsapy": 80.59
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 76.23,
-      "borsapy": 75.84
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 79.08,
-      "borsapy": 79.38
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 96.96,
-      "borsapy": 97.27
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 97.7,
-      "borsapy": 93.09
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-04-09",
-     "kapanislar": {
-      "yahoo": 179.02,
-      "borsapy": 180.46
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 228.1,
-      "borsapy": 227.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 232.4,
-      "borsapy": 231.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "RGYAS": {
-   "ozet": {
-    "iki_kaynak": 669,
-    "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
-    "hl_farkli": 0
-   },
-   "kaynak_gun": {
-    "yahoo": 669,
-    "borsapy": 669
-   },
-   "hatalar": [],
-   "alinmayan": []
-  },
-  "RYSAS": {
-   "ozet": {
-    "iki_kaynak": 1255,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -11,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 11
-   },
-   "kaynak_gun": {
-    "yahoo": 1257,
-    "borsapy": 1255
-   },
-   "hatalar": [],
-   "alinmayan": []
-  },
-  "SAHOL": {
-   "ozet": {
-    "iki_kaynak": 1255,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 10
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
-   },
-   "hatalar": [],
-   "alinmayan": []
-  },
-  "SASA": {
-   "ozet": {
-    "iki_kaynak": 917,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 14,
-    "onceki_dogrulanmis": 349
-   },
-   "kaynak_gun": {
-    "yahoo": 1257,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2021-12-27",
-     "kapanislar": {
-      "yahoo": 1.38,
-      "borsapy": 1.4
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-29",
-     "kapanislar": {
-      "yahoo": 1.43,
-      "borsapy": 1.45
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-30",
-     "kapanislar": {
-      "yahoo": 1.46,
-      "borsapy": 1.48
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-31",
-     "kapanislar": {
-      "yahoo": 1.42,
-      "borsapy": 1.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-03",
-     "kapanislar": {
-      "yahoo": 1.43,
-      "borsapy": 1.45
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-04",
-     "kapanislar": {
-      "yahoo": 1.49,
-      "borsapy": 1.51
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-05",
-     "kapanislar": {
-      "yahoo": 1.49,
-      "borsapy": 1.51
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-06",
-     "kapanislar": {
-      "yahoo": 1.47,
-      "borsapy": 1.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-07",
-     "kapanislar": {
-      "yahoo": 1.48,
-      "borsapy": 1.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-10",
-     "kapanislar": {
-      "yahoo": 1.52,
-      "borsapy": 1.54
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-12",
-     "kapanislar": {
-      "yahoo": 1.47,
-      "borsapy": 1.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-13",
-     "kapanislar": {
-      "yahoo": 1.42,
-      "borsapy": 1.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-14",
-     "kapanislar": {
-      "yahoo": 1.44,
-      "borsapy": 1.46
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-18",
-     "kapanislar": {
-      "yahoo": 1.33,
-      "borsapy": 1.35
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-21",
-     "kapanislar": {
-      "yahoo": 1.31,
-      "borsapy": 1.33
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-24",
-     "kapanislar": {
-      "yahoo": 1.24,
-      "borsapy": 1.26
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-26",
-     "kapanislar": {
-      "yahoo": 1.28,
-      "borsapy": 1.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-27",
-     "kapanislar": {
-      "yahoo": 1.3,
-      "borsapy": 1.32
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-28",
-     "kapanislar": {
-      "yahoo": 1.27,
-      "borsapy": 1.29
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-01",
-     "kapanislar": {
-      "yahoo": 1.3,
-      "borsapy": 1.32
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-02",
-     "kapanislar": {
-      "yahoo": 1.27,
-      "borsapy": 1.29
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-03",
-     "kapanislar": {
-      "yahoo": 1.24,
-      "borsapy": 1.26
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-04",
-     "kapanislar": {
-      "yahoo": 1.27,
-      "borsapy": 1.29
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-07",
-     "kapanislar": {
-      "yahoo": 1.28,
-      "borsapy": 1.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-08",
-     "kapanislar": {
-      "yahoo": 1.29,
-      "borsapy": 1.31
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-09",
-     "kapanislar": {
-      "yahoo": 1.33,
-      "borsapy": 1.35
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-10",
-     "kapanislar": {
-      "yahoo": 1.31,
-      "borsapy": 1.33
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-11",
-     "kapanislar": {
-      "yahoo": 1.31,
-      "borsapy": 1.33
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-14",
-     "kapanislar": {
-      "yahoo": 1.26,
-      "borsapy": 1.28
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-15",
-     "kapanislar": {
-      "yahoo": 1.28,
-      "borsapy": 1.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "SISE": {
-   "ozet": {
-    "iki_kaynak": 1247,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 19.63,
-      "borsapy": 20.04
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 21.8,
-      "borsapy": 21.66
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 34.04,
-      "borsapy": 33.82
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 38.88,
-      "borsapy": 38.78
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 39.5,
-      "borsapy": 39.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 43.54,
-      "borsapy": 41.98
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 42.0,
-      "borsapy": 41.74
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 33.3,
-      "borsapy": 33.4
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "SNGYO": {
-   "ozet": {
-    "iki_kaynak": 1252,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 14
-   },
-   "kaynak_gun": {
-    "yahoo": 1257,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 1.12,
-      "borsapy": 1.14
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 1.23,
-      "borsapy": 1.18
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-04-09",
-     "kapanislar": {
-      "yahoo": 1.68,
-      "borsapy": 1.71
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 3.42,
-      "borsapy": 3.47
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "SOKM": {
-   "ozet": {
-    "iki_kaynak": 1245,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 13.63,
-      "borsapy": 13.58
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 12.32,
-      "borsapy": 12.26
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 24.18,
-      "borsapy": 24.48
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 22.26,
-      "borsapy": 22.32
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 23.3,
-      "borsapy": 23.4
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 23.76,
-      "borsapy": 23.64
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 25.86,
-      "borsapy": 26.76
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 27.36,
-      "borsapy": 26.52
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 53.9,
-      "borsapy": 53.45
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 38.3,
-      "borsapy": 38.18
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TABGD": {
-   "ozet": {
-    "iki_kaynak": 796,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": 0,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 1
-   },
-   "kaynak_gun": {
-    "yahoo": 797,
-    "borsapy": 798
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 179.4,
-      "borsapy": 178.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TAVHL": {
-   "ozet": {
-    "iki_kaynak": 1255,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 10
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
-   },
-   "hatalar": [],
-   "alinmayan": []
-  },
-  "TCELL": {
-   "hatalar": [
-    "tek hisse suresi (150 sn) doldu"
-   ],
-   "ozet": {}
-  },
-  "TCKRC": {
-   "ozet": {
-    "iki_kaynak": 590,
-    "cozulen": 0,
-    "islem_yok": 0,
-    "atlanan": 0,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 1
-   },
-   "kaynak_gun": {
-    "yahoo": 591,
-    "borsapy": 591
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 36.62,
-      "borsapy": 36.98
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "THYAO": {
-   "ozet": {
-    "iki_kaynak": 1247,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 18
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 42.7,
-      "borsapy": 42.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 49.8,
-      "borsapy": 49.56
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 111.6,
-      "borsapy": 111.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 118.9,
-      "borsapy": 120.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 135.4,
-      "borsapy": 135.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 145.9,
-      "borsapy": 145.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 141.8,
-      "borsapy": 135.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 294.25,
-      "borsapy": 293.25
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TKFEN": {
-   "ozet": {
-    "iki_kaynak": 1244,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 22
-   },
-   "kaynak_gun": {
-    "yahoo": 1257,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 20.28,
-      "borsapy": 20.06
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 23.0,
-      "borsapy": 22.74
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 35.76,
-      "borsapy": 35.86
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 35.16,
-      "borsapy": 35.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 40.28,
-      "borsapy": 39.94
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 42.3,
-      "borsapy": 42.4
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 44.04,
-      "borsapy": 43.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 46.9,
-      "borsapy": 44.58
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 49.7,
-      "borsapy": 47.42
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-04-09",
-     "kapanislar": {
-      "yahoo": 42.68,
-      "borsapy": 42.92
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 54.45,
-      "borsapy": 54.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 119.5,
-      "borsapy": 121.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TOASO": {
-   "ozet": {
-    "iki_kaynak": 1245,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 64.9,
-      "borsapy": 64.35
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 106.6,
-      "borsapy": 107.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 123.9,
-      "borsapy": 125.6
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 138.8,
-      "borsapy": 140.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 132.6,
-      "borsapy": 133.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 143.0,
-      "borsapy": 142.6
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 140.3,
-      "borsapy": 145.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 164.3,
-      "borsapy": 158.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 222.9,
-      "borsapy": 221.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 200.3,
-      "borsapy": 201.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TRALT": {
-   "ozet": {
-    "iki_kaynak": 1246,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 9.0,
-      "borsapy": 8.82
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 8.82,
-      "borsapy": 9.12
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 10.24,
-      "borsapy": 10.21
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 12.58,
-      "borsapy": 12.45
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 16.32,
-      "borsapy": 16.14
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 22.58,
-      "borsapy": 23.24
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 27.7,
-      "borsapy": 26.47
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 23.8,
-      "borsapy": 23.58
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-11-24",
-     "kapanislar": {
-      "yahoo": 40.0,
-      "borsapy": 37.52
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TRENJ": {
-   "ozet": {
-    "iki_kaynak": 1244,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 21
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 22.48,
-      "borsapy": 22.04
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 18.41,
-      "borsapy": 18.29
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 31.18,
-      "borsapy": 30.78
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 34.5,
-      "borsapy": 34.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 37.82,
-      "borsapy": 37.52
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 40.0,
-      "borsapy": 39.52
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 35.78,
-      "borsapy": 36.12
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 32.18,
-      "borsapy": 31.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 43.42,
-      "borsapy": 43.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 67.05,
-      "borsapy": 66.85
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-11-24",
-     "kapanislar": {
-      "yahoo": 81.65,
-      "borsapy": 75.45
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TRGYO": {
-   "ozet": {
-    "iki_kaynak": 1246,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 8.39,
-      "borsapy": 8.25
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 8.59,
-      "borsapy": 8.53
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 13.43,
-      "borsapy": 13.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 17.6,
-      "borsapy": 17.83
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 17.55,
-      "borsapy": 17.39
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 17.54,
-      "borsapy": 17.42
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 17.39,
-      "borsapy": 17.82
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 17.57,
-      "borsapy": 16.85
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 59.85,
-      "borsapy": 59.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TRMET": {
-   "ozet": {
-    "iki_kaynak": 1244,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 21
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 34.7,
-      "borsapy": 34.1
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 27.7,
-      "borsapy": 28.16
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 36.64,
-      "borsapy": 36.54
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 38.96,
-      "borsapy": 38.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 45.0,
-      "borsapy": 44.68
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 57.05,
-      "borsapy": 56.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 52.7,
-      "borsapy": 54.55
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 50.25,
-      "borsapy": 48.14
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 62.15,
-      "borsapy": 61.7
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 88.8,
-      "borsapy": 87.75
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-11-24",
-     "kapanislar": {
-      "yahoo": 102.5,
-      "borsapy": 97.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TSKB": {
-   "ozet": {
-    "iki_kaynak": 1255,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 10
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
-   },
-   "hatalar": [],
-   "alinmayan": []
-  },
-  "TTKOM": {
-   "ozet": {
-    "iki_kaynak": 1245,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 9.83,
-      "borsapy": 9.73
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 9.3,
-      "borsapy": 9.23
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 14.04,
-      "borsapy": 13.88
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 13.9,
-      "borsapy": 14.05
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 17.51,
-      "borsapy": 17.32
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 17.41,
-      "borsapy": 17.64
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 20.84,
-      "borsapy": 20.92
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 24.68,
-      "borsapy": 23.34
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 50.5,
-      "borsapy": 50.35
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 56.75,
-      "borsapy": 55.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TTRAK": {
-   "ozet": {
-    "iki_kaynak": 1244,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 21
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 126.51,
-      "borsapy": 125.65
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 123.04,
-      "borsapy": 122.19
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 225.92,
-      "borsapy": 224.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 224.64,
-      "borsapy": 223.36
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 272.96,
-      "borsapy": 271.95
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 278.35,
-      "borsapy": 279.79
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 283.36,
-      "borsapy": 282.67
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 278.72,
-      "borsapy": 280.96
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 320.37,
-      "borsapy": 306.19
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 721.0,
-      "borsapy": 719.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 580.5,
-      "borsapy": 590.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TUKAS": {
-   "ozet": {
-    "iki_kaynak": 478,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 788
-   },
-   "kaynak_gun": {
-    "yahoo": 1257,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2021-12-27",
-     "kapanislar": {
-      "yahoo": 1.35,
-      "borsapy": 0.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-28",
-     "kapanislar": {
-      "yahoo": 1.32,
-      "borsapy": 0.43
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-29",
-     "kapanislar": {
-      "yahoo": 1.36,
-      "borsapy": 0.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-30",
-     "kapanislar": {
-      "yahoo": 1.36,
-      "borsapy": 0.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2021-12-31",
-     "kapanislar": {
-      "yahoo": 1.43,
-      "borsapy": 0.47
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-03",
-     "kapanislar": {
-      "yahoo": 1.53,
-      "borsapy": 0.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-04",
-     "kapanislar": {
-      "yahoo": 1.51,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-05",
-     "kapanislar": {
-      "yahoo": 1.51,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-06",
-     "kapanislar": {
-      "yahoo": 1.51,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-07",
-     "kapanislar": {
-      "yahoo": 1.48,
-      "borsapy": 0.48
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-10",
-     "kapanislar": {
-      "yahoo": 1.54,
-      "borsapy": 0.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-11",
-     "kapanislar": {
-      "yahoo": 1.51,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-12",
-     "kapanislar": {
-      "yahoo": 1.54,
-      "borsapy": 0.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-13",
-     "kapanislar": {
-      "yahoo": 1.53,
-      "borsapy": 0.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-14",
-     "kapanislar": {
-      "yahoo": 1.51,
-      "borsapy": 0.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-17",
-     "kapanislar": {
-      "yahoo": 1.56,
-      "borsapy": 0.51
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-18",
-     "kapanislar": {
-      "yahoo": 1.5,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-19",
-     "kapanislar": {
-      "yahoo": 1.56,
-      "borsapy": 0.51
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-20",
-     "kapanislar": {
-      "yahoo": 1.56,
-      "borsapy": 0.51
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-21",
-     "kapanislar": {
-      "yahoo": 1.55,
-      "borsapy": 0.51
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-24",
-     "kapanislar": {
-      "yahoo": 1.49,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-25",
-     "kapanislar": {
-      "yahoo": 1.5,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-26",
-     "kapanislar": {
-      "yahoo": 1.5,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-27",
-     "kapanislar": {
-      "yahoo": 1.5,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-28",
-     "kapanislar": {
-      "yahoo": 1.52,
-      "borsapy": 0.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-01-31",
-     "kapanislar": {
-      "yahoo": 1.5,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-01",
-     "kapanislar": {
-      "yahoo": 1.5,
-      "borsapy": 0.49
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-02",
-     "kapanislar": {
-      "yahoo": 1.48,
-      "borsapy": 0.48
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-03",
-     "kapanislar": {
-      "yahoo": 1.43,
-      "borsapy": 0.47
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-02-04",
-     "kapanislar": {
-      "yahoo": 1.41,
-      "borsapy": 0.46
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TUPRS": {
-   "ozet": {
-    "iki_kaynak": 1246,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 35.76,
-      "borsapy": 35.07
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 60.56,
-      "borsapy": 60.0
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 68.77,
-      "borsapy": 69.29
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 62.27,
-      "borsapy": 62.43
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 65.03,
-      "borsapy": 64.86
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 64.71,
-      "borsapy": 64.46
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 71.37,
-      "borsapy": 69.74
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 162.0,
-      "borsapy": 161.2
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 128.2,
-      "borsapy": 129.3
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "TURSG": {
-   "ozet": {
-    "iki_kaynak": 1253,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 13
-   },
-   "kaynak_gun": {
-    "yahoo": 1257,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 0.71,
-      "borsapy": 0.69
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-04-09",
-     "kapanislar": {
-      "yahoo": 3.47,
-      "borsapy": 3.55
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 4.27,
-      "borsapy": 4.29
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "ULKER": {
-   "ozet": {
-    "iki_kaynak": 1255,
-    "cozulen": 0,
-    "islem_yok": 1,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 10
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1255
-   },
-   "hatalar": [],
-   "alinmayan": []
-  },
-  "VAKBN": {
-   "ozet": {
-    "iki_kaynak": 1246,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 19
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 4.56,
-      "borsapy": 4.59
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 3.93,
-      "borsapy": 3.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 9.06,
-      "borsapy": 9.01
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 10.08,
-      "borsapy": 10.01
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 10.86,
-      "borsapy": 10.55
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 11.71,
-      "borsapy": 12.52
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 11.41,
-      "borsapy": 10.64
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 21.52,
-      "borsapy": 21.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 22.34,
-      "borsapy": 22.44
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "VESTL": {
-   "ozet": {
-    "iki_kaynak": 1245,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 27.66,
-      "borsapy": 27.82
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 25.56,
-      "borsapy": 25.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 46.34,
-      "borsapy": 46.1
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 53.6,
-      "borsapy": 54.25
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 60.05,
-      "borsapy": 59.75
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 66.35,
-      "borsapy": 65.4
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 73.55,
-      "borsapy": 71.8
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 73.35,
-      "borsapy": 70.15
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 65.5,
-      "borsapy": 64.5
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 40.6,
-      "borsapy": 40.96
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
-  },
-  "YKBNK": {
-   "ozet": {
-    "iki_kaynak": 1244,
-    "cozulen": 0,
-    "islem_yok": 2,
-    "atlanan": -10,
-    "hl_farkli": 0,
-    "onceki_dogrulanmis": 21
-   },
-   "kaynak_gun": {
-    "yahoo": 1256,
-    "borsapy": 1256
-   },
-   "hatalar": [],
-   "alinmayan": [
-    {
-     "tarih": "2022-05-10",
-     "kapanislar": {
-      "yahoo": 4.89,
-      "borsapy": 4.85
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-06-27",
-     "kapanislar": {
-      "yahoo": 4.67,
-      "borsapy": 4.65
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-09",
-     "kapanislar": {
-      "yahoo": 9.25,
-      "borsapy": 9.27
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-17",
-     "kapanislar": {
-      "yahoo": 10.34,
-      "borsapy": 10.28
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-11-29",
-     "kapanislar": {
-      "yahoo": 11.91,
-      "borsapy": 11.87
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-08",
-     "kapanislar": {
-      "yahoo": 10.89,
-      "borsapy": 10.97
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-12",
-     "kapanislar": {
-      "yahoo": 11.83,
-      "borsapy": 11.61
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2022-12-16",
-     "kapanislar": {
-      "yahoo": 11.92,
-      "borsapy": 11.75
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 11.14,
-      "borsapy": 10.48
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2024-09-06",
-     "kapanislar": {
-      "yahoo": 31.26,
-      "borsapy": 30.78
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2025-05-08",
-     "kapanislar": {
-      "yahoo": 23.66,
-      "borsapy": 23.88
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    }
-   ]
   }
  },
  "liste_durumu": "dogrulandi (borsapy, bloomberght, mynet)",
- "updatedAt": "2026-12-30T15:21:42Z",
- "yenilenen": 98,
- "kismi": false,
+ "updatedAt": "2026-12-30T16:38:13Z",
+ "yenilenen": 63,
+ "kismi": true,
  "hisse_sayisi": 100,
  "korunan": [
-  "TCELL",
-  "ZOREN"
+  "DOAS",
+  "MGROS",
+  "MPARK",
+  "OBAMS",
+  "ODAS",
+  "OTKAR",
+  "OYAKC",
+  "PAHOL",
+  "PETKM",
+  "PGSUS",
+  "RGYAS",
+  "RYSAS",
+  "SAHOL",
+  "SASA",
+  "SISE",
+  "SNGYO",
+  "SOKM",
+  "TABGD",
+  "TAVHL",
+  "TCKRC",
+  "THYAO",
+  "TKFEN",
+  "TOASO",
+  "TRALT",
+  "TRENJ",
+  "TRGYO",
+  "TRMET",
+  "TSKB",
+  "TTKOM",
+  "TTRAK",
+  "TUKAS",
+  "TUPRS",
+  "TURSG",
+  "ULKER",
+  "VAKBN",
+  "VESTL",
+  "YKBNK"
  ],
  "eksik": [],
  "yapilmayan": [
-  "ZOREN"
+  "MGROS",
+  "MPARK",
+  "OBAMS",
+  "ODAS",
+  "OTKAR",
+  "OYAKC",
+  "PAHOL",
+  "PETKM",
+  "PGSUS",
+  "RGYAS",
+  "RYSAS",
+  "SAHOL",
+  "SASA",
+  "SISE",
+  "SNGYO",
+  "SOKM",
+  "TABGD",
+  "TAVHL",
+  "TCKRC",
+  "THYAO",
+  "TKFEN",
+  "TOASO",
+  "TRALT",
+  "TRENJ",
+  "TRGYO",
+  "TRMET",
+  "TSKB",
+  "TTKOM",
+  "TTRAK",
+  "TUKAS",
+  "TUPRS",
+  "TURSG",
+  "ULKER",
+  "VAKBN",
+  "VESTL",
+  "YKBNK"
  ],
- "sure_sn": 2232
+ "sure_sn": 2225
 }
