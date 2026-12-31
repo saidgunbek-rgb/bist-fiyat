@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T11:37:06Z",
+ "updatedAt": "2026-12-31T12:05:11Z",
  "updated": "2026-12-31",
  "olcut": {
   "ndx": {
@@ -2809,7 +2809,6 @@
   },
   {
    "k": "AFA",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "AK PORTFÖY AMERİKA YABANCI HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
@@ -2820,6 +2819,9 @@
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
+   "tefas": {
+    "tefas_status": "TEFAS'ta işlem görüyor"
+   },
    "tema": "Amerika",
    "kor": {
     "ndx": 0.772,
@@ -2857,12 +2859,18 @@
     "w1": 1.05,
     "ytd": 25.64
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
+   ],
    "celiski": [],
    "gun": 1258,
    "son_tarih": "2026-12-31",
    "ilk_tarih": "2021-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
     "a1": -0.65,
     "a3": 1.25,
