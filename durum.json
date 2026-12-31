@@ -3,21 +3,22 @@
   "b": 11762.39,
   "d": "2026-12-31",
   "gunler": {
-   "2026-12-18": false,
-   "2026-12-21": false,
-   "2026-12-22": false,
-   "2026-12-23": false,
-   "2026-12-24": false,
-   "2026-12-25": false,
-   "2026-12-28": false,
-   "2026-12-29": false,
-   "2026-12-30": false,
-   "2026-12-31": false
+   "2026-12-18": true,
+   "2026-12-21": true,
+   "2026-12-22": true,
+   "2026-12-23": true,
+   "2026-12-24": true,
+   "2026-12-25": true,
+   "2026-12-28": true,
+   "2026-12-29": true,
+   "2026-12-30": true,
+   "2026-12-31": true
   },
   "kaynaklar": [
-   "yahoo"
+   "yahoo",
+   "borsapy"
   ],
-  "teyit": false
+  "teyit": true
  },
  "deneme": {
   "fiyat|2026-12-28": {
@@ -77,8 +78,8 @@
    "son": null
   },
   "kap|2026-12-31 20": {
-   "n": 0,
-   "son": null
+   "n": 1,
+   "son": "2026-12-31T21:37"
   },
   "karne|2026-12-28": {
    "n": 5,
@@ -122,22 +123,22 @@
  "kaynaklar": {
   "fiyat": {
    "deneme": 1,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "BIST 100 kapanışı iki kaynakla teyit edilemedi",
-   "saat": "2026-12-31T15:39:10Z",
+   "not": "",
+   "saat": "2026-12-31T18:09:42Z",
    "veri": "2026-12-31"
   },
   "fon": {
    "deneme": 1,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "Bugünün fon taraması yok",
-   "saat": "2026-12-31T14:42:33Z",
+   "not": "",
+   "saat": "2026-12-31T18:09:09Z",
    "veri": "2026-12-31"
   },
   "kap": {
-   "deneme": 0,
+   "deneme": 1,
    "durum": "deneniyor",
    "maks": 4,
    "not": "Son KAP taraması gecikti",
@@ -146,9 +147,9 @@
   },
   "karne": {
    "deneme": 4,
-   "durum": "ok",
+   "durum": "basarisiz",
    "maks": 4,
-   "not": "",
+   "not": "SASA fiyatı uyuşmuyor",
    "saat": "2026-12-31T17:40:14Z",
    "veri": "2026-12-31"
   },
@@ -161,5 +162,5 @@
    "veri": "2026-12-31"
   }
  },
- "kontrolAt": "2026-12-31T18:07:43Z"
+ "kontrolAt": "2026-12-31T18:37:59Z"
 }
