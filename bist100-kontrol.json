@@ -134,7 +134,7 @@
   "bloomberght_sayfalar": {
    "https://www.bloomberght.com/borsa/hisseler/bist-100-endeksi/2": 20,
    "https://www.bloomberght.com/borsa/hisseler/bist-100-endeksi/3": 20,
-   "https://www.bloomberght.com/borsa/hisseler/bist-100-endeksi/4": 20,
+   "https://www.bloomberght.com/borsa/hisseler/bist-100-endeksi/4": "hata: The read operation timed out",
    "https://www.bloomberght.com/borsa/hisseler/bist-100-endeksi/5": 20,
    "https://www.bloomberght.com/borsa/hisseler/bist-100-endeksi/6": 12,
    "https://www.bloomberght.com/borsa/hisseler/bist-100-endeksi/7": "hata: HTTP Error 404: Not Found",
@@ -206,26 +206,6 @@
    "ISMEN",
    "ISYAT",
    "IZINV",
-   "KARSN",
-   "KATMR",
-   "KCAER",
-   "KCHOL",
-   "KENT",
-   "KLNMA",
-   "KORDS",
-   "KRDMD",
-   "LMKDC",
-   "MAVI",
-   "MGROS",
-   "MPARK",
-   "OBAMS",
-   "ODAS",
-   "OTKAR",
-   "OYAKC",
-   "PAHOL",
-   "PETKM",
-   "PGSUS",
-   "QNBFB",
    "QNBFL",
    "RGYAS",
    "RYSAS",
@@ -386,11 +366,8 @@
    "ISVEA",
    "ISYAT",
    "IZINV",
-   "KENT",
    "KERVN",
-   "KLNMA",
    "KTLEV",
-   "QNBFB",
    "QNBFL",
    "SMRTG",
    "TBORG",
@@ -815,12 +792,12 @@
   },
   "AKSA": {
    "ozet": {
-    "iki_kaynak": 1244,
+    "iki_kaynak": 1245,
     "cozulen": 0,
     "islem_yok": 2,
     "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 22
+    "onceki_dogrulanmis": 21
    },
    "kaynak_gun": {
     "yahoo": 1256,
@@ -881,14 +858,6 @@
      "kapanislar": {
       "yahoo": 7.2,
       "borsapy": 7.17
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 7.06,
-      "borsapy": 6.79
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -3571,12 +3540,12 @@
   },
   "EGGUB": {
    "ozet": {
-    "iki_kaynak": 1248,
+    "iki_kaynak": 1247,
     "cozulen": 0,
     "islem_yok": 3,
     "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 17
+    "onceki_dogrulanmis": 18
    },
    "kaynak_gun": {
     "yahoo": 1255,
@@ -3621,6 +3590,14 @@
      "kapanislar": {
       "yahoo": 43.12,
       "borsapy": 42.6
+     },
+     "neden": "dogru deger kesinlestirilemedi, alinmadi"
+    },
+    {
+     "tarih": "2023-01-05",
+     "kapanislar": {
+      "yahoo": 39.64,
+      "borsapy": 37.88
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -5928,12 +5905,12 @@
   },
   "KARSN": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1246,
     "cozulen": 0,
     "islem_yok": 3,
     "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
     "yahoo": 1255,
@@ -5994,14 +5971,6 @@
      "kapanislar": {
       "yahoo": 13.57,
       "borsapy": 13.41
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 11.18,
-      "borsapy": 10.7
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -8028,12 +7997,12 @@
   },
   "SNGYO": {
    "ozet": {
-    "iki_kaynak": 1251,
+    "iki_kaynak": 1252,
     "cozulen": 0,
     "islem_yok": 2,
     "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 15
+    "onceki_dogrulanmis": 14
    },
    "kaynak_gun": {
     "yahoo": 1256,
@@ -8046,14 +8015,6 @@
      "kapanislar": {
       "yahoo": 1.12,
       "borsapy": 1.14
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 1.23,
-      "borsapy": 1.18
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -8199,12 +8160,12 @@
   },
   "TAVHL": {
    "ozet": {
-    "iki_kaynak": 1245,
+    "iki_kaynak": 1246,
     "cozulen": 0,
     "islem_yok": 3,
     "atlanan": -11,
     "hl_farkli": 0,
-    "onceki_dogrulanmis": 20
+    "onceki_dogrulanmis": 19
    },
    "kaynak_gun": {
     "yahoo": 1255,
@@ -8265,14 +8226,6 @@
      "kapanislar": {
       "yahoo": 90.8,
       "borsapy": 89.9
-     },
-     "neden": "dogru deger kesinlestirilemedi, alinmadi"
-    },
-    {
-     "tarih": "2023-01-05",
-     "kapanislar": {
-      "yahoo": 91.2,
-      "borsapy": 87.05
      },
      "neden": "dogru deger kesinlestirilemedi, alinmadi"
     },
@@ -10180,12 +10133,12 @@
   }
  },
  "liste_durumu": "dogrulandi (borsapy, bloomberght, mynet)",
- "updatedAt": "2026-12-30T22:12:07Z",
+ "updatedAt": "2026-12-31T00:09:02Z",
  "yenilenen": 100,
  "kismi": false,
  "hisse_sayisi": 100,
  "korunan": [],
  "eksik": [],
  "yapilmayan": [],
- "sure_sn": 408
+ "sure_sn": 668
 }
