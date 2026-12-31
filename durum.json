@@ -3,22 +3,21 @@
   "b": 11762.39,
   "d": "2026-12-31",
   "gunler": {
-   "2026-12-18": true,
-   "2026-12-21": true,
-   "2026-12-22": true,
-   "2026-12-23": true,
-   "2026-12-24": true,
-   "2026-12-25": true,
-   "2026-12-28": true,
-   "2026-12-29": true,
-   "2026-12-30": true,
-   "2026-12-31": true
+   "2026-12-18": false,
+   "2026-12-21": false,
+   "2026-12-22": false,
+   "2026-12-23": false,
+   "2026-12-24": false,
+   "2026-12-25": false,
+   "2026-12-28": false,
+   "2026-12-29": false,
+   "2026-12-30": false,
+   "2026-12-31": false
   },
   "kaynaklar": [
-   "yahoo",
-   "borsapy"
+   "yahoo"
   ],
-  "teyit": true
+  "teyit": false
  },
  "deneme": {
   "fiyat|2026-12-28": {
@@ -33,6 +32,10 @@
    "n": 1,
    "son": "2026-12-31T00:15"
   },
+  "fiyat|2026-12-31": {
+   "n": 1,
+   "son": "2026-12-31T21:07"
+  },
   "fon|2026-12-29": {
    "n": 1,
    "son": "2026-12-29T21:08"
@@ -40,6 +43,10 @@
   "fon|2026-12-30": {
    "n": 1,
    "son": "2026-12-30T21:07"
+  },
+  "fon|2026-12-31": {
+   "n": 1,
+   "son": "2026-12-31T21:07"
   },
   "kap|2026-12-28 18": {
    "n": 0,
@@ -66,6 +73,10 @@
    "son": "2026-12-30T21:07"
   },
   "kap|2026-12-31 18": {
+   "n": 0,
+   "son": null
+  },
+  "kap|2026-12-31 20": {
    "n": 0,
    "son": null
   },
@@ -110,16 +121,16 @@
  "islem_gunu": "2026-12-31",
  "kaynaklar": {
   "fiyat": {
-   "deneme": 0,
-   "durum": "ok",
+   "deneme": 1,
+   "durum": "deneniyor",
    "maks": 4,
-   "not": "",
+   "not": "BIST 100 kapanışı iki kaynakla teyit edilemedi",
    "saat": "2026-12-31T15:39:10Z",
    "veri": "2026-12-31"
   },
   "fon": {
-   "deneme": 0,
-   "durum": "bekliyor",
+   "deneme": 1,
+   "durum": "deneniyor",
    "maks": 4,
    "not": "Bugünün fon taraması yok",
    "saat": "2026-12-31T14:42:33Z",
@@ -135,10 +146,10 @@
   },
   "karne": {
    "deneme": 4,
-   "durum": "deneniyor",
+   "durum": "ok",
    "maks": 4,
-   "not": "FROTO bazı bölümler önceki günden, SASA fiyatı uyuşmuyor",
-   "saat": "2026-12-31T17:12:55Z",
+   "not": "",
+   "saat": "2026-12-31T17:40:14Z",
    "veri": "2026-12-31"
   },
   "kutuphane": {
@@ -150,5 +161,5 @@
    "veri": "2026-12-31"
   }
  },
- "kontrolAt": "2026-12-31T17:37:46Z"
+ "kontrolAt": "2026-12-31T18:07:43Z"
 }
