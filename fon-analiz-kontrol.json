@@ -1,17 +1,48 @@
 {
- "zaman": "2026-12-31 11:07",
- "durum": "tamam: 220 fon yazildi, 0 eski kayit korundu, 0 eksik",
- "fon_sayisi": 220,
- "yazilan": 220,
+ "zaman": "2026-12-31 17:43",
+ "durum": "tamam: 221 fon yazildi, 0 eski kayit korundu, 0 eksik",
+ "fon_sayisi": 221,
+ "yazilan": 221,
  "korunan": [],
  "eksik": [],
  "dogrulama_yok": [],
  "reddedilen": [],
  "tefas_saglik": {
-  "zaman": "2026-12-31 11:08",
+  "zaman": "2026-12-31 17:57",
   "denemeler": [
    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44214 satir",
-   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44297 satir"
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44297 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 38273 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44591 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44557 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42304 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40103 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 37789 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 37559 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 39354 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 13687 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 13721 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 13748 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42894 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 38752 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40151 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 39336 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40494 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 36201 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 38918 satir"
   ],
   "calisan": [
    "https://fonturkey.com.tr",
@@ -24,53 +55,25 @@
    ],
    "durum": "guncellendi: 0.15.2"
   },
-  "toplu_YAT": "2000 fon, 2 pencere"
+  "toplu_YAT": "2000 fon, 2 pencere",
+  "kesif": {
+   "bulunan": [],
+   "notlar": [
+    "fonturkey.com.tr/tr/tarihsel-veriler: URLError(TimeoutError('timed out'))"
+   ]
+  }
  },
  "bosluk": [],
- "gecmis_pencere": 0,
- "gecmis_bekleyen": [],
+ "gecmis_pencere": 16,
+ "gecmis_bekleyen": [
+  "GNS"
+ ],
  "duzeltilen": [
   [
-   "DMG",
+   "GMD",
    "2026-12-31",
-   4.7612,
-   4.754956
-  ],
-  [
-   "EPK",
-   "2026-12-31",
-   1.092098,
-   1.090954
-  ],
-  [
-   "HTK",
-   "2026-12-31",
-   1.057953,
-   1.059341
-  ],
-  [
-   "MJG",
-   "2026-12-31",
-   7.868918,
-   7.671238
-  ],
-  [
-   "MTS",
-   "2026-12-31",
-   2.600977,
-   2.596361
-  ],
-  [
-   "OIL",
-   "2026-12-31",
-   3.49888,
-   3.446863
-  ],
-  [
-   "OJT",
-   "2026-12-31",
-   12.227358,
-   12.234728
+   2.737619,
+   2.761306
   ]
  ],
  "kopuk": {
