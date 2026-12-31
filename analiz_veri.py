@@ -12,6 +12,7 @@ BAS_S = BAS.isoformat()
 EN_AZ_GUN = 120
 ENDEKSLER = {"XU100": "BIST 100", "XBANK": "BIST Banka"}  # endeksler hisse listesinden ayri tutulur (analiz.json -> "endeks")
 HATALI_PARCA = []
+GUNICI_SAAT = {}  # kod -> fiyatin gercek saati (Yahoo regularMarketTime); panel dosyanin yazilma saatini fiyat saati sanmasin
 GUNICI = {}  # kod -> bugunun yarim mumu (sadece Yahoo; kesinlesmedi, seriye yazilmaz)
 _TR = SIMDI + datetime.timedelta(hours=3)
 # Seans acikken (ya da kapanis kesinlesmeden) bugunun yarim mumu alinmaz
@@ -91,6 +92,11 @@ def yahoo(kod):
             o_, h_, l_, v_ = sayi(q["open"][i]), sayi(q["high"][i]), sayi(q["low"][i]), (q.get("volume") or [None] * (i + 1))[i]
             if o_ and h_ and l_:
                 GUNICI[kod] = [d, o_, h_, l_, round(c, 2), v_ or 0]
+                try:
+                    _z = datetime.datetime.utcfromtimestamp(int(r["meta"]["regularMarketTime"]) + off)
+                    GUNICI_SAAT[kod] = _z.strftime("%H:%M") if _z.strftime("%Y-%m-%d") == d else "00:00"
+                except Exception:
+                    GUNICI_SAAT[kod] = "00:00"  # saati bilinmeyen fiyat, saati bilinenin onune gecmez
         if BAS_S <= d <= SON_GUN:
             out[d] = {"o": sayi(q["open"][i]), "h": sayi(q["high"][i]), "l": sayi(q["low"][i]), "c": round(c, 2),
                       "v": (q.get("volume") or [None] * (i + 1))[i]}
@@ -407,7 +413,7 @@ def bitir(stocks, log, korunan):
     json.dump(veri, open("analiz.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     # Kucuk dosya: ana ekran, Kutuphane ve Araclar saat listesi 1,5 MB'lik analiz.json'u indirmeden bunu okur
     ozet = {k: [v["d"][-1][0], v["d"][-1][4], v["d"][-2][4]] for k, v in endeks.items() if len(v["d"]) > 1}  # ana ekrandaki endeks dugmeleri
-    json.dump({"updatedAt": veri["updatedAt"], "gunici": gunici, "endeks": ozet}, open("gunici.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"updatedAt": veri["updatedAt"], "gunici": gunici, "saat": {k: GUNICI_SAAT.get(k, "00:00") for k in gunici}, "endeks": ozet}, open("gunici.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("Tamam. Korunan:", korunan)
 
 
