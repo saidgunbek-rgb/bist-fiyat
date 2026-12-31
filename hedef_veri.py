@@ -22,13 +22,14 @@ def norm(s):
 
 KAD = {norm(k): k for k in KURUM}
 KAD.update({"bofa": "Bank of America", "j.p. morgan": "JPMorgan", "jp morgan": "JPMorgan", "qnb invest": "QNB İnvest", "qnb yatirim": "QNB İnvest", "phillip capital": "PhillipCapital", "garanti bbva": "Garanti BBVA Yatırım",
-            "garanti yatirim": "Garanti BBVA Yatırım", "unlu&co": "Ünlü & Co", "unlu & co": "Ünlü & Co", "denizyatirim": "Deniz Yatırım", "is yatirim": "İş Yatırım", "yapi kredi": "Yapı Kredi Yatırım", "seker invest": "Şeker Yatırım", "citigroup": "Citi"})
+            "garanti yatirim": "Garanti BBVA Yatırım", "unlu&co": "Ünlü & Co", "unlu &co": "Ünlü & Co", "unlu& co": "Ünlü & Co", "unlu ve co": "Ünlü & Co", "unlu & co": "Ünlü & Co", "denizyatirim": "Deniz Yatırım", "is yatirim": "İş Yatırım", "seker invest": "Şeker Yatırım", "citigroup": "Citi"})
 KRE = re.compile(r"(?<![a-z0-9])(" + "|".join(re.escape(k) for k in sorted(KAD, key=len, reverse=True)) + r")(?![a-z0-9])")
 OGE = re.compile(r"<(h2|h3|h4|p|li|table)\b[^>]*>(.*?)</\1>", re.S | re.I)
 GUN = re.compile(r"(?:^|[^\d-])(\d{1,2}) (%s)\b" % "|".join(AYL))
 HAFTA = re.compile(r"\d{1,2}(?: \w+)? ?- ?(\d{1,2}) (%s) haftasi" % "|".join(AYL))
+ANA = {"YKBNK": "Yapı Kredi Yatırım", "GARAN": "Garanti BBVA Yatırım", "ISCTR": "İş Yatırım", "AKBNK": "Ak Yatırım", "VAKBN": "Vakıf Yatırım", "HALKB": "Halk Yatırım"}   # kurum kendi bankasina oneri vermez: boyle kayit banka adinin kurum sanilmasidir, ALINMAZ
 KOD = re.compile(r"\(([A-Z][A-Z0-9]{3,5})\)")
-SAYI = r"(\d{1,3}(?:\.\d{3})+,\d+|\d+,\d+|\d{1,3}(?:\.\d{3})+|\d+)"
+SAYI = r"(\d{1,3}(?:\.\d{3})+,\d+|\d+,\d+|\d{1,3}(?:\.\d{3})+(?!\d)|\d+\.\d{1,2}(?!\d)|\d+)"
 
 
 def oku(url, n=4):
@@ -46,6 +47,8 @@ def duz(m):
 
 
 def sayi(s):
+    if re.fullmatch(r"\d+\.\d{1,2}", s):                 # 365.09 = 365,09
+        return float(s)
     return float(s.replace(".", "").replace(",", "."))
 
 
@@ -101,16 +104,16 @@ def coz(icerik, yayin):
                     A.append(" | ".join([kod] + c)[:120]); continue
                 R.append((kod, KAD[b.group(1)] if b else c[0][:40], sayi(s.group(1)), oneri(c[2]) if len(c) > 2 else "", gun, None))
         else:
-            n = norm(d); k = KOD.search(d); b = KRE.search(n[:n.find("(")] if k and "(" in n else n)
+            n = norm(d); k = KOD.search(d) or re.match(r"([A-Z][A-Z0-9]{3,5}) için", d) or (re.match(r"(?=TÜPRAŞ)()", d)); b = KRE.search(n[:n.find("(")] if k and "(" in n else n)
             hf = re.search(r"hedef fiyat\w*\s+(?:%s\s*TL\s*[’'`´]?\s*den\s+)?%s\s*TL" % (SAYI, SAYI), d, re.I)
             if k and hf:
                 # tek hisselik cumle: kurum cumlenin basinda; listede: liste oncesindeki giris cumlesinde
-                ku = KAD[b.group(1)] if b and n.find(b.group(1)) < 4 else (kurum if et == "li" else None)
+                ku = (kurum if et == "li" else None) or (KAD[b.group(1)] if b and n.find(b.group(1)) < 4 else None)
                 son = d[hf.end():]; i = norm(son).find("tavsiye"); on = ""
                 if i >= 0:
                     q = re.findall(r"[“\"«]([^”\"»]+)[”\"»]", son); on = oneri(q[-1]) if q else oneri(re.sub(r"olarak.*", "", son[son.lower().find("tavsiye"):]))
                 if ku:
-                    R.append((k.group(1), ku, sayi(hf.group(2)), on, gun, sayi(hf.group(1)) if hf.group(1) else None))
+                    R.append((k.group(1) or "TUPRS", ku, sayi(hf.group(2)), on, gun, sayi(hf.group(1)) if hf.group(1) else None))
                 else:
                     A.append(d[:120])
             elif et == "p":
@@ -184,7 +187,12 @@ def ana():
             FY[k] = d[-1][4]
     EH = E.get("hisse") or {}
     evren = set(B.get("liste") or []) or set(EH)
-    H = {k: [list(q) for q in v["k"]] for k, v in EH.items()}
+    H = {}
+    for k, v in EH.items():                               # eski kayitlar da ayni ad ve kurallarla gecer
+        for q in v["k"]:
+            b = KRE.fullmatch(norm(q[0])); q = [KAD[b.group(1)] if b else q[0]] + list(q[1:])
+            if ANA.get(k) != q[0] and not any(z[0] == q[0] and z[3] >= q[3] for z in H.get(k, [])):
+                H[k] = [z for z in H.get(k, []) if z[0] != q[0]] + [q]
     bas = (SIMDI.date() - datetime.timedelta(days=12 if E.get("dolu") else 45)).isoformat()
     ok = False; Y = []
     for s in range(1, 40):
@@ -206,7 +214,7 @@ def ana():
             continue
         toplu += 1; n = 0
         for r in R:
-            if r[0] not in evren:
+            if r[0] not in evren or ANA.get(r[0]) == r[1]:
                 continue
             f = FY.get(r[0])
             if f and not 0.3 <= r[2] / f <= 5:
