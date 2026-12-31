@@ -643,8 +643,8 @@ function renderAst(f){
   for(var k in m){if(m[k].q>0&&!(day&&day.p&&day.p[k]>0)&&!(/^GRAM/.test(k)&&enpGec(ENP&&ENP[k])))miss.push(k);}
   if(!(day&&day.b>0))miss.push("BIST 100");
   var man=S.d.filter(function(z){return z.d===ex.d;})[0];
-  if(day&&!miss.length){var tm="";try{if(f.updatedAt)tm=" ("+new Date(f.updatedAt).toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"})+")";}catch(e){}
-    setAst("ok","✅ Otomatik güncelleme tamam: "+trDate(ex.d)+" kapanışları alındı"+tm+"."+(ex.today?" Bugünün kapanışları 18:20’den sonra gelir.":""));}
+  if(day&&!miss.length){var tm="",tk="";/* 31.12.2026: kapanisin ilk geldigi saat; sonraki kontroller degistirmez */try{var ks=f.kapanisSaat&&f.kapanisSaat[ex.d];if(ks&&/^\d\d:\d\d$/.test(ks.s||"")){tm=" ("+ks.s+")";var sk=f.updatedAt?new Date(f.updatedAt):null,sz=sk?sk.toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"}):"",sg=sk?new Date(sk.getTime()+108e5).toISOString().slice(0,10):"";if(ks.deger&&sg===ex.d&&sz>ks.s)tk=" · kontrol "+sz+" ✓";}}catch(e){}
+    setAst("ok","✅ Otomatik güncelleme tamam: "+trDate(ex.d)+" kapanışları alındı"+tm+(tk||".")+(ex.today?(tk?".":"")+" Bugünün kapanışları 18:20’den sonra gelir.":""));}
   /* 24.12.2026: kirmizi uyari yok. Kapanis gelmediyse sari "alınıyor" yazar ve kendiliginden denemeye devam eder; gelmeden yesil yazmaz */
   else if(AST_KAP===ex.d)setAst("ok","✅ "+trDate(ex.d)+" borsa kapalı, son kapanış geçerli.");
   else setAst("bk","⏳ "+trDate(ex.d)+" kapanışları alınıyor"+(miss.length?" ("+miss.join(", ")+" bekleniyor)":"")+". Gelince burası kendiliğinden yenilenir.");}
@@ -656,7 +656,7 @@ function astEksik(ex){var x=FEED&&FEED.days&&FEED.days[ex.d],m=pos(ex.d),e=[];fo
 function astYedek(gun,ek){var R="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",t="?t="+Date.now();
   function al(j){if(!j||!j.gunici)return;var g={p:{}},v=false;ek.forEach(function(k){var x=j.gunici[k],s=String((j.saat||{})[k]||"");if(!x||x[0]!==gun||!(x[4]>0)||!/^\d\d:\d\d/.test(s)||s<(k==="XU100"?"18:06":"18:05"))return;v=true;if(k==="XU100")g.b=x[4];else g.p[k]=x[4];});
     if(!v)return;var f=FD.days[gun]||{};for(var k in g.p)if(f.p&&f.p[k]>0)delete g.p[k];if(f.b>0)delete g.b;
-    var d={};d[gun]=g;addFeed({days:d,updated:gun,updatedAt:new Date().toISOString().slice(0,19)+"Z"});}
+    var d={};d[gun]=g;var sn=ist(),kn={};if(sn.d===gun)kn[gun]={s:("0"+sn.h).slice(-2)+":"+("0"+sn.m).slice(-2)};addFeed({days:d,tel:1,kapanisSaat:kn,updated:gun,updatedAt:new Date().toISOString().slice(0,19)+"Z"});}
   function iste(u,son){fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){al(j);if(son)son(j);}).catch(function(){});}
   iste("https://gnbk-anlik.saidgunbek.workers.dev/?s="+ek.concat(ek.indexOf("XU100")<0?["XU100"]:[]).join(",")+"&t="+Date.now(),function(j){var x=j&&j.gunici&&j.gunici.XU100,n=ist();if(n.d===gun&&n.h>=19&&x&&x[0]&&x[0]<gun){AST_KAP=gun;if(FEED)renderAst(FEED);}});
   iste(R+"anlik.json"+t);iste(R+"gunici.json"+t);}
@@ -670,7 +670,7 @@ var _all=all;all=function(){_all();try{pushT();}catch(e){}try{var gk=document.ge
 function pushT(){if(!DBR)return;var m=pos("9999-12-31"),t=[];for(var k in m){if(m[k].q>0)t.push(k);}var key=t.join(",");if(key===LT)return;LT=key;DBR.doc("feed/meta").set({tickers:t,updated:today()}).catch(function(){});}
 var FD={days:{},updated:"",updatedAt:""};
 function addFeed(f){if(!f)return;var ds=f.days||{};Object.keys(ds).forEach(function(d){var x=ds[d]||{},t=FD.days[d]||(FD.days[d]={p:{}});t.p=t.p||{};for(var k in (x.p||{})){if(x.p[k]>0)t.p[k]=x.p[k];}if(x.b>0)t.b=x.b;["g","u","e"].forEach(function(k){if(x[k]>0)t[k]=x[k];});});
-  if(f.updated&&f.updated>FD.updated)FD.updated=f.updated;if(f.updatedAt&&f.updatedAt>FD.updatedAt)FD.updatedAt=f.updatedAt;mergeFeed(FD);}
+  if(f.kapanisSaat){FD.kapanisSaat=FD.kapanisSaat||{};for(var kg in f.kapanisSaat)if(!(f.tel&&FD.kapanisSaat[kg]))FD.kapanisSaat[kg]=f.kapanisSaat[kg]}if(f.updated&&f.updated>FD.updated)FD.updated=f.updated;if(f.updatedAt&&f.updatedAt>FD.updatedAt)FD.updatedAt=f.updatedAt;mergeFeed(FD);}
 var DEFURL="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/prices.json";
 function feedUrl(){try{return localStorage.getItem("bist-feed-url")||DEFURL;}catch(e){return DEFURL;}}
 function loadUrl(){var u=feedUrl();if(!u)return;
