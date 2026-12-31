@@ -150,11 +150,19 @@ jobs:
           ky = {k: v.get(E) for k, v in KAY.items() if v.get(E)}
           uyan = [k for k, v in ky.items() if b and abs(v / b - 1) <= 0.0005]
           bist = {"d": E, "b": b, "teyit": bool(b) and len(uyan) >= 2, "kaynaklar": uyan, "gunler": {}}
+          # 31.12.2026: daha once iki kaynakla teyit edilmis ayni deger, kaynaklardan biri o an yanit vermedi diye teyitsiz sayilmaz
+          eb = eski.get("bist") or {}
+          if not bist["teyit"] and b and eb.get("teyit") and eb.get("d") == E and eb.get("b") == b:
+              bist["teyit"], bist["kaynaklar"] = True, eb.get("kaynaklar") or uyan
+              print("BIST daha once teyit edilmisti, korunuyor:", b)
           # Son gunlerin BIST 100 kapanislari da teyit edilir (panelde gunluk degisim iki gunun kapanisindan hesaplanir)
           for g in sorted(d for d, x in (p.get("days") or {}).items() if (x.get("b") or 0) > 0)[-10:]:
               bg = p["days"][g]["b"]
               bist["gunler"][g] = sum(1 for v in KAY.values() if v.get(g) and abs(v[g] / bg - 1) <= 0.0005) >= 2
-          if b and len(uyan) < 2:
+              if not bist["gunler"][g] and (eb.get("deger") or {}).get(g) == bg:
+                  bist["gunler"][g] = True
+          bist["deger"] = {g: p["days"][g]["b"] for g, t in bist["gunler"].items() if t}   # teyit edilen degerler (deger degisirse yeniden teyit gerekir)
+          if b and not bist["teyit"]:
               print("BIST teyit edilemedi:", b, ky)
 
           # 1) Fiyat: E gunu tum hisseler en az 2 kaynakla teyitli + BIST 100 var
