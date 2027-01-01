@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T14:08:02Z",
+ "updatedAt": "2027-01-01T15:18:53Z",
  "updated": "2027-01-01",
  "olcut": {
   "ndx": {
@@ -323,7 +323,6 @@
   },
   {
    "k": "CPT",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "ROTA PORTFÖY ÇİP TEKNOLOJİLERİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
@@ -334,6 +333,9 @@
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
+   "tefas": {
+    "tefas_status": "TEFAS'ta işlem görüyor"
+   },
    "tema": "Teknoloji",
    "kor": {
     "ndx": 0.683,
@@ -370,12 +372,17 @@
     "w1": 2.67,
     "ytd": 46.82
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3"
+   ],
    "celiski": [],
    "gun": 753,
    "son_tarih": "2026-12-31",
    "ilk_tarih": "2023-12-29",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
     "a1": 4.77,
     "a3": -8.54,
@@ -412,13 +419,13 @@
    "et": "Tematik",
    "buyukluk": 214187468.13,
    "yatirimci": 3579.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
    "tefas": {
-    "tefas_status": "None"
+    "tefas_status": "TEFAS'ta işlem görüyor"
    },
    "tema": "Sağlık",
    "kor": {
@@ -1487,16 +1494,15 @@
    "et": "Tematik",
    "buyukluk": 54852820.12,
    "yatirimci": 2006.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 3.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
    "tefas": {
-    "tefas_status": "None"
+    "tefas_status": "TEFAS'ta işlem görüyor"
    },
    "tema": "Teknoloji",
-   "gecmis_hata": "ConnectTimeout('timed out')",
    "kor": {
     "ndx": 0.31,
     "spx": 0.43,
@@ -1527,6 +1533,7 @@
     "a3": 6.23,
     "a6": 10.06,
     "y1": 33.16,
+    "y3": 140.71,
     "d1": 0.78,
     "w1": 2.28,
     "ytd": 33.16
@@ -1535,12 +1542,13 @@
     "a1",
     "a3",
     "a6",
-    "y1"
+    "y1",
+    "y3"
    ],
    "celiski": [],
-   "gun": 502,
+   "gun": 1145,
    "son_tarih": "2026-12-31",
-   "ilk_tarih": "2025-01-02",
+   "ilk_tarih": "2022-06-14",
    "fark": {
     "a1": 0.15,
     "a3": 11.52,
@@ -2045,7 +2053,6 @@
   },
   {
    "k": "GUH",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "GARANTİ PORTFÖY YABANCI TEKNOLOJİ HİSSE SENEDİ FONU",
    "tur": "YAT",
    "et": "Tematik",
@@ -2056,8 +2063,10 @@
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
+   "tefas": {
+    "tefas_status": "TEFAS'ta işlem görüyor"
+   },
    "tema": "Teknoloji",
-   "gecmis_hata": "ConnectTimeout('timed out')",
    "kor": {
     "ndx": 0.765,
     "spx": 0.677,
@@ -2088,16 +2097,24 @@
     "a3": -16.4,
     "a6": -7.73,
     "y1": 30.23,
+    "y3": 172.84,
+    "y5": 435.92,
     "d1": -0.87,
     "w1": 0.4,
     "ytd": 30.23
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
+   ],
    "celiski": [],
-   "gun": 502,
+   "gun": 1258,
    "son_tarih": "2026-12-31",
-   "ilk_tarih": "2025-01-02",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "ilk_tarih": "2021-12-31",
    "fark": {
     "a1": 8.38,
     "a3": -11.11,
@@ -3868,7 +3885,6 @@
   },
   {
    "k": "DFC",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "DENİZ PORTFÖY TARIM VE GIDA DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
@@ -3879,6 +3895,9 @@
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
+   "tefas": {
+    "tefas_status": "TEFAS'ta işlem görüyor"
+   },
    "tema": "Tarım",
    "kor": {
     "ndx": 0.181,
@@ -3915,12 +3934,17 @@
     "w1": 1.78,
     "ytd": 20.74
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3"
+   ],
    "celiski": [],
    "gun": 1124,
    "son_tarih": "2026-12-31",
    "ilk_tarih": "2022-07-18",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
     "a1": -1.55,
     "a3": 3.08,
@@ -4742,7 +4766,6 @@
     "tefas_status": "TEFAS'ta işlem görüyor"
    },
    "tema": "Robotik",
-   "gecmis_hata": "ConnectTimeout('timed out')",
    "kor": {
     "ndx": 0.709,
     "spx": 0.663,
@@ -4784,9 +4807,9 @@
     "y1"
    ],
    "celiski": [],
-   "gun": 252,
+   "gun": 734,
    "son_tarih": "2026-12-31",
-   "ilk_tarih": "2025-12-31",
+   "ilk_tarih": "2024-01-26",
    "fark": {
     "a1": -0.2,
     "a3": -10.15,
@@ -5281,7 +5304,6 @@
   },
   {
    "k": "GZH",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "GARANTİ PORTFÖY TEMİZ ENERJİ DEĞİŞKEN FON",
    "tur": "YAT",
    "et": "Tematik",
@@ -5292,8 +5314,10 @@
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
+   "tefas": {
+    "tefas_status": "TEFAS'ta işlem görüyor"
+   },
    "tema": "Enerji",
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for GZH: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "kor": {
     "ndx": 0.609,
     "spx": 0.63,
@@ -5324,16 +5348,24 @@
     "a3": -6.08,
     "a6": -13.23,
     "y1": 11.52,
+    "y3": 65.24,
+    "y5": 240.98,
     "d1": 0.02,
     "w1": 2.01,
     "ytd": 11.52
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
+   ],
    "celiski": [],
-   "gun": 502,
+   "gun": 1258,
    "son_tarih": "2026-12-31",
-   "ilk_tarih": "2025-01-02",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "ilk_tarih": "2021-12-31",
    "fark": {
     "a1": 1.06,
     "a3": -0.79,
@@ -5583,7 +5615,6 @@
     "tefas_status": "TEFAS'ta işlem görüyor"
    },
    "tema": "Enerji",
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for OLD: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "kor": {
     "ndx": 0.589,
     "spx": 0.668,
@@ -5746,7 +5777,6 @@
   },
   {
    "k": "PIL",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "ROTA PORTFÖY PİL TEKNOLOJİLERİ VE ENERJİ FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
@@ -5757,28 +5787,30 @@
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
+   "tefas": {
+    "tefas_status": "TEFAS'ta işlem görüyor"
+   },
    "tema": "Enerji",
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for PIL: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "kor": {
-    "ndx": 0.683,
-    "spx": 0.591,
-    "bist": 0.748
+    "ndx": 0.694,
+    "spx": 0.696,
+    "bist": 0.635
    },
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -29.76,
-    "vol": 21.78
+    "vol": 23.34
    },
    "fiyat": 3.346397,
    "aylik": {
     "2026-01": 21.87,
-    "2026-02": -3.22,
-    "2026-03": -6.55,
+    "2026-02": -2.35,
+    "2026-03": -7.37,
     "2026-04": 14.82,
     "2026-05": 7.04,
     "2026-06": -7.98,
-    "2026-07": 2.48,
-    "2026-08": -0.46,
+    "2026-07": -5.07,
+    "2026-08": 7.45,
     "2026-09": -4.81,
     "2026-10": -5.92,
     "2026-11": -9.12,
@@ -5789,16 +5821,22 @@
     "a3": -11.92,
     "a6": -14.48,
     "y1": 6.61,
+    "y3": 131.9,
     "d1": -0.27,
     "w1": 1.4,
     "ytd": 6.61
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3"
+   ],
    "celiski": [],
-   "gun": 410,
+   "gun": 912,
    "son_tarih": "2026-12-31",
-   "ilk_tarih": "2025-03-13",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
+   "ilk_tarih": "2023-05-15",
    "fark": {
     "a1": 0.31,
     "a3": -6.63,
@@ -6981,7 +7019,6 @@
   },
   {
    "k": "RFM",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "ROTA PORTFÖY ENERJİ VE METAL FON SEPETİ FONU",
    "tur": "YAT",
    "et": "Tematik",
@@ -6992,8 +7029,10 @@
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
+   "tefas": {
+    "tefas_status": "TEFAS'ta işlem görüyor"
+   },
    "tema": "Enerji",
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for RFM: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "kor": null,
    "d1_tarih": "2026-12-31",
    "rk": {
@@ -7014,12 +7053,14 @@
     "d1": -1.26,
     "w1": -1.52
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3"
+   ],
    "celiski": [],
    "gun": 121,
    "son_tarih": "2026-12-31",
    "ilk_tarih": "2026-07-14",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "fark": {
     "a1": -5.66,
     "a3": -4.1
