@@ -2454,9 +2454,9 @@
    "dunden": [],
    "dy": 2.28,
    "kb": 79.1,
-   "mc": 494470272217.0,
-   "pb": 2.23,
-   "pe": 14.24,
+   "mc": 500400000000.0,
+   "pb": 2.26,
+   "pe": 14.41,
    "price": 417.0,
    "roe": 15.7,
    "sektor": "Perakende",
@@ -3556,7 +3556,7 @@
      {
       "ad": "Değerleme",
       "p": 0,
-      "t": "makul (F/K 14,24, PD/DD 2,23)"
+      "t": "makul (F/K 14,41, PD/DD 2,26)"
      },
      {
       "ad": "Uzun trend",
@@ -10690,45 +10690,21 @@
   },
   "TCELL": {
    "ad": "Turkcell",
+   "asof": "2027-01-02",
    "bdog": {
     "d": "2026/9",
     "kaynak": []
    },
    "byorum": {
     "d": "2026/9",
-    "etki": "olumsuz",
+    "etki": "karisik",
     "ilk": "2026-11-16",
-    "kaynak": "İş Yatırım",
+    "kaynak": "Yahoo",
     "m": [
-     {
-      "k": "satışlar reel olarak %18,7 azaldı",
-      "p": -1,
-      "t": "Satışlar geçen yılın aynı dönemine göre %5,7 arttı (210,7 milyar TL → 222,8 milyar TL, enflasyondan arındırınca yaklaşık -%18,7)."
-     },
-     {
-      "k": "brüt kâr marjı geriledi",
-      "p": -1,
-      "t": "Brüt kâr marjı: %29,8 → %27,9 (geriledi)."
-     },
-     {
-      "k": "faaliyet kâr marjı geriledi",
-      "p": -1,
-      "t": "Faaliyet kâr marjı: %34,2 → %20,8 (geriledi)."
-     },
-     {
-      "k": "net kâr reel olarak %22,8 azaldı",
-      "p": -1,
-      "t": "Net kâr geçen yılın aynı dönemine göre %0,5 arttı (17,4 milyar TL → 17,5 milyar TL, enflasyondan arındırınca yaklaşık -%22,8)."
-     },
      {
       "k": "borçluluk düşük",
       "p": 1,
       "t": "Net borç 127,3 milyar TL; özkaynağa oranı 0,38 (düşük)."
-     },
-     {
-      "k": "son çeyrek kârı reel olarak %25,6 azaldı",
-      "p": -1,
-      "t": "Son çeyrekte (Temmuz-Eylül) net kâr 7,3 milyar TL; geçen yılın aynı çeyreğinde 7,6 milyar TL idi (-%3,3, enflasyondan arındırınca yaklaşık -%25,6)."
      },
      {
       "k": "özkaynak kârlılığı zayıf",
@@ -10741,9 +10717,12 @@
       "t": "Not: Geçen yılın rakamları o dönemin TL'siyle raporlandığı için büyümeler ayrıca yıllık enflasyona (%30,1) göre de değerlendirildi."
      }
     ],
-    "ozet": "Genel tablo zayıf: borçluluk düşük; buna karşın satışlar reel olarak %18,7 azaldı ve brüt kâr marjı geriledi.",
-    "puan": -4
+    "ozet": "Karışık bir tablo: borçluluk düşük.",
+    "puan": 1
    },
+   "carry": [
+    "pe"
+   ],
    "chk": {
     "d": "2026/9",
     "eq": 333272018000.0,
@@ -10755,7 +10734,7 @@
    "dunden": [],
    "dy": 4.76,
    "kb": 0.5,
-   "mc": 184689993286.1328,
+   "mc": 183271758926.0,
    "pb": 0.55,
    "pe": 8.41,
    "price": 83.95,
@@ -15441,5 +15420,5 @@
   }
  },
  "updated": "2027-01-02",
- "updatedAt": "2027-01-01T21:56:15Z"
+ "updatedAt": "2027-01-01T23:58:38Z"
 }
