@@ -2,7 +2,7 @@
  "log": {
   "surum": "0.15.2",
   "tefas_saglik": {
-   "zaman": "2027-01-01 03:54",
+   "zaman": "2027-01-01 10:24",
    "denemeler": [
     "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
     "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
@@ -16,7 +16,31 @@
     "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
     "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
     "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
-    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 1998 satir"
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 1998 satir",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))",
+    "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: HATA URLError(TimeoutError('timed out'))"
    ],
    "calisan": [
     "https://fonturkey.com.tr",
@@ -29,7 +53,12 @@
    "kesif": {
     "bulunan": [],
     "notlar": []
-   }
+   },
+   "toplu_YAT": "0 fon, 62 pencere",
+   "tefas_crawler": 1,
+   "seri_hata": [
+    "crawler ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.tefas.gov.tr', port=443): Max retries ex"
+   ]
   },
   "notlar": [
    "screen_funds(fund_type: str = 'YAT', founder: str | None = None, min_return_1m: float | None = None, min_return_3m: float | None = None, min_return_6m: float | None = None, min_return_ytd: float | None = None, min_return_1y: float | None = None, min_return_3y: float | None = None, limit: int | None ",
@@ -48,11 +77,11 @@
    "ornek alanlar: ['fund_code', 'name', '_kayitli']",
    "Toplam aday fon: 2369",
    "Enflasyon: {'y': 30.08, 't': '2026-12-31', 'k': 'borsapy:latest'}",
-   "BIST100 kaynaklar: {'yahoo': {'a1': 5.23, 'a3': -3.6, 'a6': -18.45, 'y1': 2.64, 'y3': 54.17, 'y5': 517.96, '_risk': {'mdd': -29.59, 'vol': 25.77}, 'd1': 0.36, '_d1t': '2026-12-30'}, 'borsapy': {'a1': 7.47, 'a3': -1.55, 'a6': -16.71, 'y1': 4.45, 'y3': 57.46, 'y5': None, '_risk': {'mdd': -29.59, 'vol'",
-   "BIST100 (teyitli): {'a1': None, 'a3': None, 'a6': None, 'y1': None, 'y3': None, 'y5': None, 'd1': None, 'mdd': -29.59, 'vol': 25.05, 'reel_y1': None}",
+   "BIST100 kaynaklar: {'yahoo': {'a1': 7.47, 'a3': -1.55, 'a6': -16.71, 'y1': 4.45, 'y3': 57.46, 'y5': 533.17, '_risk': {'mdd': -29.59, 'vol': 24.33}, 'd1': 2.13, '_d1t': '2026-12-31'}, 'borsapy': {'a1': 7.47, 'a3': -1.55, 'a6': -16.71, 'y1': 4.45, 'y3': 57.46, 'y5': None, '_risk': {'mdd': -29.59, 'vol",
+   "BIST100 (teyitli): {'a1': 7.47, 'a3': -1.55, 'a6': -16.71, 'y1': 4.45, 'y3': 57.46, 'y5': None, 'd1': 2.13, 'mdd': -29.59, 'vol': 24.33, 'reel_y1': -19.7}",
    "Sorgulanacak fon: 45",
-   "Listeye giren: 11 | Atlanan: {'para piyasası fonu değil': 2206, 'banka fonu değil': 118, \"TEFAS'ta işlem görmüyor\": 16, 'serbest fon': 18}",
-   "Grafik verisi: 11 fon, BIST100 1252 gun"
+   "Listeye giren: 10 | Atlanan: {'para piyasası fonu değil': 2206, 'banka fonu değil': 118, \"TEFAS'ta işlem görmüyor\": 16, 'serbest fon': 18, 'işleme kapalı (fiyatı güncel değil)': 1}",
+   "Grafik verisi: 10 fon, BIST100 1252 gun"
   ],
   "banka_disi_kurucular": {
    "ATA": 3,
@@ -2473,6 +2502,9 @@
    "ZP8",
    "ZPH",
    "ZPR"
+  ],
+  "işleme kapalı (fiyatı güncel değil)": [
+   "DLY"
   ]
  }
 }
