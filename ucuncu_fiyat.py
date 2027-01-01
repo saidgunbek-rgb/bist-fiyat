@@ -23,18 +23,26 @@ def ayikla(j):
     return [[t, o[t]] for t in sorted(o)][-3:]
 
 
+HATA = {}
+
+
 def cek(kod):
     b = datetime.datetime.now(TR).date()
     a = b - datetime.timedelta(days=14)
     u = ("https://www.isyatirim.com.tr/_layouts/15/IsYatirim.Website/Common/Data.aspx/HisseTekil"
-         "?hisse=%s&startdate=%s&enddate=%s.json") % (kod, a.strftime("%d-%m-%Y"), b.strftime("%d-%m-%Y"))
+         "?hisse=%s&startdate=%s&enddate=%s") % (kod, a.strftime("%d-%m-%Y"), b.strftime("%d-%m-%Y"))
+    son = "bos cevap"
     for i in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r:
-                return ayikla(json.loads(r.read().decode("utf-8")))
+            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
+                v = ayikla(json.loads(r.read().decode("utf-8")))
+            if v:
+                return v
         except Exception as e:
-            son = e
-            time.sleep(2 * (i + 1))
+            son = "%s: %s" % (type(e).__name__, str(e)[:120])
+        u = u if u.endswith(".json") else u + ".json"   # sitenin iki adres bicimi de denenir
+        time.sleep(2 * (i + 1))
+    HATA[kod] = son
     print(kod, "alinamadi:", son)
     return []
 
@@ -60,10 +68,8 @@ def main():
                 yeni[k] = eski[k]
         time.sleep(0.4)
     print("alinan:", tamam, "toplam:", len(yeni), "hisse:", len(liste))
-    if not tamam:
-        print("hicbir fiyat alinamadi, dosya degistirilmedi")
-        return
-    json.dump({"updatedAt": simdi.isoformat(timespec="seconds"), "kaynak": "Is Yatirim", "alinan": tamam, "hisse": yeni},
+    json.dump({"updatedAt": simdi.isoformat(timespec="seconds"), "kaynak": "Is Yatirim", "alinan": tamam,
+               "hata": dict(list(HATA.items())[:5]), "hisse": yeni},
               open(DOSYA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
