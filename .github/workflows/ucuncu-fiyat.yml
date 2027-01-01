@@ -1,0 +1,33 @@
+# Ucuncu fiyat kaynagi (Is Yatirim): kapanislari ayrica alir, sanal asistan fiyatlari bununla karsilastirir.
+name: Ucuncu fiyat
+on:
+  schedule:
+    - cron: "52 15 * * 1-5"    # 18:52 (Turkiye saati)
+    - cron: "12 18 * * 1-5"    # 21:12 yedek
+    - cron: "22 5 * * 1-6"     # 08:22 yedek
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ucuncu_fiyat.py", ".github/workflows/ucuncu-fiyat.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: ucuncu-fiyat
+  cancel-in-progress: false
+jobs:
+  al:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ucuncu_fiyat.py
+      - name: Kaydet
+        run: |
+          [ -f ucuncu-fiyat.json ] || exit 0
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          git add ucuncu-fiyat.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Ucuncu fiyat kaynagi"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
+          exit 1
