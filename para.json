@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T07:38:33Z",
+ "updatedAt": "2027-01-01T08:09:41Z",
  "updated": "2027-01-01",
  "bist": {
   "a1": 7.47,
@@ -64,7 +64,7 @@
     3,
     4
    ],
-   "puan": 55,
+   "puan": 59,
    "her_yonu": false,
    "kosul": 4,
    "gecmis": {
@@ -88,6 +88,7 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.122518,
+   "gecmis_hata": "APIError('API Error: Failed to fetch history for AIS: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": 0.0,
@@ -178,7 +179,7 @@
     3,
     4
    ],
-   "puan": 75,
+   "puan": 77,
    "her_yonu": false,
    "kosul": 4,
    "gecmis": {
@@ -234,7 +235,7 @@
     3,
     4
    ],
-   "puan": 36,
+   "puan": 40,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -287,7 +288,7 @@
     3,
     4
    ],
-   "puan": 65,
+   "puan": 67,
    "her_yonu": false,
    "kosul": 4,
    "gecmis": {
@@ -340,7 +341,7 @@
     3,
     4
    ],
-   "puan": 33,
+   "puan": 37,
    "her_yonu": false,
    "kosul": 4,
    "gecmis": {
@@ -393,7 +394,7 @@
     3,
     4
    ],
-   "puan": 38,
+   "puan": 42,
    "her_yonu": false,
    "kosul": 4,
    "gecmis": {
@@ -448,7 +449,7 @@
     3,
     4
    ],
-   "puan": 17,
+   "puan": 23,
    "her_yonu": false,
    "kosul": 4,
    "gecmis": {
@@ -501,7 +502,64 @@
     3,
     4
    ],
-   "puan": 6,
+   "puan": 12,
+   "her_yonu": false,
+   "kosul": 4,
+   "gecmis": {
+    "kac": 28,
+    "toplam": 30,
+    "seri": 22,
+    "her_yonu_gun": 22
+   }
+  },
+  {
+   "k": "DLY",
+   "ad": "DENİZ PORTFÖY PARA PİYASASI (TL) FONU",
+   "kat": "Para Piyasası Fonu Para Piyasası Şemsiye Fonu YAT",
+   "banka": "DenizBank",
+   "grup": "Özel",
+   "buyukluk": 61294304389.84,
+   "yatirimci": 298229.0,
+   "vb": 0.0,
+   "vs": 0.0,
+   "risk": 1.0,
+   "ucret": null,
+   "kurucu": "",
+   "fiyat": 6.890435,
+   "d1_tarih": "2026-12-31",
+   "rk": {
+    "mdd": 0.0,
+    "vol": 0.68,
+    "gr": 65.1
+   },
+   "g": {
+    "a1": 3.15,
+    "a3": 9.07,
+    "a6": 19.83,
+    "y1": 44.27,
+    "y3": 254.03,
+    "y5": 456.57,
+    "reel_y1": 10.91,
+    "w1": 0.69,
+    "ytd": 44.27,
+    "d1": 0.1
+   },
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
+   ],
+   "celiski": [],
+   "gun": 1258,
+   "son_tarih": "2026-12-31",
+   "istikrar": [
+    3,
+    4
+   ],
+   "puan": 13,
    "her_yonu": false,
    "kosul": 4,
    "gecmis": {
@@ -525,8 +583,6 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.187874,
-   "gecmis_hata": "ConnectTimeout('timed out')",
-   "yedek": "gecmis: tefas-crawler",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -0.39,
@@ -565,7 +621,6 @@
   "para piyasası fonu değil": 2206,
   "banka fonu değil": 118,
   "TEFAS'ta işlem görmüyor": 16,
-  "serbest fon": 18,
-  "işleme kapalı (fiyatı güncel değil)": 1
+  "serbest fon": 18
  }
 }
