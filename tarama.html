@@ -115,7 +115,7 @@ function rowTm(o){var n=trNow(),hi=n.d>0&&n.d<6,z,tz,c=CAN[o.k];
  else if(o.tur==="maden"){z=madenSaat(o);if(!z)return"";tz=!hi||(z.length===5&&dkOnce(z,n)<=45)}
  else{if(!c||!c.s||!c.g||!c.g[0])return"";z=guSaat(c.g[0]+" "+c.s);if(!z)return"";tz=c.g[0]>=isGunu(n.g,hi&&n.m<620)&&(hi&&n.m>=620&&n.m<=1110?dkOnce(c.s,n)<=30||c.s>="18:00":c.s>="17:30")}
  return'<em class="tm '+(tz?"taze":"eski")+'">'+(z.length>5?z.slice(0,5):z)+"</em>"}
-function madenSaat(o){/* gorunen fiyat hangi kaynaktansa onun saati */var c=CAN[o.k];return c&&c.s&&c.g&&c.dt>=o.t?guSaat(c.dt+" "+c.s):guSaat(GU.m)}
+function madenSaat(o){/* gorunen fiyat hangi kaynaktansa onun saati */var c=CAN[o.k];if(c&&c.s&&c.g&&c.dt>=o.t)return guSaat(c.dt+" "+c.s);/* piyasa kapaliysa dosyanin saati degil, fiyatin gunu yazilir */var bg=new Date(Date.now()+108e5).toISOString().slice(0,10);return o.t&&o.t<bg?o.t.slice(8,10)+"."+o.t.slice(5,7):guSaat(GU.m)}
 function guSaat(v){if(!v)return"";var q=String(v),y,mo,d,h,mi,m;if(/Z$/.test(q)){var t=new Date(Date.parse(q)+108e5);if(!(t>0))return"";y=t.getUTCFullYear();mo=t.getUTCMonth()+1;d=t.getUTCDate();h=t.getUTCHours();mi=t.getUTCMinutes()}else{m=/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(q);if(!m)return"";y=+m[1];mo=+m[2];d=+m[3];h=+m[4];mi=+m[5]}
  var n=new Date(Date.now()+108e5),bg=n.getUTCFullYear()===y&&n.getUTCMonth()+1===mo&&n.getUTCDate()===d;function z(x){return("0"+x).slice(-2)}return(bg?"":z(d)+"."+z(mo)+" ")+z(h)+":"+z(mi)}
 function guncelHtml(){var L=[],fy="";var bz="";for(var k in CAN){if(k==="GRAM"||k==="GGUM"||k==="ONS"||k==="XAG")continue;var c=CAN[k],z=c&&c.s&&c.g&&c.g[0]?c.g[0]+" "+c.s:"";if(z>bz)bz=z}GBZ=bz;fy=guSaat(bz)

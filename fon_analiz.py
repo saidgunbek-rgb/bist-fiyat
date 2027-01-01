@@ -293,7 +293,7 @@ def main():
             # yeni gelen gunler eklenir; eski gunler degismez (yalniz yeni kaynak onaylandiysa)
             for t, p in seri.items():
                 e = birlesik.setdefault(t, p)
-                if ok and 0.0005 < abs(p / e - 1) < 0.2:      # TEFAS o gunun fiyatini sonradan duzeltmis; kaynak onayli oldugu icin yenisi alinir
+                if ok and 0.00001 < abs(p / e - 1) < 0.2:      # (01.01.2027: esik 0.0005 idi, kucuk duzeltmeler kaciyordu) TEFAS o gunun fiyatini sonradan duzeltmis; kaynak onayli oldugu icin yenisi alinir
                     birlesik[t] = p
                     KONTROL.setdefault("duzeltilen", []).append([kod, t, e, p])
             birlesik = temizle(birlesik)
