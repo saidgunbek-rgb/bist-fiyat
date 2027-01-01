@@ -852,10 +852,9 @@
   }
  },
  "kap_ve_bilanco": {
-  "updatedAt": "2027-01-01 19:38",
+  "updatedAt": "2027-01-01 21:08",
   "hisseler": {
    "THYAO": {
-    "bilanco_yorum_hata": "[Errno 104] Connection reset by peer",
     "kap_kaynak": "borsapy",
     "kap_adet": 20,
     "kap_icerik": [
@@ -891,6 +890,7 @@
     "bilanco_kontrol": {
      "d": "2026/9",
      "kaynak": [],
+     "tv_onceki": "2026/6",
      "bizim": {
       "kar": 146218895515.0,
       "ozkaynak": 1135117000000.0
@@ -910,7 +910,10 @@
         23252000000.0
        ]
       },
-      "onceki_ceyrek_hata": "[Errno 104] Connection reset by peer"
+      "onceki_ceyrek_ozkaynak": [
+       "2026/6",
+       1018517000000.0
+      ]
      }
     }
    }
