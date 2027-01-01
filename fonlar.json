@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T11:49:16Z",
+ "updatedAt": "2027-01-01T12:09:53Z",
  "updated": "2027-01-01",
  "bist": {
   "a1": 7.47,
@@ -21,7 +21,6 @@
  "fonlar": [
   {
    "k": "YHK",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "YAPI KREDİ PORTFÖY KATILIM HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -34,15 +33,14 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.719366,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for YHK: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -25.47,
-    "vol": 25.37,
-    "gr": 1.18
+    "vol": 25.52,
+    "gr": 1.17
    },
    "g": {
-    "a1": 5.14,
+    "a1": 2.46,
     "a3": -7.56,
     "a6": -10.64,
     "y1": 29.86,
@@ -51,16 +49,20 @@
     "ytd": 29.86,
     "d1": 1.08
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
+   ],
    "celiski": [],
-   "gun": 409,
+   "gun": 674,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     2,
     4
    ],
-   "puan": 73,
+   "puan": 66,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -135,13 +137,12 @@
    "grup": "Özel",
    "buyukluk": 895554691.36,
    "yatirimci": 13921.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
    "fiyat": 7.338104,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for YHZ: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -36.23,
@@ -193,13 +194,12 @@
    "grup": "Özel",
    "buyukluk": 47538309.27,
    "yatirimci": 1531.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.323258,
-   "gecmis_hata": "ConnectTimeout('timed out')",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -16.78,
@@ -229,7 +229,7 @@
     2,
     4
    ],
-   "puan": 91,
+   "puan": 92,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -357,8 +357,8 @@
    "grup": "Özel",
    "buyukluk": 1542800939.15,
    "yatirimci": 13718.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
@@ -471,8 +471,8 @@
    "grup": "Özel",
    "buyukluk": 185410347.09,
    "yatirimci": 3530.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
@@ -583,13 +583,12 @@
    "grup": "Özel",
    "buyukluk": 199223166.92,
    "yatirimci": 2029.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
    "fiyat": 8.230022,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for YLE: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -17.08,
@@ -633,7 +632,6 @@
   },
   {
    "k": "GIE",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "GARANTİ PORTFÖY GARANTİ BBVA İKLİM ENDEKSİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
@@ -664,12 +662,15 @@
     "d1": 0.22
    },
    "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
     "y3"
    ],
    "celiski": [],
    "gun": 998,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     2,
     4
@@ -729,7 +730,7 @@
     2,
     4
    ],
-   "puan": 80,
+   "puan": 81,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -837,7 +838,7 @@
     2,
     4
    ],
-   "puan": 77,
+   "puan": 78,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -975,7 +976,6 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.375261,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for ZHH: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -15.72,
@@ -999,7 +999,7 @@
     "y1"
    ],
    "celiski": [],
-   "gun": 252,
+   "gun": 603,
    "son_tarih": "2026-12-31",
    "istikrar": [
     2,
@@ -1017,7 +1017,6 @@
   },
   {
    "k": "YHS",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "YAPI KREDİ PORTFÖY BİRİNCİ HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -1030,7 +1029,6 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 23.494035,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for YHS: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -21.01,
@@ -1050,13 +1048,16 @@
     "d1": 0.18
    },
    "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
     "y3",
     "y5"
    ],
    "celiski": [],
    "gun": 1258,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     2,
     4
@@ -1240,7 +1241,6 @@
   },
   {
    "k": "YDI",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "YAPI KREDİ PORTFÖY MODEL PORTFÖY HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -1272,13 +1272,16 @@
     "d1": 0.48
    },
    "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
     "y3",
     "y5"
    ],
    "celiski": [],
    "gun": 1258,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     2,
     4
@@ -1409,8 +1412,8 @@
    "grup": "Özel",
    "buyukluk": 2223152937.6,
    "yatirimci": 13689.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
@@ -1448,7 +1451,7 @@
     2,
     4
    ],
-   "puan": 62,
+   "puan": 63,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -1466,13 +1469,12 @@
    "grup": "Kamu",
    "buyukluk": 941624539.79,
    "yatirimci": 6602.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
    "fiyat": 28.633579,
-   "gecmis_hata": "ConnectTimeout('timed out')",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -26.79,
@@ -1671,7 +1673,7 @@
     2,
     4
    ],
-   "puan": 54,
+   "puan": 55,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -1781,7 +1783,7 @@
     2,
     4
    ],
-   "puan": 47,
+   "puan": 48,
    "her_yonu": false,
    "kosul": 3,
    "gecmis": {
@@ -1964,13 +1966,12 @@
    "grup": "Özel",
    "buyukluk": 34902433.61,
    "yatirimci": 2598.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 5.0,
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.424145,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for VAY: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -20.85,
@@ -2014,7 +2015,6 @@
   },
   {
    "k": "GNS",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "GARANTİ PORTFÖY ENERJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
@@ -2043,16 +2043,20 @@
     "ytd": 3.06,
     "d1": 2.01
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
+   ],
    "celiski": [],
    "gun": 471,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     0,
     4
    ],
-   "puan": 46,
+   "puan": 47,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -2219,7 +2223,7 @@
     1,
     4
    ],
-   "puan": 47,
+   "puan": 48,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -2231,7 +2235,6 @@
   },
   {
    "k": "YAS",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "YAPI KREDİ PORTFÖY KOÇ HOLDİNG İŞTİRAK VE HİSSE SENEDİ FONU(HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -2263,13 +2266,16 @@
     "d1": 0.2
    },
    "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
     "y3",
     "y5"
    ],
    "celiski": [],
    "gun": 1258,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     1,
     4
@@ -2451,7 +2457,6 @@
   },
   {
    "k": "YLY",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "YAPI KREDİ PORTFÖY KAR PAYI ÖDEYEN HİSSE SENEDİ (TL) FON (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Yapı Kredi",
@@ -2464,7 +2469,6 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 2.035423,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for YLY: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -23.64,
@@ -2483,12 +2487,15 @@
     "d1": 1.14
    },
    "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
     "y3"
    ],
    "celiski": [],
    "gun": 971,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     1,
     4
@@ -2574,7 +2581,6 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.766066,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for YHB: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -34.59,
@@ -2716,7 +2722,7 @@
     1,
     4
    ],
-   "puan": 51,
+   "puan": 52,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -2769,7 +2775,7 @@
     0,
     4
    ],
-   "puan": 22,
+   "puan": 23,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -2822,7 +2828,7 @@
     0,
     4
    ],
-   "puan": 31,
+   "puan": 32,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -2875,7 +2881,7 @@
     0,
     4
    ],
-   "puan": 25,
+   "puan": 26,
    "her_yonu": false,
    "kosul": 1,
    "gecmis": {
@@ -2887,7 +2893,6 @@
   },
   {
    "k": "GRT",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "GARANTİ PORTFÖY TEKNOLOJİ ŞİRKETLERİ HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
@@ -2916,11 +2921,15 @@
     "ytd": -3.86,
     "d1": 2.02
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1"
+   ],
    "celiski": [],
    "gun": 481,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     0,
     4
@@ -2937,7 +2946,6 @@
   },
   {
    "k": "ZJV",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "ZİRAAT PORTFÖY BIST 30 DIŞI YILDIZ PAZAR ŞİRKETLERİ HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Ziraat Bankası",
@@ -2950,7 +2958,6 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 8.862148,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for ZJV: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -27.72,
@@ -2970,18 +2977,21 @@
     "d1": 0.81
    },
    "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
     "y3",
     "y5"
    ],
    "celiski": [],
    "gun": 1258,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     0,
     4
    ],
-   "puan": 29,
+   "puan": 30,
    "her_yonu": false,
    "kosul": 2,
    "gecmis": {
@@ -3038,7 +3048,7 @@
     1,
     4
    ],
-   "puan": 38,
+   "puan": 39,
    "her_yonu": false,
    "kosul": 1,
    "gecmis": {
@@ -3111,13 +3121,12 @@
    "grup": "Kamu",
    "buyukluk": 343200094.95,
    "yatirimci": 3094.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
    "fiyat": 9.482001,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for ZLH: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -28.13,
@@ -3204,7 +3213,7 @@
     0,
     4
    ],
-   "puan": 9,
+   "puan": 10,
    "her_yonu": false,
    "kosul": 1,
    "gecmis": {
@@ -3271,7 +3280,6 @@
   },
   {
    "k": "ZJL",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "ZİRAAT PORTFÖY BIST 100 DIŞI ŞİRKETLER HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Ziraat Bankası",
@@ -3284,7 +3292,6 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 11.286266,
-   "gecmis_hata": "ConnectTimeout('timed out')",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -32.51,
@@ -3296,21 +3303,29 @@
     "a3": -12.21,
     "a6": -24.3,
     "y1": -9.63,
+    "y3": 90.23,
+    "y5": 859.28,
     "reel_y1": -30.53,
     "w1": 8.5,
     "ytd": -9.63,
     "d1": 2.41
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
+    "y3",
+    "y5"
+   ],
    "celiski": [],
-   "gun": 502,
+   "gun": 1258,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     0,
     4
    ],
-   "puan": 13,
+   "puan": 19,
    "her_yonu": false,
    "kosul": 1,
    "gecmis": {
@@ -3385,22 +3400,20 @@
    "grup": "Özel",
    "buyukluk": 23955688.58,
    "yatirimci": 1582.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
    "fiyat": 1.271911,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for GID: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
-   "yedek": "gecmis: TEFAS yeni API",
    "d1_tarih": "2026-12-31",
    "rk": {
     "mdd": -32.63,
-    "vol": 24.95,
-    "gr": -0.48
+    "vol": 25.01,
+    "gr": -0.47
    },
    "g": {
-    "a1": 0.83,
+    "a1": -1.32,
     "a3": -13.93,
     "a6": -23.71,
     "y1": -11.87,
@@ -3416,13 +3429,13 @@
     "y1"
    ],
    "celiski": [],
-   "gun": 409,
+   "gun": 622,
    "son_tarih": "2026-12-31",
    "istikrar": [
     0,
     4
    ],
-   "puan": 10,
+   "puan": 8,
    "her_yonu": false,
    "kosul": 1,
    "gecmis": {
@@ -3434,7 +3447,6 @@
   },
   {
    "k": "GOH",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "GARANTİ PORTFÖY BIST 100 DIŞI ŞİRKETLER HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Garanti BBVA",
@@ -3466,13 +3478,16 @@
     "d1": 2.08
    },
    "teyit": [
+    "a1",
+    "a3",
+    "a6",
+    "y1",
     "y3",
     "y5"
    ],
    "celiski": [],
    "gun": 1258,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     0,
     4
@@ -3648,8 +3663,8 @@
    "grup": "Kamu",
    "buyukluk": 12463391.0,
    "yatirimci": 649.0,
-   "vb": null,
-   "vs": null,
+   "vb": 1.0,
+   "vs": 2.0,
    "risk": 6.0,
    "ucret": null,
    "kurucu": "",
@@ -3686,7 +3701,6 @@
   },
   {
    "k": "VPH",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit gecmis: TEFAS yeni API",
    "ad": "V PORTFÖY HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Vakıf Bankası",
@@ -3699,21 +3713,22 @@
    "ucret": null,
    "kurucu": "",
    "fiyat": 0.85919,
-   "gecmis_hata": "APIError('API Error: Failed to fetch history for VPH: API Error: TEFAS fonFiyatBilgiGetir dropped the connection: Server disconnected without sending ",
    "d1_tarih": "2026-12-31",
    "rk": null,
    "g": {
-    "a1": 5.41,
+    "a1": 2.35,
     "a3": -8.77,
     "reel_y1": null,
     "w1": 4.49,
     "d1": 0.41
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3"
+   ],
    "celiski": [],
-   "gun": 64,
+   "gun": 86,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     0,
     2
@@ -3730,7 +3745,6 @@
   },
   {
    "k": "ZTV",
-   "yedek": "bilgi: TEFAS yeni API + son onayli kayit",
    "ad": "ZİRAAT PORTFÖY TÜRKİYE VARLIK FONU İŞTİRAKLERİ HİSSE SENEDİ FONU (HİSSE SENEDİ YOĞUN FON)",
    "kat": "Hisse Senedi Fonu Hisse Senedi Şemsiye Fonu YAT",
    "banka": "Ziraat Bankası",
@@ -3752,11 +3766,13 @@
     "w1": 5.54,
     "d1": 1.16
    },
-   "teyit": [],
+   "teyit": [
+    "a1",
+    "a3"
+   ],
    "celiski": [],
    "gun": 94,
    "son_tarih": "2026-12-31",
-   "teyit_yolu": "TEFAS yeni API fiyatlari, onceki kayitli fiyatlarla birebir tutuyor",
    "istikrar": [
     0,
     2
