@@ -1,9 +1,10 @@
 # Ucuncu fiyat kaynagi: BIST 100 hisselerinin son kapanislari Is Yatirim'dan alinir. Cikti: ucuncu-fiyat.json
 # Sanal asistan (stratejist.html) bunu Yahoo ve TradingView kaynakli fiyatlarla karsilastirir; uc kaynaktan ikisi tutunca o deger kullanilir.
 # Cekilemeyen hissede onceki kayit (kendi tarihiyle) korunur, uydurma deger yazilmaz.
-import datetime, json, time, urllib.request
+import concurrent.futures, datetime, json, time, urllib.request
 
 DOSYA = "ucuncu-fiyat.json"
+BASLA, BUTCE = time.time(), 8 * 60      # en fazla 8 dakika; sure dolunca eldekiler kaydedilir
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 TR = datetime.timezone(datetime.timedelta(hours=3))
 
@@ -33,6 +34,9 @@ def cek(kod):
          "?hisse=%s&startdate=%s&enddate=%s") % (kod, a.strftime("%d-%m-%Y"), b.strftime("%d-%m-%Y"))
     son = "bos cevap"
     for i in range(3):
+        if time.time() - BASLA > BUTCE:
+            son = "sure doldu (%s)" % son
+            break
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
                 v = ayikla(json.loads(r.read().decode("utf-8")))
@@ -55,20 +59,19 @@ def main():
         eski = {}
     simdi = datetime.datetime.now(TR)
     acik = simdi.weekday() < 5 and simdi.strftime("%H:%M") < "18:20"   # seans bitmeden bugunun satiri kapanis degildir
-    yeni, tamam, bozuk = {}, 0, 0
+    yeni, tamam = {}, 0
+    with concurrent.futures.ThreadPoolExecutor(6) as h:      # ayni anda 6 hisse: site yavas olsa da biter
+        sonuc = dict(zip(liste, h.map(cek, liste)))
     for k in liste:
-        s = cek(k) if bozuk < 12 else []
+        s = sonuc.get(k) or []
         if acik:
             s = [x for x in s if x[0] != simdi.strftime("%Y-%m-%d")]
         if s:
-            yeni[k], bozuk, tamam = s, 0, tamam + 1
-        else:
-            bozuk += 1
-            if k in eski:
-                yeni[k] = eski[k]
-        time.sleep(0.4)
-    print("alinan:", tamam, "toplam:", len(yeni), "hisse:", len(liste))
-    json.dump({"updatedAt": simdi.isoformat(timespec="seconds"), "kaynak": "Is Yatirim", "alinan": tamam,
+            yeni[k], tamam = s, tamam + 1
+        elif k in eski:
+            yeni[k] = eski[k]
+    print("alinan:", tamam, "toplam:", len(yeni), "hisse:", len(liste), "sure:", round(time.time() - BASLA))
+    json.dump({"updatedAt": simdi.isoformat(timespec="seconds"), "kaynak": "Is Yatirim", "alinan": tamam, "sure_sn": round(time.time() - BASLA),
                "hata": dict(list(HATA.items())[:5]), "hisse": yeni},
               open(DOSYA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
