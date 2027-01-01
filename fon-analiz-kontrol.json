@@ -1,17 +1,44 @@
 {
- "zaman": "2027-01-01 10:07",
- "durum": "tamam: 219 fon yazildi, 0 eski kayit korundu, 0 eksik",
- "fon_sayisi": 219,
- "yazilan": 219,
+ "zaman": "2027-01-01 10:37",
+ "durum": "tamam: 221 fon yazildi, 0 eski kayit korundu, 0 eksik",
+ "fon_sayisi": 221,
+ "yazilan": 221,
  "korunan": [],
  "eksik": [],
  "dogrulama_yok": [],
  "reddedilen": [],
  "tefas_saglik": {
-  "zaman": "2027-01-01 10:07",
+  "zaman": "2027-01-01 10:51",
   "denemeler": [
    "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42200 satir",
-   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44295 satir"
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44295 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40288 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42560 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44572 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 44320 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 38105 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 37806 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 37566 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 41328 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 1",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 2",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetirDosya: bos/gecersiz cevap (0 satir) deneme 3",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 1",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 2",
+   "www.tefas.gov.tr/api/funds/fonGnlBlgSiraliGetir: bos/gecersiz cevap (0 satir) deneme 3",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 11733 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 15684 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 11785 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 42902 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 40698 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 38256 satir",
+   "fonturkey.com.tr/api/funds/fonGnlBlgSiraliGetirDosya: ONAYLI 39377 satir"
   ],
   "calisan": [
    "https://fonturkey.com.tr",
@@ -24,11 +51,18 @@
    ],
    "durum": "guncellendi: 0.15.2"
   },
-  "toplu_YAT": "2000 fon, 2 pencere"
+  "toplu_YAT": "2000 fon, 2 pencere",
+  "kesif": {
+   "bulunan": [],
+   "notlar": []
+  }
  },
  "bosluk": [],
- "gecmis_pencere": 0,
- "gecmis_bekleyen": [],
+ "gecmis_pencere": 13,
+ "gecmis_bekleyen": [
+  "VPH",
+  "YAS"
+ ],
  "kopuk": {
   "PA2": "2026-12-07"
  },
