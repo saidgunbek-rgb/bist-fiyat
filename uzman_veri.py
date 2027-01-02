@@ -2,10 +2,10 @@
 #  uzman-karne.json : uzmanin her hafta verdigi puanlar ve sonraki gercek sonuc (BIST 100 ile kiyas). Gecmis kayitlar DEGISTIRILMEZ.
 #  takvim.json      : TCMB, TUIK tarihleri ve sirketlerin bilanco gunleri (KAP duyurusu varsa kesin, yoksa gecen yilki gun).
 # Puan kurali stratejist.html icindeki V() ve pP() ile AYNIDIR; biri degisirse digeri de degismeli (KURAL sayisi artar).
-import datetime, html, json, re, time
+import datetime, html, json, re, signal, sys
 import kap_haber as K
 
-KURAL = 1
+KURAL, SURE = 1, 240      # SURE: KAP taramasina ayrilan en uzun sure (sn); bitmezse kaldigi yerden devam eder
 SIMDI = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
 BUGUN = SIMDI.date()
 oku = lambda f: json.load(open(f, encoding="utf-8"))
@@ -151,39 +151,51 @@ def tarih_bul(metin, bugun=None):
     return L[0].isoformat() if L and all((b - a).days >= 60 for a, b in zip(L, L[1:])) else None
 
 
-def takvim():
+class SureBitti(BaseException):               # Exception degil: kap_haber icindeki yeniden denemeler yutmasin
+    pass
+
+
+def dur(*a):
+    raise SureBitti("sure bitti, sonraki calismada devam eder")
+
+
+def takvim(kap=True):
     E, J = eski("takvim.json"), oku("karlilik.json")["stocks"]
     evren = sorted(J)
     S = E.get("kesin") or {k: [t, 0] for k, t in KESIN.items()}
-    bak, KON = set(E.get("no") or []), {}
+    bak, KON, yeni = set(E.get("no") or []), {}, set()
     try:
+        if not kap:
+            raise InterruptedError("KAP adimi sonra")
+        signal.signal(signal.SIGALRM, dur)
+        signal.alarm(SURE)
         oid = sorted({x["subjectOid"] for x in json.loads(K.iste("/tr/api/disclosure/subjects/ODA/Y")) if x.get("subjectOid") and OID.search(K.norm(x.get("subject")))})
         son = E.get("sonTam")
         bas = datetime.date.fromisoformat(son) - datetime.timedelta(days=2) if son else BUGUN - datetime.timedelta(days=45)
         L = K.liste(max(bas, BUGUN - datetime.timedelta(days=60)), BUGUN, oid, KON)
         bek = 0
-        for no in sorted(L):
+        for no in sorted(L, reverse=True):       # en yeni duyuru once
             t, kodlar, konu, ozet = L[no]
             kod = [k for k in dict.fromkeys(kodlar) if k in J]
             if not kod or no in bak or not KONU.search(K.norm(konu + " " + ozet)):
                 continue
-            if time.time() - K.BASLA > 6 * 60:
-                bek += 1
-                continue
             try:
-                g = tarih_bul(duz(K.iste("/tr/Bildirim/%d" % no, n=2)))
+                g = tarih_bul(duz(K.iste("/tr/Bildirim/%d" % no, n=1)))
             except Exception:
                 bek += 1
                 continue
             bak.add(no)
             KON["aday"] = KON.get("aday", 0) + 1
-            if g and len(kod) == 1:
+            if g and len(kod) == 1 and kod[0] not in yeni:
+                yeni.add(kod[0])
                 S[kod[0]] = [g, no]
                 KON["bulunan"] = KON.get("bulunan", 0) + 1
         if not bek:
             E["sonTam"] = BUGUN.isoformat()
-    except Exception as e:
+    except (Exception, SureBitti) as e:
         KON["hata"] = "%s: %s" % (type(e).__name__, str(e)[:140])
+    if kap:
+        signal.alarm(0)
     # yeni donem bilancosu panele geldigi gun kaydedilir: seneye "gecen yilki gun" kendiliginden olusur
     A = E.get("gelen") or {}
     for k in evren:
@@ -205,7 +217,8 @@ def takvim():
 
 if __name__ == "__main__":
     hata = 0
-    for f in (karne, takvim):
+    # "hizli": ag gerektirmeyen kisim, hemen kaydedilir. "kap": sirketlerin ilan ettigi bilanco gunleri.
+    for f in ((karne, lambda: takvim(False)) if sys.argv[1:] == ["hizli"] else (takvim,)):
         try:
             f()
         except Exception as e:
