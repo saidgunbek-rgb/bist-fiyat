@@ -1,0 +1,27 @@
+# Telefon bildirimini dener: bu dosya yuklendiginde ve "Run workflow" dugmesine basildiginda bir deneme bildirimi gonderir.
+name: Bildirim dene
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/bildirim-dene.yml"]
+
+permissions:
+  issues: write
+
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Deneme bildirimi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SAHIP: ${{ github.repository_owner }}
+        run: |
+          SAAT=$(TZ=Europe/Istanbul date +%H.%M)
+          URL=$(gh issue create --title "🔔 Deneme bildirimi · $SAAT" --body "Yatırım Uzmanı bildirimleri çalışıyor. Bu yalnız bir denemedir." --assignee "$SAHIP")
+          echo "$URL"
+          gh issue close "$URL"
