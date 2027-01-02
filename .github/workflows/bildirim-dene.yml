@@ -1,27 +1,30 @@
-# Telefon bildirimini dener: bu dosya yuklendiginde ve "Run workflow" dugmesine basildiginda bir deneme bildirimi gonderir.
+# Panelin kendi bildirimini dener ("Run workflow" ile). Basariliysa haber botunu yeniden baslatir ki yeni sifreyi kullansin.
 name: Bildirim dene
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [".github/workflows/bildirim-dene.yml"]
 
 permissions:
-  issues: write
+  contents: read
+  actions: write
 
 jobs:
   dene:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Deneme bildirimi
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -c "import cryptography" 2>/dev/null || pip install cryptography 2>&1 | tail -1
+      - name: Deneme mesaji gonder
+        env:
+          UZMAN_BILDIRIM: ${{ secrets.UZMAN_BILDIRIM }}
+        run: python3 uzman_push.py
+      - name: Haber botunu yeni sifreyle yeniden baslat
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          SAHIP: ${{ github.repository_owner }}
         run: |
-          SAAT=$(TZ=Europe/Istanbul date +%H.%M)
-          URL=$(gh issue create --title "🔔 Deneme bildirimi · $SAAT" --body "Yatırım Uzmanı bildirimleri çalışıyor. Bu yalnız bir denemedir." --assignee "$SAHIP")
-          echo "$URL"
-          gh issue close "$URL"
+          gh workflow run haber.yml --ref main; sleep 8
+          for id in $(gh run list --workflow haber.yml --status in_progress --json databaseId --jq '.[].databaseId'); do gh run cancel "$id" || true; done

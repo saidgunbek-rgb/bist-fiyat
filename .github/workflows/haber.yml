@@ -9,12 +9,11 @@ on:
     - cron: "11 * * * *"
   push:
     branches: [main]
-    paths: ["haber_bot.py", ".github/workflows/haber.yml"]
+    paths: ["haber_bot.py", "uzman_push.py", ".github/workflows/haber.yml"]
 
 permissions:
   contents: write
   actions: write
-  issues: write      # telefon bildirimi (panel-uyari ile ayni yol)
 
 concurrency:
   group: haber
@@ -28,10 +27,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Bildirim sifrelemesi icin kutuphane
+        continue-on-error: true
+        run: python3 -c "import cryptography" 2>/dev/null || pip install cryptography 2>&1 | tail -1
       - name: Haberleri oku
         env:
           HABER_GIT: "1"
-          GH_TOKEN: ${{ github.token }}
+          UZMAN_BILDIRIM: ${{ secrets.UZMAN_BILDIRIM }}   # panelin kendi bildirimi; bossa yalniz panelde gorunur
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
