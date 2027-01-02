@@ -232,14 +232,15 @@ def olaylar(B, eski, simdi):
         yas = simdi - dt.datetime.fromisoformat(o["son"])
         if yas <= dt.timedelta(days=4 if o["tur"] in ("savas", "ateskes") else 7):
             O.append(o)
-    # ayni savasta ateskes daha yeniyse savas kaydi kapanir; ateskesten sonra yeni saldiri dalgasi gelirse tersi
-    for o in list(O):
-        if o["tur"] == "ateskes":
-            k = [x for x in O if x["id"] == "savas:" + o["id"].split(":")[1]]
-            for x in k:
-                kapanan = x if o["ilk"] >= x["son"] or o["son"] > x["son"] else o
-                if kapanan in O:
-                    O.remove(kapanan)
+    # ayni savasta ateskes varsa savas kaydi kapanir. Ateskes haberlerinde eski saldirilar da anilir; bu yuzden savasa donmek icin
+    # ateskesten en az 3 saat sonra, son 3 saatte 3+ grubun saldiri yazmasi ve bunun ateskes yazanlardan cok olmasi gerekir
+    g3 = lambda a: len({GRUP[b["k"]] for b in A.get(a, []) if simdi - b["_z"] <= dt.timedelta(hours=3)})
+    for o in [x for x in O if x["tur"] == "ateskes"]:
+        sv = "savas:" + o["id"].split(":")[1]
+        x = next((x for x in O if x["id"] == sv), None)
+        if x:
+            yeniden = simdi - dt.datetime.fromisoformat(o["ilk"]) > dt.timedelta(hours=3) and g3(sv) >= ESIK and g3(sv) > g3(o["id"])
+            O.remove(o if yeniden else x)
     return sorted(O, key=lambda o: o["son"], reverse=True)
 
 
@@ -271,7 +272,8 @@ def tur_at(veri):
     for b in B:
         b.pop("_z")
     ok = sum(1 for x in S if x[3]["ok"])
-    yeni = {"updatedAt": simdi.isoformat(timespec="seconds"), "kaynak": ok, "toplam": len(KAYNAK), "olaylar": O, "gundem": G, "basliklar": B}
+    yeni = {"updatedAt": simdi.isoformat(timespec="seconds"), "kaynak": ok, "toplam": len(KAYNAK), "olaylar": O, "gundem": G, "basliklar": B,
+            "bildirilen": veri.get("bildirilen"), "sabahGun": veri.get("sabahGun", ""), "kurulum": veri.get("kurulum", 0)}
     return yeni, {"updatedAt": simdi.isoformat(timespec="seconds"), "calisan": ok, "toplam": len(KAYNAK), "kaynaklar": {x[0]: x[3] for x in S}}
 
 
@@ -281,7 +283,8 @@ def oz(v):
 
 def kaydet(v, k):
     def yaz():
-        for ad, x in ((CIKTI, v), (KONTROL, k)):
+        for ad, x in ((CIKTI, v), (KONTROL, k)) + ((("sabah.json", v["_sabah"]),) if v.get("_sabah") else ()):
+            x = {a: b for a, b in x.items() if not a.startswith("_")}
             json.dump(x, open(ad, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     yaz()
     if os.environ.get("HABER_GIT") != "1":
@@ -289,7 +292,7 @@ def kaydet(v, k):
     sh = lambda *a: subprocess.run(a, capture_output=True, text=True)
     for i in range(5):
         sh("git", "fetch", "-q", "--depth", "1", "origin", "main"); sh("git", "reset", "-q", "--hard", "origin/main")
-        yaz(); sh("git", "add", CIKTI, KONTROL)
+        yaz(); sh("git", "add", *[f for f in (CIKTI, KONTROL, "sabah.json") if os.path.exists(f)])
         if sh("git", "diff", "--cached", "--quiet").returncode == 0:
             return True
         sh("git", "commit", "-q", "-m", "Haberler")
@@ -299,6 +302,125 @@ def kaydet(v, k):
         time.sleep(3 + 4 * i)
     print("UYARI: kaydedilemedi", flush=True)
     return False
+
+
+GUNAD = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+AYAD = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+SIMGE = {"savas": "⚠️", "ateskes": "🕊️", "deprem": "⚠️", "faiz": "🏦", "abdfaiz": "🏦", "not": "📊", "yaptirim": "⚠️", "tarife": "📦", "secim": "🗳️"}
+ALT = "\n\n---\nBu bildirimi panelindeki Yatırım Uzmanı otomatik gönderdi. Alım-satım önerisi değildir."
+
+
+def bildir(baslik, govde):
+    """Telefon bildirimi: GitHub kaydi acilip kapatilir; GitHub uygulamasi ve e-posta haber verir (panel-uyari ile ayni yol)."""
+    depo, sahip = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REPOSITORY_OWNER")
+    if os.environ.get("HABER_GIT") != "1" or not depo:
+        print("BILDIRIM (deneme):", baslik); return True
+    r = subprocess.run(["gh", "issue", "create", "--repo", depo, "--title", baslik[:250], "--body", govde + ALT, "--assignee", sahip], capture_output=True, text=True)
+    if r.returncode:
+        print("bildirim gonderilemedi:", r.stderr[:200]); return False
+    subprocess.run(["gh", "issue", "close", r.stdout.strip(), "--repo", depo], capture_output=True, text=True)
+    print("bildirim gonderildi:", baslik)
+    return True
+
+
+def satir(h):
+    t = h["b"].replace("[", "(").replace("]", ")")
+    return "- " + ("[%s](%s)" % (t, h["l"]) if h.get("l") else t) + " · %s %s" % (h["k"], h["z"][11:16])
+
+
+def acil(v):
+    """Yeni dogrulanan buyuk olay: bir kez bildirilir. Ayni olay 24 saat icinde, gunde 5'ten fazla bildirim gonderilmez."""
+    simdi = dt.datetime.now(TZ)
+    if v.get("bildirilen") is None:          # ilk calisma: bilinen olaylar yeni sayilmaz
+        v["bildirilen"] = {o["id"]: simdi.isoformat(timespec="minutes") for o in v["olaylar"]}
+        return
+    B = {k: z for k, z in v["bildirilen"].items() if simdi - dt.datetime.fromisoformat(z) < dt.timedelta(days=10)}
+    for o in v["olaylar"]:
+        z = B.get(o["id"])
+        if z:
+            # olay aralıksiz suruyorsa kaydi taze tutulur; kaybolup geri gelirse yeniden haber verilir
+            es = ("ateskes:" if o["tur"] == "savas" else "savas:") + o["id"].split(":")[1]
+            dondu = o["tur"] in ("savas", "ateskes") and B.get(es, "") > z      # ateskes bozuldu ya da savas durdu: durum degisti
+            if o["id"] in v.get("_suren", []) or (simdi - dt.datetime.fromisoformat(z) < dt.timedelta(hours=24) and not dondu):
+                continue
+        if sum(1 for x in B.values() if x[:10] == simdi.date().isoformat()) >= 5:
+            break
+        if bildir("%s %s" % (SIMGE.get(o["tur"], "📰"), o["metin"]), "%d ayrı yayın grubu yazdı:\n\n%s\n\nHisselerine olası etkisi için panelde Yatırım Uzmanı’na sor." % (o["n"], "\n".join(satir(h) for h in o["haber"]))):
+            B[o["id"]] = simdi.isoformat(timespec="minutes")
+    v["bildirilen"] = B
+
+
+PIYASA = re.compile(r"\b(BORSA|BIST|DOLAR|EURO|ALTIN(?!DA|A\b|DAN)|FAIZ|ENFLASYON|MERKEZ BANKASI|PETROL|BRENT|LNG|HURMUZ|HAZINE(?!S)|PIYASA|YAPTIRIM|AKARYAKIT|IHRACAT)")
+COP = re.compile(r"ASTROLOG|DEPREM MI|SON DEPREMLER|NE KADAR|KAC TL|EMEKLI|MEMUR|SAMPIYON|TARIF|OTOPARK|KART AIDAT|SAGANAK|BEBEK|FENOMEN|MEMIS|HAYRAN|YASA\w* (ALTIN|GETIR)|FIYATLARI \d|CANLI")
+
+
+def sabah_hazirla(v, simdi):
+    """Is gunu 09.20: gece ne oldu, bugun ne var. Genel nottur; portfoy bilgisi icermez."""
+    def ac(f):
+        try:
+            return json.load(open(f, encoding="utf-8"))
+        except Exception:
+            return {}
+    bugun, tk = simdi.date().isoformat(), ac("takvim.json")
+    if any(m[0] == bugun and m[4] == "tatil" for m in tk.get("makro", [])):
+        return None
+    dun = simdi.date() - dt.timedelta(days=3 if simdi.weekday() == 0 else 1)
+    L = {"gun": bugun, "ad": "%d %s %s" % (simdi.day, AYAD[simdi.month], GUNAD[simdi.weekday()]), "saat": simdi.strftime("%H:%M"), "olay": [o["metin"] for o in v["olaylar"]]}
+    L["gece"] = []
+    for g in v["gundem"]:
+        a = kok(g["b"])
+        if g["n"] >= 3 and not COP.search(nm(g["b"])) and all(len(a & kok(x["b"])) < 3 for x in L["gece"]) and len(L["gece"]) < 4:
+            L["gece"].append(g)
+    gor, P = {g["b"] for g in L["gece"]}, []
+    for b in v["basliklar"]:
+        t = nm(b["b"])
+        if b["d"] == "tr" and b["b"] not in gor and PIYASA.search(t) and not COP.search(t) and not DISI.search(t) and b["b"] != b["b"].upper() and simdi - dt.datetime.fromisoformat(b["z"]) < dt.timedelta(hours=16):
+            k = kok(b["b"])
+            if all(len(k & kok(x["b"])) < 3 for x in P):
+                P.append({x: b[x] for x in "bklz"})
+    L["piyasa"] = P[:4]
+    L["bugun"] = [[m[1], m[2] or ""] for m in tk.get("makro", []) if m[0] == bugun] + [["%s bilançosu" % k, ""] for k, x in tk.get("kesin", {}).items() if x[0] == bugun]
+    es, K = "%s 18:00" % dun.isoformat(), []
+    for k, x in ac("kap-haber.json").get("hisse", {}).items():
+        for z in x:
+            if z[2] == 2 and z[0] >= es:
+                K.append([k, z[3], z[4][:110], z[1], z[0]])
+    L["kap"] = sorted(K, key=lambda z: z[4], reverse=True)[:6]
+    R = ac("uzman-karne.json").get("kayit", [])
+    if R:
+        L["bist"] = [R[-1]["t"], R[-1]["b"], round((R[-1]["b"] / R[-2]["b"] - 1) * 100, 1) if len(R) > 1 and R[-2].get("b") else None]
+    return L
+
+
+def sabah_metin(L):
+    M = []
+    if L["olay"]:
+        M.append("**Süren olay:** " + " ".join(L["olay"]))
+    if L["bugun"]:
+        M.append("**Bugün**\n" + "\n".join("- %s%s" % (a, ", saat " + b.replace(":", ".") if b else "") for a, b in L["bugun"]))
+    if L["gece"]:
+        M.append("**En çok yazılanlar**\n" + "\n".join(satir(h) for h in L["gece"]))
+    if L["piyasa"]:
+        M.append("**Piyasa**\n" + "\n".join(satir(h) for h in L["piyasa"]))
+    if L["kap"]:
+        M.append("**Dikkat isteyen KAP (BIST 100)**\n" + "\n".join("- %s · %s: [%s](https://www.kap.org.tr/tr/Bildirim/%s)" % (k[0], k[1], k[2].replace("[", "(").replace("]", ")"), k[3]) for k in L["kap"]))
+    if L.get("bist"):
+        t, b, g = L["bist"]
+        M.append("**Son kapanış:** BIST 100 %s puan%s (%s)" % ("{:,.0f}".format(b).replace(",", "."), "" if g is None else ", %s%%%s" % ("−" if g < 0 else "+", str(abs(g)).replace(".", ",")), ".".join(reversed(t.split("-")))))
+    return "\n\n".join(M)
+
+
+def sabah(v):
+    simdi = dt.datetime.now(TZ)
+    if simdi.weekday() > 4 or v.get("sabahGun") == simdi.date().isoformat() or not (9, 20) <= (simdi.hour, simdi.minute) < (11, 0):
+        return None
+    L = sabah_hazirla(v, simdi)
+    if L is None:
+        v["sabahGun"] = simdi.date().isoformat(); return None
+    if bildir("☀️ Sabah notu · " + L["ad"], sabah_metin(L)):
+        v["sabahGun"] = simdi.date().isoformat()
+        return L
+    return None
 
 
 def main():
@@ -316,7 +438,11 @@ def main():
             yeni, kon = tur_at(veri)
             print(dt.datetime.now(TZ).strftime("%H:%M"), "kaynak %d/%d" % (kon["calisan"], kon["toplam"]), "baslik", len(yeni["basliklar"]), "olay", [o["id"] for o in yeni["olaylar"]])
             if kon["calisan"]:
-                veri, o = yeni, oz(yeni)
+                yeni["_suren"] = [o["id"] for o in veri.get("olaylar", [])]
+                if not yeni["kurulum"] and bildir("✅ Yatırım Uzmanı bildirimleri açıldı", "Bu bir deneme bildirimidir, bir kez gönderilir. Bundan sonra doğrulanan büyük olaylar ve iş günleri 09.20 sabah notu buradan gelecek."):
+                    yeni["kurulum"] = 1
+                acil(yeni); yeni["_sabah"] = sabah(yeni)
+                veri, o = yeni, oz(yeni) + json.dumps([yeni["bildirilen"], yeni["sabahGun"], yeni["kurulum"]], sort_keys=True)
                 # degisiklik varsa hemen; yoksa 30 dakikada bir "calisiyorum" kaydi
                 if (o != son_oz or time.time() - son_yaz > 1800) and kaydet(yeni, kon):
                     son_oz, son_yaz = o, time.time()
