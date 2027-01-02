@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write      # telefon bildirimi (panel-uyari ile ayni yol)
 
 concurrency:
   group: haber
@@ -30,6 +31,7 @@ jobs:
       - name: Haberleri oku
         env:
           HABER_GIT: "1"
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
