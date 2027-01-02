@@ -54,10 +54,12 @@ self.addEventListener("fetch", function (e) {
   }));
 });
 
-/* ---- Uzmandan bildirim (Web Push): uzman_push.py gonderir. Ses ve titresim yok. Her mesaj ayri durur, simgedeki isaret okunmamis sayisina gore cikar ---- */
+/* ---- Uzmandan bildirim (Web Push): uzman_push.py gonderir. Her mesaj ayri durur, simgedeki isaret okunmamis sayisina gore cikar ---- */
+/* son bildirimin izi: Ayarlar'daki kart gosterir (telefona ulasti mi, ekrana kondu mu) */
+function iz(d) { return caches.open("gnbk-iz").then(function (c) { return c.put("son", new Response(JSON.stringify({ z: Date.now(), d: d }))); }).catch(function () {}); }
 self.addEventListener("push", function (e) {
   var v = {}; try { v = e.data.json(); } catch (x) {}
-  e.waitUntil(self.registration.showNotification(v.t || "Uzmandan yeni mesaj", { body: v.g || "", icon: "icon-192.png", tag: v.k || String(Date.now()), data: { q: v.q || "" }, silent: true, lang: "tr", timestamp: Date.now() }).then(function () {
+  e.waitUntil(iz("ulasti").then(function () { return self.registration.showNotification(v.t || "Uzmandan yeni mesaj", { body: v.g || "", icon: "icon-192.png", tag: v.k || String(Date.now()), data: { q: v.q || "" }, lang: "tr", timestamp: Date.now() }); }).then(function () { return iz("gosterildi"); }, function (x) { return iz("gosterilemedi: " + String(x).slice(0, 80)); }).then(function () {
     return self.registration.getNotifications();
   }).then(function (L) { if (self.navigator.setAppBadge) return self.navigator.setAppBadge(L.length); }).catch(function () {}));
 });

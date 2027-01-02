@@ -411,7 +411,7 @@ def main():
         veri = json.load(open(CIKTI, encoding="utf-8"))
     except Exception:
         veri = {}
-    son_oz, son_yaz, tur, araci = "", 0, 0, []
+    son_oz, son_yaz, tur, araci, sina = "", 0, 0, [], []
     oku2 = lambda: b"".join(open(f, "rb").read() for f in (os.path.abspath(__file__), os.path.abspath(uzman_push.__file__)))
     kendim = oku2()
     while True:
@@ -431,7 +431,9 @@ def main():
                     yeni["_abone"] = json.load(open(uzman_push.ABONE, encoding="utf-8")) if os.path.exists(uzman_push.ABONE) else None
                 except Exception as e:
                     print("baglanti kontrolu:", type(e).__name__)
-                kon["araci"] = araci; tur += 1
+                if tur == 0 and uzman_push.kurulu():
+                    sina = uzman_push.sina()
+                kon["araci"] = araci; kon["sina"] = sina; tur += 1
                 veri, o = yeni, oz(yeni) + json.dumps([yeni["bildirilen"], yeni["sabahGun"], yeni["kurulum"], yeni["abone"]], sort_keys=True)
                 # degisiklik varsa hemen; yoksa 30 dakikada bir "calisiyorum" kaydi
                 if (o != son_oz or time.time() - son_yaz > 1800) and kaydet(yeni, kon):

@@ -86,8 +86,8 @@ def abone():
         return a, a["s"], 0
 
 
-def _al(adres, tls, duz, konu):
-    """Tek konudaki bekleyen mesaji okur (MQTT 3.1.1)"""
+def _al(adres, tls, duz, konu, birak=None):
+    """Tek konudaki bekleyen mesaji okur (MQTT 3.1.1). birak verilirse o metni konuya birakir."""
     yaz = lambda x: struct.pack(">H", len(x)) + x
     for port in (tls, duz):
         try:
@@ -120,6 +120,10 @@ def _al(adres, tls, duz, konu):
         t, c = paket()
         if t != 2 or c[1] != 0:
             return None
+        if birak is not None:
+            g = yaz(konu) + b"\x00\x07" + birak
+            k.sendall(bytes([0x33]) + (bytes([len(g)]) if len(g) < 128 else bytes([len(g) % 128 | 128, len(g) // 128])) + g)
+            return [paket()[0]]
         g = b"\x00\x01" + yaz(konu) + b"\x00"
         k.sendall(bytes([0x82, len(g)]) + g)
         L, son = [], time.time() + 6
@@ -165,6 +169,20 @@ def yenile():
                 json.dump({"c": c}, open(ABONE, "w", encoding="utf-8"))
                 print("telefonun yeni bildirim adresi alindi")
     return durum
+
+
+def sina():
+    """Sunucular birakilan mesaji gercekten tutuyor mu: bot kendi deneme konusuna yazar, yeni baglantiyla geri okur"""
+    S = []
+    for x in ARACI:
+        try:
+            n = os.urandom(8).hex().encode()
+            _al(*x, b"gnbk/sina-" + n, n)
+            S.append(int(_al(*x, b"gnbk/sina-" + n) == [n.decode()]))
+            _al(*x, b"gnbk/sina-" + n, b"")      # temizle
+        except Exception as e:
+            S.append(type(e).__name__)
+    return S
 
 
 def durum():
