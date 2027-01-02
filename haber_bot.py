@@ -255,7 +255,10 @@ def tur_at(veri):
             if (ad, t) in gor or YASAK.search(nm(t)):
                 continue
             gor.add((ad, t))
-            z = min(z.astimezone(TZ), simdi) if z else simdi
+            z = z.astimezone(TZ) if z else simdi
+            if z - simdi > dt.timedelta(minutes=10) and z - simdi < dt.timedelta(hours=3, minutes=10):
+                z -= dt.timedelta(hours=3)   # CNN Turk yerel saati UTC diye yaziyor: 3 saat ileri gorunur
+            z = min(z, simdi)
             if simdi - z > dt.timedelta(hours=SAKLA):
                 continue
             s = siniflar(t, dil)
