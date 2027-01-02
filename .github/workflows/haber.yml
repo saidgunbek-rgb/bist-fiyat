@@ -1,0 +1,42 @@
+# Haber botu: haberleri 4 dakikada bir okur (gece 10 dakikada bir) ve haber.json yazar. 7 gun 24 saat kesintisiz:
+# bir calisma ~5,5 saat surer, biterken siradakini kendisi baslatir. Saatlik zamanlama yedektir: GitHub gecikse de
+# sirada hep bir calisma bekler (concurrency), zincir koparsa en gec bir sonraki saatte yeniden baslar.
+name: Haberler
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 * * * *"
+  push:
+    branches: [main]
+    paths: ["haber_bot.py", ".github/workflows/haber.yml"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: haber
+  cancel-in-progress: false
+
+jobs:
+  haber:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Haberleri oku
+        env:
+          HABER_GIT: "1"
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          python3 haber_bot.py
+      - name: Siradakini baslat
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run haber.yml --ref main || echo "siradaki zaten bekliyor"
