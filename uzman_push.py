@@ -2,7 +2,7 @@
 """Panelin kendi bildirimi (Web Push). Yalniz panelin sahibinin telefonuna gider.
 UZMAN_BILDIRIM gizli kutusunda (GitHub Secrets) panelin urettigi sifre durur: {"d": ozel anahtar, "p": acik anahtar, "s": telefonun adresi}.
 Sifre hicbir dosyaya ya da kayda yazilmaz. Yoksa bildirim gonderilmez, bot calismaya devam eder."""
-import base64, hashlib, hmac, json, os, struct, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, hashlib, hmac, json, os, socket, ssl, struct, sys, time, urllib.error, urllib.parse, urllib.request
 
 
 def b64d(s):
@@ -48,11 +48,139 @@ def kurulu():
     return bool(os.environ.get("UZMAN_BILDIRIM", "").strip())
 
 
+# ---- Kendini onaran baglanti: telefonun bildirim adresi degisirse panel yeni adresi SIFRELI olarak ucretsiz iki haberlesme
+# sunucusuna birakir, bot oradan alir. Anahtar yalniz telefonda ve gizli kutuda vardir; aradaki hic kimse icerigi okuyamaz ya da sahtesini yapamaz.
+ABONE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uzman_abone.json")
+ARACI = [("test.mosquitto.org", 8886, 1883), ("broker.emqx.io", 8883, 1883)]
+olu = set()      # telefonun artik kabul etmedigi adreslerin ozeti
+
+
+def ozet(adres):
+    return hashlib.sha256(adres.encode()).hexdigest()[:16]
+
+
+def _sir():
+    return json.loads(b64d("".join(os.environ["UZMAN_BILDIRIM"].split())))
+
+
+def _tur(auth, ne):
+    return hmac.new(b64d(auth), ne, hashlib.sha256).digest()
+
+
+def _coz(c, auth):
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    h = b64d(c)
+    v = json.loads(AESGCM(_tur(auth, b"gnbk-anahtar")).decrypt(h[:12], h[12:], None))
+    if not v["s"]["endpoint"].startswith("https://") or not v["s"]["keys"]["p256dh"]:
+        raise ValueError
+    return v
+
+
+def abone():
+    """Gecerli telefon adresi: kayitli yenisi varsa o, yoksa gizli kutudaki ilk adres. (sir, adres, zaman)"""
+    a = _sir()
+    try:
+        v = _coz(json.load(open(ABONE, encoding="utf-8"))["c"], a["s"]["keys"]["auth"])
+        return a, v["s"], v["t"]
+    except Exception:
+        return a, a["s"], 0
+
+
+def _al(adres, tls, duz, konu):
+    """Tek konudaki bekleyen mesaji okur (MQTT 3.1.1)"""
+    yaz = lambda x: struct.pack(">H", len(x)) + x
+    for port in (tls, duz):
+        try:
+            k = socket.create_connection((adres, port), timeout=8)
+            if port == tls and tls != duz:
+                k = ssl.create_default_context().wrap_socket(k, server_hostname=adres)
+            break
+        except Exception:
+            k = None
+    if not k:
+        return None
+    with k:
+        k.settimeout(6)
+        f = k.makefile("rb")
+
+        def paket():
+            b = f.read(1)
+            if not b:
+                raise EOFError
+            n = i = 0
+            while True:
+                x = f.read(1)[0]; n |= (x & 127) << i; i += 7
+                if x < 128:
+                    break
+            if n > 20000:
+                raise ValueError
+            return b[0] >> 4, f.read(n)
+        g = yaz(b"MQTT") + bytes([4, 2, 0, 30]) + yaz(b"gnbk" + os.urandom(6).hex().encode())
+        k.sendall(bytes([0x10, len(g)]) + g)
+        t, c = paket()
+        if t != 2 or c[1] != 0:
+            return None
+        g = b"\x00\x01" + yaz(konu) + b"\x00"
+        k.sendall(bytes([0x82, len(g)]) + g)
+        L, son = [], time.time() + 6
+        try:
+            while time.time() < son:
+                t, c = paket()
+                if t == 3:
+                    n = struct.unpack(">H", c[:2])[0]
+                    L.append(c[2 + n:].decode("ascii", "ignore")); break
+                if t == 9:
+                    k.settimeout(3); son = time.time() + 3      # bekleyen mesaj varsa hemen gelir
+        except Exception:
+            pass
+        try:
+            k.sendall(b"\xe0\x00")
+        except Exception:
+            pass
+        return L
+
+
+def yenile():
+    """Panel yeni adres birakti mi? Biraktiysa kaydeder. Donus: her sunucuya ulasildi mi [1, 1]"""
+    durum = []
+    try:
+        a, _, t = abone()
+        auth = a["s"]["keys"]["auth"]
+        konu = b"gnbk/" + _tur(auth, b"gnbk-konu").hex()[:32].encode()
+    except Exception:
+        return durum
+    for x in ARACI:
+        try:
+            L = _al(*x, konu)
+        except Exception:
+            L = None
+        durum.append(int(L is not None))
+        for c in L or []:
+            try:
+                v = _coz(c, auth)
+            except Exception:
+                continue
+            if v["t"] > t:
+                t = v["t"]
+                json.dump({"c": c}, open(ABONE, "w", encoding="utf-8"))
+                print("telefonun yeni bildirim adresi alindi")
+    return durum
+
+
+def durum():
+    """Panelin karsilastirmasi icin: kullanilan adresin ozeti, calisiyor mu, ne zaman alindi"""
+    try:
+        _, s, t = abone()
+        i = ozet(s["endpoint"])
+        return {"i": i, "ok": int(i not in olu), "t": t}
+    except Exception:
+        return None
+
+
 def gonder(baslik, metin, kimlik, soru=""):
     """True: gonderildi. Hata ayrintisinda adres ya da anahtar yazilmaz."""
     try:
-        a = json.loads(b64d("".join(os.environ["UZMAN_BILDIRIM"].split())))
-        s = a["s"]
+        a, s, _ = abone()
         govde = sifrele(json.dumps({"t": baslik[:120], "g": metin[:600], "k": kimlik, "q": soru}, ensure_ascii=False).encode(), s["keys"]["p256dh"], s["keys"]["auth"])
         bas = {"Authorization": imza(a["d"], a["p"], s["endpoint"]), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", "TTL": "43200", "Urgency": "high"}
     except Exception as e:
@@ -65,6 +193,8 @@ def gonder(baslik, metin, kimlik, soru=""):
                 return True
         except urllib.error.HTTPError as e:
             print("bildirim hatasi:", e.code, "(telefondaki izin bitmis, panelden yeniden ac)" if e.code in (404, 410) else "(sifre bu telefona ait degil, panelden yeniden ac)" if e.code in (401, 403) else "")
+            if e.code in (401, 403, 404, 410):
+                olu.add(ozet(s["endpoint"]))      # panel bir sonraki acilista baglantiyi kendisi yeniler
             if e.code < 500 and e.code != 429:
                 return False
         except Exception as e:

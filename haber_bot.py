@@ -274,7 +274,7 @@ def tur_at(veri):
         b.pop("_z")
     ok = sum(1 for x in S if x[3]["ok"])
     yeni = {"updatedAt": simdi.isoformat(timespec="seconds"), "kaynak": ok, "toplam": len(KAYNAK), "olaylar": O, "gundem": G, "basliklar": B,
-            "bildirilen": veri.get("bildirilen"), "sabahGun": veri.get("sabahGun", ""), "kurulum": veri.get("kurulum", 0)}
+            "bildirilen": veri.get("bildirilen"), "sabahGun": veri.get("sabahGun", ""), "kurulum": veri.get("kurulum", 0), "abone": veri.get("abone")}
     return yeni, {"updatedAt": simdi.isoformat(timespec="seconds"), "calisan": ok, "toplam": len(KAYNAK), "kaynaklar": {x[0]: x[3] for x in S}}
 
 
@@ -284,7 +284,7 @@ def oz(v):
 
 def kaydet(v, k):
     def yaz():
-        for ad, x in ((CIKTI, v), (KONTROL, k)) + ((("sabah.json", v["_sabah"]),) if v.get("_sabah") else ()):
+        for ad, x in ((CIKTI, v), (KONTROL, k)) + ((("sabah.json", v["_sabah"]),) if v.get("_sabah") else ()) + ((("uzman_abone.json", v["_abone"]),) if v.get("_abone") else ()):
             x = {a: b for a, b in x.items() if not a.startswith("_")}
             json.dump(x, open(ad, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     yaz()
@@ -293,7 +293,7 @@ def kaydet(v, k):
     sh = lambda *a: subprocess.run(a, capture_output=True, text=True)
     for i in range(5):
         sh("git", "fetch", "-q", "--depth", "1", "origin", "main"); sh("git", "reset", "-q", "--hard", "origin/main")
-        yaz(); sh("git", "add", *[f for f in (CIKTI, KONTROL, "sabah.json") if os.path.exists(f)])
+        yaz(); sh("git", "add", *[f for f in (CIKTI, KONTROL, "sabah.json", "uzman_abone.json") if os.path.exists(f)])
         if sh("git", "diff", "--cached", "--quiet").returncode == 0:
             return True
         sh("git", "commit", "-q", "-m", "Haberler")
@@ -411,8 +411,9 @@ def main():
         veri = json.load(open(CIKTI, encoding="utf-8"))
     except Exception:
         veri = {}
-    son_oz, son_yaz = "", 0
-    kendim = open(os.path.abspath(__file__), "rb").read()
+    son_oz, son_yaz, tur, araci = "", 0, 0, []
+    oku2 = lambda: b"".join(open(f, "rb").read() for f in (os.path.abspath(__file__), os.path.abspath(uzman_push.__file__)))
+    kendim = oku2()
     while True:
         t0 = time.time()
         try:
@@ -421,7 +422,17 @@ def main():
             if kon["calisan"]:
                 yeni["_suren"] = [o["id"] for o in veri.get("olaylar", [])]
                 acil(yeni); yeni["_sabah"] = sabah(yeni)
-                veri, o = yeni, oz(yeni) + json.dumps([yeni["bildirilen"], yeni["sabahGun"], yeni["kurulum"]], sort_keys=True)
+                try:
+                    if uzman_push.kurulu() and tur % 3 == 0:      # ~12 dakikada bir: telefon yeni adres birakti mi
+                        kon["araci"] = araci = uzman_push.yenile()
+                    if yeni["abone"] and not yeni["abone"]["ok"]:
+                        uzman_push.olu.add(yeni["abone"]["i"])
+                    yeni["abone"] = uzman_push.durum()
+                    yeni["_abone"] = json.load(open(uzman_push.ABONE, encoding="utf-8")) if os.path.exists(uzman_push.ABONE) else None
+                except Exception as e:
+                    print("baglanti kontrolu:", type(e).__name__)
+                kon["araci"] = araci; tur += 1
+                veri, o = yeni, oz(yeni) + json.dumps([yeni["bildirilen"], yeni["sabahGun"], yeni["kurulum"], yeni["abone"]], sort_keys=True)
                 # degisiklik varsa hemen; yoksa 30 dakikada bir "calisiyorum" kaydi
                 if (o != son_oz or time.time() - son_yaz > 1800) and kaydet(yeni, kon):
                     son_oz, son_yaz = o, time.time()
@@ -429,7 +440,7 @@ def main():
                 print("UYARI: hicbir kaynak acilmadi:", {k: x.get("hata") for k, x in kon["kaynaklar"].items()})
         except Exception as e:
             print("HATA", type(e).__name__, e)
-        if open(os.path.abspath(__file__), "rb").read() != kendim:
+        if oku2() != kendim:
             print("bot guncellendi, yeni surum devralir"); return
         s = dt.datetime.now(TZ)
         ara = 240 if 8 <= s.hour < 24 else 600
