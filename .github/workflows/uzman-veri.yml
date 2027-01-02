@@ -1,0 +1,40 @@
+# Yatirim Uzmani'nin karnesi ve takvimi (uzman-karne.json, takvim.json).
+name: Uzman veri
+on:
+  schedule:
+    - cron: "52 5 * * 1-6"         # 08:52 Pzt-Cmt
+    - cron: "17 9 * * 6"           # Cmt 12:17 yedek
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["uzman_veri.py", ".github/workflows/uzman-veri.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: uzman-veri
+  cancel-in-progress: false
+jobs:
+  al:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: bot
+        run: python3 uzman_veri.py
+        continue-on-error: true
+      - name: Kaydet
+        run: |
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          mkdir -p /tmp/u && for f in uzman-karne.json takvim.json; do [ -f $f ] && cp $f /tmp/u/; done
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/u/*.json . && git add uzman-karne.json takvim.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Uzman verisi" && git push -q origin HEAD:main && exit 0
+            sleep 8
+          done
+          exit 1
+      - if: steps.bot.outcome == 'failure'
+        run: exit 1
