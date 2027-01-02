@@ -320,6 +320,15 @@ ov.querySelector("#gpkp").onclick=function(){kapat(false)};window.addEventListen
 <p class="mut">Hesabına geçen net tutarı gir (stopaj düşülmüş hali). Temettü toplam kâr/zarara ve getiri hesabına eklenir. Tarih, temettünün hesabına geçtiği gündür.</p>
 <details class="ac"><summary>🔗 Neyi değiştirir?</summary>• Temettü kaydı <b>Toplam K/Z</b> (Özet kartı), <b>Hisse bazında durum</b>daki ilgili hisse, <b>Geçmiş</b>, <b>Haftalık/aylık özet</b> ve <b>Grafikteki portföy getirisi</b>ni, girdiğin tarihten itibaren günceller.<br>• Hisse, işlemlerde bulunmalıdır. Düzenle veya Sil dersen bütün bu bölümler eski haline döner.</details></details></div>
 
+<div class="card" id="clbd"><details class="cl"><summary><h2>🔔 Uzman bildirimleri</h2></summary>
+<div id="bdd" class="mut" style="margin:4px 0 10px;line-height:1.5"></div>
+<div id="bd1" class="btns"><button type="button" id="bda">1. Bildirimleri aç</button></div>
+<div id="bd2" style="display:none;line-height:1.55;font-size:14px">
+<p style="margin:0 0 6px"><b>2. Şifreyi kopyala.</b></p><div class="btns"><button type="button" data-bk="si">Şifreyi kopyala</button></div>
+<p style="margin:12px 0 6px"><b>3. GitHub sayfasını aç.</b> İki boş kutu göreceksin.</p><div class="btns"><a id="bdg" target="_blank" rel="noopener" href="https://github.com/saidgunbek-rgb/bist-fiyat/settings/secrets/actions/new" style="display:block;text-align:center;text-decoration:none;padding:11px 14px;border-radius:12px;background:rgba(127,127,127,.2);color:inherit;font-weight:600">GitHub sayfasını aç</a></div>
+<p style="margin:12px 0 6px"><b>4. Kutuları doldur:</b><br>• Üstteki <b>Name</b> kutusuna elinle yaz: <b style="white-space:nowrap">UZMAN_BILDIRIM</b><br>• Alttaki <b>Secret</b> kutusuna şifreyi yapıştır<br>• Yeşil <b>Add secret</b> düğmesine bas</p>
+<p style="margin:12px 0 6px"><b>5. Dene:</b> açılan sayfada <b>Run workflow</b>’a bas.</p><div class="btns"><a target="_blank" rel="noopener" href="https://github.com/saidgunbek-rgb/bist-fiyat/actions/workflows/bildirim-dene.yml" style="display:block;text-align:center;text-decoration:none;padding:11px 14px;border-radius:12px;background:rgba(127,127,127,.2);color:inherit;font-weight:600">Deneme sayfasını aç</a></div>
+<div class="mut" style="margin-top:12px">Şifreyi kimseye gönderme, bana da yazma. Bu ekranı kapatırsan şifre silinir, 1. adımdan yeniden başlarsın.</div></div></details></div>
 <div class="card"><details class="cl" id="clb"><summary><h2>Yedekle / geri yükle</h2></summary><div class="btns"><button id="bk">Yedeği göster ve kopyala</button><button class="ghost" id="rs">Geri yükle</button></div><textarea id="bt" placeholder="Yedek metni burada görünür. Geri yüklemek için yedek metnini buraya yapıştırıp Geri yükle’ye bas."></textarea><div class="mut" id="bm"></div><details class="ac"><summary>🔗 Neyi kapsar?</summary>• Yedek metni tüm verini içerir: <b>işlemler, gün sonu fiyatları, BIST kapanışları, temettüler</b>.<br>• Geri yüklersen mevcut verinin <b>yerine</b> geçer ve tüm bölümler yeniden hesaplanır. Veriler yalnızca bu dosyanın tarayıcısında saklanır; yeni dosya veya başka tarayıcıya geçerken yedek al.</details></details></div>
 </main>
 <script>
@@ -928,7 +937,7 @@ fetch(karneUrl()+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.js
 <script>
 /* ---- Sekmeler: Ozet her zaman ana ekranda; diger bolumler sekmelerde ---- */
 (function(){
-var SK={grafik:["#clg"],plan:["#cdfp"],uzun:["#cduz"],temettu:["#cdtm"],hedef:["#chdf"],tuna:["#ctna"],portfoy:["#cpfp"],arac:["#cla"],gecmis:["#clw","#clh"],ayar:["#cln","#clb"]};
+var SK={grafik:["#clg"],plan:["#cdfp"],uzun:["#cduz"],temettu:["#cdtm"],hedef:["#chdf"],tuna:["#ctna"],portfoy:["#cpfp"],arac:["#cla"],gecmis:["#clw","#clh"],ayar:["#cln","#clbd","#clb"]};
 var ACIK={grafik:["clg"]},SEC=null;
 var main=document.querySelector("main"),tb=document.getElementById("tb"),bos=document.getElementById("sbos");
 function kart(sel){var e=document.querySelector(sel);if(!e)return null;return e.closest(".card")||e;}
@@ -1263,5 +1272,40 @@ try{window.__arDurum()}catch(e){}
 })();</script>
 <button type="button" id="afab" aria-label="Ayarlar" title="Ayarlar">⚙️</button><script>document.getElementById("afab").onclick=function(){var t=document.querySelector('#tb [data-s="ayar"]');if(t)t.click()}</script>
 <button type="button" id="pfab" aria-label="Portföyüm" title="Portföyüm">💼</button><script>document.getElementById("pfab").onclick=function(){var t=document.querySelector('#tb [data-s="portfoy"]');if(t)t.click()}</script>
+<script>/* Uzmandan mesaj: haber, sabah notu, KAP ve sert hareket varsa Uzmana Sor kutusunda mesaj gibi gorunur. Portfoy yalniz telefonda okunur. */
+(function(){var R="https://raw.githubusercontent.com/saidgunbek-rgb/bist-fiyat/main/",KG="gnbk_uz_gor_v1",KM="gnbk_uz_msj_v1",b=document.getElementById("dnbtn"),son=0,M=[];if(!b)return;
+var bas=b.querySelector("div b"),alt=b.querySelector("div span"),b0=bas.textContent,a0=alt.textContent,sv=b.querySelector("svg"),kap=document.createElement("span"),say=document.createElement("span");
+kap.style.cssText="position:relative;flex:none;display:block";sv.parentNode.insertBefore(kap,sv);kap.appendChild(sv);say.style.cssText="display:none;position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:10px;background:#ffb300;color:#1b1d29;font:800 12px/20px Roboto,Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #0f5f59";kap.appendChild(say);
+function oku(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}function yz(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function J(u){return fetch(R+u+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+function gun(){return new Date(Date.now()+108e5).toISOString().slice(0,10)}
+function yaz(){var n=M.length;say.textContent=n>9?"9+":n;say.style.display=n?"block":"none";bas.textContent=n?(n>1?"Uzmandan "+n+" mesaj":"Uzmandan mesaj"):b0;alt.textContent=n?M[0].i+" "+M[0].t:a0;alt.style.cssText=n?"white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#fff":"";b.setAttribute("aria-label",n?"Uzmandan "+n+" yeni mesaj. "+M[0].t:"Uzmana Sor")}
+function bak(){if(Date.now()-son<240000)return;son=Date.now();Promise.all([J("haber.json"),J("sabah.json"),J("kap-haber.json"),J("anlik.json")]).then(function(v){var h=v[0],s=v[1],k=v[2],a=v[3],g=oku(KG),ilk=!g,A=[];g=g||{o:{},s:"",k:0};var P={},m=0;
+ try{((oku("kasa-acik")||{}).veri||{}).p.forEach(function(x){if(x.t==="hisse")P[x.k]=1})}catch(e){}(oku("gnbk_fav_v1")||[]).forEach(function(x){if(x.t==="h")P[x.k]=P[x.k]||2});
+ if(s&&s.gun===gun()&&g.s!==s.gun)A.push({i:"☀️",t:"Sabah notu hazır: "+(s.bugun&&s.bugun[0]?"bugün "+s.bugun[0][0]+(s.bugun[0][1]?", "+s.bugun[0][1].replace(":","."):""):s.ad),q:"Sabah notu"});
+ var O={};(h&&h.olaylar||[]).forEach(function(o){var d=o.id+"|"+o.ilk.slice(0,10);O[d]=1;if(!g.o[d])A.unshift({i:o.tur==="ateskes"?"🕊️":"🌍",t:o.metin,q:o.tur==="ateskes"?"Ateşkes oldu mu":"Son haberler"})});
+ if(k&&k.hisse)Object.keys(k.hisse).forEach(function(c){k.hisse[c].forEach(function(z){if(z[1]>m)m=z[1];if(!ilk&&g.k&&P[c]&&z[1]>g.k&&z[2]===2)A.push({i:"⚠️",t:c+": dikkat isteyen KAP açıklaması, "+String(z[3]).toLocaleLowerCase("tr")+".",q:c+" haberleri"})})});
+ var S=oku("gnbk_uz_son_v1"),H=[];if(S&&S.f&&a&&a.gunici)Object.keys(P).forEach(function(c){var f=S.f[c],y=a.gunici[c];if(f&&y&&y[4]>0&&y[0]>f[3]){var d=(y[4]/f[0]-1)*100;if(Math.abs(d)>=5)H.push([d,c])}});
+ if(H.length){H.sort(function(x,y){return Math.abs(y[0])-Math.abs(x[0])});var hk=H.map(function(x){return x[1]}).sort().join()+gun();if(g.h!==hk)A.push({i:"📈",t:"Sert hareket: "+H.slice(0,4).map(function(x){return x[1]+" "+(x[0]<0?"−":"+")+"%"+Math.abs(x[0]).toFixed(1).replace(".",",")}).join(", ")+".",q:"Ben yokken ne oldu"});g.hy=hk}
+ M=A;b.__y={o:O,s:s?s.gun:g.s,k:m||g.k,h:g.hy||g.h};yaz()})}
+/* uzman acilinca mesajlar okunmus sayilir ve uzmanin ekranina aktarilir */
+b.addEventListener("click",function(){if(!b.__y)return;yz(KG,b.__y);if(M.length){yz(KM,{t:Date.now(),m:M});M=[];setTimeout(function(){yaz();try{document.getElementById("tnfr").contentWindow.postMessage({uzMsj:1},"*")}catch(e){}},700)}},true);
+/* panel acilinca telefondaki uzman bildirimleri ve simgedeki isaret silinir */
+function sil(){try{navigator.serviceWorker.ready.then(function(r){return r.getNotifications()}).then(function(L){L.forEach(function(x){x.close()});if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){})}).catch(function(){})}catch(e){}}
+function uzAc(){if(!document.getElementById("ctna").offsetHeight)b.click()}
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.uzAc){son=0;bak();setTimeout(uzAc,1800)}});
+if(/[?&]uzman=1/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(uzAc,2600)}
+setTimeout(sil,1500);document.addEventListener("visibilitychange",function(){if(!document.hidden){bak();sil()}});setInterval(function(){if(!document.hidden)bak()},300000);setTimeout(bak,900)})();</script>
+<script>/* Uzman bildirimleri kurulumu: anahtar telefonda uretilir, yalniz kullanicinin kopyaladigi sifrede durur, hicbir yere kaydedilmez */
+(function(){var K="gnbk_uz_bld_v1",D=document.getElementById("bdd"),A=document.getElementById("bda"),B2=document.getElementById("bd2"),sif="";if(!D)return;
+function b64(b){var s="";new Uint8Array(b).forEach(function(x){s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dz(t){D.textContent=t}
+var var1="serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window&&window.crypto&&crypto.subtle;
+function durum(){if(!var1){dz("Bu tarayıcı panel bildirimini desteklemiyor. Mesajlar ana sayfadaki Uzmana Sor kutusunda yine görünür.");A.parentNode.style.display="none";return}
+ if(Notification.permission==="denied"){dz("Bildirim izni kapalı. Telefon ayarlarından GNBK YATIRIM için bildirimlere izin ver, sonra buraya dön.");return}
+ navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(sif)return;if(s){dz("Telefon tarafı açık. Mesaj gelmiyorsa aşağıdan yeniden kur.");A.textContent="Yeniden kur"}else{var e=null;try{e=localStorage.getItem(K)}catch(x){}dz(e?"Bildirim bağlantısı kopmuş. Aşağıdan yeniden kur.":"Panel kapalıyken de önemli gelişmeler telefonuna gelir ve simgede işaret çıkar. Bir kez kurman yeterli.");A.textContent="1. Bildirimleri aç"}}).catch(function(){})}
+A.onclick=function(){A.disabled=true;dz("Hazırlanıyor…");Notification.requestPermission().then(function(p){if(p!=="granted")throw"izin";return Promise.all([navigator.serviceWorker.ready,crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"])])}).then(function(v){return Promise.all([v[0],crypto.subtle.exportKey("raw",v[1].publicKey),crypto.subtle.exportKey("jwk",v[1].privateKey),v[0].pushManager.getSubscription()])}).then(function(v){return(v[3]?v[3].unsubscribe():Promise.resolve()).then(function(){return v[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:new Uint8Array(v[1])})}).then(function(s){sif=b64(new TextEncoder().encode(JSON.stringify({d:v[2].d,p:b64(v[1]),s:s.toJSON()})));try{localStorage.setItem(K,"1")}catch(e){}dz("✓ Telefon izni tamam. Şimdi aşağıdaki adımları sırayla yap.");A.parentNode.style.display="none";B2.style.display="block"})}).catch(function(e){dz(e==="izin"?"İzin verilmedi. Telefon ayarlarından GNBK YATIRIM için bildirimlere izin ver, sonra yeniden dene.":"Açılamadı. Uygulamayı kapatıp yeniden açarak bir daha dene.")}).then(function(){A.disabled=false})};
+B2.addEventListener("click",function(e){var b=e.target.closest("button[data-bk]");if(!b)return;var t=sif,y=b.textContent,ok=function(){b.textContent="✓ Kopyalandı";setTimeout(function(){b.textContent=y},1800)};function esk(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")&&ok()}catch(x){}a.remove()}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,esk);else esk()});
+durum()})();</script>
 </body>
 </html>

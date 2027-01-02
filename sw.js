@@ -53,3 +53,19 @@ self.addEventListener("fetch", function (e) {
     });
   }));
 });
+
+/* ---- Uzmandan bildirim (Web Push): uzman_push.py gonderir. Her mesaj ayri durur, simgedeki isaret okunmamis sayisina gore cikar ---- */
+self.addEventListener("push", function (e) {
+  var v = {}; try { v = e.data.json(); } catch (x) {}
+  e.waitUntil(self.registration.showNotification(v.t || "Uzmandan yeni mesaj", { body: v.g || "", icon: "icon-192.png", tag: v.k || String(Date.now()), data: { q: v.q || "" }, lang: "tr", timestamp: Date.now() }).then(function () {
+    return self.registration.getNotifications();
+  }).then(function (L) { if (self.navigator.setAppBadge) return self.navigator.setAppBadge(L.length); }).catch(function () {}));
+});
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (L) {
+    var ana = new URL("./", self.location).href, c = L.filter(function (x) { return x.frameType === "top-level" && (x.url.split("?")[0].split("#")[0] === ana || /index\.html/.test(x.url)); })[0];
+    if (c) { c.postMessage({ uzAc: 1 }); return c.focus(); }
+    return self.clients.openWindow("./?uzman=1");
+  }));
+});

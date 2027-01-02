@@ -7,6 +7,7 @@ Kurallar:
 Calisma: haber.yml bu dosyayi uzun sure acik tutar, 4-10 dakikada bir okur; is bitince siradaki baslar."""
 import concurrent.futures as cf, datetime as dt, email.utils, html, json, os, re, subprocess, sys, time, urllib.request
 import xml.etree.ElementTree as ET
+import uzman_push
 
 # ad, yayin grubu, dil, adresler (ilki acilmazsa sonraki denenir)
 KAYNAK = [
@@ -307,25 +308,12 @@ def kaydet(v, k):
 GUNAD = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AYAD = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 SIMGE = {"savas": "⚠️", "ateskes": "🕊️", "deprem": "⚠️", "faiz": "🏦", "abdfaiz": "🏦", "not": "📊", "yaptirim": "⚠️", "tarife": "📦", "secim": "🗳️"}
-ALT = "\n\n---\nBu bildirimi panelindeki Yatırım Uzmanı otomatik gönderdi. Alım-satım önerisi değildir."
 
-
-def bildir(baslik, govde):
-    """Telefon bildirimi: GitHub kaydi acilip kapatilir; GitHub uygulamasi ve e-posta haber verir (panel-uyari ile ayni yol)."""
-    depo, sahip = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REPOSITORY_OWNER")
-    if os.environ.get("HABER_GIT") != "1" or not depo:
-        print("BILDIRIM (deneme):", baslik); return True
-    r = subprocess.run(["gh", "issue", "create", "--repo", depo, "--title", baslik[:250], "--body", govde + ALT, "--assignee", sahip], capture_output=True, text=True)
-    if r.returncode:
-        print("bildirim gonderilemedi:", r.stderr[:200]); return False
-    subprocess.run(["gh", "issue", "close", r.stdout.strip(), "--repo", depo], capture_output=True, text=True)
-    print("bildirim gonderildi:", baslik)
-    return True
-
-
-def satir(h):
-    t = h["b"].replace("[", "(").replace("]", ")")
-    return "- " + ("[%s](%s)" % (t, h["l"]) if h.get("l") else t) + " · %s %s" % (h["k"], h["z"][11:16])
+def bildir(baslik, metin, kimlik, soru=""):
+    """Panelin kendi bildirimi (uzman_push.py). Kurulum yapilmadiysa sessizce gecilir; mesajlar panelin ana sayfasinda yine gorunur."""
+    if not uzman_push.kurulu():
+        print("bildirim kurulu degil, yalniz panelde:", baslik); return True
+    return uzman_push.gonder(baslik, metin, kimlik, soru)
 
 
 def acil(v):
@@ -345,8 +333,8 @@ def acil(v):
                 continue
         if sum(1 for x in B.values() if x[:10] == simdi.date().isoformat()) >= 5:
             break
-        if bildir("%s %s" % (SIMGE.get(o["tur"], "📰"), o["metin"]), "%d ayrı yayın grubu yazdı:\n\n%s\n\nHisselerine olası etkisi için panelde Yatırım Uzmanı’na sor." % (o["n"], "\n".join(satir(h) for h in o["haber"]))):
-            B[o["id"]] = simdi.isoformat(timespec="minutes")
+        bildir("%s %s" % (SIMGE.get(o["tur"], "📰"), o["metin"]), "%d ayrı yayın grubu yazdı. %s" % (o["n"], " · ".join("%s (%s)" % (h["b"], h["k"]) for h in o["haber"][:2])), o["id"] + simdi.strftime("-%d%H"), "Ateşkes oldu mu" if o["tur"] == "ateskes" else "Son haberler")
+        B[o["id"]] = simdi.isoformat(timespec="minutes")
     v["bildirilen"] = B
 
 
@@ -394,20 +382,14 @@ def sabah_hazirla(v, simdi):
 
 def sabah_metin(L):
     M = []
-    if L["olay"]:
-        M.append("**Süren olay:** " + " ".join(L["olay"]))
     if L["bugun"]:
-        M.append("**Bugün**\n" + "\n".join("- %s%s" % (a, ", saat " + b.replace(":", ".") if b else "") for a, b in L["bugun"]))
-    if L["gece"]:
-        M.append("**En çok yazılanlar**\n" + "\n".join(satir(h) for h in L["gece"]))
-    if L["piyasa"]:
-        M.append("**Piyasa**\n" + "\n".join(satir(h) for h in L["piyasa"]))
+        M.append("Bugün: " + ", ".join(a + (" " + b.replace(":", ".") if b else "") for a, b in L["bugun"][:3]) + ".")
+    M += L["olay"][:2]
     if L["kap"]:
-        M.append("**Dikkat isteyen KAP (BIST 100)**\n" + "\n".join("- %s · %s: [%s](https://www.kap.org.tr/tr/Bildirim/%s)" % (k[0], k[1], k[2].replace("[", "(").replace("]", ")"), k[3]) for k in L["kap"]))
-    if L.get("bist"):
-        t, b, g = L["bist"]
-        M.append("**Son kapanış:** BIST 100 %s puan%s (%s)" % ("{:,.0f}".format(b).replace(",", "."), "" if g is None else ", %s%%%s" % ("−" if g < 0 else "+", str(abs(g)).replace(".", ",")), ".".join(reversed(t.split("-")))))
-    return "\n\n".join(M)
+        M.append("Dikkat isteyen KAP: " + ", ".join(dict.fromkeys(k[0] for k in L["kap"])) + ".")
+    if L["gece"]:
+        M.append(L["gece"][0]["b"])
+    return "\n".join(M) or "Gece öne çıkan büyük bir gelişme yok."
 
 
 def sabah(v):
@@ -417,10 +399,9 @@ def sabah(v):
     L = sabah_hazirla(v, simdi)
     if L is None:
         v["sabahGun"] = simdi.date().isoformat(); return None
-    if bildir("☀️ Sabah notu · " + L["ad"], sabah_metin(L)):
-        v["sabahGun"] = simdi.date().isoformat()
-        return L
-    return None
+    bildir("☀️ Sabah notu · " + L["ad"], sabah_metin(L), "sabah-" + L["gun"], "Sabah notu")   # gitmese de not panelde gorunur
+    v["sabahGun"] = simdi.date().isoformat()
+    return L
 
 
 def main():
@@ -439,8 +420,6 @@ def main():
             print(dt.datetime.now(TZ).strftime("%H:%M"), "kaynak %d/%d" % (kon["calisan"], kon["toplam"]), "baslik", len(yeni["basliklar"]), "olay", [o["id"] for o in yeni["olaylar"]])
             if kon["calisan"]:
                 yeni["_suren"] = [o["id"] for o in veri.get("olaylar", [])]
-                if not yeni["kurulum"] and bildir("✅ Yatırım Uzmanı bildirimleri açıldı", "Bu bir deneme bildirimidir, bir kez gönderilir. Bundan sonra doğrulanan büyük olaylar ve iş günleri 09.20 sabah notu buradan gelecek."):
-                    yeni["kurulum"] = 1
                 acil(yeni); yeni["_sabah"] = sabah(yeni)
                 veri, o = yeni, oz(yeni) + json.dumps([yeni["bildirilen"], yeni["sabahGun"], yeni["kurulum"]], sort_keys=True)
                 # degisiklik varsa hemen; yoksa 30 dakikada bir "calisiyorum" kaydi
