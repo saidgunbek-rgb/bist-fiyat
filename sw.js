@@ -54,10 +54,10 @@ self.addEventListener("fetch", function (e) {
   }));
 });
 
-/* ---- Uzmandan bildirim (Web Push): uzman_push.py gonderir. Her mesaj ayri durur, simgedeki isaret okunmamis sayisina gore cikar ---- */
+/* ---- Uzmandan bildirim (Web Push): uzman_push.py gonderir. Ses ve titresim yok. Her mesaj ayri durur, simgedeki isaret okunmamis sayisina gore cikar ---- */
 self.addEventListener("push", function (e) {
   var v = {}; try { v = e.data.json(); } catch (x) {}
-  e.waitUntil(self.registration.showNotification(v.t || "Uzmandan yeni mesaj", { body: v.g || "", icon: "icon-192.png", tag: v.k || String(Date.now()), data: { q: v.q || "" }, lang: "tr", timestamp: Date.now() }).then(function () {
+  e.waitUntil(self.registration.showNotification(v.t || "Uzmandan yeni mesaj", { body: v.g || "", icon: "icon-192.png", tag: v.k || String(Date.now()), data: { q: v.q || "" }, silent: true, lang: "tr", timestamp: Date.now() }).then(function () {
     return self.registration.getNotifications();
   }).then(function (L) { if (self.navigator.setAppBadge) return self.navigator.setAppBadge(L.length); }).catch(function () {}));
 });

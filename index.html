@@ -1322,7 +1322,7 @@ function onar(){if(!var1||Notification.permission!=="granted"||sif||document.hid
  Promise.all([navigator.serviceWorker.ready,fetch("haber.json?t="+Date.now()).then(function(r){return r.json()}).catch(function(){return null})]).then(function(v){var r=v[0],ab=v[1]&&v[1].abone;return r.pushManager.getSubscription().then(function(s){var ilk=0;
   if(!g){if(!s)return;g=sakla(s,b64(s.options.applicationServerKey));if(!g)return;ilk=1}   /* ilk kurulumdan kalan kayit: bir kez birakilip yol denenir */
   function yeni(){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:coz(g.p)})}
-  return crypto.subtle.digest("SHA-256",TE.encode(s?s.endpoint:"")).then(function(h){var ayni=s&&ab&&ab.i===hx(h).slice(0,16);
+  return crypto.subtle.digest("SHA-256",TE.encode(s?s.endpoint:"")).then(function(h){var ayni=s&&ab&&ab.i===hx(h).slice(0,16);if(ayni&&ab.ok&&!ab.t)ilk=1;   /* yol bir kez basarana kadar her acilista denenir */
    if(ayni&&ab.ok&&!ilk){try{localStorage.removeItem(KB)}catch(e){}return}
    if(sif)return;
    var q=!s?yeni():ayni&&!ab.ok?s.unsubscribe().then(yeni):Promise.resolve(s);
