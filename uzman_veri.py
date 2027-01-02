@@ -56,7 +56,10 @@ def karne():
     J = oku("bist100-son.json")["stocks"]
     H = {k: (x["d"] if isinstance(x, dict) else x) for k, x in J.items()}
     bist = oku("durum.json")["bist"]
-    D = bist["d"]
+    G = {t: v for t, v in (bist.get("deger") or {}).items() if v}      # tatil gunu "b" bos gelir: son kapanan gun alinir
+    D = max(G) if G else bist["d"]
+    teyit = bool((bist.get("gunler") or {}).get(D)) or (bist.get("teyit") and D == bist["d"])
+    bist = {"b": G.get(D) or bist["b"], "teyit": teyit}
     kar, hdf, kap = oku("karlilik.json")["stocks"], oku("hedef.json")["hisse"], eski("kap-haber.json").get("hisse") or {}
     E = eski("uzman-karne.json")
     R = E.get("kayit") or []
