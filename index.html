@@ -946,7 +946,7 @@ function ac(k,geriden){setTimeout(function(){try{window.__arSigdir&&window.__arS
   Array.prototype.forEach.call(tb.querySelectorAll("button"),function(b){b.className=b.getAttribute("data-s")===k?"on":"";});
   main.classList.toggle("sekacik",!!k);
   if(bos)bos.style.display=k?"none":"";
-  sbar.style.display=k?"flex":"none";document.getElementById("sana").style.display=k==="plan"||k==="uzun"||k==="temettu"||k==="hedef"||k==="tuna"?"":"none";
+  sbar.style.display=k?"flex":"none";try{document.getElementById("yenb").style.visibility=k==="tuna"?"hidden":""}catch(e){}document.getElementById("sana").style.display=k==="plan"||k==="uzun"||k==="temettu"||k==="hedef"||k==="tuna"?"":"none";
   if(k){var tbb=tb.querySelector('button[data-s="'+k+'"]');document.getElementById("sbad").textContent=tbb?tbb.textContent:(k==="dip"?"📍 Dip Bölgesi":"");}
   (ACIK[k]||[]).forEach(function(id){var d=document.getElementById(id);if(d&&!d.open)d.open=true;});
   if(k==="arac"&&window.__panelYukle)window.__panelYukle();
