@@ -3,7 +3,7 @@
 # KAP'a ulasilamazsa onceki kayitlar korunur ve "sonTam" tarihi ilerlemez; panel en son ne zaman tarandigini yazar.
 import datetime, html, json, re, time, urllib.request
 
-DOSYA = "kap-haber.json"
+DOSYA, SURUM = "kap-haber.json", 2      # siniflama degisince SURUM artar, son 60 gun bastan okunur
 KAPU = "https://www.kap.org.tr"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36", "Accept-Language": "tr-TR,tr"}
 SIMDI = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)
@@ -19,27 +19,32 @@ def norm(s):
 
 # Siradan ya da borclanma araci bildirimleri: alinmaz
 ATLA = re.compile(r"itfa|kupon|borclanma arac|finansman bonosu|tahvil|sertifika|varant|ihrac tavan|ihrac belgesi|kira sertifika|varliga dayali|yapilandirilmis|sorumluluk beyani|"
-                  r"bilgi formu|platformu duyurusu|esas sozlesme|izahname|faiz oran|nakit odeme|kurumsal yonetim uyum|bagimsiz denetim kurulus|genel kurul|finansal takvim|yatirimci iliskileri|surdurulebilirlik|likidite saglayici|piyasa yapici")
+                  r"bilgi formu|platformu duyurusu|esas sozlesme|izahname|faiz oran|nakit odeme|bagimsiz denetim kurulus|genel kurul|finansal takvim|yatirimci iliskileri|surdurulebilirlik|likidite saglayici|piyasa yapici|sunum|bulten|bilgilendirme notu|kurumsal yonetim(?! komite)|web site|internet site|sorumluluk sigorta|analist")
 # (seviye, etiket, desen) — ilk uyan alinir. 2: dikkat, 1: onemli
 KURAL = [
+    (1, "Planlı üretim duruşu", r"(uretim|bakim|fabrika|tesis|rafineri).*(bakim|sayim|planli|stok plan).*(durus|ara ver)|bakim durus|(sayim|bakim|stok plan).*(ara ver|durus)"),
+    (1, "İştirak sermaye artırımı", r"(istirak|bagli ortak|katilim).*sermaye art|sermaye art.*(istirak|katilim)|a\.s\.? ?(nin )?sermaye art"),
     (2, "İflas / konkordato", r"konkordato|iflas|temerrut|odeme guclug"),
     (2, "Faaliyet durdurma", r"faaliyet\w* (kismen|tamamen|durdur)|uretim\w* (ara ver|durdur)|uretime ara|grev|lokavt"),
-    (2, "Ceza / soruşturma", r"\bceza|sorusturma|rekabet kurulu|idari yaptirim"),
+    (2, "Ceza / soruşturma", r"\bceza(si|lar|ya|nin|sina)?\b|sorusturma|idari yaptirim"),
     (2, "Dava", r"\bdava|tahkim|ihtiyati tedbir|mahkeme"),
     (2, "Yangın / kaza", r"\byangin|patlama|is kazasi|dogal afet"),
     (2, "Bedelli sermaye artırımı", r"bedelli|ruchan|yeni pay alma hakk"),
     (2, "Tahsisli satış", r"tahsisli"),
     (1, "Bedelsiz sermaye artırımı", r"bedelsiz|ic kaynaklardan"),
-    (2, "Sermaye artırımı / azaltımı", r"sermaye (artir|azalt)"),
+    (2, "Sermaye azaltımı", r"sermaye azalt"),
+    (2, "Sermaye artırımı", r"sermaye art"),
     (2, "Olağan dışı fiyat hareketi", r"olagan disi fiyat|fiyat ve miktar hareket"),
     (1, "Söylenti / haber açıklaması", r"soylenti|haber ve"),
     (1, "Birleşme / bölünme", r"birlesme|bolunme|devral|pay alim teklif|cagri"),
     (1, "Pay geri alımı", r"geri al"),
     (1, "Ortak / yönetici işlemi", r"pay alim satim|sermaye ve oy hakk|pay satis|hakim ortak|ana ortak"),
+    (1, "Yönetim değişikliği", r"genel mudur|ust duzey yonetici|yonetim kurulu.*(uye|baskan|istifa|gorev)|istifa|\batama"),
+    (1, "Rekabet Kurulu", r"rekabet kurulu"),
     (1, "Temettü", r"kar pay|temettu"),
     (1, "İhale", r"ihale"),
     (1, "Sözleşme / sipariş", r"yeni is iliskisi|sozlesme|siparis|is birligi|isbirligi|anlasma"),
-    (1, "Yatırım / varlık alım satımı", r"yatirim|finansal duran varlik|maddi duran varlik|varlik (alim|satim|edinim|satis)|tesis|kapasite|fabrika|satin al"),
+    (1, "Yatırım / varlık alım satımı", r"yatirim(?!ci)|finansal duran varlik|maddi duran varlik|varlik (alim|satim|edinim|satis)|tesis|kapasite|fabrika|satin al"),
     (1, "Kredi notu", r"derecelendirme|kredi notu"),
     (1, "Beklenti / hedef", r"gelecege donuk|beklenti"),
 ]
@@ -91,6 +96,7 @@ def sayfa_ozet(ham):
 
 def kisalt(s, n=170):
     s = re.sub(r"\s+", " ", str(s or "")).strip()
+    s = re.sub(r"(?<=[^\W\d_.])\.?\?(?=[a-zçğıöşü])", "’", s)      # KAP ozetlerinde bozuk kesme isareti
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "…"
 
 
@@ -123,6 +129,8 @@ def main():
         E = json.load(open(DOSYA, encoding="utf-8"))
     except Exception:
         E = {}
+    if E.get("surum") != SURUM:
+        E = {}
     KON, bugun = {}, SIMDI.date()
     sinir = (bugun - datetime.timedelta(days=GUN)).isoformat()
     K = {k: {int(x[1]): x for x in v} for k, v in (E.get("hisse") or {}).items()}
@@ -149,6 +157,8 @@ def main():
                     continue
                 try:
                     ozet = sayfa_ozet(iste("/tr/Bildirim/%d" % no, n=2))
+                    if not ozet or norm(ozet).startswith("ozel durum aciklamasi"):
+                        ozet = "Konusu okunamadı, bildirimin aslına bak"
                 except Exception as e:
                     KON["sayfa_hata"] = str(e)[:100]
                     bekleyen += 1
@@ -169,11 +179,16 @@ def main():
     for k, v in sorted(K.items()):
         L = sorted((x for x in v.values() if x[0][:10] >= sinir), reverse=True)
         # dikkat gerektirenler sayi sinirina takilmaz
-        L = [x for i, x in enumerate(L) if i < EN_COK or x[2] == 2]
+        say, Y = {}, []
+        for x in L:                              # ayni turden cok tekrar eden siradan bildirimler en fazla 6
+            say[x[3]] = say.get(x[3], 0) + 1
+            if x[2] == 2 or say[x[3]] <= 6:
+                Y.append(x)
+        L = [x for i, x in enumerate(Y) if i < EN_COK or x[2] == 2]
         if L:
             hisse[k] = L
     print(KON, "hisse:", len(hisse), "kayit:", sum(map(len, hisse.values())))
-    json.dump({"guncel": SIMDI.strftime("%Y-%m-%d %H:%M"), "sonTam": son, "gun": GUN, "kontrol": KON, "no": sorted(gorulen)[-4000:], "hisse": hisse},
+    json.dump({"surum": SURUM, "guncel": SIMDI.strftime("%Y-%m-%d %H:%M"), "sonTam": son, "gun": GUN, "kontrol": KON, "no": sorted(gorulen)[-4000:], "hisse": hisse},
               open(DOSYA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
