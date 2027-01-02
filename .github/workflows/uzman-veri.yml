@@ -16,25 +16,42 @@ concurrency:
 jobs:
   al:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - id: bot
-        run: python3 uzman_veri.py
-        continue-on-error: true
-      - name: Kaydet
+      - name: Karne ve takvim
+        id: hizli
         run: |
+          python3 uzman_veri.py hizli
           git config user.name "fiyat-bot"
           git config user.email "fiyat-bot@users.noreply.github.com"
-          mkdir -p /tmp/u && for f in uzman-karne.json takvim.json; do [ -f $f ] && cp $f /tmp/u/; done
+          rm -rf /tmp/u && mkdir -p /tmp/u
+          for f in uzman-karne.json takvim.json; do if [ -f $f ]; then cp $f /tmp/u/; fi; done
           for i in 1 2 3 4 5; do
-            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/u/*.json . && git add uzman-karne.json takvim.json
-            git diff --cached --quiet && exit 0
-            git commit -q -m "Uzman verisi" && git push -q origin HEAD:main && exit 0
+            git fetch -q origin main; git reset -q --hard origin/main; cp /tmp/u/*.json .; git add $(cd /tmp/u && ls)
+            if git diff --cached --quiet; then exit 0; fi
+            if git commit -q -m "Uzman verisi" && git push -q origin HEAD:main; then exit 0; fi
             sleep 8
           done
           exit 1
-      - if: steps.bot.outcome == 'failure'
+        continue-on-error: true
+      - name: KAP bilanco gunleri
+        id: kap
+        run: |
+          python3 uzman_veri.py kap
+          git config user.name "fiyat-bot"
+          git config user.email "fiyat-bot@users.noreply.github.com"
+          rm -rf /tmp/u && mkdir -p /tmp/u
+          for f in uzman-karne.json takvim.json; do if [ -f $f ]; then cp $f /tmp/u/; fi; done
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main; git reset -q --hard origin/main; cp /tmp/u/*.json .; git add $(cd /tmp/u && ls)
+            if git diff --cached --quiet; then exit 0; fi
+            if git commit -q -m "Uzman verisi" && git push -q origin HEAD:main; then exit 0; fi
+            sleep 8
+          done
+          exit 1
+        continue-on-error: true
+      - if: steps.hizli.outcome == 'failure' || steps.kap.outcome == 'failure'
         run: exit 1
